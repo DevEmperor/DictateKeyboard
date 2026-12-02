@@ -34,12 +34,27 @@ object ModelRetirementText {
             .withLocale(context.resources.configuration.locales[0])
             .format(date)
 
-    /** "OpenAI switches off gpt-5 on 11 Dec 2026", or "OpenAI switched off gpt-5" once the day has come. */
+    /**
+     * Day and month in the text's language ("Feb 1", "1. Feb."), with the year only when the day is
+     * further away than this: the Smartbar has two short lines, and with a model id like
+     * universal-streaming-english the medium date lost its year to the ellipsis (#503, emulator).
+     */
+    fun dayAndMonth(context: Context, date: LocalDate, today: LocalDate = LocalDate.now()): String {
+        val locale = context.resources.configuration.locales[0]
+        val skeleton = if (date.isAfter(today.plusDays(DAY_AND_MONTH_WITHIN_DAYS))) "MMMdy" else "MMMd"
+        val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton)
+        return DateTimeFormatter.ofPattern(pattern, locale).format(date)
+    }
+
+    /** Within this, a day and month without the year cannot be read as last year's or next year's. */
+    private const val DAY_AND_MONTH_WITHIN_DAYS = 300L
+
+    /** "OpenAI switches off gpt-5 on Dec 11", or "OpenAI switched off gpt-5" once the day has come. */
     fun short(context: Context, provider: String, model: String, retirement: Retirement, today: LocalDate = LocalDate.now()): String =
         if (today.isBefore(retirement.on)) {
             context.stringRes(
                 R.string.dictate__model_retiring_short,
-                "provider" to provider, "model" to model, "date" to date(context, retirement.on),
+                "provider" to provider, "model" to model, "date" to dayAndMonth(context, retirement.on, today),
             )
         } else {
             retired(context, provider, model)

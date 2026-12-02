@@ -139,6 +139,7 @@ import kotlinx.coroutines.launch
 import org.florisboard.lib.android.stringRes
 import org.florisboard.lib.compose.florisDialogScroll
 import org.florisboard.lib.compose.persistentVerticalScrollbar
+import org.florisboard.lib.compose.resourcesContext
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.curlyFormat
 
@@ -921,9 +922,11 @@ internal fun ProviderEditorDialog(
         .takeIf { reasoningValues == null || (it in reasoningValues && it != reasoningAppDefault) }.orEmpty()
 
     // A model its provider switches off (#503), said under the field it is chosen in, with the date and the
-    // provider's own suggestion; an empty field follows the preset, which never names one.
+    // provider's own suggestion; an empty field follows the preset, which never names one. Written with the
+    // context stringRes reads from, so it speaks the dialog's language rather than the activity's.
+    val textContext = resourcesContext()
     fun retiring(model: String): String? = ModelCatalog.retirement(effectivePreset.id, model)
-        ?.let { ModelRetirementText.field(context, effectivePreset.displayName, it) }
+        ?.let { ModelRetirementText.field(textContext, effectivePreset.displayName, it) }
 
     // The same for the model that transcribes (#477), offered only where a chat model does that outside single
     // call: with single call on, the one model has the one setting above. Its default is the catalog's for

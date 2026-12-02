@@ -41,6 +41,13 @@ private val LocalResourcesContext = staticCompositionLocalOf<Context> {
     error("resources context not initialized!!")
 }
 
+/**
+ * The context [stringRes] reads its strings from, for text that is put together outside a composable but shown
+ * inside one, so that it speaks the same language as the strings around it (Dictate, #503).
+ */
+@Composable
+fun resourcesContext(): Context = LocalResourcesContext.current
+
 private val LocalAppNameString = staticCompositionLocalOf {
     "FlorisBoard"
 }
