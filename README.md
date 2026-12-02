@@ -293,7 +293,7 @@ Dictate Keyboard is released under the terms of the
   moondream's [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) post-train,
   [Fluid Speech Pro](https://huggingface.co/FluidVoice-Labs/fluid-speech-pro) by FluidVoice and the
   primeline German fine-tune (CC-BY-4.0),
-  [GigaAM](https://github.com/salute-developers/GigaAM) for Russian (MIT),
+  [GigaAM](https://github.com/salute-developers/GigaAM) for Russian and, since v4, English (MIT),
   [Dolphin](https://github.com/DataoceanAI/Dolphin) by DataoceanAI and Tsinghua University for 40
   Eastern languages (Apache-2.0),
   and — for live transcription — the [Kroko ASR](https://huggingface.co/Banafo/Kroko-ASR)

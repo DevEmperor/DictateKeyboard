@@ -75,7 +75,7 @@ One-shot models — these transcribe after you stop speaking:
     https://huggingface.co/nvidia/stt_de_fastconformer_hybrid_large_pc
   - Canary 180M Flash — © NVIDIA, licensed CC BY 4.0.
     https://huggingface.co/nvidia/canary-180m-flash
-  - GigaAM v2 and v3 Russian — © Salute Devices / GigaChat Team, MIT License.
+  - GigaAM v2 and v3 Russian, GigaAM v4 Russian and English — © Salute Devices / GigaChat Team, MIT License.
     https://github.com/salute-developers/GigaAM
   - Dolphin base (40 Eastern languages: Hindi, Arabic, Persian, Thai, Vietnamese, Indonesian,
     Bengali, Tamil, Urdu and more) — © DataoceanAI and Tsinghua University, Apache-2.0.

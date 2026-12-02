@@ -148,8 +148,9 @@ class LocalModelCatalogTest {
     fun `the onboarding shortlist prefers the specialized model where one exists`() {
         assertEquals("sense-voice-small", LocalModelCatalog.onboardingPicks("zh").first().id)
         assertEquals("sense-voice-small", LocalModelCatalog.onboardingPicks("ja").first().id)
-        // v3, not the v2 that is still in the catalog for the people who already installed it (#406).
-        assertEquals("gigaam-v3-ru", LocalModelCatalog.onboardingPicks("ru").first().id)
+        // v4, not the v3 and v2 that are still in the catalog for the people who already installed them
+        // (#406, #503).
+        assertEquals("gigaam-v4-ru-en", LocalModelCatalog.onboardingPicks("ru").first().id)
         // German is offered its own specialized model first and the 670 MB one as the bigger alternative.
         assertEquals("fastconformer-de", LocalModelCatalog.onboardingPicks("de").first().id)
         // The bigger German offer is multilingual, not the German-only primeline, because it reads German
@@ -301,6 +302,7 @@ class LocalModelCatalogTest {
         assertTrue(LocalModelCatalog.PARAKEET_TDT_110M_EN.punctuates)
         assertTrue(LocalModelCatalog.FASTCONFORMER_DE.punctuates)
         assertTrue(LocalModelCatalog.GIGAAM_V3_RU.punctuates)
+        assertTrue(LocalModelCatalog.GIGAAM_V4_RU_EN.punctuates)
         assertTrue(LocalModelCatalog.KROKO_EN.punctuates)
         assertTrue(LocalModelCatalog.DOLPHIN_BASE.punctuates)
         assertTrue(LocalModelCatalog.FLUID_SPEECH_PRO.punctuates)
@@ -329,6 +331,7 @@ class LocalModelCatalogTest {
             assertTrue(spec.maxSegmentSeconds <= 28, "${spec.id} would run into Whisper's 30 s window")
         }
         // GigaAM: "applicable for audio only up to 25 seconds". The app used to feed it 29.
+        assertTrue(LocalModelCatalog.GIGAAM_V4_RU_EN.maxSegmentSeconds <= 23)
         assertTrue(LocalModelCatalog.GIGAAM_V3_RU.maxSegmentSeconds <= 23)
         assertTrue(LocalModelCatalog.GIGAAM_V2_RU.maxSegmentSeconds <= 23)
         // Canary: "designed to handle input audio smaller than 40 seconds".

@@ -647,6 +647,43 @@ object LocalModelCatalog {
     )
 
     /**
+     * ~247 MB. GigaAM v4 (#503, sherpa-onnx's `nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28`) —
+     * [GIGAAM_V3_RU]'s successor, and the first GigaAM that hears English as well as Russian. It writes
+     * punctuation and capitals in both, like v3 does in Russian.
+     *
+     * Measured on FLEURS dev with sherpa-onnx 1.13.3, the runtime in `app/libs`, one recording per sentence,
+     * greedy, on 2026-12-02: Russian 4.05 % WER against v3's 5.36 % on the same 150 sentences, a quarter
+     * fewer mistakes, and about a fifth faster (101× against 83× real time on x86). English 6.13 % on the
+     * same 144 files where Parakeet Ultra int8 read 6.70 % (#481), at a third of Ultra's size. No file came
+     * back empty in either language. It loads on 1.13.3 without a code change: the same transducer shape and
+     * `is_giga_am` metadata as v3.
+     *
+     * It replaces v3 the way v3 replaced v2, by [LocalModelSpec.supersededBy]: whoever has v3 keeps it and can
+     * still choose and delete it; nobody new is offered it. The id is new, as it must be (#176).
+     *
+     * Licensing: MIT (GigaChat Team), the licence file inside the export; the ONNX export is sherpa-onnx's
+     * (Apache-2.0). Decoder and joiner are fp32, as in v3, so only the encoder carries `.int8.`.
+     */
+    val GIGAAM_V4_RU_EN = LocalModelSpec(
+        id = "gigaam-v4-ru-en",
+        displayName = "GigaAM v4",
+        // The same 25 s ceiling in GigaAM's README as for v3; FLEURS' 30 s sentences decoded whole on the
+        // desktop, but the app keeps the margin it gives v3.
+        maxSegmentSeconds = 23,
+        languages = listOf("ru", "en"),
+        punctuates = true,
+        credit = Credits.GIGAAM,
+        kind = LocalModelKind.NEMO_TRANSDUCER,
+        files = listOf(
+            LocalModelFile("$REL/gigaam-v4-ru-en-encoder.int8.onnx", LocalTranscriptionProvider.ENCODER, 240_077_125, "fb46dc31e87e4984dae9a2505dceb2cb9bf7b45dc12992dd09425dc0a773ce9d"),
+            LocalModelFile("$REL/gigaam-v4-ru-en-decoder.onnx", LocalTranscriptionProvider.DECODER, 4_600_143, "af4b2b18119edd8886f7f1707e425fdf6d33b04fecee10694946c097b75073d2"),
+            LocalModelFile("$REL/gigaam-v4-ru-en-joiner.onnx", LocalTranscriptionProvider.JOINER, 2_712_927, "5dd00da87105cefba92ee239a04d6e1fdb8b22c3e8240223aa435da732828aee"),
+            LocalModelFile("$REL/gigaam-v4-ru-en-tokens.txt", LocalTranscriptionProvider.TOKENS, 9_982, "4af4f59269ff664ea6a55838b12fa0cb5e07bd5e019202b4d38b3fbc9275e923"),
+            VAD_FILE,
+        ),
+    )
+
+    /**
      * ~232 MB. GigaAM v3 Russian (issue #406) — [GIGAAM_V2_RU]'s successor: slightly smaller, and the
      * first Russian in this catalog that writes punctuation and normalises numbers (the upstream
      * `v3_e2e_rnnt` line; the plain v3 without `punct` in its name does neither).
@@ -674,6 +711,7 @@ object LocalModelCatalog {
         maxSegmentSeconds = 23,
         languages = listOf("ru"),
         punctuates = true,
+        supersededBy = "gigaam-v4-ru-en",
         credit = Credits.GIGAAM,
         kind = LocalModelKind.NEMO_TRANSDUCER,
         files = listOf(
@@ -702,7 +740,7 @@ object LocalModelCatalog {
         // Its whole vocabulary is 196 bytes of Cyrillic letters with not one mark in it, which is the
         // difference [GIGAAM_V3_RU] was added for — and the reason nobody new is offered this one.
         punctuates = false,
-        supersededBy = "gigaam-v3-ru",
+        supersededBy = "gigaam-v4-ru-en",
         credit = Credits.GIGAAM,
         kind = LocalModelKind.NEMO_TRANSDUCER,
         files = listOf(
@@ -942,6 +980,7 @@ object LocalModelCatalog {
         FASTCONFORMER_DE,
         SENSE_VOICE_SMALL,
         DOLPHIN_BASE,
+        GIGAAM_V4_RU_EN,
         GIGAAM_V3_RU,
         GIGAAM_V2_RU,
         PARAKEET_PRIMELINE_DE,
@@ -971,9 +1010,9 @@ object LocalModelCatalog {
             // SenseVoice was trained for these; Whisper only ever treated them as languages number
             // seventy-something. Its fallback is the multilingual Whisper, not the English one.
             "zh", "yue", "ja", "ko" -> listOf(SENSE_VOICE_SMALL, WHISPER_SMALL)
-            // v3 rather than v2: smaller, and the only Russian here that writes punctuation. v2 stays in
-            // the catalog for everyone who already has it, but there is no reason to hand it to anyone new.
-            "ru" -> listOf(GIGAAM_V3_RU, WHISPER_SMALL)
+            // v4 since #503: a quarter fewer mistakes in Russian than v3 and English besides. v3 and v2 stay
+            // in the catalog for everyone who already has them, but there is no reason to hand them to anyone new.
+            "ru" -> listOf(GIGAAM_V4_RU_EN, WHISPER_SMALL)
             // Until #406 the German offer was Whisper Base or 670 MB, and the specialized model was the
             // expensive one. FastConformer is specialized *and* the cheaper of the two, so the shape of
             // this pair finally matches every other language: the one that fits, then the bigger one.
@@ -993,9 +1032,9 @@ object LocalModelCatalog {
 
     /**
      * [all] folded into the rows the picker's first level shows: a family appears once, in the place of
-     * its first member, and everything else stands for itself. Twenty-seven entries become thirteen rows,
+     * its first member, and everything else stands for itself. Twenty-eight entries become fourteen rows,
      * of which [visibleTopLevel] shows eleven to anyone new: nine models that are their own choice, plus
-     * Whisper and Kroko — the two retired entries are seen only by the people who have them.
+     * Whisper and Kroko — the three retired entries are seen only by the people who have them.
      *
      * Order is [all]'s, which is what keeps the streaming rows a contiguous tail and the "Live" heading
      * where it belongs. Relies on a family's members sitting next to each other — asserted by a test,
