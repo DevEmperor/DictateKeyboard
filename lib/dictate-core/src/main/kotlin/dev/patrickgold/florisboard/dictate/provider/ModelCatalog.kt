@@ -386,6 +386,12 @@ object ModelCatalog {
         ModelSpec("gpt-oss-120b", C, GPT_OSS, verified = NOV_4),
         // OVH's refusal names its own default: "Supported types are xhigh (default), medium, and low."
         ModelSpec("Qwen3.8-27B", C, effort("none", "low", "medium", "xhigh", whenOmitted = "xhigh"), verified = NOV_4),
+        // Both new in OVHcloud's list in November; each returned the corrected sentence alone in 2.4 and 2.6 s
+        // (2026-12-02). DeepSeek takes the same words as at Scaleway and DeepInfra and refuses "minimal" and
+        // "medium" by name. Gemma takes none to high and refuses xhigh and max; low to high all thought about
+        // as much (212–260 tokens), none switched it off (11).
+        ModelSpec("DeepSeek-V4.1-Flash-1017", C, effort("none", "low", "high", "xhigh", "max"), verified = DEC_2),
+        ModelSpec("gemma-4-26b-a4b", C, NONE_TO_HIGH, verified = DEC_2),
         ModelSpec("whisper-large-v3", T, verified = NOV_3),
         ModelSpec("whisper-large-v3-turbo", T, verified = NOV_3),
     )
