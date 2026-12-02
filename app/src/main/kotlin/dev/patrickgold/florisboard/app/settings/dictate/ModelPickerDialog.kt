@@ -300,6 +300,11 @@ private fun matchesKind(id: String, kind: ModelKind): Boolean {
             // An image generator and a safety classifier, both in OVHcloud's catalog: stable-diffusion-xl,
             // and Qwen3Guard, which answers with a verdict on the text rather than the text.
             !l.contains("diffusion") && !l.contains("guard") &&
+            // Two more that OVHcloud lists but does not serve on /v1 at all (asked 2026-12-02, "does not exist"
+            // for chat and transcription): Gladia's solaria-3, live-only on Gladia's own protocol, and
+            // clef-flash, which OVHcloud files under "Decision". The list gives both, like every non-text model in it, a
+            // max_completion_tokens of 0 — a sign that might replace these names if other lists use it alike.
+            !l.contains("solaria") && !l.startsWith("clef-") &&
             // OpenAI's realtime models answer only on v1/realtime: the page for gpt-realtime-mini lists Chat
             // Completions as "Not supported" (read 2026-09-30). Picked for rewording, every request is
             // refused (#416).
