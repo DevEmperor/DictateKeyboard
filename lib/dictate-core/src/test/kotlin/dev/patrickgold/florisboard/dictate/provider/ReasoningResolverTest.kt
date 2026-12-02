@@ -21,7 +21,7 @@ class ReasoningResolverTest : FunSpec({
 
     fun spec(provider: String, model: String) = ModelCatalog.spec(provider, model)!!
     val luna = spec("openai", "gpt-6-luna")
-    val sol = spec("openai", "gpt-6.1-sol")
+    val sol = spec("openai", "gpt-6.2-sol")
     val gptOss = spec("groq", "openai/gpt-oss-120b")
     val mistral = spec("mistral", "mistral-small-latest")
     val ovhQwen = spec("ovhcloud", "Qwen3.8-27B")

@@ -144,7 +144,9 @@ object ModelCatalog {
             effort("none", "low", "medium", "high", "xhigh", whenOmitted = "medium", sentByDefault = "none"),
             verified = NOV_4,
         ),
-        ModelSpec("gpt-6.1-sol", C, effort("low", "medium", "high", "xhigh"), verified = NOV_4),
+        // OpenAI's successor for gpt-5, gpt-5-pro, o3 and o3-pro (deprecations page, 2026-12-02), in place of
+        // gpt-6.1-sol. The same four values as 6.1, "none" refused by name; 1.5 s for the check's rewording.
+        ModelSpec("gpt-6.2-sol", C, effort("low", "medium", "high", "xhigh"), verified = DEC_2),
         ModelSpec("gpt-live-transcribe", R, verified = NOV_3),
         ModelSpec("gpt-realtime-whisper", R, verified = NOV_3),
         ModelSpec("gpt-transcribe", TR, verified = NOV_3),

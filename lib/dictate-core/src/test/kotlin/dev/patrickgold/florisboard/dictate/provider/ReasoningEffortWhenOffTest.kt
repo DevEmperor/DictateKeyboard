@@ -28,8 +28,8 @@ class ReasoningEffortWhenOffTest : FunSpec({
     }
 
     test("another model keeps the provider's default") {
-        // gpt-6.1-sol refuses "none" outright (measured 2026-10-16), so this is not just caution.
-        byDefault("openai", "gpt-6.1-sol") shouldBe null
+        // gpt-6.2-sol refuses "none" outright (measured 2026-12-02, as 6.1 did), so this is not just caution.
+        byDefault("openai", "gpt-6.2-sol") shouldBe null
         byDefault("openai", "gpt-4o-mini") shouldBe null
     }
 

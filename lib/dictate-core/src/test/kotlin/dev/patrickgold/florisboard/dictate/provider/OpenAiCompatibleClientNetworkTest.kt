@@ -685,7 +685,7 @@ class OpenAiCompatibleClientNetworkTest : FunSpec({
                 ProviderConfig(baseUrl = server.url("/v1/").toString(), apiKey = "test"),
             )
 
-            client.complete(ChatRequest.ofUser("gpt-6.1-sol", "Fix my typos", reasoningEffort = "none"))
+            client.complete(ChatRequest.ofUser("gpt-6.2-sol", "Fix my typos", reasoningEffort = "none"))
                 .text shouldBe "Hi."
 
             server.takeRequest()

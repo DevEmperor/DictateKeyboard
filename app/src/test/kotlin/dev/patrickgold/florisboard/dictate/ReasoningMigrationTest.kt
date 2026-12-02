@@ -31,22 +31,22 @@ class ReasoningMigrationTest {
 
     @Test
     fun `off stays the default everywhere`() {
-        assertEquals("", migratedChatReasoning(DictateReasoningEffort.OFF, "high", openAi, "gpt-6.1-sol"))
-        assertEquals("", migrated(DictateReasoningEffort.CUSTOM, "openai", "gpt-6.1-sol", custom = "  "))
+        assertEquals("", migratedChatReasoning(DictateReasoningEffort.OFF, "high", openAi, "gpt-6.2-sol"))
+        assertEquals("", migrated(DictateReasoningEffort.CUSTOM, "openai", "gpt-6.2-sol", custom = "  "))
     }
 
     @Test
     fun `a word the model takes is kept`() {
-        assertEquals("high", migrated(DictateReasoningEffort.HIGH, "openai", "gpt-6.1-sol"))
-        assertEquals("xhigh", migrated(DictateReasoningEffort.CUSTOM, "openai", "gpt-6.1-sol", custom = " xhigh "))
+        assertEquals("high", migrated(DictateReasoningEffort.HIGH, "openai", "gpt-6.2-sol"))
+        assertEquals("xhigh", migrated(DictateReasoningEffort.CUSTOM, "openai", "gpt-6.2-sol", custom = " xhigh "))
         assertEquals("none", migratedChatReasoning(DictateReasoningEffort.NONE, "", mistral, "mistral-small-latest"))
     }
 
     @Test
     fun `a word the model refuses becomes the nearest it takes, the lower one on a tie`() {
         // Sol takes low to xhigh.
-        assertEquals("low", migrated(DictateReasoningEffort.MINIMAL, "openai", "gpt-6.1-sol"))
-        assertEquals("low", migrated(DictateReasoningEffort.NONE, "openai", "gpt-6.1-sol"))
+        assertEquals("low", migrated(DictateReasoningEffort.MINIMAL, "openai", "gpt-6.2-sol"))
+        assertEquals("low", migrated(DictateReasoningEffort.NONE, "openai", "gpt-6.2-sol"))
         // Mistral names only none and high.
         assertEquals("high", migratedChatReasoning(DictateReasoningEffort.MEDIUM, "", mistral, "mistral-small-latest"))
         // OVH's Qwen has medium and xhigh around a missing high.
@@ -60,7 +60,7 @@ class ReasoningMigrationTest {
 
     @Test
     fun `a custom word no model on the scale knows is dropped for a catalog model`() {
-        assertEquals("", migrated(DictateReasoningEffort.CUSTOM, "openai", "gpt-6.1-sol", custom = "turbo"))
+        assertEquals("", migrated(DictateReasoningEffort.CUSTOM, "openai", "gpt-6.2-sol", custom = "turbo"))
     }
 
     @Test
