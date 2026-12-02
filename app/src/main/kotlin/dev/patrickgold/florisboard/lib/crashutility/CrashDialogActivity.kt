@@ -28,6 +28,7 @@ import android.widget.TextView
 import android.widget.Toast
 import android.widget.Toolbar
 import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
 import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
@@ -65,6 +66,9 @@ class CrashDialogActivity : ComponentActivity() {
     @SuppressLint("InflateParams")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Edge to edge on every Android version, as Android 15 does it anyway for an app targeting 35 (6.5.1).
+        // Its layout fits the system windows (fitsSystemWindows on the root).
+        enableEdgeToEdge()
         val layout = layoutInflater.inflate(R.layout.crash_dialog, null)
         setContentView(layout)
 

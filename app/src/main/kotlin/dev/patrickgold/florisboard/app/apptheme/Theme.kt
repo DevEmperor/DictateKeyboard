@@ -82,7 +82,12 @@ fun FlorisAppTheme(
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !darkTheme
+            // Both bars are transparent since enableEdgeToEdge() (6.5.1), which picks the icons by the system's
+            // night mode; the app can be set otherwise, so its own theme decides for both.
+            WindowCompat.getInsetsController(window, window.decorView).apply {
+                isAppearanceLightStatusBars = !darkTheme
+                isAppearanceLightNavigationBars = !darkTheme
+            }
         }
     }
 

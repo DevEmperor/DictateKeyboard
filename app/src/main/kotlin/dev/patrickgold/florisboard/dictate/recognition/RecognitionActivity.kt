@@ -14,6 +14,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -63,6 +64,9 @@ class RecognitionActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Edge to edge on every Android version, as Android 15 does it anyway for an app targeting 35 (6.5.1).
+        // Its scrim covers the whole screen, the card sits in the middle of it.
+        enableEdgeToEdge()
         val cloud = AudioReactiveCloudOrbView(this)
         orb = cloud
         session = RecognitionSession(applicationContext, host).also { it.start() }

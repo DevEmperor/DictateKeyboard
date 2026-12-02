@@ -16,14 +16,12 @@
 
 package dev.patrickgold.florisboard.lib.compose
 
-import android.app.Activity
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -33,16 +31,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalContext
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.jetpref.datastore.ui.PreferenceLayout
 import dev.patrickgold.jetpref.datastore.ui.PreferenceUiContent
-import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.FlorisAppBar
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.autoMirrorForRtl
@@ -130,20 +124,14 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun Render() {
-        val context = LocalContext.current
         val previewFieldController = LocalPreviewFieldController.current
-        val colorScheme = MaterialTheme.colorScheme
 
+        // The bars are no longer coloured here: FlorisAppActivity's enableEdgeToEdge() makes them transparent, with
+        // the system's scrim behind three-button navigation, on every Android version. Setting the colours per
+        // screen called Window.setStatusBarColor and setNavigationBarColor, which Android 15 deprecated and Play
+        // flagged in 6.5.0 (R8 had merged this lambda into one of Material3's, which is the class Play named).
         SideEffect {
-            val window = (context as Activity).window
             previewFieldController?.isVisible = previewFieldVisible
-            window.statusBarColor = Color.Transparent.toArgb()
-            if (AndroidVersion.ATLEAST_API29_Q) {
-                window.navigationBarColor = Color.Transparent.toArgb()
-                window.isNavigationBarContrastEnforced = true
-            } else {
-                window.navigationBarColor = colorScheme.scrim.toArgb()
-            }
         }
 
         val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
