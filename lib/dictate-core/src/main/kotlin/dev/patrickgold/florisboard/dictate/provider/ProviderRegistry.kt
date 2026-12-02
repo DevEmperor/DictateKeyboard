@@ -573,20 +573,19 @@ object ProviderRegistry {
         // problem as Deepgram, so again their own words: AssemblyAI's support article on getting a key
         // names this URL (support.assemblyai.com, read 2026-09-21).
         apiKeyUrl = "https://www.assemblyai.com/dashboard/api-keys",
-        // Universal-3.5 Pro is what AssemblyAI's model page recommends for recorded audio (read 2026-11-04;
-        // 3 Pro is no longer named there, though the endpoint still takes it). Measured the same day with
-        // natural speech: as good in English and German, and the only one of the two to spell both names
-        // of the names sample right. Everyone who never picked a model moves with it.
-        defaultTranscriptionModel = "universal-3-5-pro",
+        // AssemblyAI-STT-3.7 replaced Universal-3.5 Pro as AssemblyAI's model for recorded audio on 2026-11-17,
+        // at the same price, and 3.5 Pro was deprecated that day (see ModelCatalog). Everyone who never picked
+        // a model moves with it. It keeps fillers and false starts unless told otherwise, which the request
+        // does, and names Universal-2 as the fallback for languages beyond its 32 (OpenAiCompatibleClient).
+        defaultTranscriptionModel = "assemblyai-stt-3-7",
         curatedTranscriptionModels = ModelCatalog.idsOf("assemblyai", ModelRole.TRANSCRIPTION),
         // Realtime (#128) over wss streaming.assemblyai.com/v3/ws, billed by connection-open duration.
-        // Ids from the endpoint's own list of accepted `speech_model` values (2026-10-20). 3.6 Pro covers
-        // 32 languages and formats its text ($0.45/h); the two Universal-Streaming models are the
-        // cheaper tier ($0.15/h) for English, or English, Spanish, German, French, Portuguese and Italian.
-        // 3.5 Pro is left out: superseded by 3.6, and it refuses some of the language codes 3.6 takes.
+        // AssemblyAI-STT-3.7-Realtime is their streaming model for transcription since 2026-11-17, 32 languages
+        // at $0.30 an hour; Universal-3.6 Pro ($0.45) is still supported. The two Universal-Streaming models,
+        // the cheaper tier until 6.5, retire on 2027-02-01 and are no longer offered.
         supportsRealtime = true,
         realtimeApi = RealtimeApi.ASSEMBLYAI,
-        defaultRealtimeModel = "universal-3-6-pro",
+        defaultRealtimeModel = "assemblyai-stt-3-7-realtime",
         curatedRealtimeModels = ModelCatalog.idsOf("assemblyai", ModelRole.REALTIME),
     )
 

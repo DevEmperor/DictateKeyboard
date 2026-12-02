@@ -109,6 +109,7 @@ object ModelCatalog {
     private val NOV_11 = LocalDate.of(2026, 11, 11)
     private val NOV_13 = LocalDate.of(2026, 11, 13)
     private val NOV_18 = LocalDate.of(2026, 11, 18)
+    private val DEC_2 = LocalDate.of(2026, 12, 2)
 
     private val T = setOf(ModelRole.TRANSCRIPTION)
     private val R = setOf(ModelRole.REALTIME)
@@ -313,22 +314,24 @@ object ModelCatalog {
     )
 
     val ASSEMBLYAI = listOf(
-        // AssemblyAI's recommended model for recorded audio since the 3.5 generation; the only one of the three
-        // to spell both names of the names sample (2026-11-04).
-        ModelSpec("universal-3-5-pro", T, verified = NOV_4),
+        // AssemblyAI's model for recorded audio since 2026-11-17, at the $0.21 an hour of the Universal-3.5 Pro
+        // it replaced. 3.5 Pro and 3 Pro were deprecated that day, retirement date "to be announced" with at least
+        // 90 days' notice (their model-versions page, read 2026-12-02), so neither is offered any more; whoever
+        // picked one keeps it until the date is known and goes into [retirements].
+        ModelSpec("assemblyai-stt-3-7", T, verified = DEC_2),
         // Their Dictation endpoint rather than a model (#478): Universal-3.6 Pro, then their own cleanup of
         // fillers and self-corrections, in one request of 0.3–1.4 s where the job above takes 3–6.5 s.
-        // $0.62 an hour of audio, three times Universal-3.5 Pro, so not the default.
+        // $0.62 an hour of audio, three times the job's model, so not the default.
         ModelSpec(
             ProviderRegistry.ASSEMBLYAI_DICTATION_MODEL, T, verified = NOV_11,
             note = "Not a model id: the Dictation endpoint, which cleans the transcript up as well.",
         ),
-        ModelSpec("universal-3-pro", T, verified = NOV_4),
         ModelSpec("universal-2", T, verified = NOV_4),
+        // "For notetakers and ambient transcription", 32 languages, $0.30 an hour against 3.6 Pro's $0.45
+        // (AssemblyAI's model selection and pricing pages, read 2026-12-02). The Realtime-Agent variant is tuned
+        // for turn-taking in voice agents and costs $0.45; it is not offered.
+        ModelSpec("assemblyai-stt-3-7-realtime", R, verified = DEC_2),
         ModelSpec("universal-3-6-pro", R, verified = NOV_3),
-        // German came back empty with espeak (2026-11-03); 88 % with natural speech (2026-11-04).
-        ModelSpec("universal-streaming-multilingual", R, verified = NOV_4),
-        ModelSpec("universal-streaming-english", R, languages = setOf("en"), verified = NOV_3),
     )
 
     val AZURE = listOf(
@@ -413,6 +416,7 @@ object ModelCatalog {
     private val DEC_11 = LocalDate.of(2026, 12, 11)
     private val JAN_14 = LocalDate.of(2027, 1, 14)
     private val JAN_20 = LocalDate.of(2027, 1, 20)
+    private val FEB_1 = LocalDate.of(2027, 2, 1)
     private val FEB_26 = LocalDate.of(2027, 2, 26)
 
     /**
@@ -448,6 +452,12 @@ object ModelCatalog {
             Retirement("gpt-4o-transcribe", FEB_26, "gpt-transcribe"),
             Retirement("gpt-4o-mini-transcribe", FEB_26, "gpt-transcribe", setOf("gpt-4o-mini-transcribe-2025-12-15")),
             Retirement("gpt-4o-transcribe-diarize", FEB_26, "gpt-transcribe"),
+        ),
+        // AssemblyAI's model-versions page, read 2026-12-02: both Universal-Streaming models were deprecated on
+        // 2026-11-17 and retire on 2027-02-01. Dictate offered them as the cheaper streaming tier until 6.5.
+        "assemblyai" to listOf(
+            Retirement("universal-streaming-english", FEB_1, "assemblyai-stt-3-7-realtime"),
+            Retirement("universal-streaming-multilingual", FEB_1, "assemblyai-stt-3-7-realtime"),
         ),
     )
 

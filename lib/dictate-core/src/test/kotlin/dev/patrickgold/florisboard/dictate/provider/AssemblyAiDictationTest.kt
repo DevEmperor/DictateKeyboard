@@ -139,7 +139,9 @@ class AssemblyAiDictationTest : FunSpec({
             server.takeRequest().path shouldBe "/v2/upload"
             val create = Json.parseToJsonElement(server.takeRequest().body.readUtf8()).jsonObject
             create["speech_models"]!!.jsonArray.map { it.jsonPrimitive.content } shouldContainExactly
-                listOf(ProviderRegistry.ASSEMBLYAI.defaultTranscriptionModel!!)
+                listOf(ProviderRegistry.ASSEMBLYAI.defaultTranscriptionModel!!, "universal-2")
+            // AssemblyAI-STT-3.7 keeps fillers unless told otherwise; every request says so (#503).
+            create["disfluencies"]!!.jsonPrimitive.content shouldBe "false"
         }
     }
 
@@ -158,7 +160,8 @@ class AssemblyAiDictationTest : FunSpec({
                 server.takeRequest().path shouldBe "/v1/transcribe"
                 server.takeRequest().path shouldBe "/v2/upload"
                 val create = Json.parseToJsonElement(server.takeRequest().body.readUtf8()).jsonObject
-                create["speech_models"]!!.jsonArray.map { it.jsonPrimitive.content } shouldContainExactly listOf("universal-3-5-pro")
+                create["speech_models"]!!.jsonArray.map { it.jsonPrimitive.content } shouldContainExactly
+                    listOf(ProviderRegistry.ASSEMBLYAI.defaultTranscriptionModel!!, "universal-2")
                 create["keyterms_prompt"]!!.jsonArray.map { it.jsonPrimitive.content } shouldContainExactly listOf("Siobhan")
             }
         }
@@ -182,6 +185,13 @@ class AssemblyAiDictationTest : FunSpec({
             client(server).transcribe(TranscriptionRequest(audio(), "universal-3-5-pro")).text shouldBe "Hi"
             server.takeRequest().path shouldBe "/v2/upload"
         }
+    }
+
+    test("a job names Universal-2 behind the chosen model, for the languages the model does not know (#503)") {
+        OpenAiCompatibleClient.assemblySpeechModels("assemblyai-stt-3-7") shouldBe listOf("assemblyai-stt-3-7", "universal-2")
+        OpenAiCompatibleClient.assemblySpeechModels(" universal-3-5-pro ") shouldBe listOf("universal-3-5-pro", "universal-2")
+        OpenAiCompatibleClient.assemblySpeechModels("universal-2") shouldBe listOf("universal-2")
+        OpenAiCompatibleClient.assemblySpeechModels("") shouldBe null
     }
 
     test("the Dictation host is the one beside the account's own, and no other") {

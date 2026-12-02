@@ -586,7 +586,7 @@ internal class AssemblyAiRealtimeSession(
         const val LEGACY_MODEL_ID = "universal-streaming"
 
         /** The models that take `language_codes` with exactly [PRO_LANGUAGE_CODES]. */
-        val MULTILINGUAL_PRO_MODELS = setOf("universal-3-6-pro")
+        val MULTILINGUAL_PRO_MODELS = setOf("universal-3-6-pro", "assemblyai-stt-3-7-realtime")
 
         /**
          * Universal-3.6 Pro's languages, as the endpoint lists them when it refuses an unknown one

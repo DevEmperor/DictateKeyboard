@@ -58,12 +58,15 @@ class AssemblyAiRealtimeTest : FunSpec({
         query("universal-3-6-pro", null) shouldContain "speech_model=universal-3-6-pro"
         query("universal-streaming-english", null) shouldContain "speech_model=universal-streaming-english"
         // What the dialog offered before: the server refuses it outright (error 3006).
-        query("universal-streaming", null) shouldContain "speech_model=universal-3-6-pro"
-        query("", null) shouldContain "speech_model=universal-3-6-pro"
+        query("universal-streaming", null) shouldContain "speech_model=assemblyai-stt-3-7-realtime"
+        query("", null) shouldContain "speech_model=assemblyai-stt-3-7-realtime"
     }
 
     test("a pinned language steers the Pro model as a one-element JSON list") {
         query("universal-3-6-pro", "fr") shouldContain """language_codes=["fr"]"""
+        // AssemblyAI-STT-3.7-Realtime takes the same 32 codes (#503) and formats on its own.
+        query("assemblyai-stt-3-7-realtime", "fr") shouldContain """language_codes=["fr"]"""
+        query("assemblyai-stt-3-7-realtime", "fr") shouldNotContain "format_turns"
     }
 
     test("auto-detect hears the expected languages, cut to the codes the model knows") {

@@ -773,9 +773,13 @@ class OpenAiCompatibleClient(
         val lang = request.language?.takeIf { it.isNotEmpty() && it != "detect" }
         val createDto = AssemblyCreateDto(
             audioUrl = uploadUrl,
-            speechModels = request.model.takeIf { it.isNotBlank() }?.let { listOf(it) },
+            speechModels = assemblySpeechModels(request.model),
             languageCode = lang,
             languageDetection = if (lang == null) true else null,
+            // AssemblyAI-STT-3.7 keeps fillers, stutters, false starts and "gonna" unless asked not to, where
+            // every model before it removed them; the field makes the old behaviour explicit for all of them
+            // (their 3.7 migration guide, read 2026-12-02).
+            disfluencies = false,
             // The custom words (#466), billed at $0.05 an hour more. With the names sample Universal-3 Pro
             // went from "Shivan … Neev" to both names (2026-11-04); the field arrives on every model, since
             // each refuses a list over its own limit by name.
@@ -1911,6 +1915,7 @@ class OpenAiCompatibleClient(
         @SerialName("language_code") val languageCode: String? = null,
         @SerialName("language_detection") val languageDetection: Boolean? = null,
         @SerialName("keyterms_prompt") val keytermsPrompt: List<String>? = null,
+        val disfluencies: Boolean? = null,
     )
 
     @Serializable
@@ -2304,6 +2309,22 @@ class OpenAiCompatibleClient(
 
         /** Its documented 256 MB, read as the smaller of the two meanings. */
         private const val ASSEMBLYAI_DICTATION_MAX_BYTES = 256L * 1000 * 1000
+
+        /** AssemblyAI's 99-language model, the one that takes over where another does not know the language. */
+        private const val ASSEMBLYAI_UNIVERSAL_2 = "universal-2"
+
+        /**
+         * The job's `speech_models`: the chosen model, then Universal-2 for the languages it does not know.
+         *
+         * Until AssemblyAI-STT-3.7 a model fell back to Universal-2 by itself when the detected language was not
+         * one of its own. 3.7 no longer does with language detection on: it transcribes everything itself, and
+         * AssemblyAI's migration guide (read 2026-12-02) says to name Universal-2 for that. Naming it costs
+         * nothing where the model knows the language; 3.7 takes priority wherever it stands in the list.
+         */
+        internal fun assemblySpeechModels(model: String): List<String>? {
+            val chosen = model.trim().takeIf { it.isNotEmpty() } ?: return null
+            return if (chosen == ASSEMBLYAI_UNIVERSAL_2) listOf(chosen) else listOf(chosen, ASSEMBLYAI_UNIVERSAL_2)
+        }
 
         /**
          * The Dictation endpoint beside the account's own host: `api.assemblyai.com` → `dictation.assemblyai.com`,
