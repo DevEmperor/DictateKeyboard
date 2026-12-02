@@ -1,5 +1,20 @@
-# Disable obfuscation (we use Proguard exclusively for optimization)
--dontobfuscate
+# Obfuscation is on since 6.5.1. FlorisBoard switched it off ("Proguard exclusively for optimization"), and Play's
+# DEX check counted that as 0 % obfuscation, below its 25 % floor, with a deadline of February 2027. What the app
+# needs to keep its names is named below: JNI (sherpa-onnx, Bergamot, ONNX Runtime), the classes ML Kit finds by
+# name, and kotlinx.serialization's lookups; nothing else looks a class up by name (checked 2026-12-02).
+#
+# Stack traces keep their line numbers, under one file name, so a crash report can be read back with the
+# release's mapping.txt, which goes into the _Export archive beside the AAB.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# Type-safe navigation finds an enum argument's class by its serial name, which is the class's source name
+# (Class.forName in navigation's enum NavType). The first obfuscated build crashed at start on
+# Routes.Settings.LanguagePackManager's LanguagePackManagerScreenAction ("Cannot find class with name …").
+# Every enum of the app keeps its name, not only today's five route arguments, so that a route added later with
+# an enum argument cannot bring the crash back; they are a few hundred of some ten thousand classes.
+-keepnames enum dev.patrickgold.florisboard.**
+-keepnames enum org.florisboard.**
 
 # Keep `Companion` object fields of serializable classes.
 # This avoids serializer lookup through `getDeclaredClasses` as done for named companion objects.
