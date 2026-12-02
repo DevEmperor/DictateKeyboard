@@ -250,11 +250,11 @@ object ModelCatalog {
     val TOGETHER = listOf(
         ModelSpec("openai/gpt-oss-120b", C, GPT_OSS, verified = NOV_4),
         ModelSpec("deepseek-ai/DeepSeek-V4.1-Flash", C, effort("none", "low", "high", "xhigh", "max"), verified = NOV_4),
-        ModelSpec("moonshotai/Kimi-K3", C, NONE_TO_HIGH, verified = NOV_4),
-        ModelSpec(
-            "Qwen/Qwen3.8-Flash", C,
-            note = "Served by a third party: refused until the account allows third-party data sharing.",
-        ),
+        // Since November it refuses "minimal", "medium" and "xhigh" by name and takes none, low, high and max
+        // (2026-12-02); max thought no more than high (149 tokens against 163), so it is not offered.
+        ModelSpec("moonshotai/Kimi-K3", C, effort("none", "low", "high"), verified = DEC_2),
+        // Qwen/Qwen3.8-Flash is gone: since November it answers only streamed requests ("This model only
+        // supports streaming", 2026-12-02), and a rewording is one plain request, so every one failed.
     )
 
     val DEEPINFRA = listOf(
