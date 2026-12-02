@@ -16,6 +16,7 @@ import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
+import java.time.LocalDate
 
 /**
  * The model catalog against the presets, and against itself.
@@ -128,5 +129,48 @@ class ModelCatalogTest : FunSpec({
     test("an alias finds its model") {
         ModelCatalog.spec(ProviderRegistry.DEEPGRAM.id, "nova-3-general")?.id shouldBe "nova-3"
         ModelCatalog.spec(ProviderRegistry.DEEPGRAM.id, "nova-9") shouldBe null
+    }
+
+    test("a retiring model is found by its id and its snapshots, and only at its own provider (#503)") {
+        val openai = ProviderRegistry.OPENAI.id
+        ModelCatalog.retirement(openai, "gpt-5")?.on shouldBe LocalDate.of(2026, 12, 11)
+        ModelCatalog.retirement(openai, "gpt-5-2025-08-07")?.id shouldBe "gpt-5"
+        ModelCatalog.retirement(openai, " gpt-5-mini ")?.replacement shouldBe "gpt-6.1-terra"
+        ModelCatalog.retirement(openai, "gpt-6-luna") shouldBe null
+        ModelCatalog.retirement(openai, "") shouldBe null
+        // The same name at another provider is another provider's model and its own business.
+        ModelCatalog.retirement(ProviderRegistry.OPENROUTER.id, "gpt-5") shouldBe null
+    }
+
+    test("no retiring model is offered, and none is a preset's default") {
+        for (preset in ProviderRegistry.presets) {
+            val offered = preset.curatedChatModels + preset.curatedTranscriptionModels + preset.curatedRealtimeModels +
+                listOfNotNull(preset.defaultChatModel, preset.defaultTranscriptionModel, preset.defaultRealtimeModel)
+            withClue(preset.id) { offered.filter { ModelCatalog.retirement(preset.id, it) != null }.shouldBeEmpty() }
+        }
+    }
+
+    test("a replacement is not retiring itself, and no retiring id appears twice") {
+        for (id in ModelCatalog.providerIds) {
+            val retiring = ModelCatalog.retirementsOf(id)
+            withClue(id) {
+                retiring.mapNotNull { it.replacement }.filter { ModelCatalog.retirement(id, it) != null }.shouldBeEmpty()
+                retiring.flatMap { listOf(it.id) + it.aliases }.groupBy { it }.filterValues { it.size > 1 }.keys
+                    .shouldBeEmpty()
+            }
+        }
+    }
+
+    test("the next model to tell about is the first chosen one with a date the user was not told of") {
+        val openai = ProviderRegistry.OPENAI.id
+        val chosen = listOf(openai to "gpt-6-luna", openai to "whisper-1", openai to "gpt-5")
+        val (provider, first) = ModelCatalog.nextToTell(chosen, told = emptySet())!!
+        provider shouldBe openai
+        first.id shouldBe "whisper-1"
+        ModelCatalog.nextToTell(chosen, told = setOf(first.key(openai)))?.second?.id shouldBe "gpt-5"
+        val all = setOf("openai/whisper-1/2027-02-26", "openai/gpt-5/2026-12-11")
+        ModelCatalog.nextToTell(chosen, told = all) shouldBe null
+        // A new date for the same model is news again.
+        ModelCatalog.nextToTell(chosen, told = setOf("openai/whisper-1/2027-01-01"))?.second?.id shouldBe "whisper-1"
     }
 })

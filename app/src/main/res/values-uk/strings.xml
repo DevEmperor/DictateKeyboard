@@ -1311,6 +1311,12 @@
     <string name="dictate__providers_check_err_auth">Ключ відхилено. Перевірте його та чи належить адреса до того самого облікового запису.</string>
     <string name="dictate__providers_check_err_model">Ключ працює, але не може використовувати цю модель. Виберіть іншу модель або дозвольте цю в налаштуваннях проєкту в постачальника.</string>
     <string name="dictate__error_model_unavailable">Модель недоступна для цього ключа</string>
+    <string name="dictate__model_retiring_short">{provider} вимкне {model} {date}</string>
+    <string name="dictate__model_retired_short">Постачальник {provider} вимкнув {model}</string>
+    <string name="dictate__model_retiring_action">Змінити</string>
+    <string name="dictate__model_retiring_field">{provider} вимкне цю модель {date}.</string>
+    <string name="dictate__model_retired_field">Постачальник {provider} вимкнув цю модель {date}.</string>
+    <string name="dictate__model_replacement">Рекомендована заміна: {model}</string>
     <string name="dictate__providers_check_err_quota">Ключ працює, але на рахунку немає квоти або перевищено ліміт. Перевірте свій тариф у постачальника.</string>
     <string name="dictate__providers_check_err_network">Не вдалося зв’язатися із сервером. Перевірте адресу та підключення до інтернету.</string>
     <string name="dictate__providers_check_err_timeout">Відповідь не надійшла вчасно. Постачальник може бути завантажений — спробуйте ще раз.</string>

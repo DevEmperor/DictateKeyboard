@@ -103,7 +103,23 @@ class DictateApiException(
     val isConnectFailure: Boolean
         get() = httpStatus == null && generateSequence(cause) { it.cause }.take(MAX_CAUSE_DEPTH).any(::isUnreachable)
 
+    /**
+     * The provider refused the model because it has switched it off, not because this key may not use it
+     * (#503). Both are [Kind.MODEL_UNAVAILABLE], since the remedy is the same setting, but the first deserves
+     * a sentence that says so: someone who has used the same model for a year reads "not available for this
+     * key" as a broken key. The words, asked of the endpoints on 2026-12-02: OpenAI "The model `gpt-4.1-nano`
+     * has been deprecated", Gemini "This model models/gemini-2.0-flash is no longer available" (and "… no longer
+     * available to new users", the answer a key without earlier use of the model gets).
+     */
+    val isModelRetired: Boolean
+        get() = kind == Kind.MODEL_UNAVAILABLE && message.orEmpty().lowercase().let {
+            it.contains(RETIRED_GEMINI) || it.contains(RETIRED_OPENAI)
+        }
+
     companion object {
+        private const val RETIRED_GEMINI = "no longer available"
+        private const val RETIRED_OPENAI = "has been deprecated"
+
         private const val MAX_CAUSE_DEPTH = 8
 
         private fun isUnreachable(t: Throwable): Boolean = when (t) {
@@ -140,7 +156,12 @@ class DictateApiException(
                     ((status == 400 || status == 404) && hay.contains("for this model")) ||
                     // And its 404 for a model id it does not know, a typo included: "Model 'gemini-3.5-
                     // transcribe-x' not found. Did you mean 'gemini-3.5-transcribe'?" (2026-11-02).
-                    (status == 404 && hay.contains("model") && hay.contains("not found")) -> Kind.MODEL_UNAVAILABLE
+                    (status == 404 && hay.contains("model") && hay.contains("not found")) ||
+                    // A model switched off (#503). Gemini's 404 says neither "not found" nor a code, and
+                    // fell through to the catch-all: "… is no longer available. Please update your code to use
+                    // models/gemini-3.8-flash" (2026-12-02).
+                    (hay.contains("model") && (hay.contains(RETIRED_GEMINI) || hay.contains(RETIRED_OPENAI))) ->
+                    Kind.MODEL_UNAVAILABLE
                 status == 401 || status == 403 ||
                     hay.contains("api key") || hay.contains("api_key") || hay.contains("invalid_api_key") ||
                     hay.contains("unauthorized") || hay.contains("authentication") -> Kind.INVALID_API_KEY

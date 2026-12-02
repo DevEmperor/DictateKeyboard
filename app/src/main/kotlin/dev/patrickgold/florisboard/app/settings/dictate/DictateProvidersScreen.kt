@@ -109,6 +109,7 @@ import dev.patrickgold.florisboard.dictate.provider.ConnectionCheckSample
 import dev.patrickgold.florisboard.dictate.provider.ConnectionCheckScope
 import dev.patrickgold.florisboard.dictate.provider.DictateApiException
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
+import dev.patrickgold.florisboard.dictate.ModelRetirementText
 import dev.patrickgold.florisboard.dictate.provider.ModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.OpenAiCompatibleClient
@@ -919,6 +920,11 @@ internal fun ProviderEditorDialog(
     val cleanReasoning = chatReasoning.trim()
         .takeIf { reasoningValues == null || (it in reasoningValues && it != reasoningAppDefault) }.orEmpty()
 
+    // A model its provider switches off (#503), said under the field it is chosen in, with the date and the
+    // provider's own suggestion; an empty field follows the preset, which never names one.
+    fun retiring(model: String): String? = ModelCatalog.retirement(effectivePreset.id, model)
+        ?.let { ModelRetirementText.field(context, effectivePreset.displayName, it) }
+
     // The same for the model that transcribes (#477), offered only where a chat model does that outside single
     // call: with single call on, the one model has the one setting above. Its default is the catalog's for
     // transcriptions, not the rewording's.
@@ -1176,6 +1182,7 @@ internal fun ProviderEditorDialog(
                     placeholder = preset?.defaultTranscriptionModel
                         ?: stringRes(R.string.dictate__model_placeholder),
                     onBrowse = { pickerKind = ModelKind.TRANSCRIPTION },
+                    warning = retiring(transcriptionModel),
                 )
                 // Beside the model it belongs to, like the rewording's; not for a model the catalog knows to have
                 // no setting.
@@ -1201,6 +1208,7 @@ internal fun ProviderEditorDialog(
                         placeholder = preset.defaultRealtimeModel
                             ?: stringRes(R.string.dictate__model_placeholder),
                         onBrowse = { showRealtimePicker = true },
+                        warning = retiring(realtimeModel),
                     )
                 }
                 // A server of the user's own can stream too (#249), if it speaks the OpenAI realtime
@@ -1236,6 +1244,7 @@ internal fun ProviderEditorDialog(
                     placeholder = preset?.defaultChatModel
                         ?: stringRes(R.string.dictate__model_placeholder_required),
                     onBrowse = { pickerKind = ModelKind.CHAT },
+                    warning = retiring(chatModel),
                 )
             }
             // Reasoning effort, beside the model it belongs to; also with single call on, where the merged
@@ -1700,6 +1709,9 @@ private fun EditorField(
     isSecret: Boolean = false,
     keyboardType: KeyboardType = KeyboardType.Text,
     onBrowse: (() -> Unit)? = null,
+    // A fact about the value the user cannot see from the field itself, shown as an error under it: so far
+    // only that its provider switches the model off (#503).
+    warning: String? = null,
 ) {
     // Secret fields (API keys) start masked but can be revealed with the eye toggle (issue #195).
     var reveal by remember { mutableStateOf(false) }
@@ -1708,6 +1720,8 @@ private fun EditorField(
         value = value,
         onValueChange = onValueChange,
         singleLine = true,
+        isError = warning != null,
+        supportingText = warning?.let { { Text(it) } },
         label = { Text(label) },
         placeholder = { if (placeholder.isNotEmpty()) Text(placeholder) },
         visualTransformation = if (isSecret && !reveal) PasswordVisualTransformation() else VisualTransformation.None,

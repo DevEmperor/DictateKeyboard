@@ -1340,6 +1340,12 @@
     <string name="dictate__providers_check_err_auth">La clé a été refusée. Vérifiez-la, ainsi que l’appartenance de l’adresse au même compte.</string>
     <string name="dictate__providers_check_err_model">La clé fonctionne, mais ne peut pas utiliser ce modèle. Choisissez un autre modèle ou autorisez celui-ci dans les paramètres du projet chez le fournisseur.</string>
     <string name="dictate__error_model_unavailable">Modèle non disponible pour cette clé</string>
+    <string name="dictate__model_retiring_short">{provider} arrête {model} le {date}</string>
+    <string name="dictate__model_retired_short">{provider} a arrêté {model}</string>
+    <string name="dictate__model_retiring_action">Modifier</string>
+    <string name="dictate__model_retiring_field">{provider} arrête ce modèle le {date}.</string>
+    <string name="dictate__model_retired_field">{provider} a arrêté ce modèle le {date}.</string>
+    <string name="dictate__model_replacement">Alternative recommandée : {model}</string>
     <string name="dictate__providers_check_err_quota">La clé fonctionne, mais le compte n’a plus de quota ou dépasse une limite. Vérifiez votre offre auprès du fournisseur.</string>
     <string name="dictate__providers_check_err_network">Le serveur est injoignable. Vérifiez l’adresse et votre connexion internet.</string>
     <string name="dictate__providers_check_err_timeout">Pas de réponse à temps. Le fournisseur est peut-être occupé : réessayez.</string>

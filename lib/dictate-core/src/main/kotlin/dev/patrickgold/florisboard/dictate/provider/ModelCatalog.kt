@@ -60,7 +60,8 @@ data class ReasoningSpec(
  * ids the provider's own list uses for the same model. [languages] names the only languages a speech model
  * understands where it is limited to a few (flux-general-en: English), so the check does not score it on
  * German; null is many, or not limited as far as anyone measured. [verified] is the day the provider check
- * last saw it do what [roles] say; null means listed but never confirmed, and [note] says why.
+ * last saw it do what [roles] say; null means listed but never confirmed, and [note] says why. A shutdown
+ * date is not kept here but in [Retirement], since most models that retire are ones the app no longer offers.
  */
 data class ModelSpec(
     val id: String,
@@ -69,9 +70,27 @@ data class ModelSpec(
     val aliases: Set<String> = emptySet(),
     val languages: Set<String>? = null,
     val verified: LocalDate? = null,
-    val retiresOn: LocalDate? = null,
     val note: String? = null,
 )
+
+/**
+ * A model its provider switches off [on], and the model the provider names to use instead (#503).
+ *
+ * The models that retire are mostly ones the app stopped offering long ago and someone still has typed or
+ * picked into an account, so these are kept apart from [ModelSpec]: an entry there would make [ModelCatalog.spec]
+ * know the model, and a known model with no reasoning entry gets no reasoning field at all, which would take
+ * the setting away from whoever uses it in its last weeks. [aliases] are the dated snapshot ids the provider
+ * retires with it. [replacement] is the provider's own suggestion, null where it names none.
+ */
+data class Retirement(
+    val id: String,
+    val on: LocalDate,
+    val replacement: String? = null,
+    val aliases: Set<String> = emptySet(),
+) {
+    /** One string per model and date, for remembering that the user has been told. */
+    fun key(providerId: String): String = "$providerId/$id/$on"
+}
 
 /**
  * Per provider, the models the app offers and what is known about each of them: one place instead of
@@ -390,17 +409,77 @@ object ModelCatalog {
         "ovhcloud" to OVHCLOUD,
     )
 
+    private val OCT_23 = LocalDate.of(2026, 10, 23)
+    private val DEC_11 = LocalDate.of(2026, 12, 11)
+    private val JAN_14 = LocalDate.of(2027, 1, 14)
+    private val JAN_20 = LocalDate.of(2027, 1, 20)
+    private val FEB_26 = LocalDate.of(2027, 2, 26)
+
+    /**
+     * Models providers are switching off, with the date and the replacement each provider names (#503). The
+     * app warns whoever has one chosen; see [Retirement] for why they are not [ModelSpec]s.
+     *
+     * OpenAI: its deprecations page, read 2026-12-02; every replacement named was in `/v1/models` that day. Each
+     * of these was in an OpenAI list Dictate once offered, or is the dated snapshot of one; gpt-4.1-nano is
+     * already off and stays listed so that someone who has not dictated since hears why. A refused one answers
+     * `model_not_found`, "The model `gpt-4.1-nano` has been deprecated" (asked of the endpoint the same day).
+     *
+     * Gemini has none here although its page dates gemini-2.5-pro and gemini-2.5-flash for 2026-12-01: it says
+     * their requests are routed on to newer models rather than refused, so nothing stops working for the people
+     * who still have them. Keys without earlier 2.5 use get a 404 "no longer available", which
+     * [DictateApiException.isModelRetired] reads.
+     */
+    private val retirements: Map<String, List<Retirement>> = mapOf(
+        "openai" to listOf(
+            Retirement("gpt-5", DEC_11, "gpt-6.2-sol", setOf("gpt-5-2025-08-07")),
+            Retirement("gpt-5-mini", DEC_11, "gpt-6.1-terra", setOf("gpt-5-mini-2025-08-07")),
+            Retirement("gpt-5-nano", DEC_11, "gpt-6-luna", setOf("gpt-5-nano-2025-08-07")),
+            Retirement("gpt-5-pro", DEC_11, "gpt-6.2-sol", setOf("gpt-5-pro-2025-10-06")),
+            Retirement("o3", DEC_11, "gpt-6.2-sol", setOf("o3-2025-04-16")),
+            Retirement("o3-pro", DEC_11, "gpt-6.2-sol", setOf("o3-pro-2025-06-10")),
+            Retirement("gpt-4o", JAN_14, "gpt-6-luna", setOf("gpt-4o-2024-08-06", "gpt-4o-2024-11-20")),
+            Retirement("gpt-4o-mini", JAN_14, "gpt-6-luna", setOf("gpt-4o-mini-2024-07-18")),
+            Retirement("gpt-4.1", JAN_14, "gpt-6-luna", setOf("gpt-4.1-2025-04-14")),
+            Retirement("gpt-4.1-mini", JAN_14, "gpt-6-luna", setOf("gpt-4.1-mini-2025-04-14")),
+            Retirement("gpt-4.1-nano", OCT_23, "gpt-5.6-luna", setOf("gpt-4.1-nano-2025-04-14")),
+            // OpenAI names its December snapshot, which goes on FEB_26 with the rest of the family.
+            Retirement("gpt-4o-mini-transcribe-2025-03-20", JAN_20, "gpt-transcribe"),
+            Retirement("whisper-1", FEB_26, "gpt-transcribe"),
+            Retirement("gpt-4o-transcribe", FEB_26, "gpt-transcribe"),
+            Retirement("gpt-4o-mini-transcribe", FEB_26, "gpt-transcribe", setOf("gpt-4o-mini-transcribe-2025-12-15")),
+            Retirement("gpt-4o-transcribe-diarize", FEB_26, "gpt-transcribe"),
+        ),
+    )
+
     /** The providers with an entry. */
     val providerIds: Set<String> get() = byProvider.keys
 
     /** The models the catalog knows for [providerId], in the order the app should offer them. */
     fun modelsOf(providerId: String): List<ModelSpec> = byProvider[providerId].orEmpty()
 
-    /** The ids of [providerId]'s models that the app offers for [role], in catalog order. */
+    /** The ids of [providerId]'s models that the app offers for [role], in catalog order; none that is retiring. */
     fun idsOf(providerId: String, role: ModelRole): List<String> =
-        modelsOf(providerId).filter { role in it.roles }.map { it.id }
+        modelsOf(providerId).filter { role in it.roles && retirement(providerId, it.id) == null }.map { it.id }
 
     /** [modelId] at [providerId], by its id or one of its aliases; null for a model the catalog does not know. */
     fun spec(providerId: String, modelId: String): ModelSpec? =
         modelsOf(providerId).firstOrNull { it.id == modelId || modelId in it.aliases }
+
+    /** Every model [providerId] is retiring or has retired, as far as the catalog knows. */
+    fun retirementsOf(providerId: String): List<Retirement> = retirements[providerId].orEmpty()
+
+    /** When [providerId] switches [modelId] off, by its id or a snapshot id; null for a model with no date. */
+    fun retirement(providerId: String, modelId: String): Retirement? =
+        modelId.trim().takeIf { it.isNotEmpty() }?.let { id ->
+            retirementsOf(providerId).firstOrNull { it.id == id || id in it.aliases }
+        }
+
+    /**
+     * Of [chosen] (provider id to model id, most important first), the first model with a shutdown date whose
+     * [Retirement.key] is not in [told]: the one the user should hear about next. Paired with its provider id.
+     */
+    fun nextToTell(chosen: List<Pair<String, String>>, told: Set<String>): Pair<String, Retirement>? =
+        chosen.firstNotNullOfOrNull { (providerId, modelId) ->
+            retirement(providerId, modelId)?.takeIf { it.key(providerId) !in told }?.let { providerId to it }
+        }
 }

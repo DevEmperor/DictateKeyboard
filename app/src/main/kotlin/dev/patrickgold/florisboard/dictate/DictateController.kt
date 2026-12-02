@@ -80,6 +80,7 @@ import dev.patrickgold.florisboard.dictate.provider.RealtimeClient
 import dev.patrickgold.florisboard.dictate.provider.RealtimeSession
 import dev.patrickgold.florisboard.dictate.provider.RealtimeTailWatch
 import dev.patrickgold.florisboard.dictate.provider.AudioContainer
+import dev.patrickgold.florisboard.dictate.provider.ModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.PromptReasoning
 import dev.patrickgold.florisboard.dictate.provider.ProviderAccount
 import dev.patrickgold.florisboard.dictate.provider.ProviderListing
@@ -280,7 +281,7 @@ object DictateController {
      * "What's new" dialog instead of a web page. SAYOVA points at the developer's watch app (see
      * [maybePromptSayova]).
      */
-    enum class PromoKind { RATE, DONATE, CHANGELOG, MILESTONE, LOW_CREDIT, SAYOVA }
+    enum class PromoKind { RATE, DONATE, CHANGELOG, MILESTONE, LOW_CREDIT, SAYOVA, RETIRING_MODEL }
 
     /**
      * Where the active dictation's output goes: the keyboard editor ([OutputTarget.IME]) or the
@@ -1256,6 +1257,32 @@ object DictateController {
         )
     }
 
+    /**
+     * The headline, and the replacement the provider names, for a request refused because its model was
+     * switched off (#503); null for every other refusal, which keeps "Model not available for this key".
+     *
+     * Either the catalog's date for the model in use has passed, or the provider's own words say it was
+     * retired and name that very model — the second covers ids the catalog never knew, such as a Gemini model
+     * picked under 5.x. The model is the one the stage ran with: a fallback or streaming model that failed
+     * instead is not named, because the provider's text then names a different one.
+     */
+    private fun retiredModelError(context: Context, e: DictateApiException, stage: Stage): Pair<String, String?>? {
+        if (e.kind != DictateApiException.Kind.MODEL_UNAVAILABLE) return null
+        val account = if (stage == Stage.REWORDING) rewordingAccount() else transcriptionAccount()
+        val preset = presetFor(account)
+        val model = if (stage == Stage.REWORDING) {
+            chatModelFor(account, preset)
+        } else {
+            transcriptionModelFor(context, account, preset)
+        }.trim()
+        if (model.isEmpty()) return null
+        val dated = ModelCatalog.retirement(preset.id, model)?.takeIf { !java.time.LocalDate.now().isBefore(it.on) }
+        val said = e.isModelRetired && e.message.orEmpty().contains(model)
+        if (dated == null && !said) return null
+        return ModelRetirementText.retired(context, preset.displayName, model) to
+            dated?.let { ModelRetirementText.replacement(context, it) }
+    }
+
     private fun apiError(
         e: DictateApiException,
         context: Context,
@@ -1284,13 +1311,16 @@ object DictateController {
         // goes into the detail popup, where there is room and where the raw provider text for a network
         // failure ("timeout") is next to useless on its own.
         val hint = suggestOnDevice && !outOfCredit
+        val retired = retiredModelError(context, e, stage)
         val detail = listOfNotNull(
             e.message?.takeIf { it.isNotBlank() },
+            retired?.second,
             defaultModelNote(context, stage, e.message),
         ).joinToString("\n\n").takeIf { it.isNotBlank() }
         return UiState.Error(
             message = when {
                 outOfCredit -> context.getString(R.string.dictate__error_out_of_credit)
+                retired != null -> retired.first
                 hint -> context.getString(R.string.dictate__error_try_on_device)
                 onDevice && e.kind == DictateApiException.Kind.TIMEOUT ->
                     context.getString(R.string.dictate__error_timeout_on_device)
@@ -2712,7 +2742,7 @@ object DictateController {
         // not lost: the keyboard asks for them again on every open, and a milestone stays pending until
         // it is actually shown.
         if (outputTarget == OutputTarget.IME && !showMilestoneNudge(appContext)) {
-            maybePromptForReview()
+            maybePromptForReview(appContext)
         }
     }
 
@@ -4464,11 +4494,12 @@ object DictateController {
      * declining donate also marks rate as done, so a donor is never asked to rate. No-op unless idle.
      * Called when the keyboard appears so it never interrupts an in-flight recording/transcription.
      */
-    fun maybePromptForReview() {
+    fun maybePromptForReview(context: Context) {
         if (_state.value !is UiState.Idle) return
-        // Credit running out comes first: it is the only nudge that is about to stop the app working,
-        // and asking someone to rate Dictate minutes before it refuses to transcribe is poor timing.
+        // Credit running out and a model being switched off come first: they are the nudges about the app
+        // about to stop working, and asking someone to rate Dictate minutes before that is poor timing.
         if (maybeWarnLowCredit()) return
+        if (maybeWarnRetiringModel(context)) return
         // Before rate/donate: those stay until answered, so somebody who never answers them would never
         // get to see this one.
         if (maybePromptSayova()) return
@@ -4502,6 +4533,47 @@ object DictateController {
         }
         if (now < dueAt) return false
         _state.value = UiState.Promo(PromoKind.SAYOVA)
+        return true
+    }
+
+    /** The [dev.patrickgold.florisboard.dictate.provider.Retirement.key] of the switch-off notice on show. */
+    private var shownRetirementKey: String? = null
+
+    /**
+     * Tells whoever has chosen a model its provider is switching off, once per model and date, and returns
+     * true if it did (#503). Without it the first sign is a failed dictation on the day, which reads as a
+     * broken app: #449's reporter still had a model picked under 5.x that Google had closed long before.
+     *
+     * Only models the user chose count, and only where they are used: the active transcription account, its
+     * streaming model while real-time is on, the rewording account and the transcription fallback. An empty
+     * field follows the preset, and the presets never default to a retiring model (ModelCatalogTest). The notice
+     * keeps showing after the date for someone who has not answered it, since by then it explains the failures.
+     */
+    private fun maybeWarnRetiringModel(context: Context): Boolean {
+        val accounts = prefs.dictate.providerAccounts.get()
+        val transcription = transcriptionAccount()
+        val rewording = rewordingAccount()
+        val fallback = fallbackIdFor(context, transcription)
+            ?.takeIf { it != ProviderRegistry.LOCAL.id }
+            ?.let { accounts.getOrEmpty(it) }
+        fun chosen(account: ProviderAccount, model: String) = presetFor(account).id to model
+        val inUse = listOfNotNull(
+            chosen(transcription, transcription.transcriptionModel),
+            if (prefs.dictate.realtimeTranscription.get()) chosen(transcription, transcription.realtimeModel) else null,
+            chosen(rewording, rewording.chatModel),
+            fallback?.let { chosen(it, it.transcriptionModel) },
+        )
+        val told = prefs.dictate.retiringModelsTold.get().split(',').filter { it.isNotBlank() }.toSet()
+        val (providerId, retirement) = ModelCatalog.nextToTell(inUse, told) ?: return false
+        val provider = ProviderRegistry.byId(providerId)?.displayName ?: providerId
+        val model = inUse.first { (id, chosenModel) ->
+            id == providerId && ModelCatalog.retirement(id, chosenModel) == retirement
+        }.second.trim()
+        shownRetirementKey = retirement.key(providerId)
+        _state.value = UiState.Promo(
+            PromoKind.RETIRING_MODEL,
+            message = ModelRetirementText.short(context, provider, model, retirement),
+        )
         return true
     }
 
@@ -4611,6 +4683,14 @@ object DictateController {
                     context,
                     FlorisAppActivity::class.java,
                 ).addCategory(Intent.CATEGORY_BROWSABLE)
+                // The providers list rather than a model being swapped in: the replacement may cost
+                // something else, and the dialog names it under the field where the choice is made.
+                PromoKind.RETIRING_MODEL -> Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("ui://florisboard/settings/dictate/providers"),
+                    context,
+                    FlorisAppActivity::class.java,
+                ).addCategory(Intent.CATEGORY_BROWSABLE)
             }
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
@@ -4643,6 +4723,10 @@ object DictateController {
                 // keyboard open whether it was acted on or waved away. A purchase clears it again.
                 PromoKind.LOW_CREDIT -> Unit
                 PromoKind.SAYOVA -> prefs.dictate.sayovaNudgeDone.set(true)
+                PromoKind.RETIRING_MODEL -> shownRetirementKey?.let { key ->
+                    val told = prefs.dictate.retiringModelsTold.get().split(',').filter { it.isNotBlank() }
+                    prefs.dictate.retiringModelsTold.set((told + key).distinct().joinToString(","))
+                }
             }
         }
     }

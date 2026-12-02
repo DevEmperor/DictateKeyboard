@@ -915,6 +915,12 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "dictate__sayova_nudge_done",
             default = false,
         )
+        // The switch-off notices (#503) the user has answered, one Retirement.key per model and date,
+        // comma-separated. A new date for the same model is a new key, and so news again.
+        val retiringModelsTold = string(
+            key = "dictate__retiring_models_told",
+            default = "",
+        )
         // Comma-separated dictation language codes the user cycles through on the recording bar
         // (see DictateLanguages; "detect" = auto-detect). Default mirrors the legacy app.
         val inputLanguages = string(

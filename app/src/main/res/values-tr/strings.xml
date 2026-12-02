@@ -1444,6 +1444,12 @@
     <string name="dictate__providers_check_err_auth">Anahtar reddedildi. Anahtarı ve adresin aynı hesaba ait olup olmadığını denetleyin.</string>
     <string name="dictate__providers_check_err_model">Anahtar çalışıyor ancak bu modeli kullanamıyor. Başka bir model seçin veya bu modele sağlayıcının proje ayarlarında izin verin.</string>
     <string name="dictate__error_model_unavailable">Model bu anahtar için kullanılamıyor</string>
+    <string name="dictate__model_retiring_short">{provider}, {model} modelini {date} tarihinde kapatacak</string>
+    <string name="dictate__model_retired_short">{provider}, {model} modelini kapattı</string>
+    <string name="dictate__model_retiring_action">Değiştir</string>
+    <string name="dictate__model_retiring_field">{provider} bu modeli {date} tarihinde kapatacak.</string>
+    <string name="dictate__model_retired_field">{provider} bu modeli {date} tarihinde kapattı.</string>
+    <string name="dictate__model_replacement">Önerilen alternatif: {model}</string>
     <string name="dictate__providers_check_err_quota">Anahtar çalışıyor ama hesabın kotası bitmiş ya da bir sınır aşılmış. Sağlayıcıdaki planınızı denetleyin.</string>
     <string name="dictate__providers_check_err_network">Sunucuya ulaşılamadı. Adresi ve internet bağlantınızı denetleyin.</string>
     <string name="dictate__providers_check_err_timeout">Zamanında yanıt gelmedi. Sağlayıcı yoğun olabilir — yeniden deneyin.</string>

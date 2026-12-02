@@ -472,7 +472,9 @@ class FlorisImeService : LifecycleInputMethodService() {
         dev.patrickgold.florisboard.dictate.DictateController.maybePromptChangelog(this)
         // Low credit, SayOVA, then rate/donate once enough audio was dictated (roadmap 9.7/9.8).
         // Guarded internally to no-op unless idle, so it never interrupts a recording started above.
-        dev.patrickgold.florisboard.dictate.DictateController.maybePromptForReview()
+        // The keyboard's own resources, which follow the subtype's language where the user asked for that:
+        // the switch-off notice is written here, and the Smartbar around it speaks that language.
+        dev.patrickgold.florisboard.dictate.DictateController.maybePromptForReview(resourcesContext)
     }
 
     override fun onEvaluateInputViewShown(): Boolean {

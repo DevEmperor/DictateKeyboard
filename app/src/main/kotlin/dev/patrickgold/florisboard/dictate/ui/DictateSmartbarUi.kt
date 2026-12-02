@@ -57,6 +57,7 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.EventBusy
 import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PhoneAndroid
@@ -940,6 +941,7 @@ private fun PromoContent(kind: DictateController.PromoKind, message: String? = n
         // Another app's own icon, the orb its users see on their watch, so the nudge is recognisable as
         // that app rather than as one more of Dictate's glyphs.
         DictateController.PromoKind.SAYOVA -> painterResource(R.drawable.sayova_icon)
+        DictateController.PromoKind.RETIRING_MODEL -> rememberVectorPainter(Icons.Default.EventBusy)
     }
     val iconTint = if (kind == DictateController.PromoKind.SAYOVA) Color.Unspecified else accent
     // Milestone text is dynamic (which milestone), so it arrives via [message]; the rest map to a res.
@@ -950,6 +952,8 @@ private fun PromoContent(kind: DictateController.PromoKind, message: String? = n
         DictateController.PromoKind.MILESTONE -> R.string.dictate__stats_milestone_title
         DictateController.PromoKind.LOW_CREDIT -> R.string.dictate__promo_low_credit_message
         DictateController.PromoKind.SAYOVA -> R.string.dictate__promo_sayova_message
+        // Names the provider, the model and the date, so it always arrives via [message].
+        DictateController.PromoKind.RETIRING_MODEL -> R.string.dictate__model_retiring_action
     }
     val actionRes = when (kind) {
         DictateController.PromoKind.RATE -> R.string.dictate__promo_rate_action
@@ -958,6 +962,7 @@ private fun PromoContent(kind: DictateController.PromoKind, message: String? = n
         DictateController.PromoKind.MILESTONE -> R.string.dictate__promo_milestone_action
         DictateController.PromoKind.LOW_CREDIT -> R.string.dictate__promo_low_credit_action
         DictateController.PromoKind.SAYOVA -> R.string.dictate__promo_sayova_action
+        DictateController.PromoKind.RETIRING_MODEL -> R.string.dictate__model_retiring_action
     }
 
     // Gentle pop-in (fade + slight scale) on top of the Smartbar's own slide transition.

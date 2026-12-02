@@ -621,6 +621,16 @@ private class Check(
                 val gone = specs.filter { s -> !listed(s) && specs.any { o -> o.roles == s.roles && listed(o) } }
                     .map { it.id }
                 if (gone.isNotEmpty()) note("in the catalog, missing from the live list: ${ids(gone)}")
+                // The switch-off table (#503): a recommended replacement that is not served would send people
+                // to a dead end, and a retired model that has left the list can be dropped after a while.
+                val retiring = ModelCatalog.retirementsOf(provider)
+                val noReplacement = retiring.mapNotNull { it.replacement }.distinct().filter { it !in live }
+                if (noReplacement.isNotEmpty()) note("recommended as a replacement, missing from the live list: ${ids(noReplacement)}")
+                val today = java.time.LocalDate.now()
+                val offList = retiring.filter { r -> !today.isBefore(r.on) && r.id !in live && r.aliases.none { it in live } }
+                if (offList.isNotEmpty()) {
+                    note("switched off and gone from the live list: ${offList.joinToString { "`${it.id}` (${it.on})" }}")
+                }
                 previousIds?.get(provider)?.let { before ->
                     val added = live - before.toSet()
                     val removed = before - live.toSet()

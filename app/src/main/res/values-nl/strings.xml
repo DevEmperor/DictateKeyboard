@@ -1364,6 +1364,12 @@
     <string name="dictate__providers_check_err_auth">De sleutel is geweigerd. Controleer hem, en of het adres bij hetzelfde account hoort.</string>
     <string name="dictate__providers_check_err_model">De sleutel werkt, maar mag dit model niet gebruiken. Kies een ander model of sta dit model toe in de projectinstellingen van de aanbieder.</string>
     <string name="dictate__error_model_unavailable">Model niet beschikbaar voor deze sleutel</string>
+    <string name="dictate__model_retiring_short">{provider} zet {model} stop op {date}</string>
+    <string name="dictate__model_retired_short">{provider} heeft {model} stopgezet</string>
+    <string name="dictate__model_retiring_action">Wijzigen</string>
+    <string name="dictate__model_retiring_field">{provider} zet dit model stop op {date}.</string>
+    <string name="dictate__model_retired_field">{provider} heeft dit model op {date} stopgezet.</string>
+    <string name="dictate__model_replacement">Aanbevolen alternatief: {model}</string>
     <string name="dictate__providers_check_err_quota">De sleutel werkt, maar het account heeft geen tegoed meer of zit boven een limiet. Controleer je abonnement bij de aanbieder.</string>
     <string name="dictate__providers_check_err_network">De server was niet bereikbaar. Controleer het adres en je internetverbinding.</string>
     <string name="dictate__providers_check_err_timeout">Geen antwoord op tijd. De aanbieder is misschien druk — probeer het opnieuw.</string>
