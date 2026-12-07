@@ -1456,6 +1456,7 @@
     <string name="clip__paste_item">Paste</string>
     <string name="clip__back_to_text_input">Back to text input</string>
     <string name="clip__cant_paste">This app doesn\'t allow pasting this content.</string>
+    <string name="clip__media_copied_to_clipboard" comment="Toast when the app refuses an image or video from the clipboard history and it is copied to the system clipboard instead">This app does not accept images from the keyboard — copied to clipboard, long-press to paste</string>
     <string name="clipboard__cleared_primary_clip">Cleared primary clip</string>
     <string name="clipboard__cleared_history">Cleared history</string>
     <string name="clipboard__cleared_full_history">Cleared full history</string>

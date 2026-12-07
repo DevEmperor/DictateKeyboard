@@ -18,11 +18,14 @@ package dev.patrickgold.florisboard.ime.clipboard
 
 import android.content.ClipData
 import android.content.ClipDescription
+import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
+import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.appContext
 import dev.patrickgold.florisboard.editorInstance
+import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardHistoryDao
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardHistoryDatabase
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
@@ -46,6 +49,7 @@ import org.florisboard.lib.android.AndroidClipboardManager
 import org.florisboard.lib.android.AndroidClipboardManager_OnPrimaryClipChangedListener
 import org.florisboard.lib.android.clearPrimaryClipAnyApi
 import org.florisboard.lib.android.setOrClearPrimaryClip
+import org.florisboard.lib.android.showLongToast
 import org.florisboard.lib.android.showShortToastSync
 import org.florisboard.lib.android.systemService
 import org.florisboard.lib.kotlin.tryOrNull
@@ -533,10 +537,38 @@ class ClipboardManager(
 
     fun pasteItem(item: ClipboardItem) {
         val editorInstance by appContext.editorInstance()
-        editorInstance.commitClipboardItem(item).also { result ->
-            if (!result) {
-                appContext.showShortToastSync("Failed to paste item.")
-            }
+        if (editorInstance.commitClipboardItem(item)) return
+        // An editor can refuse an image from the keyboard and still take the same image from its own paste
+        // menu: Chrome and the browsers built on it keep keyboard image insertion switched off on phones. Put
+        // a refused image or video back on the system clipboard, where a long-press Paste reaches it, the same
+        // way the GIF and sticker panels fall back.
+        if (item.type != ItemType.TEXT && copyItemToSystemClipboard(item)) {
+            ioScope.launch { appContext.showLongToast(R.string.clip__media_copied_to_clipboard) }
+            return
+        }
+        appContext.showShortToastSync("Failed to paste item.")
+    }
+
+    /**
+     * Makes a history [item] the current clip, and returns true only if that put it on the system clipboard.
+     *
+     * The history is left as it is: the item is already in it, and the system's change callback recognises
+     * the clip as the one we are holding instead of adding it a second time. When the internal clipboard is
+     * on and set to keep its clips to itself, nothing reaches the system, so there is nothing to tell the
+     * user to paste and this returns false.
+     */
+    private fun copyItemToSystemClipboard(item: ClipboardItem): Boolean {
+        val reachesSystem = !prefs.clipboard.useInternalClipboard.get() ||
+            prefs.clipboard.syncToSystem.get().shouldSyncSet
+        if (!reachesSystem) return false
+        val uri = item.uri ?: return false
+        return try {
+            if (!ClipboardFileStorage.getFileForId(appContext, ContentUris.parseId(uri)).exists()) return false
+            updatePrimaryClip(item)
+            true
+        } catch (e: Exception) {
+            flogError { "Failed to copy clipboard item to the system clipboard: ${e.message}" }
+            false
         }
     }
 
