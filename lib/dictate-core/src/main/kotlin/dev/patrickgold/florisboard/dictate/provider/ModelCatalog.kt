@@ -71,6 +71,12 @@ data class ModelSpec(
     val languages: Set<String>? = null,
     val verified: LocalDate? = null,
     val note: String? = null,
+    /**
+     * The audio containers this model takes where they differ from its provider's
+     * [ProviderPreset.acceptedAudioContainers]; null for the provider's own list. Asked of the endpoint, like the
+     * provider lists, and read through [ProviderPreset.acceptedAudioContainersFor].
+     */
+    val containers: Set<AudioContainer>? = null,
 )
 
 /**
@@ -110,6 +116,14 @@ object ModelCatalog {
     private val NOV_13 = LocalDate.of(2026, 11, 13)
     private val NOV_18 = LocalDate.of(2026, 11, 18)
     private val DEC_2 = LocalDate.of(2026, 12, 2)
+    private val DEC_10 = LocalDate.of(2026, 12, 10)
+
+    /**
+     * What Cohere's transcription models take through OpenRouter, asked of the endpoint 2026-12-09: wav, mp3,
+     * ogg and flac; m4a, webm, aac and amr came back 400 "Unsupported audio format … supported formats are flac,
+     * mp3, mpeg, mpga, ogg, wav". Cohere's own docs say the same.
+     */
+    private val COHERE_CONTAINERS = setOf(AudioContainer.WAV, AudioContainer.MP3, AudioContainer.OGG, AudioContainer.FLAC)
 
     private val T = setOf(ModelRole.TRANSCRIPTION)
     private val R = setOf(ModelRole.REALTIME)
@@ -179,6 +193,17 @@ object ModelCatalog {
         ),
         ModelSpec("microsoft/mai-transcribe-2", T, verified = NOV_3),
         ModelSpec("mistralai/voxtral-mini-transcribe", T, verified = NOV_3),
+        // Cohere Transcribe 2 (#511), released 2026-12-07; Cohere's own API gives transcription to trial keys
+        // only, so OpenRouter is the way in. $0.09 an hour, the Nano $0.03, against gpt-transcribe's $0.27.
+        ModelSpec(
+            "cohere/transcribe-2", T, verified = DEC_10, containers = COHERE_CONTAINERS,
+            note = "en 100 %, de 94 % with and without the language; no custom words (Cohere takes none); " +
+                "fillers kept unless provider.options.cohere.transcript_mode=clean, which the client sends.",
+        ),
+        ModelSpec(
+            "cohere/transcribe-2-nano", T, verified = DEC_10, containers = COHERE_CONTAINERS,
+            note = "The 450M Nano that also runs on the device (#511); the same results as the 2B on the check's samples.",
+        ),
         ModelSpec(
             "deepgram/nova-3", T, verified = NOV_4,
             note = "No language detection through OpenRouter: German natural speech without a language came back " +

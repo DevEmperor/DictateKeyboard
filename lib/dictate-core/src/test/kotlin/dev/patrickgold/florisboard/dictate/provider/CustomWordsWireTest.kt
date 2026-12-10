@@ -171,10 +171,24 @@ class CustomWordsWireTest : FunSpec({
             // Dropped on the way whatever its spelling (2026-11-04), so not sent.
             options["deepgram"] shouldBe null
 
-            // Nothing to forward, no field at all.
-            client.transcribe(TranscriptionRequest(audio(), "openai/gpt-transcribe"))
-            server.takeRequest().body.readUtf8() shouldNotContain "name=\"provider\""
+            // Without a prompt or words, only Cohere's transcript mode goes along (#511): Transcribe 2 writes
+            // the fillers down unless told "clean", and OpenRouter forwards the option to Cohere alone.
+            client.transcribe(TranscriptionRequest(audio(), "cohere/transcribe-2"))
+            val bare = server.takeRequest().body.readUtf8()
+                .substringAfter("name=\"provider\"\r\n\r\n").substringBefore("\r\n--")
+            val bareOptions = Json.parseToJsonElement(bare).jsonObject["options"]!!.jsonObject
+            bareOptions.keys shouldBe setOf("cohere")
+            bareOptions["cohere"]!!.jsonObject["transcript_mode"]!!.jsonPrimitive.content shouldBe "clean"
         }
+    }
+
+    test("a model's own container list beats its provider's, and the provider's list stays the default") {
+        val openRouter = ProviderRegistry.byId("openrouter")!!
+        // Cohere refuses m4a, webm, aac and amr through OpenRouter (#511), which the preset itself takes.
+        openRouter.acceptedAudioContainersFor("cohere/transcribe-2") shouldBe
+            setOf(AudioContainer.WAV, AudioContainer.MP3, AudioContainer.OGG, AudioContainer.FLAC)
+        openRouter.acceptedAudioContainersFor("openai/gpt-transcribe") shouldBe openRouter.acceptedAudioContainers
+        openRouter.acceptedAudioContainersFor("someone/unknown-model") shouldBe openRouter.acceptedAudioContainers
     }
 
     test("a request refused with the words is sent once more without them, and only then") {

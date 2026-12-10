@@ -282,7 +282,7 @@ object ImportTranscriber {
         // function made is already WAV and passes straight through; a file small enough to go up whole
         // is whatever the sharing app wrote. On-device decodes anything and needs no conversion.
         val converted = if (onDevice) null else {
-            AudioConvert.toAccepted(appContext.cacheDir, source, preset.acceptedAudioContainers)
+            AudioConvert.toAccepted(appContext.cacheDir, source, preset.acceptedAudioContainersFor(model))
         }
         try {
             return transcribeFile(

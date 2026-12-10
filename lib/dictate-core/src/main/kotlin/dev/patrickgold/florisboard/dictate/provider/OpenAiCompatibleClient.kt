@@ -407,7 +407,7 @@ class OpenAiCompatibleClient(
             request,
             temperature = OPENROUTER_TRANSCRIPTION_TEMPERATURE,
         ) {
-            openRouterProviderOptions(request)?.let { addFormDataPart("provider", it.toString()) }
+            addFormDataPart("provider", openRouterProviderOptions(request).toString())
         }
             .newBuilder()
             .tag(HttpCallDiagnostics::class.java, HttpCallDiagnostics(label))
@@ -458,7 +458,8 @@ class OpenAiCompatibleClient(
     }
 
     /**
-     * The prompt and the custom words as OpenRouter forwards them (issue #466), or null with neither.
+     * The provider options OpenRouter forwards: the prompt and the custom words (issue #466), and Cohere's
+     * transcript mode (#511).
      *
      * OpenRouter "accepts but ignores" a top-level `prompt`: with the names sample, every model it serves
      * wrote "Neve" for "Niamh" whether one was sent or not (2026-11-03). What it does forward is
@@ -472,14 +473,20 @@ class OpenAiCompatibleClient(
      * Every provider's options go along at once, which costs nothing: one of them serves the request, and
      * the others are never forwarded. Groq's `prompt` is OpenRouter's own example, and Together's own
      * endpoint reads one (a junk prompt changed its transcript, 2026-11-04).
+     *
+     * Cohere's `transcript_mode` goes on every request rather than only with a prompt or words (#511). Its
+     * Transcribe 2 models write down "um", "uh", stutters and false starts unless told `clean`, where every
+     * other model here leaves them out, as AssemblyAI does with disfluencies=false. Through OpenRouter that
+     * turned "Um, so can we, uh, move the, the meeting to Thursday?" into "So can we move the meeting to
+     * Thursday?", and a bogus value came back 400 from Cohere, so the option arrives (2026-12-09).
      */
-    private fun openRouterProviderOptions(request: TranscriptionRequest): JsonObject? {
+    private fun openRouterProviderOptions(request: TranscriptionRequest): JsonObject {
         val prompt = request.prompt?.takeIf { it.isNotBlank() }
         val bias = VocabularyField.MISTRAL.fit(request.vocabulary)
         val phrases = VocabularyField.AZURE.fit(request.vocabulary)
-        if (prompt == null && bias.isEmpty() && phrases.isEmpty()) return null
         return buildJsonObject {
             putJsonObject("options") {
+                putJsonObject("cohere") { put("transcript_mode", "clean") }
                 if (prompt != null) {
                     OPENROUTER_PROMPT_PROVIDERS.forEach { slug -> putJsonObject(slug) { put("prompt", prompt) } }
                 }

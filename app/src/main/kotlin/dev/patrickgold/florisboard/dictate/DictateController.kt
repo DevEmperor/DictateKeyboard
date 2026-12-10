@@ -2216,7 +2216,7 @@ object DictateController {
                     preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE &&
                     source != DictateHistorySource.IMPORT &&
                     shouldPack(
-                        uploadFile.length(), ProviderRegistry.maxUploadBytes(preset.id), preset.acceptedAudioContainers,
+                        uploadFile.length(), ProviderRegistry.maxUploadBytes(preset.id), preset.acceptedAudioContainersFor(model),
                     )
                 ) {
                     val packed = AudioEncode.toM4a(uploadFile, File(appContext.cacheDir, PACKED_AUDIO_NAME))
@@ -2231,11 +2231,12 @@ object DictateController {
                 // Does this provider even take this container (issue #322)? Recordings are WAV and every
                 // provider takes WAV, so this fires on the files the user brought: a shared voice note is
                 // Ogg/Opus, which OpenAI does not accept and which used to be found out only from the
-                // provider's refusal. The preset's list is the authority; an empty one converts nothing.
+                // provider's refusal. The model's own list is the authority where the catalog has one (#511),
+                // otherwise the preset's; an empty one converts nothing.
                 // The single-call route has a narrower list of its own — wav or mp3 and nothing else.
                 if (preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE) {
                     val accepted =
-                        if (chatAudio) AudioContainer.CHAT_AUDIO_INPUT else preset.acceptedAudioContainers
+                        if (chatAudio) AudioContainer.CHAT_AUDIO_INPUT else preset.acceptedAudioContainersFor(model)
                     AudioConvert.toAccepted(appContext.cacheDir, uploadFile, accepted)?.let { converted ->
                         convertedFrom = uploadFile
                         // The on-device fallback wants the original, not a re-decode of our own encode.
@@ -3549,7 +3550,7 @@ object DictateController {
         // exactly where the segments add up. The WAV stays on disk: it is merged into the history audio.
         val toUpload = spedUp ?: wav
         val packed = if (preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE &&
-            shouldPack(toUpload.length(), ProviderRegistry.maxUploadBytes(preset.id), preset.acceptedAudioContainers)
+            shouldPack(toUpload.length(), ProviderRegistry.maxUploadBytes(preset.id), preset.acceptedAudioContainersFor(model))
         ) {
             AudioEncode.toM4a(toUpload, File(appContext.cacheDir, "pak_${wav.nameWithoutExtension}.m4a"))
         } else {

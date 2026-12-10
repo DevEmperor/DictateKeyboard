@@ -127,6 +127,14 @@ data class ProviderPreset(
     /** Whether the audio and text can stay in the EU with this provider — by default, or by region. */
     val servesFromEu: Boolean
         get() = hostedInEu || regions.any { it.id == "eu" }
+
+    /**
+     * The containers [model] takes: its own list where the catalog has one ([ModelSpec.containers]), otherwise
+     * [acceptedAudioContainers]. A router like OpenRouter fronts models that each take what their own vendor
+     * takes, so its list is the common case rather than a promise for every model behind it (#511).
+     */
+    fun acceptedAudioContainersFor(model: String): Set<AudioContainer> =
+        ModelCatalog.spec(id, model)?.containers ?: acceptedAudioContainers
 }
 
 /**
