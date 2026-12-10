@@ -760,6 +760,7 @@
     <string name="clip__paste_item">Colar</string>
     <string name="clip__back_to_text_input">Voltar para a introdução de texto</string>
     <string name="clip__cant_paste">A aplicação não permite a colagem deste conteúdo.</string>
+    <string name="clip__media_copied_to_clipboard">Copiado — prima sem soltar para colar. Esta aplicação não aceita imagens do teclado.</string>
     <string name="clipboard__cleared_primary_clip">Item principal limpo</string>
     <string name="clipboard__cleared_history">Histórico limpo</string>
     <string name="clipboard__cleared_full_history">Todo o histórico foi limpo</string>
@@ -2568,8 +2569,8 @@
     <string name="sticker__source_hint">São pontos de partida, não garantias — se a pasta não existir, o seletor abre como de costume. Aplicações que guardam os autocolantes para si, como o teclado da Samsung, só os podem partilhar com o Dictate.</string>
     <string name="sticker__import_progress">A copiar {done} de {total}</string>
     <string name="sticker__import_cancel">Toque para parar. O que foi copiado fica.</string>
-    <string name="sticker__refused_declares_nothing">Esta aplicação não aceita imagens do teclado — copiado para a área de transferência, prima sem soltar para colar</string>
-    <string name="sticker__refused_accepts_only">Esta aplicação só aceita {accepted}, este autocolante é {own} — copiado para a área de transferência, prima sem soltar para colar</string>
+    <string name="sticker__refused_declares_nothing">Copiado — prima sem soltar para colar. Esta aplicação não aceita imagens do teclado.</string>
+    <string name="sticker__refused_accepts_only">Copiado — prima sem soltar para colar. Esta aplicação só aceita {accepted}, este autocolante é {own}.</string>
     <string name="sticker__move_to_pack">Mover para um pacote</string>
     <string name="sticker__pack_none">Sem pacote</string>
     <string name="sticker__move_failed">Não foi possível mover o autocolante</string>

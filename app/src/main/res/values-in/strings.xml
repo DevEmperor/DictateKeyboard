@@ -756,6 +756,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="clip__paste_item">Tempel</string>
     <string name="clip__back_to_text_input">Kembali ke teks input</string>
     <string name="clip__cant_paste">Aplikasi ini tidak mengizinkan untuk menempel konten ini.</string>
+    <string name="clip__media_copied_to_clipboard">Disalin — tekan lama untuk menempel. Aplikasi ini tidak menerima gambar dari papan ketik.</string>
     <string name="clipboard__cleared_primary_clip">Klip utama dibersihkan</string>
     <string name="clipboard__cleared_history">Riwayat dibersihkan</string>
     <string name="clipboard__cleared_full_history">Seluruh riwayat dibersihkan</string>
@@ -2539,8 +2540,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="sticker__source_hint">Ini titik awal, bukan jaminan — kalau foldernya tidak ada, pemilih terbuka seperti biasa. Aplikasi yang menyimpan stikernya sendiri, seperti papan ketik Samsung, hanya bisa dibagikan ke Dictate.</string>
     <string name="sticker__import_progress">Menyalin {done} dari {total}</string>
     <string name="sticker__import_cancel">Ketuk untuk berhenti. Yang sudah tersalin tetap ada.</string>
-    <string name="sticker__refused_declares_nothing">Aplikasi ini tidak menerima gambar dari papan ketik — disalin ke papan klip, tekan lama untuk menempel</string>
-    <string name="sticker__refused_accepts_only">Aplikasi ini hanya menerima {accepted}, stiker ini {own} — disalin ke papan klip, tekan lama untuk menempel</string>
+    <string name="sticker__refused_declares_nothing">Disalin — tekan lama untuk menempel. Aplikasi ini tidak menerima gambar dari papan ketik.</string>
+    <string name="sticker__refused_accepts_only">Disalin — tekan lama untuk menempel. Aplikasi ini hanya menerima {accepted}, stiker ini {own}.</string>
     <string name="sticker__move_to_pack">Pindahkan ke paket</string>
     <string name="sticker__pack_none">Tanpa paket</string>
     <string name="sticker__move_failed">Stiker tidak dapat dipindahkan</string>

@@ -664,6 +664,7 @@
     <string name="clip__paste_item">Enganxa</string>
     <string name="clip__back_to_text_input">Torna a l\'entrada de text</string>
     <string name="clip__cant_paste">Aquesta aplicació no permet enganxar aquest contingut.</string>
+    <string name="clip__media_copied_to_clipboard">S\'ha copiat: manteniu premut per enganxar. Aquesta aplicació no accepta imatges del teclat.</string>
     <string name="clipboard__cleared_primary_clip">S\'ha suprimit el clip principal</string>
     <string name="clipboard__cleared_history">S\'ha suprimit l\'historial</string>
     <string name="clipboard__cleared_full_history">S\'ha suprimit tot l\'historial</string>
@@ -2458,8 +2459,8 @@
     <string name="sticker__source_hint">Són punts de partida, no garanties: si la carpeta no hi és, el selector s\'obre com sempre. Les aplicacions que es guarden els adhesius per a elles, com el teclat de Samsung, només els poden compartir amb Dictate.</string>
     <string name="sticker__import_progress">Copiant {done} de {total}</string>
     <string name="sticker__import_cancel">Toqueu per aturar. El que s\'ha copiat es queda.</string>
-    <string name="sticker__refused_declares_nothing">Aquesta aplicació no accepta imatges del teclat: s\'ha copiat al porta-retalls, manteniu premut per enganxar</string>
-    <string name="sticker__refused_accepts_only">Aquesta aplicació només accepta {accepted} i aquest adhesiu és {own}: s\'ha copiat al porta-retalls, manteniu premut per enganxar</string>
+    <string name="sticker__refused_declares_nothing">S\'ha copiat: manteniu premut per enganxar. Aquesta aplicació no accepta imatges del teclat.</string>
+    <string name="sticker__refused_accepts_only">S\'ha copiat: manteniu premut per enganxar. Aquesta aplicació només accepta {accepted} i aquest adhesiu és {own}.</string>
     <string name="sticker__move_to_pack">Mou a un paquet</string>
     <string name="sticker__pack_none">Sense paquet</string>
     <string name="sticker__move_failed">No s\'ha pogut moure l\'adhesiu</string>

@@ -695,6 +695,7 @@
     <string name="clip__paste_item">Coller</string>
     <string name="clip__back_to_text_input">Retour à la saisie de texte</string>
     <string name="clip__cant_paste">Cette app ne permet pas de coller ce contenu.</string>
+    <string name="clip__media_copied_to_clipboard">Copié — appuyez longuement pour coller. Cette application n\'accepte pas d\'images du clavier.</string>
     <string name="clipboard__cleared_primary_clip">Attache principale effacée</string>
     <string name="clipboard__cleared_history">Historique effacé</string>
     <string name="clipboard__cleared_full_history">Historique complet effacé</string>
@@ -2464,8 +2465,8 @@
     <string name="sticker__source_hint">Ce sont des points de départ, pas des garanties — si le dossier n\'existe pas, le sélecteur s\'ouvre comme d\'habitude. Les applications qui gardent leurs autocollants pour elles, comme le clavier Samsung, ne peuvent que les partager vers Dictate.</string>
     <string name="sticker__import_progress">Copie {done} sur {total}</string>
     <string name="sticker__import_cancel">Appuyez pour arrêter. Ce qui est copié reste.</string>
-    <string name="sticker__refused_declares_nothing">Cette application n\'accepte pas d\'images du clavier — copié dans le presse-papiers, appuyez longuement pour coller</string>
-    <string name="sticker__refused_accepts_only">Cette application n\'accepte que {accepted}, cet autocollant est {own} — copié dans le presse-papiers, appuyez longuement pour coller</string>
+    <string name="sticker__refused_declares_nothing">Copié — appuyez longuement pour coller. Cette application n\'accepte pas d\'images du clavier.</string>
+    <string name="sticker__refused_accepts_only">Copié — appuyez longuement pour coller. Cette application n\'accepte que {accepted}, cet autocollant est {own}.</string>
     <string name="sticker__move_to_pack">Déplacer vers un pack</string>
     <string name="sticker__pack_none">Aucun pack</string>
     <string name="sticker__move_failed">Impossible de déplacer l\'autocollant</string>

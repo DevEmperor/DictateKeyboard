@@ -648,6 +648,7 @@
     <string name="clip__paste_item">Вставити</string>
     <string name="clip__back_to_text_input">Повернутися до вводу тексту</string>
     <string name="clip__cant_paste">Цей додаток не дозволяє вставляти такі дані.</string>
+    <string name="clip__media_copied_to_clipboard">Скопійовано — утримуйте, щоб вставити. Цей застосунок не приймає зображення з клавіатури.</string>
     <string name="clipboard__cleared_primary_clip">Основний запис очищено</string>
     <string name="clipboard__cleared_history">Очищена історія</string>
     <string name="clipboard__cleared_full_history">Очищена повна історія</string>
@@ -2441,8 +2442,8 @@
     <string name="sticker__source_hint">Це відправні точки, а не гарантії: якщо теки немає, вибір відкриється як завжди. Застосунки, які тримають стікери при собі — наприклад, клавіатура Samsung, — можуть лише надіслати їх до Dictate через «Поділитися».</string>
     <string name="sticker__import_progress">Копіювання {done} з {total}</string>
     <string name="sticker__import_cancel">Торкніться, щоб зупинити. Скопійоване залишиться.</string>
-    <string name="sticker__refused_declares_nothing">Цей застосунок не приймає зображення з клавіатури — скопійовано в буфер обміну, утримуйте, щоб вставити</string>
-    <string name="sticker__refused_accepts_only">Цей застосунок приймає лише {accepted}, а цей стікер — {own}. Скопійовано в буфер обміну, утримуйте, щоб вставити</string>
+    <string name="sticker__refused_declares_nothing">Скопійовано — утримуйте, щоб вставити. Цей застосунок не приймає зображення з клавіатури.</string>
+    <string name="sticker__refused_accepts_only">Скопійовано — утримуйте, щоб вставити. Цей застосунок приймає лише {accepted}, а цей стікер — {own}.</string>
     <string name="sticker__move_to_pack">Перемістити до набору</string>
     <string name="sticker__pack_none">Без набору</string>
     <string name="sticker__move_failed">Не вдалося перемістити стікер</string>

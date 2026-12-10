@@ -718,6 +718,7 @@
     <string name="clip__paste_item">Einfügen</string>
     <string name="clip__back_to_text_input">Zurück zur Texteingabe</string>
     <string name="clip__cant_paste">Diese App erlaubt kein Einfügen aus der Zwischenablage.</string>
+    <string name="clip__media_copied_to_clipboard">Kopiert — zum Einfügen lange drücken. Diese App nimmt keine Bilder von der Tastatur an.</string>
     <string name="clipboard__cleared_primary_clip">Aktives Element gelöscht</string>
     <string name="clipboard__cleared_history">Verlauf gelöscht</string>
     <string name="clipboard__cleared_full_history">Kompletten Verlauf gelöscht</string>
@@ -2501,8 +2502,8 @@
     <string name="sticker__source_hint">Das sind Startpunkte, keine Zusagen — gibt es den Ordner nicht, öffnet die Auswahl wie gewohnt. Apps, die ihre Sticker für sich behalten, etwa die Samsung-Tastatur, kann man nur zu Dictate teilen.</string>
     <string name="sticker__import_progress">Kopiere {done} von {total}</string>
     <string name="sticker__import_cancel">Zum Anhalten tippen. Was kopiert ist, bleibt.</string>
-    <string name="sticker__refused_declares_nothing">Diese App nimmt keine Bilder von der Tastatur an — in die Zwischenablage kopiert, zum Einfügen lange drücken</string>
-    <string name="sticker__refused_accepts_only">Diese App nimmt nur {accepted}, dieser Sticker ist {own} — in die Zwischenablage kopiert, zum Einfügen lange drücken</string>
+    <string name="sticker__refused_declares_nothing">Kopiert — zum Einfügen lange drücken. Diese App nimmt keine Bilder von der Tastatur an.</string>
+    <string name="sticker__refused_accepts_only">Kopiert — zum Einfügen lange drücken. Diese App nimmt nur {accepted}, dieser Sticker ist {own}.</string>
     <string name="sticker__move_to_pack">In ein Pack verschieben</string>
     <string name="sticker__pack_none">Kein Pack</string>
     <string name="sticker__move_failed">Sticker konnte nicht verschoben werden</string>

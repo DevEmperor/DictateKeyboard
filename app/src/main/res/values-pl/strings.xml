@@ -772,6 +772,7 @@
     <string name="clip__paste_item">Wklej</string>
     <string name="clip__back_to_text_input">Wróć do wprowadzania tekstu</string>
     <string name="clip__cant_paste">Ta aplikacja nie pozwala na wklejanie tej zawartości.</string>
+    <string name="clip__media_copied_to_clipboard">Skopiowano — przytrzymaj, aby wkleić. Ta aplikacja nie przyjmuje obrazów z klawiatury.</string>
     <string name="clipboard__cleared_primary_clip">Wyczyść główny schowek</string>
     <string name="clipboard__cleared_history">Historia została usunięta</string>
     <string name="clipboard__cleared_full_history">Cała historia została usunięta</string>
@@ -2613,8 +2614,8 @@
     <string name="sticker__source_hint">To punkty wyjścia, nie gwarancje — jeśli folderu nie ma, wybór otworzy się jak zwykle. Aplikacje, które trzymają naklejki dla siebie, jak klawiatura Samsunga, można tylko udostępnić do Dictate.</string>
     <string name="sticker__import_progress">Kopiowanie {done} z {total}</string>
     <string name="sticker__import_cancel">Dotknij, aby zatrzymać. To, co skopiowane, zostaje.</string>
-    <string name="sticker__refused_declares_nothing">Ta aplikacja nie przyjmuje obrazów z klawiatury — skopiowano do schowka, przytrzymaj, aby wkleić</string>
-    <string name="sticker__refused_accepts_only">Ta aplikacja przyjmuje tylko {accepted}, a ta naklejka to {own} — skopiowano do schowka, przytrzymaj, aby wkleić</string>
+    <string name="sticker__refused_declares_nothing">Skopiowano — przytrzymaj, aby wkleić. Ta aplikacja nie przyjmuje obrazów z klawiatury.</string>
+    <string name="sticker__refused_accepts_only">Skopiowano — przytrzymaj, aby wkleić. Ta aplikacja przyjmuje tylko {accepted}, a ta naklejka to {own}.</string>
     <string name="sticker__move_to_pack">Przenieś do pakietu</string>
     <string name="sticker__pack_none">Bez pakietu</string>
     <string name="sticker__move_failed">Nie udało się przenieść naklejki</string>

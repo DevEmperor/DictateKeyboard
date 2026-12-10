@@ -771,6 +771,7 @@
     <string name="clip__paste_item">Beillesztés</string>
     <string name="clip__back_to_text_input">Vissza a szöveges bevitelre</string>
     <string name="clip__cant_paste">Ez az alkalmazás nem engedélyezi beilleszteni ezt a tartalmat.</string>
+    <string name="clip__media_copied_to_clipboard">Vágólapra másolva — hosszan nyomd meg a beillesztéshez. Ez az alkalmazás nem fogad képet a billentyűzetről.</string>
     <string name="clipboard__cleared_primary_clip">Elsődleges vágólap törölve</string>
     <string name="clipboard__cleared_history">Előzmények törölve</string>
     <string name="clipboard__cleared_full_history">Az összes előzmény törölve</string>
@@ -2586,8 +2587,8 @@
     <string name="sticker__source_hint">Ezek kiindulópontok, nem garanciák — ha a mappa nincs meg, a választó a szokott helyen nyílik. Azok az alkalmazások, amelyek megtartják maguknak a matricáikat, például a Samsung billentyűzete, csak megosztani tudják őket a Dictate-tel.</string>
     <string name="sticker__import_progress">Másolás: {done} / {total}</string>
     <string name="sticker__import_cancel">Koppints a leállításhoz. Ami átmásolódott, megmarad.</string>
-    <string name="sticker__refused_declares_nothing">Ez az alkalmazás nem fogad képet a billentyűzetről — a vágólapra másolva, hosszan nyomd meg a beillesztéshez</string>
-    <string name="sticker__refused_accepts_only">Ez az alkalmazás csak ezt fogadja: {accepted}, ez a matrica pedig {own} — a vágólapra másolva, hosszan nyomd meg a beillesztéshez</string>
+    <string name="sticker__refused_declares_nothing">Vágólapra másolva — hosszan nyomd meg a beillesztéshez. Ez az alkalmazás nem fogad képet a billentyűzetről.</string>
+    <string name="sticker__refused_accepts_only">Vágólapra másolva — hosszan nyomd meg a beillesztéshez. Ez az alkalmazás csak ezt fogadja: {accepted}, ez a matrica pedig {own}.</string>
     <string name="sticker__move_to_pack">Áthelyezés csomagba</string>
     <string name="sticker__pack_none">Nincs csomag</string>
     <string name="sticker__move_failed">A matricát nem sikerült áthelyezni</string>

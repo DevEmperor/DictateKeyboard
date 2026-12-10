@@ -771,6 +771,7 @@
     <string name="clip__paste_item">粘贴</string>
     <string name="clip__back_to_text_input">返回文本输入</string>
     <string name="clip__cant_paste">此应用不允许粘贴此内容。</string>
+    <string name="clip__media_copied_to_clipboard">已复制 — 长按即可粘贴。此应用不接受来自键盘的图片。</string>
     <string name="clipboard__cleared_primary_clip">已清除主要剪贴板条目</string>
     <string name="clipboard__cleared_history">已清除历史记录</string>
     <string name="clipboard__cleared_full_history">已清除全部历史记录</string>
@@ -2578,8 +2579,8 @@
     <string name="sticker__source_hint">这些只是起点，不是保证 — 文件夹不存在时，选择器会照常打开。像三星键盘这类把贴纸留给自己的应用，只能分享到 Dictate。</string>
     <string name="sticker__import_progress">正在复制 {done} / {total}</string>
     <string name="sticker__import_cancel">点按即可停止。已复制的会保留。</string>
-    <string name="sticker__refused_declares_nothing">此应用不接受来自键盘的图片 — 已复制到剪贴板，长按即可粘贴</string>
-    <string name="sticker__refused_accepts_only">此应用只接受 {accepted}，而这个贴纸是 {own} — 已复制到剪贴板，长按即可粘贴</string>
+    <string name="sticker__refused_declares_nothing">已复制 — 长按即可粘贴。此应用不接受来自键盘的图片。</string>
+    <string name="sticker__refused_accepts_only">已复制 — 长按即可粘贴。此应用只接受 {accepted}，而这个贴纸是 {own}。</string>
     <string name="sticker__move_to_pack">移动到贴纸包</string>
     <string name="sticker__pack_none">不属于任何包</string>
     <string name="sticker__move_failed">无法移动该贴纸</string>

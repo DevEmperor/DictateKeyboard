@@ -129,8 +129,8 @@
     <string name="sticker__source_hint" comment="Note under the list; explains why some apps are missing from it">這些只是起點，並不保證存在 —— 若找不到對應的資料夾，檔案選擇器仍會照常開啟。像三星鍵盤這類把貼圖藏在自己專用空間的應用程式，只能用分享的方式傳到 Dictate。</string>
     <string name="sticker__import_progress" comment="Preference title while copying; {done} of {total} files handled">正在複製 {done} / {total}</string>
     <string name="sticker__import_cancel" comment="Preference summary while copying; tapping stops it">點一下即可停止。已複製的內容會保留。</string>
-    <string name="sticker__refused_declares_nothing" comment="Toast when the target app accepts no rich content at all">這個應用程式不接受鍵盤傳送的圖片 —— 已複製到剪貼簿，長按即可貼上</string>
-    <string name="sticker__refused_accepts_only" comment="Toast naming the formats the app accepts; {accepted} is a list of types, {own} the sticker\'s own">這個應用程式只接受 {accepted}，而這個貼圖是 {own} —— 已複製到剪貼簿，長按即可貼上</string>
+    <string name="sticker__refused_declares_nothing" comment="Toast when the target app accepts no rich content at all. What to do comes first: a toast shows two lines, so whatever does not fit is cut off at the end">已複製 —— 長按即可貼上。這個應用程式不接受鍵盤傳送的圖片。</string>
+    <string name="sticker__refused_accepts_only" comment="Toast naming the formats the app accepts; {accepted} is a list of types, {own} the sticker\'s own. What to do comes first: a toast shows two lines, so whatever does not fit is cut off at the end">已複製 —— 長按即可貼上。這個應用程式只接受 {accepted}，而這個貼圖是 {own}。</string>
     <string name="sticker__move_to_pack" comment="Long-press action, moves a sticker into another pack">移到貼圖包</string>
     <string name="sticker__pack_none" comment="Entry that moves a sticker out of every pack, back into the main folder">不放入任何貼圖包</string>
     <string name="sticker__move_failed" comment="Toast when a sticker could not be moved">無法移動貼圖</string>
@@ -1454,6 +1454,7 @@
     <string name="clip__paste_item">貼上</string>
     <string name="clip__back_to_text_input">回到文字輸入</string>
     <string name="clip__cant_paste">這個應用程式不允許貼上這段內容。</string>
+    <string name="clip__media_copied_to_clipboard" comment="Toast when the app refuses an image or video from the clipboard history and it is copied to the system clipboard instead. What to do comes first: a toast shows two lines, so whatever does not fit is cut off at the end">已複製 —— 長按即可貼上。這個應用程式不接受鍵盤傳送的圖片。</string>
     <string name="clipboard__cleared_primary_clip">已清除主要剪貼項目</string>
     <string name="clipboard__cleared_history">已清除紀錄</string>
     <string name="clipboard__cleared_full_history">已清除完整紀錄</string>

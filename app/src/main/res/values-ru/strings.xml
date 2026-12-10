@@ -766,6 +766,7 @@
     <string name="clip__paste_item">Вставить</string>
     <string name="clip__back_to_text_input">Вернуться к вводу текста</string>
     <string name="clip__cant_paste">Приложение не позволяет вставлять такие данные.</string>
+    <string name="clip__media_copied_to_clipboard">Скопировано — удерживайте для вставки. Это приложение не принимает изображения с клавиатуры.</string>
     <string name="clipboard__cleared_primary_clip">Очищена основная запись</string>
     <string name="clipboard__cleared_history">Очищена история</string>
     <string name="clipboard__cleared_full_history">Очищена полная история</string>
@@ -2602,8 +2603,8 @@
     <string name="sticker__source_hint">Это отправные точки, а не гарантии: если папки нет, выбор откроется как обычно. Приложения, которые держат стикеры при себе — например, клавиатура Samsung, — могут только отправить их в Dictate через «Поделиться».</string>
     <string name="sticker__import_progress">Копирование {done} из {total}</string>
     <string name="sticker__import_cancel">Нажмите, чтобы остановить. Скопированное останется.</string>
-    <string name="sticker__refused_declares_nothing">Это приложение не принимает изображения с клавиатуры — скопировано в буфер обмена, удерживайте для вставки</string>
-    <string name="sticker__refused_accepts_only">Это приложение принимает только {accepted}, а этот стикер — {own}. Скопировано в буфер обмена, удерживайте для вставки</string>
+    <string name="sticker__refused_declares_nothing">Скопировано — удерживайте для вставки. Это приложение не принимает изображения с клавиатуры.</string>
+    <string name="sticker__refused_accepts_only">Скопировано — удерживайте для вставки. Это приложение принимает только {accepted}, а этот стикер — {own}.</string>
     <string name="sticker__move_to_pack">Переместить в набор</string>
     <string name="sticker__pack_none">Без набора</string>
     <string name="sticker__move_failed">Не удалось переместить стикер</string>

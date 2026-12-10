@@ -724,6 +724,7 @@
     <string name="clip__paste_item">Ielīmēt</string>
     <string name="clip__back_to_text_input">Atgriezties pie teksta ievades</string>
     <string name="clip__cant_paste">Pašreizējā lietotne neļauj ielīmēt šo saturu.</string>
+    <string name="clip__media_copied_to_clipboard">Nokopēts — turiet nospiestu, lai ielīmētu. Šī lietotne nepieņem attēlus no tastatūras.</string>
     <string name="clipboard__cleared_primary_clip">Galvenais vienums notīrīts</string>
     <string name="clipboard__cleared_history">Vēsture notīrīta</string>
     <string name="clipboard__cleared_full_history">Visa vēsture notīrīta</string>
@@ -2537,8 +2538,8 @@
     <string name="sticker__source_hint">Tie ir sākumpunkti, nevis garantijas — ja mapes nav, izvēle atveras kā parasti. Lietotnes, kas savas uzlīmes patur sev, piemēram, Samsung tastatūra, tās var tikai kopīgot ar Dictate.</string>
     <string name="sticker__import_progress">Kopē {done} no {total}</string>
     <string name="sticker__import_cancel">Pieskarieties, lai apturētu. Nokopētais paliek.</string>
-    <string name="sticker__refused_declares_nothing">Šī lietotne nepieņem attēlus no tastatūras — nokopēts starpliktuvē, turiet nospiestu, lai ielīmētu</string>
-    <string name="sticker__refused_accepts_only">Šī lietotne pieņem tikai {accepted}, bet šī uzlīme ir {own} — nokopēts starpliktuvē, turiet nospiestu, lai ielīmētu</string>
+    <string name="sticker__refused_declares_nothing">Nokopēts — turiet nospiestu, lai ielīmētu. Šī lietotne nepieņem attēlus no tastatūras.</string>
+    <string name="sticker__refused_accepts_only">Nokopēts — turiet nospiestu, lai ielīmētu. Šī lietotne pieņem tikai {accepted}, bet šī uzlīme ir {own}.</string>
     <string name="sticker__move_to_pack">Pārvietot uz paku</string>
     <string name="sticker__pack_none">Bez pakas</string>
     <string name="sticker__move_failed">Uzlīmi neizdevās pārvietot</string>

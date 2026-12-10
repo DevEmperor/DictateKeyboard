@@ -653,6 +653,7 @@
     <string name="clip__paste_item">Colar</string>
     <string name="clip__back_to_text_input">Voltar para a entrada de texto</string>
     <string name="clip__cant_paste">Este aplicativo não permite colar esse conteúdo.</string>
+    <string name="clip__media_copied_to_clipboard">Copiado — toque e segure para colar. Este app não aceita imagens do teclado.</string>
     <string name="clipboard__cleared_primary_clip">Clipe primário excluído</string>
     <string name="clipboard__cleared_history">Histórico excluído</string>
     <string name="clipboard__cleared_full_history">Todo o histórico excluído</string>
@@ -2392,8 +2393,8 @@
     <string name="sticker__source_hint">São pontos de partida, não garantias — se a pasta não existir, o seletor abre como sempre. Apps que guardam as figurinhas para si, como o teclado da Samsung, só conseguem compartilhá-las com o Dictate.</string>
     <string name="sticker__import_progress">Copiando {done} de {total}</string>
     <string name="sticker__import_cancel">Toque para parar. O que já foi copiado fica.</string>
-    <string name="sticker__refused_declares_nothing">Este app não aceita imagens do teclado — copiado para a área de transferência, toque e segure para colar</string>
-    <string name="sticker__refused_accepts_only">Este app só aceita {accepted}, esta figurinha é {own} — copiado para a área de transferência, toque e segure para colar</string>
+    <string name="sticker__refused_declares_nothing">Copiado — toque e segure para colar. Este app não aceita imagens do teclado.</string>
+    <string name="sticker__refused_accepts_only">Copiado — toque e segure para colar. Este app só aceita {accepted}, esta figurinha é {own}.</string>
     <string name="sticker__move_to_pack">Mover para um pacote</string>
     <string name="sticker__pack_none">Sem pacote</string>
     <string name="sticker__move_failed">Não foi possível mover a figurinha</string>

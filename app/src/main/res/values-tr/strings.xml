@@ -763,6 +763,7 @@
     <string name="clip__paste_item">Yapıştır</string>
     <string name="clip__back_to_text_input">Metin girişine geri dön</string>
     <string name="clip__cant_paste">Bu uygulama bu içeriğin yapıştırılmasına izin vermiyor.</string>
+    <string name="clip__media_copied_to_clipboard">Kopyalandı — yapıştırmak için uzun basın. Bu uygulama klavyeden görsel kabul etmiyor.</string>
     <string name="clipboard__cleared_primary_clip">Birincil klip temizlendi</string>
     <string name="clipboard__cleared_history">Geçmiş temizlendi</string>
     <string name="clipboard__cleared_full_history">Tüm geçmiş temizlendi</string>
@@ -2570,8 +2571,8 @@
     <string name="sticker__source_hint">Bunlar başlangıç noktalarıdır, garanti değil — klasör yoksa seçici her zamanki gibi açılır. Çıkartmalarını kendine saklayan uygulamalar, örneğin Samsung klavyesi, yalnızca Dictate ile paylaşılabilir.</string>
     <string name="sticker__import_progress">Kopyalanıyor: {done} / {total}</string>
     <string name="sticker__import_cancel">Durdurmak için dokunun. Kopyalananlar kalır.</string>
-    <string name="sticker__refused_declares_nothing">Bu uygulama klavyeden görsel kabul etmiyor — panoya kopyalandı, yapıştırmak için uzun basın</string>
-    <string name="sticker__refused_accepts_only">Bu uygulama yalnızca {accepted} kabul ediyor, bu çıkartma ise {own} — panoya kopyalandı, yapıştırmak için uzun basın</string>
+    <string name="sticker__refused_declares_nothing">Kopyalandı — yapıştırmak için uzun basın. Bu uygulama klavyeden görsel kabul etmiyor.</string>
+    <string name="sticker__refused_accepts_only">Kopyalandı — yapıştırmak için uzun basın. Bu uygulama yalnızca {accepted} kabul ediyor, bu çıkartma ise {own}.</string>
     <string name="sticker__move_to_pack">Bir pakete taşı</string>
     <string name="sticker__pack_none">Paket yok</string>
     <string name="sticker__move_failed">Çıkartma taşınamadı</string>

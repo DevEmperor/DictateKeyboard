@@ -771,6 +771,7 @@
     <string name="clip__paste_item">Поставяне</string>
     <string name="clip__back_to_text_input">Към въвеждане на текст</string>
     <string name="clip__cant_paste">Приложението не поддържа поставяне на такова съдържание.</string>
+    <string name="clip__media_copied_to_clipboard">Копирано — задръжте за поставяне. Това приложение не приема изображения от клавиатурата.</string>
     <string name="clipboard__cleared_primary_clip">Текущото съдържание на междинната памет е изчистено</string>
     <string name="clipboard__cleared_history">Историята е изчистена</string>
     <string name="clipboard__cleared_full_history">Цялата история е изчистена</string>
@@ -2590,8 +2591,8 @@
     <string name="sticker__source_hint">Това са отправни точки, не гаранции — ако папката я няма, изборът се отваря както обикновено. Приложения, които пазят стикерите си за себе си, като клавиатурата на Samsung, могат само да ги споделят към Dictate.</string>
     <string name="sticker__import_progress">Копира се {done} от {total}</string>
     <string name="sticker__import_cancel">Докоснете за спиране. Копираното остава.</string>
-    <string name="sticker__refused_declares_nothing">Това приложение не приема изображения от клавиатурата — копирано в клипборда, задръжте за поставяне</string>
-    <string name="sticker__refused_accepts_only">Това приложение приема само {accepted}, а този стикер е {own} — копирано в клипборда, задръжте за поставяне</string>
+    <string name="sticker__refused_declares_nothing">Копирано — задръжте за поставяне. Това приложение не приема изображения от клавиатурата.</string>
+    <string name="sticker__refused_accepts_only">Копирано — задръжте за поставяне. Това приложение приема само {accepted}, а този стикер е {own}.</string>
     <string name="sticker__move_to_pack">Премести в пакет</string>
     <string name="sticker__pack_none">Без пакет</string>
     <string name="sticker__move_failed">Стикерът не можа да бъде преместен</string>
