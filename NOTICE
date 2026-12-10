@@ -76,6 +76,15 @@ except where noted below.
     quantised layers and the external weight files inlined; the weights are
     unchanged.
 
+    Cohere Transcribe 2 Nano — Copyright Cohere Labs —
+    https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano (Apache-2.0).
+    ONNX conversion with 4-bit weights by whisperian
+    (https://huggingface.co/whisperian/cohere-transcribe-2.0-nano-onnx, Apache-2.0),
+    sherpa-onnx graph layout by Sporer
+    (https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4,
+    Apache-2.0). Repacked with the external weight files inlined; the weights
+    and graphs are unchanged.
+
 ================================================================================
 Chinese Pinyin language pack
 ================================================================================

@@ -65,6 +65,13 @@ One-shot models — these transcribe after you stop speaking:
     https://huggingface.co/FluidVoice-Labs/fluid-speech-pro
     Repacked from FluidVoice's ONNX build: weights unchanged, int8 compute switched on and the
     external weight files inlined.
+  - Cohere Transcribe 2 Nano (English, German, French, Spanish, Italian, Portuguese, Dutch,
+    Japanese, Korean, Vietnamese) — © Cohere Labs, Apache-2.0.
+    https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
+    ONNX conversion with 4-bit weights by whisperian (Apache-2.0),
+    https://huggingface.co/whisperian/cohere-transcribe-2.0-nano-onnx ; sherpa-onnx graph layout by
+    Sporer (Apache-2.0), https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4 .
+    Repacked with the external weight files inlined; weights unchanged.
   - Parakeet TDT 0.6B v3 — © NVIDIA, licensed CC BY 4.0.
     https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
   - Parakeet TDT 110M (English) — © NVIDIA, licensed CC BY 4.0.
@@ -107,8 +114,9 @@ Streaming models — these transcribe live, while you are still speaking:
 5. Model runtime and conversions
 ---------------------------------
 
-The ONNX (int8) exports of every model above, and the on-device inference runtime, come from the
-sherpa-onnx / k2-fsa project, Apache-2.0. https://github.com/k2-fsa/sherpa-onnx
+The ONNX (int8) exports of the models above, except where an entry names its own conversion, and the
+on-device inference runtime come from the sherpa-onnx / k2-fsa project, Apache-2.0.
+https://github.com/k2-fsa/sherpa-onnx
 Inference runs through ONNX Runtime, © Microsoft, MIT License. https://onnxruntime.ai
 
 All of the above permit redistribution; the files are mirrored on the project's own GitHub release

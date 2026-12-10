@@ -215,7 +215,7 @@ speech server next to it for dictation — or use the on-device engine below and
 entirely.
 
 **No server at all:** Dictate can also transcribe **fully on your device** with a downloadable
-model (Whisper, Parakeet, Fluid Speech Pro, FastConformer, Canary, GigaAM, SenseVoice, Dolphin, or a live-typing Kroko model). No account, no
+model (Whisper, Parakeet, Fluid Speech Pro, Cohere Transcribe 2 Nano, FastConformer, Canary, GigaAM, SenseVoice, Dolphin, or a live-typing Kroko model). No account, no
 network, no audio leaving the phone — offered right in the setup wizard, and under
 *Settings → AI providers → On-device (offline)*.
 
@@ -296,11 +296,14 @@ Dictate Keyboard is released under the terms of the
   [GigaAM](https://github.com/salute-developers/GigaAM) for Russian and, since v4, English (MIT),
   [Dolphin](https://github.com/DataoceanAI/Dolphin) by DataoceanAI and Tsinghua University for 40
   Eastern languages (Apache-2.0),
+  Cohere's [Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) (Apache-2.0),
   and — for live transcription — the [Kroko ASR](https://huggingface.co/Banafo/Kroko-ASR)
   community models by Banafo (CC-BY-SA). They are exported to ONNX by
   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) — except Parakeet Ultra, whose weights are
   substituted into sherpa-onnx's own Parakeet graph, since upstream publishes no ONNX build, and
-  Fluid Speech Pro, which is FluidVoice's own ONNX build with int8 compute switched on.
+  Fluid Speech Pro, which is FluidVoice's own ONNX build with int8 compute switched on, and Cohere
+  Transcribe 2 Nano, whose 4-bit ONNX build comes from whisperian and Sporer, checked weight by weight
+  against Cohere's own.
 - The Lattice button design is ported from
   [thinking-orbs](https://github.com/Jakubantalik/thinking-orbs) by Jakub Antalik (MIT).
 - Offline translation uses Mozilla's [Firefox Translations](https://github.com/mozilla/translations)

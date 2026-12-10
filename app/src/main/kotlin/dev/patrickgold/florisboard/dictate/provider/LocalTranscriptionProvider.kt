@@ -13,6 +13,7 @@ package dev.patrickgold.florisboard.dictate.provider
 import android.content.Context
 import com.k2fsa.sherpa.onnx.FeatureConfig
 import com.k2fsa.sherpa.onnx.OfflineCanaryModelConfig
+import com.k2fsa.sherpa.onnx.OfflineCohereTranscribeModelConfig
 import com.k2fsa.sherpa.onnx.OfflineDolphinModelConfig
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
@@ -99,6 +100,20 @@ class LocalTranscriptionProvider(
         LocalModelCatalog.byId(modelDir.name)?.maxSegmentSeconds ?: DEFAULT_MAX_SEGMENT_SECONDS
     }
 
+    /**
+     * Whether this model gets very quiet audio raised before it hears it — see [LocalModelSpec.raisesQuietAudio]
+     * and [RecognizerInput.raiseQuiet]. Applied to the whole recording before the VAD sees it, and again to
+     * every piece handed to the recognizer.
+     */
+    private val raisesQuietAudio: Boolean by lazy {
+        LocalModelCatalog.byId(modelDir.name)?.raisesQuietAudio == true
+    }
+
+    /** Silence appended to every piece, as a multiple of its length — see [LocalModelSpec.trailingSilence]. */
+    private val trailingSilence: Float by lazy {
+        LocalModelCatalog.byId(modelDir.name)?.trailingSilence ?: 0f
+    }
+
     /** Audio below this goes through in one piece, with no VAD and no seams. */
     private val singlePassSamples: Int get() = maxSegmentSeconds * AudioDecode.TARGET_SAMPLE_RATE
 
@@ -143,7 +158,7 @@ class LocalTranscriptionProvider(
             // offline fallback. Otherwise picking one would silently break every non-live path.
             val streaming = LocalModelCatalog.isStreaming(modelDir.name)
 
-            val samples = try {
+            val decoded = try {
                 AudioDecode.decodeToMono16k(request.audioFile)
             } catch (t: Throwable) {
                 throw DictateApiException(
@@ -152,6 +167,9 @@ class LocalTranscriptionProvider(
                     t,
                 )
             }
+            // Before the VAD sees it, for the models that need it: in a whisper-quiet recording the VAD
+            // finds too little speech to cut it properly. See [LocalModelSpec.raisesQuietAudio].
+            val samples = if (raisesQuietAudio) RecognizerInput.raiseQuiet(decoded) else decoded
 
             val language = recognizerLanguage(request.language)
 
@@ -279,7 +297,11 @@ class LocalTranscriptionProvider(
     private fun decodeOnce(recognizer: OfflineRecognizer, samples: FloatArray): String {
         val stream = recognizer.createStream()
         return try {
-            stream.acceptWaveform(samples, AudioDecode.TARGET_SAMPLE_RATE)
+            // A quiet piece of a recording that is loud overall is raised on its own; then the tail of
+            // silence that gives a length-budgeted decoder room. Both are no-ops for most models.
+            val raised = if (raisesQuietAudio) RecognizerInput.raiseQuiet(samples) else samples
+            val input = RecognizerInput.padWithSilence(raised, trailingSilence)
+            stream.acceptWaveform(input, AudioDecode.TARGET_SAMPLE_RATE)
             recognizer.decode(stream)
             recognizer.getResult(stream).text
         } finally {
@@ -602,6 +624,22 @@ private object RecognizerCache {
                     modelType = "canary",
                 )
             }
+            // Cohere Transcribe 2.0 Nano (#511): an encoder/decoder that, like Canary, is told its language
+            // and has no way to detect one through this runtime, so it takes the same fallback — see
+            // [cohereLanguage]. use_itn selects Cohere's "clean" transcript, which drops "um", "uh", stutters
+            // and false starts as every cloud provider here does by default; without it the model writes them
+            // down. use_punct does nothing for it (the model always punctuates) and is passed for clarity.
+            LocalModelKind.COHERE_TRANSCRIBE -> OfflineModelConfig(
+                cohereTranscribe = OfflineCohereTranscribeModelConfig(
+                    encoder = encoder.absolutePath,
+                    decoder = decoder.absolutePath,
+                    language = cohereLanguage(language),
+                    useItn = true,
+                    usePunct = true,
+                ),
+                tokens = tokens.absolutePath,
+                numThreads = numThreads,
+            )
             // SenseVoice (issue #262): one non-autoregressive model file, no encoder/decoder pair. Like
             // Canary it is told its language, but unlike Canary it accepts "auto" and detects — so an
             // unset or unsupported input language stays on detection rather than being forced to a guess.
@@ -655,6 +693,14 @@ private object RecognizerCache {
         language.lowercase().takeIf { it in CANARY_LANGUAGES } ?: "en"
 
     private val CANARY_LANGUAGES = setOf("en", "de", "fr", "es")
+
+    /**
+     * The language tag to hand Cohere Transcribe, by Canary's rule: one of the languages its catalog entry
+     * lists, otherwise English. The list is the entry's own rather than a copy, so the four the model knows
+     * but this runtime garbles (Chinese, Arabic, Greek, Polish, see the entry) are never asked for either.
+     */
+    private fun cohereLanguage(language: String): String =
+        language.lowercase().takeIf { it in LocalModelCatalog.COHERE_TRANSCRIBE_2_NANO.languages } ?: "en"
 
     /**
      * The language tag to hand SenseVoice. It speaks five and, unlike Canary, has a real "auto" mode, so
