@@ -491,9 +491,9 @@ object LocalModelCatalog {
      * - Korean 5,76 % CER against SenseVoice's 7,96, Japanese 5,69 against 7,28;
      * - French 4,05 % WER, Spanish 2,96, Italian 1,90, Portuguese 3,90, Dutch 5,77, Vietnamese 5,75.
      * Long recordings cut at speech pauses read worse, as for every model here: German 6,0 %, English 7,7,
-     * French 8,5, Japanese 7,9 and Korean 8,0 % CER, Vietnamese 14,8. Twice Fluid's speed on a desktop (20× real
-     * time at the app's two threads), at two thirds of its size. No transcript in any of the ten languages
-     * came out more wrong than right.
+     * French 8,5, Japanese 7,9 and Korean 8,0 % CER, Vietnamese 14,8. On a desktop it decodes at twice Fluid's
+     * speed (20× real time at the app's two threads), on a phone at the same speed (see below), at 517 MB
+     * against 729. No transcript in any of the ten languages came out more wrong than right.
      *
      * **Ten of the model's fourteen languages, on purpose.** This runtime garbles the other four, and the
      * fault is sherpa's, not the model's:
@@ -532,6 +532,20 @@ object LocalModelCatalog {
      * The external weight files are inlined, as for Fluid, and change nothing: the repacked set decodes 147 of
      * 147 German and 129 of 129 Korean sentences to exactly the text of the originals.
      *
+     * **ARM64 needed one more change to the decoder.** As published it crashed every ARM64 phone at load: a
+     * null-pointer SIGSEGV in ONNX Runtime while `OfflineRecognizer` created the decoder session (Galaxy A55,
+     * 2026-12-10), where the x86 emulator loaded it fine. Both of the decoder's `If` branches read their 4-bit
+     * `MatMulNBits` weights from the parent graph, and ORT's ARM64 prepacking does not cope with a weight held
+     * in an outer scope. choppli reported the same crash on ORT 1.28.2 and fixed it the same way. Each branch
+     * now carries its own copy of the 72 weights it multiplies by, and the parent's copies are gone. The
+     * fp32 embedding table stays shared. The decoder grows from 104 to 141 MB, and it decodes the same 147 and
+     * 129 sentences to the same text.
+     *
+     * On the A55 it then transcribed correctly. Decoding took as long as Fluid's: the extra 41 s of a long
+     * file cost both models about 7.8 s. **Loading takes twice as long**, 8,9 s cold against Fluid's 4,4.
+     * The keyboard starts that load with the recording (#449), so only a dictation shorter than that waits for
+     * the rest. Measured in a release build.
+     *
      * Licensing: Apache-2.0 (Cohere Labs), and the conversions are Apache-2.0 as well; credited in NOTICE and on
      * the attributions screen.
      */
@@ -549,7 +563,7 @@ object LocalModelCatalog {
         trailingSilence = 0.5f,
         files = listOf(
             LocalModelFile("$REL/cohere-transcribe-2-nano-encoder.int4.onnx", LocalTranscriptionProvider.ENCODER, 375_455_050, "6a59a6ba741b73bc1b3060e9a137badc2a5098cdb3bcf359104a6a2f57b24948"),
-            LocalModelFile("$REL/cohere-transcribe-2-nano-decoder.int4.onnx", LocalTranscriptionProvider.DECODER, 104_186_419, "90648a4c031535e1062e02c0646e6fd281c2273e5d23b8b7bdbea9fc24c2aa5f"),
+            LocalModelFile("$REL/cohere-transcribe-2-nano-decoder.int4.onnx", LocalTranscriptionProvider.DECODER, 140_889_175, "3a5745d0e614ceab601573267a718266935345d1b1ff0a808e832465497e0a5e"),
             LocalModelFile("$REL/cohere-transcribe-2-nano-tokens.txt", LocalTranscriptionProvider.TOKENS, 207_432, "21ab6cd6f8e45f78021764f2e904e66434ff3a82508463a7f0a218eada320899"),
             VAD_FILE,
         ),

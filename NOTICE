@@ -82,8 +82,9 @@ except where noted below.
     (https://huggingface.co/whisperian/cohere-transcribe-2.0-nano-onnx, Apache-2.0),
     sherpa-onnx graph layout by Sporer
     (https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4,
-    Apache-2.0). Repacked with the external weight files inlined; the weights
-    and graphs are unchanged.
+    Apache-2.0). Repacked with the external weight files inlined, and the decoder's
+    4-bit weights copied into both of its branches so that it loads on ARM64; the weights
+    are unchanged.
 
 ================================================================================
 Chinese Pinyin language pack

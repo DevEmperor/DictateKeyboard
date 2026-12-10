@@ -71,7 +71,8 @@ One-shot models — these transcribe after you stop speaking:
     ONNX conversion with 4-bit weights by whisperian (Apache-2.0),
     https://huggingface.co/whisperian/cohere-transcribe-2.0-nano-onnx ; sherpa-onnx graph layout by
     Sporer (Apache-2.0), https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4 .
-    Repacked with the external weight files inlined; weights unchanged.
+    Repacked with the external weight files inlined, and the decoder's 4-bit weights copied into both
+    of its branches so that it loads on ARM64; weights unchanged.
   - Parakeet TDT 0.6B v3 — © NVIDIA, licensed CC BY 4.0.
     https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
   - Parakeet TDT 110M (English) — © NVIDIA, licensed CC BY 4.0.
