@@ -655,6 +655,13 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "dictate__floating_button_pause_enabled",
             default = false,
         )
+        // The mic switch among the floating button's extra buttons: moves the running recording to the
+        // other microphone (phone or Bluetooth) while a Bluetooth device is connected. Off by default like
+        // every other addition to the bubble (#408).
+        val floatingButtonMicSwitch = boolean(
+            key = "dictate__floating_button_mic_switch",
+            default = false,
+        )
         // Optional undo control on the floating button (issue #133): when on, an undo button appears
         // next to the bubble after a dictation and removes the last inserted text in one tap. Off by
         // default to keep the overlay minimal; needs "remember last dictation" to have something to undo.

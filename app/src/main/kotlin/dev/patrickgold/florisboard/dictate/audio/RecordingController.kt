@@ -138,6 +138,7 @@ class RecordingController(private val context: Context) {
             // this is only cleared by real audio, never by the trigger firing.
             var silentRunStart = 0L
             var firstFrameLogged = false
+            var lastRecord: AudioRecord? = null
             while (recording) {
                 val current = record
                 if (current == null) {
@@ -145,6 +146,13 @@ class RecordingController(private val context: Context) {
                     // meter and the PCM sink all stay attached across the handover.
                     runCatching { Thread.sleep(SWAP_PARK_MS) }
                     continue
+                }
+                // A swap can also complete between two turns of this loop without it ever seeing the null:
+                // what the old recorder was failing or sending as zeros must not count against the new one.
+                if (current !== lastRecord) {
+                    lastRecord = current
+                    failingSince = 0L
+                    silentSince = 0L
                 }
                 val n = runCatching { current.read(buf, 0, buf.size) }
                     .getOrDefault(AudioRecord.ERROR_INVALID_OPERATION)
@@ -158,7 +166,9 @@ class RecordingController(private val context: Context) {
                     runCatching { Thread.sleep(READ_ERROR_BACKOFF_MS) }
                     if (now - failingSince >= READ_ERROR_GRACE_MS) {
                         failingSince = 0L // re-arm, so a handover that also fails is reported again
-                        captureLost?.let { lost -> runCatching { lost("readError") } }
+                        // Swapped out while this read was failing: the report would be about a recorder
+                        // that is already gone.
+                        if (record === current) captureLost?.let { lost -> runCatching { lost("readError") } }
                     }
                     continue
                 }
@@ -206,7 +216,7 @@ class RecordingController(private val context: Context) {
                         if (silentSince == 0L) silentSince = now
                         if (now - silentSince >= DEAD_ROUTE_SILENCE_MS) {
                             silentSince = 0L
-                            captureLost?.let { lost -> runCatching { lost("silence") } }
+                            if (record === current) captureLost?.let { lost -> runCatching { lost("silence") } }
                         }
                     } else {
                         silentSince = 0L
@@ -302,6 +312,12 @@ class RecordingController(private val context: Context) {
             }
         }
     }
+
+    /**
+     * The source the running capture was acquired with, which after a [swapSource] that fell back is not
+     * the one that was asked for.
+     */
+    fun currentSource(): Int = activeSource
 
     /**
      * The id of the input device the running capture is actually routed to, or null if the platform has

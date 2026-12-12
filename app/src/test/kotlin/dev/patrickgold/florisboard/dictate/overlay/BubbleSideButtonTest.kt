@@ -54,11 +54,16 @@ class BubbleSideButtonTest {
         assertEquals(screen - size, x(1, onRight = false, left = screen - width))
     }
 
-    /** The dialog and the row read one list: cancel first, then pause, then undo. */
+    /** The dialog and the row read one list: cancel first, then pause, the microphone switch, then undo. */
     @Test
     fun `the buttons keep their order outwards`() {
         assertEquals(
-            listOf(BubbleSideButton.CANCEL, BubbleSideButton.PAUSE, BubbleSideButton.UNDO),
+            listOf(
+                BubbleSideButton.CANCEL,
+                BubbleSideButton.PAUSE,
+                BubbleSideButton.MIC_SWITCH,
+                BubbleSideButton.UNDO,
+            ),
             BubbleSideButton.entries.toList(),
         )
     }

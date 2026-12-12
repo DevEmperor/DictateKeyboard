@@ -377,7 +377,9 @@ fun DictateFloatingButtonScreen() = FlorisScreen {
         if (showSideButtonsDialog) {
             CheckboxListDialog(
                 title = stringRes(R.string.dictate__floating_button_side_buttons_title),
-                rows = BubbleSideButton.entries.map { CheckboxRow(it.iconRes, it.labelRes, it.pref(prefs)) },
+                rows = BubbleSideButton.entries.map {
+                    CheckboxRow(it.iconRes, it.labelRes, it.pref(prefs), it.captionRes)
+                },
                 onDismiss = { showSideButtonsDialog = false },
             )
         }
@@ -410,6 +412,7 @@ private class CheckboxRow(
     @DrawableRes val iconRes: Int,
     @StringRes val labelRes: Int,
     val pref: PreferenceData<Boolean>,
+    @param:StringRes val captionRes: Int? = null,
 )
 
 /**
@@ -442,13 +445,20 @@ private fun CheckboxListDialog(title: String, rows: List<CheckboxRow>, onDismiss
                         imageVector = ImageVector.vectorResource(row.iconRes),
                         contentDescription = null,
                     )
-                    Text(
+                    Column(
                         modifier = Modifier
                             .weight(1f)
                             .padding(start = 16.dp),
-                        text = stringRes(row.labelRes),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
+                    ) {
+                        Text(text = stringRes(row.labelRes), style = MaterialTheme.typography.bodyLarge)
+                        row.captionRes?.let {
+                            Text(
+                                text = stringRes(it),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
                     Checkbox(checked = checked, onCheckedChange = null)
                 }
             }
