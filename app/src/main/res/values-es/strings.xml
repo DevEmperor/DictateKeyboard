@@ -148,7 +148,7 @@
     <string name="settings__search__keywords__momentary_layer">mantener deslizar simbolo capa puntuacion temporal momentaneo 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji fila barra recientes usados encima teclado rápido</string>
     <string name="settings__search__keywords__request_timeout">tiempo de espera timeout lento esperar conexión segundos</string>
-    <string name="settings__search__keywords__floating_side_buttons">deshacer cancelar pausa pausar reanudar descartar</string>
+    <string name="settings__search__keywords__floating_side_buttons">deshacer cancelar pausa pausar reanudar descartar micrófono auriculares</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Idiomas &amp; Distribuciones</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Muestra nombres de idiomas en</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Mostrar las etiquetas del teclado en mismo idioma</string>
@@ -1492,6 +1492,11 @@
     <string name="dictate__audio_focus_summary">Pausar la música y otras apps durante la grabación</string>
     <string name="dictate__bluetooth_mic_title">Micrófono Bluetooth</string>
     <string name="dictate__bluetooth_mic_summary">Grabar con unos auriculares Bluetooth conectados cuando estén disponibles</string>
+    <string name="dictate__action_mic_switch">Cambio de micrófono</string>
+    <string name="dictate__action_mic_switch_caption">Con un micrófono Bluetooth conectado</string>
+    <string name="dictate__mic_switch_phone">Micrófono del teléfono</string>
+    <string name="dictate__mic_switch_bluetooth">Micrófono Bluetooth</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Micrófono Bluetooth no disponible</string>
     <string name="dictate__keep_screen_awake_title">Mantener la pantalla encendida</string>
     <string name="dictate__keep_screen_awake_summary">Evitar que la pantalla se apague durante la grabación</string>
     <string name="dictate__push_to_talk_title">Mantén pulsado para grabar</string>

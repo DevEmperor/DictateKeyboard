@@ -144,7 +144,7 @@
     <string name="settings__search__keywords__momentary_layer">утримати провести символ шар пунктуація тимчасово миттєво 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">емодзі ряд рядок панель нещодавні використані над клавіатурою швидкий</string>
     <string name="settings__search__keywords__request_timeout">час очікування таймаут повільно чекання зʼєднання секунди</string>
-    <string name="settings__search__keywords__floating_side_buttons">скасувати пауза призупинити продовжити відкинути</string>
+    <string name="settings__search__keywords__floating_side_buttons">скасувати пауза призупинити продовжити відкинути мікрофон гарнітура навушники</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Мови &amp; Розкладки</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Показувати назви мов у</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Підтипи</string>
@@ -1361,6 +1361,11 @@
     <string name="dictate__audio_focus_summary">Призупиняти музику та інші застосунки під час запису</string>
     <string name="dictate__bluetooth_mic_title">Мікрофон Bluetooth</string>
     <string name="dictate__bluetooth_mic_summary">Записувати через підключену Bluetooth-гарнітуру, коли доступна</string>
+    <string name="dictate__action_mic_switch">Перемикання мікрофона</string>
+    <string name="dictate__action_mic_switch_caption">Коли підключено Bluetooth-мікрофон</string>
+    <string name="dictate__mic_switch_phone">Мікрофон телефона</string>
+    <string name="dictate__mic_switch_bluetooth">Мікрофон Bluetooth</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Мікрофон Bluetooth недоступний</string>
     <string name="dictate__keep_screen_awake_title">Не гасити екран</string>
     <string name="dictate__keep_screen_awake_summary">Не давати екрану вимикатися під час запису</string>
     <string name="dictate__push_to_talk_title">Утримуйте для запису</string>

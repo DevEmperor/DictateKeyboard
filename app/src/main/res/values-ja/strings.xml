@@ -145,7 +145,7 @@
     <string name="settings__search__keywords__momentary_layer">長押し スライド 記号 レイヤー 一時 句読点 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">絵文字 行 バー 最近 使った キーボード 上 クイック</string>
     <string name="settings__search__keywords__request_timeout">タイムアウト 時間切れ 遅い 待機 接続 秒</string>
-    <string name="settings__search__keywords__floating_side_buttons">元に戻す キャンセル 一時停止 再開 取り消し</string>
+    <string name="settings__search__keywords__floating_side_buttons">元に戻す キャンセル 一時停止 再開 取り消し マイク ヘッドセット</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">言語と入力</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">言語名の表示形式</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">サブタイプの言語でキーボードラベルを表示</string>
@@ -1442,6 +1442,11 @@
     <string name="dictate__audio_focus_summary">録音中に音楽や他のアプリを一時停止します</string>
     <string name="dictate__bluetooth_mic_title">Bluetoothマイク</string>
     <string name="dictate__bluetooth_mic_summary">利用可能な場合、接続済みのBluetoothヘッドセットで録音します</string>
+    <string name="dictate__action_mic_switch">マイクの切り替え</string>
+    <string name="dictate__action_mic_switch_caption">Bluetoothマイク接続時</string>
+    <string name="dictate__mic_switch_phone">スマートフォンのマイク</string>
+    <string name="dictate__mic_switch_bluetooth">Bluetoothマイク</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Bluetoothマイクを使用できません</string>
     <string name="dictate__keep_screen_awake_title">画面をオンのままにする</string>
     <string name="dictate__keep_screen_awake_summary">録音中に画面が消えないようにします</string>
     <string name="dictate__push_to_talk_title">押している間だけ録音</string>

@@ -22,26 +22,34 @@ import dev.patrickgold.jetpref.datastore.model.PreferenceData
 /**
  * A small button the floating button can carry beside it, ticked in its settings' "Extra buttons" dialog.
  *
- * Cancel and pause stand there while a recording runs, undo right after a dictation, so at most two of
- * them are on screen at a time. Declaration order is the order of the dialog and the order outwards
- * from the bubble: cancel keeps the spot right beside it that it has always had, and pause comes after it,
- * or takes that spot when cancel is not wanted. A long-form dictation puts its Next button in pause's
- * place, ticked or not (#460), so it is not one of these.
+ * Cancel, pause and the microphone switch stand there while a recording runs, undo right after a
+ * dictation, so at most three of them are on screen at a time. Declaration order is the order of the
+ * dialog and the order outwards from the bubble: cancel keeps the spot right beside it that it has
+ * always had, and pause comes after it, or takes that spot when cancel is not wanted; the microphone
+ * switch follows them the same way ([MicSwitch.slot]). A long-form dictation puts its Next button in
+ * pause's place, ticked or not (#460), so it is not one of these.
  *
  * One preference per button rather than a stored list, for the reason [BubbleMenuAction] gives.
  */
 enum class BubbleSideButton(
     @StringRes val labelRes: Int,
     @DrawableRes val iconRes: Int,
+    @param:StringRes val captionRes: Int? = null,
 ) {
     CANCEL(R.string.dictate__action_cancel, R.drawable.ic_dictate_overlay_close),
     PAUSE(R.string.dictate__action_pause, R.drawable.ic_dictate_overlay_pause),
+    MIC_SWITCH(
+        R.string.dictate__action_mic_switch,
+        R.drawable.ic_dictate_overlay_headset_mic,
+        R.string.dictate__action_mic_switch_caption,
+    ),
     UNDO(R.string.quick_action__undo, R.drawable.ic_dictate_overlay_undo);
 
     /** Whether this button is wanted beside the bubble. */
     fun pref(prefs: FlorisPreferenceModel): PreferenceData<Boolean> = when (this) {
         CANCEL -> prefs.dictate.floatingButtonCancelEnabled
         PAUSE -> prefs.dictate.floatingButtonPauseEnabled
+        MIC_SWITCH -> prefs.dictate.floatingButtonMicSwitch
         UNDO -> prefs.dictate.floatingButtonUndoEnabled
     }
 

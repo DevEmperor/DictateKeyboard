@@ -147,7 +147,7 @@
     <string name="settings__search__keywords__momentary_layer">manter deslizar simbolo nivel pontuacao temporario momentaneo 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji linha barra recentes usados acima teclado rápido</string>
     <string name="settings__search__keywords__request_timeout">tempo limite timeout lento espera ligação segundos</string>
-    <string name="settings__search__keywords__floating_side_buttons">anular cancelar pausa retomar descartar</string>
+    <string name="settings__search__keywords__floating_side_buttons">anular cancelar pausa retomar descartar microfone auscultadores headset</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Idiomas e esquemas</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Mostrar nome dos idiomas em</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Mostrar as etiquetas do teclado no mesmo idioma</string>
@@ -1490,6 +1490,11 @@
     <string name="dictate__audio_focus_summary">Pausar a música e outras apps durante a gravação</string>
     <string name="dictate__bluetooth_mic_title">Microfone Bluetooth</string>
     <string name="dictate__bluetooth_mic_summary">Gravar através de auscultadores Bluetooth ligados, quando disponíveis</string>
+    <string name="dictate__action_mic_switch">Trocar de microfone</string>
+    <string name="dictate__action_mic_switch_caption">Com um microfone Bluetooth ligado</string>
+    <string name="dictate__mic_switch_phone">Microfone do telemóvel</string>
+    <string name="dictate__mic_switch_bluetooth">Microfone Bluetooth</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Microfone Bluetooth indisponível</string>
     <string name="dictate__keep_screen_awake_title">Manter o ecrã ligado</string>
     <string name="dictate__keep_screen_awake_summary">Impedir que o ecrã se desligue durante a gravação</string>
     <string name="dictate__push_to_talk_title">Manter premido para gravar</string>

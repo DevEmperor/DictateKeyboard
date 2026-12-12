@@ -149,7 +149,7 @@
     <string name="settings__search__keywords__momentary_layer">basılı tut kaydır sembol katman noktalama geçici anlık 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji satır şerit son kullanılan klavye üstünde hızlı</string>
     <string name="settings__search__keywords__request_timeout">zaman aşımı yavaş bekleme bağlantı saniye</string>
-    <string name="settings__search__keywords__floating_side_buttons">geri al iptal duraklat devam vazgeç</string>
+    <string name="settings__search__keywords__floating_side_buttons">geri al iptal duraklat devam vazgeç mikrofon kulaklık</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Diller &amp; Düzenler</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Dil adlarını şu dilde göster</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Klavye etiketlerini alt tür dilinde göster</string>
@@ -1492,6 +1492,11 @@
     <string name="dictate__audio_focus_summary">Kayıt sırasında müziği ve diğer uygulamaları duraklat</string>
     <string name="dictate__bluetooth_mic_title">Bluetooth mikrofon</string>
     <string name="dictate__bluetooth_mic_summary">Mevcut olduğunda bağlı bir Bluetooth kulaklık üzerinden kaydet</string>
+    <string name="dictate__action_mic_switch">Mikrofon değiştirici</string>
+    <string name="dictate__action_mic_switch_caption">Bluetooth mikrofon bağlıyken</string>
+    <string name="dictate__mic_switch_phone">Telefon mikrofonu</string>
+    <string name="dictate__mic_switch_bluetooth">Bluetooth mikrofon</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Bluetooth mikrofon kullanılamıyor</string>
     <string name="dictate__keep_screen_awake_title">Ekranı açık tut</string>
     <string name="dictate__keep_screen_awake_summary">Kayıt sırasında ekranın kapanmasını engelle</string>
     <string name="dictate__push_to_talk_title">Kaydetmek için basılı tut</string>

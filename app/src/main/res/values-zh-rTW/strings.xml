@@ -316,7 +316,7 @@
     <string name="settings__search__keywords__clear_cache" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which empties the app\'s temporary files. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">快取 儲存空間 暫存檔案 釋放 刪除 清理</string>
     <string name="settings__search__keywords__keyboard_size" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the Keyboard size setting (the keyboard\'s height). Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">高度 高 矮 大 小 調整大小</string>
     <string name="settings__search__keywords__request_timeout" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting for how long a request may take. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">逾時 逾時錯誤 慢 等待 連線 秒 放棄</string>
-    <string name="settings__search__keywords__floating_side_buttons" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting choosing which small buttons appear beside the floating button: cancel, pause and undo. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">復原 取消 暫停 繼續 捨棄</string>
+    <string name="settings__search__keywords__floating_side_buttons" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting choosing which small buttons appear beside the floating button: cancel, pause, the microphone switch and undo. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">復原 取消 暫停 繼續 捨棄 麥克風 耳機</string>
 
     <string name="settings__localization__title" comment="Title of languages and Layout screen">語言與配置</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">語言名稱的顯示語言</string>
@@ -2404,6 +2404,11 @@
     <string name="dictate__audio_focus_summary" comment="Summary for the audio focus setting">錄音時暫停音樂與其他應用程式的聲音</string>
     <string name="dictate__bluetooth_mic_title" comment="Setting: use a Bluetooth microphone">藍牙麥克風</string>
     <string name="dictate__bluetooth_mic_summary" comment="Summary for the Bluetooth mic setting">若有連線的藍牙耳機，優先透過其麥克風錄音</string>
+    <string name="dictate__action_mic_switch">切換麥克風</string>
+    <string name="dictate__action_mic_switch_caption">連線藍牙麥克風時</string>
+    <string name="dictate__mic_switch_phone">手機麥克風</string>
+    <string name="dictate__mic_switch_bluetooth">藍牙麥克風</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">藍牙麥克風無法使用</string>
     <string name="dictate__audio_source_title" comment="Title of the audio input source setting">音訊輸入來源</string>
     <string name="dictate__audio_source_default" comment="Audio source option: the default microphone">預設麥克風</string>
     <string name="dictate__audio_source_default_summary" comment="Summary for the default microphone audio source">標準麥克風，使用手機內建的音訊處理</string>

@@ -152,7 +152,7 @@
     <string name="settings__search__keywords__momentary_layer">przytrzymaj przesuń symbol warstwa interpunkcja tymczasowo chwilowo 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji rząd pasek ostatnio używane nad klawiaturą szybki</string>
     <string name="settings__search__keywords__request_timeout">limit czasu timeout wolno czekanie połączenie sekundy</string>
-    <string name="settings__search__keywords__floating_side_buttons">cofnij anuluj pauza wstrzymaj wznów odrzuć</string>
+    <string name="settings__search__keywords__floating_side_buttons">cofnij anuluj pauza wstrzymaj wznów odrzuć mikrofon słuchawki bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Język i układ</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Wyświetla nazwy języków w</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Wyświetlaj etykiety klawiatury w języku podtypu</string>
@@ -1533,6 +1533,11 @@
     <string name="dictate__audio_focus_summary">Wstrzymuj muzykę i inne aplikacje podczas nagrywania</string>
     <string name="dictate__bluetooth_mic_title">Mikrofon Bluetooth</string>
     <string name="dictate__bluetooth_mic_summary">Nagrywaj przez podłączony zestaw słuchawkowy Bluetooth, gdy jest dostępny</string>
+    <string name="dictate__action_mic_switch">Przełącznik mikrofonu</string>
+    <string name="dictate__action_mic_switch_caption">Gdy podłączony jest mikrofon Bluetooth</string>
+    <string name="dictate__mic_switch_phone">Mikrofon telefonu</string>
+    <string name="dictate__mic_switch_bluetooth">Mikrofon Bluetooth</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Mikrofon Bluetooth niedostępny</string>
     <string name="dictate__keep_screen_awake_title">Nie wygaszaj ekranu</string>
     <string name="dictate__keep_screen_awake_summary">Zapobiegaj wyłączaniu ekranu podczas nagrywania</string>
     <string name="dictate__push_to_talk_title">Przytrzymaj, aby nagrać</string>

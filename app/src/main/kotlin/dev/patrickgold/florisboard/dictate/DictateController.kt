@@ -44,6 +44,8 @@ import dev.patrickgold.florisboard.dictate.audio.AudioEncode
 import dev.patrickgold.florisboard.dictate.audio.AudioSpeedUp
 import dev.patrickgold.florisboard.dictate.audio.BluetoothMicRouter
 import dev.patrickgold.florisboard.dictate.audio.LiveSpeechSplitter
+import dev.patrickgold.florisboard.dictate.audio.MicRoute
+import dev.patrickgold.florisboard.dictate.audio.MicSwap
 import dev.patrickgold.florisboard.dictate.audio.SmartTurnModel
 import dev.patrickgold.florisboard.dictate.audio.Pcm16Resampler
 import dev.patrickgold.florisboard.dictate.audio.RecordingController
@@ -93,6 +95,7 @@ import dev.patrickgold.florisboard.dictate.provider.TranscriptionRequest
 import dev.patrickgold.florisboard.dictate.overlay.AccessibilitySink
 import dev.patrickgold.florisboard.dictate.overlay.DictateAccessibilityService
 import dev.patrickgold.florisboard.dictate.overlay.floatingButtonTapBuzzes
+import dev.patrickgold.florisboard.dictate.overlay.MicSwitch
 import dev.patrickgold.florisboard.dictate.provider.chatModelFor
 import dev.patrickgold.florisboard.dictate.provider.chatModelIsPresetDefault
 import dev.patrickgold.florisboard.dictate.provider.rewordingBlocker
@@ -528,6 +531,25 @@ object DictateController {
     private var focusRequest: AudioFocusRequest? = null
     private var btRouter: BluetoothMicRouter? = null
 
+    private val _micRoute = MutableStateFlow(MicRoute.None)
+    /**
+     * Which microphone the latest start (or route handover, #411) settled on. [btRouter] cannot say: it is
+     * assigned before the activation is attempted, so it is non-null for a failed attempt as well.
+     */
+    val micRoute: StateFlow<MicRoute> = _micRoute.asStateFlow()
+
+    private val _micSwitched = MutableSharedFlow<MicRoute>(
+        replay = 0,
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
+    )
+    /**
+     * Emits the new route once a [swapMicUnderRecording] has handed the recorder over; the bubble labels
+     * it. [micRoute] cannot say it: it also moves while the swap is still under way, and the note must
+     * come after the new microphone is the one recording.
+     */
+    val micSwitched: SharedFlow<MicRoute> = _micSwitched.asSharedFlow()
+
     // The input-device watch that runs for the length of a recording (#411), and the coroutine that
     // answers a lost microphone. Both are torn down by [cleanupAudioRouting], i.e. by every stop path.
     private var deviceWatch: AudioDeviceCallback? = null
@@ -536,6 +558,11 @@ object DictateController {
     // Handovers already done in this dictation. Bounded, because a route that keeps handing back silence
     // would otherwise be answered with a swap every second and a half for the length of the recording.
     private var routeSwaps = 0
+    // Bumped when a user's microphone swap begins and again when it ends. A lost-route report remembers
+    // the value it was made under, and one made before a swap belongs to the microphone that swap took
+    // away: the old recorder's last read error, or the zeros the headset sent while it was being left.
+    // Stays 0 for a recording that never uses the switch.
+    @Volatile private var swapGeneration = 0
 
     /** When true, the next finished recording is fed to the rewording model instead of committed. */
     private var livePromptArmed = false
@@ -1412,6 +1439,100 @@ object DictateController {
 
     /** Whether a usable recording is being kept for a one-tap resend (drives the retry affordances). */
     fun hasRetainedAudio(): Boolean = retained?.file?.let { it.exists() && it.length() > 0L } == true
+
+    /**
+     * Moves the running recording to the other microphone without stopping it, in every mode: text already
+     * typed into the field, the realtime session, the segments already transcribed and a continued
+     * recording's carried audio stay, what the old microphone caught stays in the file, and the counter
+     * does not restart. The choice is kept in `useBluetoothMic`, the existing setting, so it applies to the
+     * keyboard and to system voice input too. Returns whether a swap began; the outcome comes through
+     * [micSwitched] and [micRoute].
+     *
+     * It is the handover of #411 started by the user, in the same order: the route is cleared, given
+     * [ROUTE_SETTLE_MS] to settle when it was Bluetooth, set up again, and the recorder swapped. It runs as
+     * [routeChangeJob], so a lost route that arrives meanwhile is declined and a second tap is
+     * refused, and it does not count against [MAX_ROUTE_SWAPS]: a user's tap must not use up the budget for
+     * real failures. Not [cleanupAudioRouting], which would cancel this very job and drop the audio focus
+     * and the device watch.
+     *
+     * Refused outside a recording that is up (a start under way has no state of Recording yet), under
+     * push-to-talk (the finger is on the bubble), while the cancel bar fades out of a dictation that is
+     * already over, and while another swap owns the recorder.
+     */
+    fun swapMicUnderRecording(context: Context): Boolean {
+        val activeRecorder = recorder
+        if (activeRecorder == null || _state.value !is UiState.Recording || discardingBar ||
+            _pushToTalkPhase.value != PushToTalkPhase.NONE || routeChangeJob?.isActive == true
+        ) {
+            return false
+        }
+        val appContext = context.applicationContext
+        val from = _micRoute.value
+        swapGeneration++
+        routeChangeJob = scope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
+            // A stop, a cancel or a screen-off that began while this job was suspended has changed the
+            // state already, though the routing is only torn down once its own awaits are over.
+            fun stillThisRecording() = _state.value is UiState.Recording && recorder === activeRecorder
+            try {
+                if (from.bluetoothActive) {
+                    // Before the settle time, so the device watch does not take leaving Bluetooth for a lost route.
+                    btRouter?.deactivate()
+                    btRouter = null
+                    delay(ROUTE_SETTLE_MS)
+                    if (!stillThisRecording()) return@launch
+                }
+                prefs.dictate.useBluetoothMic.set(!from.bluetoothActive)
+                if (!stillThisRecording()) return@launch
+                // The wait for the SCO link (API 26-30) is a suspension point: a cancel arriving in it is
+                // the end of this job, not a failed route.
+                val source = try {
+                    setupBluetoothIfEnabled(appContext)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    null
+                }
+                if (!stillThisRecording()) return@launch
+                val requested = _micRoute.value
+                val continued = when {
+                    source == null -> false
+                    !MicSwap.swapNeeded(from, requested) -> true
+                    else -> activeRecorder.swapSource(source)
+                }
+                // A stop that landed while the microphone was being opened has finalized this dictation already.
+                if (!stillThisRecording()) return@launch
+                // `swapSource` falls back to the old source without saying so: report what actually records.
+                val route = if (continued && source != null) {
+                    MicSwap.routeAfter(requested, source, activeRecorder.currentSource())
+                } else {
+                    requested
+                }
+                // Left on a phone microphone, the call route must not stay up: it would keep the system on the
+                // headset, and the device watch would take its removal for a lost route.
+                if (!route.bluetoothActive) {
+                    btRouter?.deactivate()
+                    btRouter = null
+                }
+                _micRoute.value = route
+                Log.i(
+                    LATENCY_LOG_TAG,
+                    "phase=micSwitch from=${MicSwitch.logSource(from)} to=${MicSwitch.logTarget(route)} " +
+                        "outcome=${if (continued) "continued" else "ended"} " +
+                        "phaseMs=${SystemClock.elapsedRealtime() - startedAt}",
+                )
+                if (continued) {
+                    _micSwitched.tryEmit(route)
+                } else {
+                    // No microphone left: end it as a lost route does, keeping everything captured so far.
+                    stopAndTranscribe(appContext)
+                }
+            } finally {
+                swapGeneration++
+            }
+        }
+        return true
+    }
 
     /** Aborts an in-progress recording and returns to idle (cancel button / leaving the keyboard). */
     fun cancelRecording(keepBarForMs: Long = 0L) {
@@ -5349,11 +5470,17 @@ object DictateController {
         // VOICE_COMMUNICATION. If BT is requested but can't be activated, fall back to the chosen source.
         val localSource = prefs.dictate.audioInputSource.get().resolve(context)
         if (!prefs.dictate.useBluetoothMic.get()) {
+            _micRoute.value = MicRoute(wantsBluetooth = false, bluetoothActive = false, deviceName = null)
             logAudioRoute("off", localSource)
             return localSource
         }
         val router = BluetoothMicRouter(context).also { btRouter = it }
         val activated = router.activate()
+        _micRoute.value = MicRoute(
+            wantsBluetooth = true,
+            bluetoothActive = activated,
+            deviceName = if (activated) router.activeDeviceName else null,
+        )
         val source = if (activated) MediaRecorder.AudioSource.VOICE_COMMUNICATION else localSource
         logAudioRoute(if (activated) "active" else "unavailable", source)
         return source
@@ -5431,10 +5558,19 @@ object DictateController {
      * removed, or the capture thread has been getting errors instead of frames for long enough to be sure.
      *
      * Reached from the capture thread as well as from the main one, so it does nothing but hop onto the
-     * main thread; everything that reads the recording's state happens in [handleCaptureRouteLost].
+     * main thread; everything that reads the recording's state happens in [handleCaptureRouteLost]. The
+     * generation is read here, on the thread that saw the loss, so a report that was made before a user's
+     * swap and only gets its turn on the main thread after it is dropped, not taken for the new microphone's.
      */
     private fun onCaptureRouteLost(appContext: Context, reason: String) {
-        scope.launch { handleCaptureRouteLost(appContext, reason) }
+        val generation = swapGeneration
+        scope.launch {
+            if (generation != swapGeneration) {
+                Log.i(LATENCY_LOG_TAG, "phase=routeLost reason=$reason declined=staleSwap")
+                return@launch
+            }
+            handleCaptureRouteLost(appContext, reason)
+        }
     }
 
     private fun handleCaptureRouteLost(appContext: Context, reason: String) {
