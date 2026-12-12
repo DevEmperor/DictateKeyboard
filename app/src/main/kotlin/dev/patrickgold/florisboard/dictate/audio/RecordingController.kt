@@ -314,8 +314,8 @@ class RecordingController(private val context: Context) {
     }
 
     /**
-     * The source the running capture was acquired with, which after a [swapSource] that fell back is not
-     * the one that was asked for.
+     * The source the running capture was acquired with; what a reopen of the same microphone passes to
+     * [swapSource].
      */
     fun currentSource(): Int = activeSource
 

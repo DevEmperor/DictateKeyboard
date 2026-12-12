@@ -49,6 +49,7 @@ import dev.patrickgold.florisboard.dictate.audio.MicSwap
 import dev.patrickgold.florisboard.dictate.audio.SmartTurnModel
 import dev.patrickgold.florisboard.dictate.audio.Pcm16Resampler
 import dev.patrickgold.florisboard.dictate.audio.RecordingController
+import dev.patrickgold.florisboard.dictate.audio.RouteReopen
 import dev.patrickgold.florisboard.dictate.audio.SpeechGate
 import dev.patrickgold.florisboard.dictate.cloud.DictateCloud
 import dev.patrickgold.florisboard.dictate.cloud.DictateCloudApi
@@ -555,6 +556,10 @@ object DictateController {
     private var deviceWatch: AudioDeviceCallback? = null
     private var deviceWatchManager: AudioManager? = null
     private var routeChangeJob: Job? = null
+    // The reopen of the phone's microphone that a Bluetooth input appearing under it asks for, and whether
+    // its swap is past the point where it can be rescheduled. Also torn down by [cleanupAudioRouting].
+    private var routeReopenJob: Job? = null
+    @Volatile private var routeReopenSwapping = false
     // Handovers already done in this dictation. Bounded, because a route that keeps handing back silence
     // would otherwise be answered with a swap every second and a half for the length of the recording.
     private var routeSwaps = 0
@@ -1450,24 +1455,26 @@ object DictateController {
      *
      * It is the handover of #411 started by the user, in the same order: the route is cleared, given
      * [ROUTE_SETTLE_MS] to settle when it was Bluetooth, set up again, and the recorder swapped. It runs as
-     * [routeChangeJob], so a lost route that arrives meanwhile is declined and a second tap is
+     * [routeChangeJob], so a lost route or a reopen that arrives meanwhile is declined and a second tap is
      * refused, and it does not count against [MAX_ROUTE_SWAPS]: a user's tap must not use up the budget for
      * real failures. Not [cleanupAudioRouting], which would cancel this very job and drop the audio focus
      * and the device watch.
      *
      * Refused outside a recording that is up (a start under way has no state of Recording yet), under
      * push-to-talk (the finger is on the bubble), while the cancel bar fades out of a dictation that is
-     * already over, and while another swap owns the recorder.
+     * already over, and while another swap or reopen owns the recorder.
      */
     fun swapMicUnderRecording(context: Context): Boolean {
         val activeRecorder = recorder
         if (activeRecorder == null || _state.value !is UiState.Recording || discardingBar ||
-            _pushToTalkPhase.value != PushToTalkPhase.NONE || routeChangeJob?.isActive == true
+            _pushToTalkPhase.value != PushToTalkPhase.NONE || routeSwapInFlight()
         ) {
             return false
         }
         val appContext = context.applicationContext
         val from = _micRoute.value
+        // A reopen still waiting out its settle time is moot: this swap opens the microphone anyway.
+        routeReopenJob?.cancel()
         swapGeneration++
         routeChangeJob = scope.launch {
             val startedAt = SystemClock.elapsedRealtime()
@@ -5500,15 +5507,29 @@ object DictateController {
      * Watches the input devices for as long as a recording runs, so a microphone that goes away
      * mid-sentence is answered instead of read until it stops producing anything (#411).
      *
-     * Only a **removal** is acted on, and only of the device this capture is actually routed to: a route
-     * change may rescue a dictation, never hijack one. A headset that connects while the user is already
-     * speaking is theirs to pick next time, not ours to switch to mid-sentence.
+     * Only a **removal** changes the route, and only of the device this capture is actually routed to: a
+     * route change may rescue a dictation, never hijack one. A headset that connects while the user is
+     * already speaking is theirs to pick next time, not ours to switch to mid-sentence. A Bluetooth input
+     * appearing does get one answer, [scheduleReopenForBluetoothInput], but it keeps the route as it is.
      */
     private fun registerInputDeviceWatch(appContext: Context) {
         if (deviceWatch != null) return
         val am = appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+        // A callback is told about the devices already present as soon as it is registered, and those are
+        // not news: a recording started with the headset connected must not be reopened for it.
+        val knownInputs = runCatching { am.getDevices(AudioManager.GET_DEVICES_INPUTS) }
+            .getOrDefault(emptyArray())
+            .mapTo(mutableSetOf()) { it.id }
         val watch = object : AudioDeviceCallback() {
+            override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) {
+                val arrived = addedDevices.filter { it.isSource && knownInputs.add(it.id) }
+                if (arrived.any { RouteReopen.isBluetoothScoInput(it.isSource, it.type) }) {
+                    scheduleReopenForBluetoothInput(appContext)
+                }
+            }
+
             override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) {
+                removedDevices.forEach { knownInputs.remove(it.id) }
                 val routed = recorder?.routedInputDeviceId()
                 val ours = removedDevices.any { device ->
                     device.isSource && (
@@ -5580,7 +5601,7 @@ object DictateController {
         val declined = when {
             _state.value !is UiState.Recording -> "notRecording"
             routeSwaps >= MAX_ROUTE_SWAPS -> "capped"
-            routeChangeJob?.isActive == true -> "inFlight"
+            routeChangeJob?.isActive == true || routeReopenSwapping -> "inFlight"
             recorder == null -> "noRecorder"
             else -> null
         }
@@ -5588,6 +5609,8 @@ object DictateController {
             Log.i(LATENCY_LOG_TAG, "phase=routeLost reason=$reason declined=$declined")
             return
         }
+        // A reopen still waiting out its settle time is moot: this handover opens the microphone anyway.
+        routeReopenJob?.cancel()
         // Note that "inFlight" above is also what keeps a handover already under way from being restarted:
         // cancelling one mid-acquisition would leave the capture parked on a recorder that is never
         // installed. A route that is still broken afterwards reports itself again, by which time this job
@@ -5637,7 +5660,75 @@ object DictateController {
         }
     }
 
+    /**
+     * A Bluetooth input appeared while the phone's own microphone is recording: open that microphone
+     * again, same source, after the platform has finished with it.
+     *
+     * Why (Galaxy S25, One UI 8.5): when a headset connects, the audio service opens a short-lived probe
+     * stream on its new input, and Samsung's capture preprocessing moves its microphone location to
+     * the headset for it. Nothing re-routes our `AudioRecord` — it stays on the built-in microphone, and
+     * its frames are not zeros, so the dead-route detector never fires — but, as far as the logs of a
+     * closed Samsung library can say, the preprocessing keeps the headset location after the probe
+     * closes, and the recording is suppressed to a flat line until a recorder is opened afresh, which
+     * resets it. Opening a fresh recorder is that reset.
+     *
+     * Not `setPreferredDevice`: the recording is already on the built-in microphone, so naming it again
+     * changes nothing the preprocessing looks at. Not [handleCaptureRouteLost]: the route has not been
+     * lost, so this keeps the route (no Bluetooth decision again), does not count against
+     * [MAX_ROUTE_SWAPS] — a headset that connects a few times must not use up the budget for real
+     * failures — and takes the source the recording is on, whichever the user picked: what other makers'
+     * preprocessing does is unknown, and the price is a fraction of a second of gap on a rare event.
+     *
+     * The settle time is what makes it work: the probe is opened after the device is announced, and a
+     * recorder opened before it closes would be suppressed the same way. Events in a burst are one
+     * reopen. A pause is no reason to wait (the capture loop reads on, dropping the samples) and the
+     * recording stays paused.
+     */
+    private fun scheduleReopenForBluetoothInput(appContext: Context) {
+        if (!bluetoothInputReopenWanted()) return
+        // Restarts the wait; a swap already under way is not interrupted (see [bluetoothInputReopenWanted]).
+        routeReopenJob?.cancel()
+        routeReopenJob = scope.launch {
+            delay(ROUTE_SETTLE_MS)
+            val activeRecorder = recorder
+            if (activeRecorder == null || !bluetoothInputReopenWanted()) return@launch
+            val startedAt = SystemClock.elapsedRealtime()
+            val source = activeRecorder.currentSource()
+            routeReopenSwapping = true
+            val reopened = try {
+                activeRecorder.swapSource(source)
+            } finally {
+                routeReopenSwapping = false
+            }
+            Log.i(
+                LATENCY_LOG_TAG,
+                "phase=routeReopen reason=btInputAdded source=$source " +
+                    "outcome=${if (reopened) "ok" else "failed"} " +
+                    "phaseMs=${SystemClock.elapsedRealtime() - startedAt}",
+            )
+            if (reopened) return@launch
+            // No microphone could be acquired at all, so the capture would run on nothing. End it like the
+            // handover does, unless a stop got here first.
+            if (_state.value !is UiState.Recording || recorder !== activeRecorder) return@launch
+            stopAndTranscribe(appContext)
+        }
+    }
+
+    /** Whether the conditions for a reopen hold now; asked when the event arrives and again when the wait is over. */
+    private fun bluetoothInputReopenWanted(): Boolean = RouteReopen.shouldReopen(
+        recording = _state.value is UiState.Recording,
+        hasRecorder = recorder != null,
+        bluetoothActive = _micRoute.value.bluetoothActive,
+        swapInFlight = routeSwapInFlight(),
+    )
+
+    /** A handover, a user's swap or a reopen owns the recorder right now. */
+    private fun routeSwapInFlight(): Boolean = routeChangeJob?.isActive == true || routeReopenSwapping
+
     private fun cleanupAudioRouting() {
+        routeReopenJob?.cancel()
+        routeReopenJob = null
+        routeReopenSwapping = false
         routeChangeJob?.cancel()
         routeChangeJob = null
         unregisterInputDeviceWatch()
