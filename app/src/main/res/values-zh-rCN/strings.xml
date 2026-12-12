@@ -152,7 +152,7 @@
     <string name="settings__search__keywords__momentary_layer">长按 滑动 符号 层 临时 瞬时 标点 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">表情 emoji 行 栏 最近 使用 键盘 上方 快捷</string>
     <string name="settings__search__keywords__request_timeout">超时 等待 慢 连接 秒 断开</string>
-    <string name="settings__search__keywords__floating_side_buttons">撤销 取消 暂停 继续 恢复</string>
+    <string name="settings__search__keywords__floating_side_buttons">撤销 取消 暂停 继续 恢复 麦克风 耳机</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">语言 &amp; 键盘布局</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">语言名称的显示语言</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">以键盘子类型的语言显示键盘标签</string>
@@ -1502,6 +1502,11 @@
     <string name="dictate__audio_focus_summary">录音时暂停音乐和其他应用</string>
     <string name="dictate__bluetooth_mic_title">蓝牙麦克风</string>
     <string name="dictate__bluetooth_mic_summary">可用时通过已连接的蓝牙耳机录音</string>
+    <string name="dictate__action_mic_switch">切换麦克风</string>
+    <string name="dictate__action_mic_switch_caption">连接蓝牙麦克风时</string>
+    <string name="dictate__mic_switch_phone">手机麦克风</string>
+    <string name="dictate__mic_switch_bluetooth">蓝牙麦克风</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">蓝牙麦克风不可用</string>
     <string name="dictate__keep_screen_awake_title">保持屏幕常亮</string>
     <string name="dictate__keep_screen_awake_summary">录音时防止屏幕关闭</string>
     <string name="dictate__push_to_talk_title">按住录音</string>

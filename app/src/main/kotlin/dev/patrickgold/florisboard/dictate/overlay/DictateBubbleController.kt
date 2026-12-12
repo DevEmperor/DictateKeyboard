@@ -26,11 +26,17 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.MotionEvent
@@ -63,6 +69,9 @@ import dev.patrickgold.florisboard.dictate.recognition.RecognitionBridge
 import dev.patrickgold.florisboard.dictate.DictateFloatingButtonDesign
 import dev.patrickgold.florisboard.dictate.DictateFloatingButtonShowWhen
 import dev.patrickgold.florisboard.dictate.DictateFloatingButtonSize
+import dev.patrickgold.florisboard.dictate.PushToTalkPhase
+import dev.patrickgold.florisboard.dictate.audio.BluetoothMicRouter
+import dev.patrickgold.florisboard.dictate.audio.MicRoute
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptModel
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptsDatabaseHelper
 import dev.patrickgold.florisboard.dictate.data.prompts.snippetBody
@@ -107,6 +116,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
 
     private val context: Context get() = service
     private val windowManager = service.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+    private val audioManager = service.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val scope = CoroutineScope(Dispatchers.Main.immediate + SupervisorJob())
     private val prefs by FlorisPreferenceStore
 
@@ -148,6 +158,43 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     private var previewHost: FrameLayout? = null
     private var previewParams: WindowManager.LayoutParams? = null
     private var previewAdded = false
+
+    /** Optional button beside the bubble while recording, after pause, that moves it to the other mic. */
+    private var micSwitchView: View? = null
+    private var micSwitchIcon: ImageView? = null
+    private var micSwitchParams: WindowManager.LayoutParams? = null
+    private var micSwitchAdded = false
+    private var micSwitchShowJob: Job? = null
+    private val micSwitchSize get() = sdp(34)
+
+    /** Whether [micDevicesCallback] is registered; see [syncMicDeviceWatch]. */
+    private var micDevicesWatched = false
+
+    /**
+     * Re-asks [refreshMicSwitch] when a Bluetooth input connects or disconnects, so the switch
+     * appears or goes while the recording runs. Other devices never change the switch, so they
+     * are ignored.
+     */
+    private val micDevicesCallback = object : AudioDeviceCallback() {
+        override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) =
+            refreshOnScoInput(addedDevices)
+
+        override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) =
+            refreshOnScoInput(removedDevices)
+    }
+
+    /** The short note under that button naming the microphone a swap landed on. */
+    private var micNoteView: TextView? = null
+    private var micNoteParams: WindowManager.LayoutParams? = null
+    private var micNoteAdded = false
+    private var micNoteJob: Job? = null
+
+    /**
+     * A note that arrived before the button was on screen (the button waits [CANCEL_SHOW_DELAY_MS] like the
+     * cancel button does), and until when it is still worth showing.
+     */
+    private var pendingMicNote: MicSwitch.Label? = null
+    private var pendingMicNoteUntil = 0L
 
     /**
      * Distance between the bubble's visible shape and the cancel/undo button beside it.
@@ -273,7 +320,10 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         scope.launch {
             // A long-form dictation (#460) is known to be one only just after it reached Recording, and
             // stops being one just before it leaves it, so the pause slot also follows this flag.
-            DictateController.segmentedRecording.collect { managePause(DictateController.state.value, added) }
+            DictateController.segmentedRecording.collect {
+                managePause(DictateController.state.value, added)
+                refreshMicSwitch() // Next takes pause's slot, so the switch moves with it
+            }
         }
         scope.launch {
             DictateController.segmentFlushCount.collect { count -> if (count > 0) pulseNext() }
@@ -281,6 +331,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         scope.launch {
             DictateAccessibilityService.foregroundPackage.collect { pkg -> onForegroundPackageChanged(pkg) }
         }
+        scope.launch { DictateController.micSwitched.collect { route -> onMicSwitched(route) } }
+        // A handover to another route mid-recording (#411) changes the icon, or takes the button away.
+        scope.launch { DictateController.micRoute.collect { refreshMicSwitch() } }
         scope.launch {
             val base = combine(
                 prefs.dictate.floatingButtonEnabled.asFlow(),
@@ -370,6 +423,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 manageKeepScreenOn(state)
                 manageCancel(state, show)
                 managePause(state, show)
+                refreshMicSwitch()
                 // Track when a dictation just finished so the undo button is offered only in that
                 // window (until the next recording), not perpetually from a stale cached result.
                 if (state is DictateController.UiState.Recording) {
@@ -447,6 +501,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         hideCancel()
         pauseShowJob?.cancel()
         hidePause()
+        refreshMicSwitch() // the window is gone by now, so this takes the button and the device watch down
         hideUndo()
         hidePreview()
     }
@@ -783,6 +838,264 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         if (previewAdded) runCatching { windowManager.updateViewLayout(host, plp) }
     }
 
+    // --- Microphone switch (shown beside the bubble while recording, if wanted) --------------------
+
+    private fun micSwitchVisible(): Boolean {
+        // The cheap conditions first: this is asked on every emission of the bubble's flows, and the
+        // Bluetooth query is two synchronous calls into the audio service on the main thread, which an
+        // idle bubble with the switch off has no reason to make (see the note on binder churn in
+        // [DictateAccessibilityService]).
+        val enabled = prefs.dictate.floatingButtonMicSwitch.get()
+        val recording = DictateController.state.value is DictateController.UiState.Recording
+        if (!added || !enabled || !recording) return false
+        return MicSwitch.shouldShow(
+            enabled = enabled,
+            recording = recording,
+            bluetoothInputPresent = BluetoothMicRouter.isInputPresent(context),
+            pushToTalk = DictateController.pushToTalkPhase.value != PushToTalkPhase.NONE,
+        )
+    }
+
+    /**
+     * Shows, updates or removes the button to match the recording right now: asked again whenever the
+     * state, the route or the connected devices may have changed. It stands in the row of side buttons
+     * (see [positionMicSwitch]) and comes up on the same few frames' grace as the others.
+     */
+    private fun refreshMicSwitch() {
+        syncMicDeviceWatch()
+        // A note waits for the button only for as long as its recording lasts.
+        if (DictateController.state.value !is DictateController.UiState.Recording) pendingMicNote = null
+        if (!micSwitchVisible()) {
+            micSwitchShowJob?.cancel()
+            micSwitchShowJob = null
+            hideMicSwitch()
+            return
+        }
+        if (micSwitchAdded) {
+            showMicSwitch() // the glyph can have changed, and Next may have taken a slot before it
+            positionMicSwitch()
+            return
+        }
+        if (micSwitchShowJob?.isActive == true) return
+        micSwitchShowJob = scope.launch {
+            delay(CANCEL_SHOW_DELAY_MS)
+            if (micSwitchVisible()) showMicSwitch()
+        }
+    }
+
+    /**
+     * The device watch runs only while a recording shows the bubble and the setting is on, so an idle
+     * bubble holds no audio-device listener. Called from every place that can change either condition.
+     */
+    private fun syncMicDeviceWatch() {
+        val watch = added && DictateController.state.value is DictateController.UiState.Recording &&
+            prefs.dictate.floatingButtonMicSwitch.get()
+        if (watch == micDevicesWatched) return
+        // Flagged only once the audio service took the request, so a refusal is tried again on the next
+        // refresh instead of leaving the flag saying a callback is there that is not.
+        val done = runCatching {
+            if (watch) {
+                audioManager.registerAudioDeviceCallback(
+                    micDevicesCallback,
+                    Handler(Looper.getMainLooper()),
+                )
+            } else {
+                audioManager.unregisterAudioDeviceCallback(micDevicesCallback)
+            }
+        }.isSuccess
+        if (done) micDevicesWatched = watch
+    }
+
+    private fun refreshOnScoInput(devices: Array<out AudioDeviceInfo>) {
+        val scoInput = devices.any { it.isSource && it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO }
+        if (scoInput) refreshMicSwitch()
+    }
+
+    private fun micSwitchIconRes(): Int = when (MicSwitch.sourceOf(DictateController.micRoute.value)) {
+        MicSwitch.Source.BLUETOOTH -> R.drawable.ic_dictate_overlay_headset_mic
+        MicSwitch.Source.PHONE -> R.drawable.ic_dictate_overlay_smartphone
+    }
+
+    private fun showMicSwitch() {
+        val icon = micSwitchIcon ?: createMicSwitchView().also { micSwitchIcon = it }
+        icon.setImageResource(micSwitchIconRes())
+        if (micSwitchAdded) return
+        val v = micSwitchView ?: return
+        val lp = micSwitchParams ?: createCancelParams().also { micSwitchParams = it }
+        runCatching {
+            service.noteOwnWindowChange()
+            v.alpha = 0f
+            windowManager.addView(v, lp)
+            micSwitchAdded = true
+            positionMicSwitch()
+            v.animate().alpha(1f).setDuration(240).start()
+        }
+        if (!micSwitchAdded) return
+        // Name the microphone as the button appears, not only after a tap: a recording on the wrong
+        // microphone is what the user has to spot, and the icon alone is easy to miss at a glance.
+        val now = SystemClock.elapsedRealtime()
+        // A note made for another route (a failed Bluetooth attempt, then the headset came back) is stale.
+        val waiting = pendingMicNote
+        if (waiting != null && !MicSwitch.fits(waiting, DictateController.micRoute.value)) pendingMicNote = null
+        if (pendingMicNote == null || now > pendingMicNoteUntil) {
+            pendingMicNote = MicSwitch.sourceLabelFor(DictateController.micRoute.value)
+            pendingMicNoteUntil = now + MIC_NOTE_PENDING_MS
+        }
+        showPendingMicNote()
+    }
+
+    private fun hideMicSwitch() {
+        val v = micSwitchView
+        if (micSwitchAdded && v != null) {
+            service.noteOwnWindowChange()
+            runCatching { windowManager.removeView(v) }
+        }
+        micSwitchAdded = false
+        hideMicNote()
+    }
+
+    /** Builds the button; returns its icon so the glyph can follow the source without a rebuild. */
+    private fun createMicSwitchView(): ImageView {
+        val size = micSwitchSize
+        val icon = sideButtonIcon(micSwitchIconRes(), sdp(7))
+        micSwitchView = sideButtonHost(icon, size).apply {
+            contentDescription = context.getString(R.string.dictate__action_mic_switch)
+            setOnClickListener {
+                if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
+                DictateController.swapMicUnderRecording(context)
+            }
+        }
+        return icon
+    }
+
+    /**
+     * In the row with the other side buttons, after the ones that stand before it ([MicSwitch.slot]), at
+     * the same height and by the same rule as pause: the preferences decide the slot, not the windows
+     * already up, so the button does not hop outwards when they fade in a few frames after it.
+     */
+    private fun positionMicSwitch() {
+        val mlp = micSwitchParams ?: return
+        val v = micSwitchView ?: return
+        val blp = params ?: return
+        val bubble = rootView ?: return
+        val size = micSwitchSize
+        val slot = MicSwitch.slot(
+            cancelWanted = prefs.dictate.floatingButtonCancelEnabled.get(),
+            pauseWanted = prefs.dictate.floatingButtonPauseEnabled.get(),
+            longForm = DictateController.segmentedRecording.value,
+        )
+        val bubbleHeight = bubble.height.takeIf { it > 0 } ?: skin?.shapeHeight ?: size
+        val y = (blp.y + (bubbleHeight - size) / 2).coerceIn(0, (screenHeight() - size).coerceAtLeast(0))
+        val x = BubbleSideButton.slotX(
+            slot = slot, sideIsRight = sideIsRight, bubbleLeft = leftX(), bubbleWidth = bubble.width,
+            inset = skin?.visualInset ?: 0, gap = sideButtonGap, size = size, screenWidth = screenWidth(),
+        )
+        // Asked on every refresh of a button that is already up; most of them change nothing.
+        if (micSwitchAdded && mlp.x == x && mlp.y == y) return
+        mlp.x = x
+        mlp.y = y
+        if (micSwitchAdded) {
+            runCatching { windowManager.updateViewLayout(v, mlp) }
+            positionMicNote()
+        }
+    }
+
+    private fun onMicSwitched(route: MicRoute) {
+        pendingMicNote = MicSwitch.labelFor(route)
+        pendingMicNoteUntil = SystemClock.elapsedRealtime() + MIC_NOTE_PENDING_MS
+        if (micSwitchAdded) showPendingMicNote()
+    }
+
+    private fun showPendingMicNote() {
+        val label = pendingMicNote ?: return
+        pendingMicNote = null
+        if (SystemClock.elapsedRealtime() > pendingMicNoteUntil) return
+        val noteText = when (label) {
+            is MicSwitch.Label.Bluetooth -> label.deviceName?.takeIf { it.isNotBlank() }
+                ?: context.getString(R.string.dictate__mic_switch_bluetooth)
+            MicSwitch.Label.Phone -> context.getString(R.string.dictate__mic_switch_phone)
+            MicSwitch.Label.BluetoothUnavailable ->
+                context.getString(R.string.dictate__mic_switch_bluetooth_unavailable)
+        }
+        hideMicNote()
+        val note = TextView(context).apply {
+            text = noteText
+            setTextColor(color(R.color.dictate_overlay_icon))
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, sdpf(12f))
+            setPadding(sdp(10), sdp(4), sdp(10), sdp(4))
+            background = roundedRect(color(R.color.dictate_overlay_menu_surface), sdpf(20f))
+            elevation = sdpf(6f)
+            maxLines = 1
+            // The name is the device's own and can be long (a car's hands-free set); the same width the
+            // live caption stops at, so it ends in an ellipsis instead of past the screen's edge.
+            maxWidth = previewMaxWidth()
+            ellipsize = TextUtils.TruncateAt.END
+            // Spoken aloud it would go into the recording, as the caption's note says.
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        val lp = micNoteParams ?: WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT,
+        ).apply { gravity = Gravity.TOP or Gravity.START }.also { micNoteParams = it }
+        micNoteView = note
+        // Placed before it is added, so its first frame is not drawn in the corner.
+        placeMicNote(note, lp)
+        runCatching {
+            service.noteOwnWindowChange()
+            windowManager.addView(note, lp)
+            micNoteAdded = true
+        }
+        if (!micNoteAdded) {
+            micNoteView = null
+            return
+        }
+        micNoteJob = scope.launch {
+            delay(MIC_NOTE_MS)
+            hideMicNote()
+        }
+    }
+
+    /** Under the button and centred on it, above it where the screen ends first; see [MicSwitch.noteOrigin]. */
+    private fun positionMicNote() {
+        val note = micNoteView ?: return
+        val lp = micNoteParams ?: return
+        if (!micNoteAdded) return
+        placeMicNote(note, lp)
+        runCatching { windowManager.updateViewLayout(note, lp) }
+    }
+
+    private fun placeMicNote(note: TextView, lp: WindowManager.LayoutParams) {
+        val mlp = micSwitchParams ?: return
+        note.measure(
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+        )
+        val (x, y) = MicSwitch.noteOrigin(
+            buttonX = mlp.x, buttonY = mlp.y, buttonSize = micSwitchSize,
+            noteWidth = note.measuredWidth, noteHeight = note.measuredHeight,
+            gap = sdp(8), screenWidth = screenWidth(), screenHeight = screenHeight(),
+        )
+        lp.x = x
+        lp.y = y
+    }
+
+    private fun hideMicNote() {
+        micNoteJob?.cancel()
+        micNoteJob = null
+        val note = micNoteView
+        if (micNoteAdded && note != null) {
+            service.noteOwnWindowChange()
+            runCatching { windowManager.removeView(note) }
+        }
+        micNoteAdded = false
+        micNoteView = null
+    }
+
     // --- Undo button (shown beside the bubble right after a dictation, issue #133) ----------------
 
     private fun manageUndo(state: DictateController.UiState, shown: Boolean) {
@@ -886,6 +1199,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     private fun positionSideButtons() {
         if (cancelAdded) positionCancel()
         if (pauseAdded) positionPause()
+        if (micSwitchAdded) positionMicSwitch()
         if (undoAdded) positionUndo()
         if (previewAdded) positionPreview()
     }
@@ -1276,6 +1590,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         previewView = null
         previewHost = null
         previewParams = null
+        micSwitchView = null
+        micSwitchIcon = null
+        micSwitchParams = null
         undoView = null
         undoParams = null
         lastAppliedState = null // fresh skin starts blank; force the next applyState to paint it
@@ -3116,6 +3433,11 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         /** The live caption's widest, as a share of the screen (#453), and how many lines of the tail it shows. */
         private const val PREVIEW_MAX_WIDTH = 0.72f
         private const val PREVIEW_MAX_LINES = 3
+
+        /** How long the note naming the microphone stays beside the switch button, and how long one that
+         *  arrived before the button did is still worth showing. */
+        private const val MIC_NOTE_MS = 1500L
+        private const val MIC_NOTE_PENDING_MS = 3000L
 
         /** Aurora orb (#253): three blobs, started apart and orbiting at rates that never quite repeat. */
         private const val FULL_TURN = 6.2831855f

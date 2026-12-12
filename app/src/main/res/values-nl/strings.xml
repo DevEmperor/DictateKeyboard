@@ -145,7 +145,7 @@
     <string name="settings__search__keywords__momentary_layer">vasthouden schuiven symbool laag leesteken tijdelijk kort 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji rij balk recent gebruikt boven toetsenbord snel</string>
     <string name="settings__search__keywords__request_timeout">time-out verlopen traag wachten verbinding seconden</string>
-    <string name="settings__search__keywords__floating_side_buttons">ongedaan annuleren pauze pauzeren hervatten</string>
+    <string name="settings__search__keywords__floating_side_buttons">ongedaan annuleren pauze pauzeren hervatten microfoon headset</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Talen &amp; Indelingen</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Taalnamen weergeven in</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Toetsenbordlabels weergeven in subtypetaal</string>
@@ -1412,6 +1412,11 @@
     <string name="dictate__audio_focus_summary">Muziek en andere apps pauzeren tijdens het opnemen</string>
     <string name="dictate__bluetooth_mic_title">Bluetooth-microfoon</string>
     <string name="dictate__bluetooth_mic_summary">Opnemen via een verbonden Bluetooth-headset indien beschikbaar</string>
+    <string name="dictate__action_mic_switch">Microfoon wisselen</string>
+    <string name="dictate__action_mic_switch_caption">Bij verbonden Bluetooth-microfoon</string>
+    <string name="dictate__mic_switch_phone">Telefoonmicrofoon</string>
+    <string name="dictate__mic_switch_bluetooth">Bluetooth-microfoon</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Bluetooth-microfoon niet beschikbaar</string>
     <string name="dictate__keep_screen_awake_title">Scherm aan houden</string>
     <string name="dictate__keep_screen_awake_summary">Voorkomen dat het scherm uitgaat tijdens het opnemen</string>
     <string name="dictate__push_to_talk_title">Ingedrukt houden om op te nemen</string>

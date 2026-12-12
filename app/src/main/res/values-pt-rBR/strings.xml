@@ -143,7 +143,7 @@
     <string name="settings__search__keywords__momentary_layer">segurar deslizar simbolo camada pontuacao temporario momentaneo 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji linha barra recentes usados acima teclado rápido</string>
     <string name="settings__search__keywords__request_timeout">tempo limite timeout lento espera conexão segundos</string>
-    <string name="settings__search__keywords__floating_side_buttons">desfazer cancelar pausar pausa retomar descartar</string>
+    <string name="settings__search__keywords__floating_side_buttons">desfazer cancelar pausar pausa retomar descartar microfone fone headset</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Idiomas e Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Exibir nomes de idiomas em</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Subtipos</string>
@@ -1314,6 +1314,11 @@
     <string name="dictate__audio_focus_summary">Pausar a música e outros apps durante a gravação</string>
     <string name="dictate__bluetooth_mic_title">Microfone Bluetooth</string>
     <string name="dictate__bluetooth_mic_summary">Gravar por um fone de ouvido Bluetooth conectado, quando disponível</string>
+    <string name="dictate__action_mic_switch">Alternar microfone</string>
+    <string name="dictate__action_mic_switch_caption">Com um microfone Bluetooth conectado</string>
+    <string name="dictate__mic_switch_phone">Microfone do celular</string>
+    <string name="dictate__mic_switch_bluetooth">Microfone Bluetooth</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Microfone Bluetooth indisponível</string>
     <string name="dictate__keep_screen_awake_title">Manter a tela ligada</string>
     <string name="dictate__keep_screen_awake_summary">Impedir que a tela se desligue durante a gravação</string>
     <string name="dictate__push_to_talk_title">Segurar para gravar</string>

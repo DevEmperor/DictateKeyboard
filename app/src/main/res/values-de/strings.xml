@@ -144,7 +144,7 @@
     <string name="settings__search__keywords__momentary_layer">halten ziehen symbol ebene sonderzeichen umschalten kurz vorübergehend 123 satzzeichen iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji reihe zeile leiste zuletzt benutzt über tastatur schnell smiley</string>
     <string name="settings__search__keywords__request_timeout">Zeitlimit Timeout Zeitüberschreitung langsam warten Verbindung Sekunden abgebrochen</string>
-    <string name="settings__search__keywords__floating_side_buttons">rückgängig abbrechen pause pausieren fortsetzen verwerfen</string>
+    <string name="settings__search__keywords__floating_side_buttons">rückgängig abbrechen pause pausieren fortsetzen verwerfen mikrofon headset</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Sprachen &amp; Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Sprachnamen anzeigen in</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Untertypen</string>
@@ -1502,6 +1502,11 @@
     <string name="dictate__audio_focus_summary">Musik und andere Apps während der Aufnahme pausieren</string>
     <string name="dictate__bluetooth_mic_title">Bluetooth-Mikrofon</string>
     <string name="dictate__bluetooth_mic_summary">Wenn verfügbar über ein verbundenes Bluetooth-Headset aufnehmen</string>
+    <string name="dictate__action_mic_switch">Mikrofon wechseln</string>
+    <string name="dictate__action_mic_switch_caption">Bei verbundenem Bluetooth-Mikrofon</string>
+    <string name="dictate__mic_switch_phone">Handy-Mikrofon</string>
+    <string name="dictate__mic_switch_bluetooth">Bluetooth-Mikrofon</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Bluetooth-Mikrofon nicht verfügbar</string>
     <string name="dictate__keep_screen_awake_title">Bildschirm anlassen</string>
     <string name="dictate__keep_screen_awake_summary">Verhindern, dass sich der Bildschirm während der Aufnahme ausschaltet</string>
     <string name="dictate__push_to_talk_title">Zum Aufnehmen halten</string>

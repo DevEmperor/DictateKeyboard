@@ -152,7 +152,7 @@
     <string name="settings__search__keywords__momentary_layer">задръжане плъзгане символ слой пунктуация временно 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">емоджи ред лента наскоро използвани над клавиатурата бърз смайлик</string>
     <string name="settings__search__keywords__request_timeout">изчакване таймаут бавно чакане връзка секунди прекъсване</string>
-    <string name="settings__search__keywords__floating_side_buttons">отмяна отказ пауза спиране продължаване</string>
+    <string name="settings__search__keywords__floating_side_buttons">отмяна отказ пауза спиране продължаване микрофон слушалки</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Езици и подредби</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Изписване на езиците на</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Етикети на клавиатурата на езика на подредбата</string>
@@ -1512,6 +1512,11 @@
     <string name="dictate__audio_focus_summary">Поставяй на пауза музика и други приложения по време на запис</string>
     <string name="dictate__bluetooth_mic_title">Bluetooth микрофон</string>
     <string name="dictate__bluetooth_mic_summary">Записвай чрез свързани Bluetooth слушалки, когато са налични</string>
+    <string name="dictate__action_mic_switch">Превключване на микрофона</string>
+    <string name="dictate__action_mic_switch_caption">При свързан Bluetooth микрофон</string>
+    <string name="dictate__mic_switch_phone">Микрофон на телефона</string>
+    <string name="dictate__mic_switch_bluetooth">Bluetooth микрофон</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Bluetooth микрофонът не е наличен</string>
     <string name="dictate__keep_screen_awake_title">Поддържай екрана активен</string>
     <string name="dictate__keep_screen_awake_summary">Предотврати изключването на екрана по време на запис</string>
     <string name="dictate__push_to_talk_title">Задържане за запис</string>

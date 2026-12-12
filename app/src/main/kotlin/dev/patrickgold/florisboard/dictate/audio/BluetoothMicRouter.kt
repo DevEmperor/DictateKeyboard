@@ -43,15 +43,24 @@ class BluetoothMicRouter(context: Context) {
 
     private var activated = false
 
+    /**
+     * Product name of the device [activate] routed to, null until it succeeded. Shown to the user by the
+     * floating button's microphone switch; it is a name they own, so it is not for logs.
+     */
+    var activeDeviceName: String? = null
+        private set
+
     /** Whether a Bluetooth SCO input device is currently present and usable. */
     fun isAvailable(): Boolean {
         if (!am.isBluetoothScoAvailableOffCall) return false
-        return runCatching {
-            am.getDevices(AudioManager.GET_DEVICES_INPUTS).any {
-                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
-            }
-        }.getOrDefault(false)
+        return scoInput() != null
     }
+
+    private fun scoInput(): AudioDeviceInfo? = runCatching {
+        am.getDevices(AudioManager.GET_DEVICES_INPUTS).firstOrNull {
+            it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+        }
+    }.getOrNull()
 
     /** Attempts to route capture to the Bluetooth mic. Returns true if it is now active. */
     suspend fun activate(): Boolean {
@@ -59,7 +68,9 @@ class BluetoothMicRouter(context: Context) {
         activated = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             activateModern()
         } else {
-            activateLegacy()
+            activateLegacy().also { ok ->
+                if (ok) activeDeviceName = scoInput()?.productName?.toString()
+            }
         }
         return activated
     }
@@ -68,6 +79,7 @@ class BluetoothMicRouter(context: Context) {
     fun deactivate() {
         if (!activated) return
         activated = false
+        activeDeviceName = null
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 am.clearCommunicationDevice()
@@ -82,7 +94,11 @@ class BluetoothMicRouter(context: Context) {
         val device = am.availableCommunicationDevices.firstOrNull {
             it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
         } ?: return false
-        return runCatching { am.setCommunicationDevice(device) }.getOrDefault(false)
+        val ok = runCatching { am.setCommunicationDevice(device) }.getOrDefault(false)
+        // The device the platform handed us first is the one capture is routed to, so it is the one named
+        // when two Bluetooth devices are connected (a headset and a car).
+        if (ok) activeDeviceName = device.productName?.toString()
+        return ok
     }
 
     @Suppress("DEPRECATION")
@@ -123,5 +139,11 @@ class BluetoothMicRouter(context: Context) {
 
     companion object {
         private const val SCO_TIMEOUT_MS = 2500L
+
+        /**
+         * Whether a Bluetooth input for calls is connected, asked without touching the route. The floating
+         * button's microphone switch uses it to decide whether to be on screen at all.
+         */
+        fun isInputPresent(context: Context): Boolean = BluetoothMicRouter(context).isAvailable()
     }
 }

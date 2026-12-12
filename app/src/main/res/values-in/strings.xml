@@ -148,7 +148,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="settings__search__keywords__momentary_layer">tahan geser simbol lapisan tanda baca sementara sesaat 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emoji baris deret terbaru digunakan di atas papan ketik cepat</string>
     <string name="settings__search__keywords__request_timeout">batas waktu timeout lambat menunggu koneksi detik</string>
-    <string name="settings__search__keywords__floating_side_buttons">urungkan batal jeda lanjutkan buang</string>
+    <string name="settings__search__keywords__floating_side_buttons">urungkan batal jeda lanjutkan buang mikrofon headset</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Tata letak Bahasa &amp;</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Tampilkan nama-nama bahasa di</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tampilkan label keyboard dalam bahasa subtipe</string>
@@ -1462,6 +1462,11 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__audio_focus_summary">Jeda musik dan aplikasi lain saat merekam</string>
     <string name="dictate__bluetooth_mic_title">Mikrofon Bluetooth</string>
     <string name="dictate__bluetooth_mic_summary">Rekam melalui headset Bluetooth yang terhubung jika tersedia</string>
+    <string name="dictate__action_mic_switch">Pengalih mikrofon</string>
+    <string name="dictate__action_mic_switch_caption">Saat mikrofon Bluetooth terhubung</string>
+    <string name="dictate__mic_switch_phone">Mikrofon ponsel</string>
+    <string name="dictate__mic_switch_bluetooth">Mikrofon Bluetooth</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Mikrofon Bluetooth tidak tersedia</string>
     <string name="dictate__keep_screen_awake_title">Jaga layar tetap menyala</string>
     <string name="dictate__keep_screen_awake_summary">Cegah layar mati saat merekam</string>
     <string name="dictate__push_to_talk_title">Tahan untuk merekam</string>

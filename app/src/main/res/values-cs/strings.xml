@@ -151,7 +151,7 @@
     <string name="settings__search__keywords__momentary_layer">podržet přeject symbol vrstva interpunkce dočasně okamžitě 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emodži emoji řádek lišta nedávné použité nad klávesnicí rychlý</string>
     <string name="settings__search__keywords__request_timeout">časový limit timeout pomalé čekání spojení sekundy</string>
-    <string name="settings__search__keywords__floating_side_buttons">zpět zrušit pauza pozastavit pokračovat zahodit</string>
+    <string name="settings__search__keywords__floating_side_buttons">zpět zrušit pauza pozastavit pokračovat zahodit mikrofon sluchátka</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Jazyky a rozložení</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Zobrazovat názvy jazyků v</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Zobrazit popisky kláves v jazyce podtypu</string>
@@ -1532,6 +1532,11 @@
     <string name="dictate__audio_focus_summary">Pozastavit hudbu a další aplikace během nahrávání</string>
     <string name="dictate__bluetooth_mic_title">Mikrofon Bluetooth</string>
     <string name="dictate__bluetooth_mic_summary">Nahrávat přes připojená sluchátka Bluetooth, jsou-li dostupná</string>
+    <string name="dictate__action_mic_switch">Přepínač mikrofonu</string>
+    <string name="dictate__action_mic_switch_caption">S připojeným mikrofonem Bluetooth</string>
+    <string name="dictate__mic_switch_phone">Mikrofon telefonu</string>
+    <string name="dictate__mic_switch_bluetooth">Mikrofon Bluetooth</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">Mikrofon Bluetooth není dostupný</string>
     <string name="dictate__keep_screen_awake_title">Ponechat obrazovku zapnutou</string>
     <string name="dictate__keep_screen_awake_summary">Zabránit vypnutí obrazovky během nahrávání</string>
     <string name="dictate__push_to_talk_title">Podržením nahrávat</string>

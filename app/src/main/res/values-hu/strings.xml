@@ -152,7 +152,7 @@
     <string name="settings__search__keywords__momentary_layer">nyomva tartás húzás szimbólum réteg írásjel ideiglenes 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">emodzsi emoji sor sáv nemrég használt billentyűzet felett gyors</string>
     <string name="settings__search__keywords__request_timeout">időkorlát időtúllépés lassú várakozás kapcsolat másodperc</string>
-    <string name="settings__search__keywords__floating_side_buttons">visszavonás mégse szünet szüneteltetés folytatás elvetés</string>
+    <string name="settings__search__keywords__floating_side_buttons">visszavonás mégse szünet szüneteltetés folytatás elvetés mikrofon headset</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Nyelvek és elrendezések</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Nyelvek neveinek megjelenítése ebben</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Billentyűzetcímkék megjelenítése altípusok nyelvén</string>
@@ -1508,6 +1508,11 @@
     <string name="dictate__audio_focus_summary">Zene és más alkalmazások szüneteltetése felvétel közben</string>
     <string name="dictate__bluetooth_mic_title">Bluetooth mikrofon</string>
     <string name="dictate__bluetooth_mic_summary">Felvétel csatlakoztatott Bluetooth headseten keresztül, ha elérhető</string>
+    <string name="dictate__action_mic_switch">Mikrofonváltó</string>
+    <string name="dictate__action_mic_switch_caption">Csatlakoztatott Bluetooth mikrofonnal</string>
+    <string name="dictate__mic_switch_phone">Telefon mikrofonja</string>
+    <string name="dictate__mic_switch_bluetooth">Bluetooth mikrofon</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">A Bluetooth mikrofon nem érhető el</string>
     <string name="dictate__keep_screen_awake_title">Képernyő ébren tartása</string>
     <string name="dictate__keep_screen_awake_summary">A képernyő kikapcsolásának megakadályozása felvétel közben</string>
     <string name="dictate__push_to_talk_title">Tartsd nyomva a felvételhez</string>

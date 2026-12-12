@@ -145,7 +145,7 @@
     <string name="settings__search__keywords__momentary_layer">ضغط مطول سحب رمز طبقة ترقيم مؤقت 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">رموز تعبيرية صف شريط مؤخرا مستخدمة فوق لوحة المفاتيح سريع</string>
     <string name="settings__search__keywords__request_timeout">مهلة انتهت المهلة بطيء انتظار اتصال ثواني</string>
-    <string name="settings__search__keywords__floating_side_buttons">تراجع إلغاء إيقاف مؤقت استئناف</string>
+    <string name="settings__search__keywords__floating_side_buttons">تراجع إلغاء إيقاف مؤقت استئناف ميكروفون سماعة</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">اللغات و التخطيطات</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">عرض أسم اللغة المفعلة</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">أنواع الإدخال الفرعية</string>
@@ -1381,6 +1381,11 @@
     <string name="dictate__audio_focus_summary">إيقاف الموسيقى والتطبيقات الأخرى مؤقتًا أثناء التسجيل</string>
     <string name="dictate__bluetooth_mic_title">ميكروفون البلوتوث</string>
     <string name="dictate__bluetooth_mic_summary">التسجيل عبر سماعة بلوتوث متصلة عند توفّرها</string>
+    <string name="dictate__action_mic_switch">تبديل الميكروفون</string>
+    <string name="dictate__action_mic_switch_caption">عند اتصال ميكروفون بلوتوث</string>
+    <string name="dictate__mic_switch_phone">ميكروفون الهاتف</string>
+    <string name="dictate__mic_switch_bluetooth">ميكروفون البلوتوث</string>
+    <string name="dictate__mic_switch_bluetooth_unavailable">ميكروفون البلوتوث غير متاح</string>
     <string name="dictate__keep_screen_awake_title">إبقاء الشاشة قيد التشغيل</string>
     <string name="dictate__keep_screen_awake_summary">منع إيقاف تشغيل الشاشة أثناء التسجيل</string>
     <string name="dictate__push_to_talk_title">اضغط مطولاً للتسجيل</string>
