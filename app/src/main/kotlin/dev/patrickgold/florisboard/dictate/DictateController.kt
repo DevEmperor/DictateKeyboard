@@ -76,6 +76,7 @@ import dev.patrickgold.florisboard.dictate.provider.ProviderPreset
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
 import dev.patrickgold.florisboard.dictate.provider.TranscriptionApi
 import dev.patrickgold.florisboard.dictate.provider.TranscriptionRequest
+import dev.patrickgold.florisboard.dictate.provider.TranscriptionResult
 import dev.patrickgold.florisboard.dictate.overlay.AccessibilitySink
 import dev.patrickgold.florisboard.dictate.overlay.DictateAccessibilityService
 import dev.patrickgold.florisboard.dictate.provider.chatModelFor
@@ -93,7 +94,9 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.BufferOverflow
@@ -2130,54 +2133,29 @@ object DictateController {
                         tighteningSymbols = appContext.transcriptTighteningSymbols(),
                     ).transcribe(request)
                 } else {
-                    try {
-                        OpenAiCompatibleClient.from(
-                            preset, apiKey,
-                            baseUrlOverride = baseUrlOverrideFor(account),
-                            proxy = prefs.dictate.dictateProxyConfig(),
-                            // Single-call multimodal (issue #130): route audio through chat/completions.
-                            useChatAudio = chatAudio,
-                            trustUserCerts = account.trustUserCerts,
-                            timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
-                        ).transcribe(
-                            request,
-                            onRetry = { attempt -> setTranscribing(attempt) },
-                        )
-                    } catch (e: DictateApiException) {
-                        // A provider that will not take the m4a gets the WAV instead (#281). Three of the
-                        // supported providers were added after recording became WAV and have never been
-                        // sent anything else, so this costs one wasted request rather than a broken
-                        // provider — and only ever runs for one that actually rejected the format.
-                        if (packedFrom != null && e.kind == DictateApiException.Kind.FORMAT_NOT_SUPPORTED) {
+                    transcribeCloudWithFallback(
+                        appContext, preset, request, packedFrom,
+                        cloud = { cloudRequest ->
                             OpenAiCompatibleClient.from(
                                 preset, apiKey,
                                 baseUrlOverride = baseUrlOverrideFor(account),
                                 proxy = prefs.dictate.dictateProxyConfig(),
+                                // Single-call multimodal (issue #130): route audio through chat/completions.
                                 useChatAudio = chatAudio,
                                 trustUserCerts = account.trustUserCerts,
                                 timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
-                            ).transcribe(
-                                request.copy(audioFile = packedFrom!!),
-                                onRetry = { attempt -> setTranscribing(attempt) },
-                            )
-                        } else {
-                        // Offline fallback (#104): the cloud call failed because we're offline (after its
-                        // retries) — transcribe on-device with the downloaded model instead of erroring.
-                        val fallback = localFallbackProvider(appContext, preset, e) ?: throw e
+                            ).transcribe(cloudRequest, onRetry = { attempt -> setTranscribing(attempt) })
+                        },
+                    ) { fallback, _ ->
                         LocalTranscriptionProvider.setIdleUnloadMillis(
                             prefs.dictate.localModelUnloadMinutes.get() * 60_000L,
                         )
-                        // Sped-up audio (#272) is for the provider that charges by the second, not for the
-                        // engine on this phone: the fallback gets the recording as it was.
                         setTranscribing(onDevice = true)
-                        // From here on any failure is the local engine's, not the provider's — which
-                        // decides both the wording of a timeout and whether offering "try on-device"
-                        // would be advice to do the thing that just ran out of time (#354).
+                        // Attribute any subsequent failure to the local engine (#354).
                         ranOnDevice = true
                         fallback.transcribe(
                             localFallbackFile?.let { request.copy(audioFile = it) } ?: request,
                         )
-                        }
                     }
                 }
                 logLatency(latencyTrace, "providerCompleted", providerStartedNanos)
@@ -3244,19 +3222,9 @@ object DictateController {
                 }
             } else {
                 if (apiKey.isBlank() && requiresKey(account)) return null
-                try {
-                    OpenAiCompatibleClient.from(
-                        preset, apiKey,
-                        baseUrlOverride = baseUrlOverrideFor(account),
-                        proxy = prefs.dictate.dictateProxyConfig(),
-                        useChatAudio = false,
-                        trustUserCerts = account.trustUserCerts,
-                        timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
-                    ).transcribe(request)
-                } catch (e: DictateApiException) {
-                    // A provider that will not take the m4a gets the WAV instead (#281); everything else
-                    // falls through to the on-device engine as before.
-                    if (packed != null && e.kind == DictateApiException.Kind.FORMAT_NOT_SUPPORTED) {
+                transcribeCloudWithFallback(
+                    appContext, preset, request, toUpload.takeIf { packed != null },
+                    cloud = { cloudRequest ->
                         OpenAiCompatibleClient.from(
                             preset, apiKey,
                             baseUrlOverride = baseUrlOverrideFor(account),
@@ -3264,12 +3232,13 @@ object DictateController {
                             useChatAudio = false,
                             trustUserCerts = account.trustUserCerts,
                             timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
-                        ).transcribe(request.copy(audioFile = toUpload))
-                    } else {
-                        val fallback = localFallbackProvider(appContext, preset, e) ?: throw e
-                        // On-device gets the segment as recorded, never the sped-up copy (#272).
-                        fallback.transcribe(if (spedUp != null) request.copy(audioFile = wav) else request)
-                    }
+                        ).transcribe(cloudRequest)
+                    },
+                ) { fallback, deadlineExpired ->
+                    // On-device never gets the sped-up copy (#272).
+                    fallback.transcribe(
+                        if (deadlineExpired || spedUp != null) request.copy(audioFile = wav) else request,
+                    )
                 }
             }
             result.text
@@ -4941,21 +4910,49 @@ object DictateController {
      */
     private fun requiresKey(account: ProviderAccount): Boolean = account.requiresCredential
 
-    /**
-     * The on-device provider to retry [error] on as an offline fallback (#104), or null when it doesn't
-     * apply: the fallback is disabled, the failure isn't a connectivity one, the active provider is
-     * already local, or no local model is downloaded.
-     */
-    private fun localFallbackProvider(
+    private suspend fun transcribeCloudWithFallback(
         context: Context,
-        activePreset: ProviderPreset,
-        error: DictateApiException,
-    ): LocalTranscriptionProvider? {
+        preset: ProviderPreset,
+        request: TranscriptionRequest,
+        unpackedAudio: File?,
+        cloud: suspend (TranscriptionRequest) -> TranscriptionResult,
+        local: suspend (LocalTranscriptionProvider, deadlineExpired: Boolean) -> TranscriptionResult,
+    ): TranscriptionResult {
+        val seconds = if (preset.id == ProviderRegistry.OPENROUTER.id) {
+            prefs.dictate.openRouterFallbackDelaySeconds.get()
+        } else {
+            0
+        }
+        val deadlineFallback = if (seconds > 0) localFallbackProvider(context, preset) else null
+        val outcome = withOpenRouterDeadline(if (deadlineFallback != null) seconds else 0) {
+            try {
+                Result.success(cloud(request))
+            } catch (e: DictateApiException) {
+                if (unpackedAudio != null && e.kind == DictateApiException.Kind.FORMAT_NOT_SUPPORTED) {
+                    // The WAV retry (#281) shares the deadline, but its errors still propagate directly.
+                    Result.success(cloud(request.copy(audioFile = unpackedAudio)))
+                } else if (e.kind == DictateApiException.Kind.NETWORK ||
+                    e.kind == DictateApiException.Kind.TIMEOUT
+                ) {
+                    Result.failure(e)
+                } else {
+                    throw e
+                }
+            }
+        }
+        // Local work runs outside the deadline and retains its own request timeout.
+        currentCoroutineContext().ensureActive()
+        if (outcome == null) return local(checkNotNull(deadlineFallback), true)
+        return outcome.getOrElse { error ->
+            val fallback = localFallbackProvider(context, preset) ?: throw error
+            local(fallback, false)
+        }
+    }
+
+    /** Returns the installed on-device engine when offline fallback is enabled (#104). */
+    private fun localFallbackProvider(context: Context, activePreset: ProviderPreset): LocalTranscriptionProvider? {
         if (!prefs.dictate.localFallbackEnabled.get()) return null
         if (activePreset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) return null
-        if (error.kind != DictateApiException.Kind.NETWORK &&
-            error.kind != DictateApiException.Kind.TIMEOUT
-        ) return null
         val localAccount = prefs.dictate.providerAccounts.get().getOrEmpty(ProviderRegistry.LOCAL.id)
         val localModel = transcriptionModelFor(context, localAccount, ProviderRegistry.LOCAL)
             .takeIf { it.isNotBlank() } ?: return null

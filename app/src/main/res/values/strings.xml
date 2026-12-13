@@ -2196,6 +2196,9 @@
     <string name="dictate__local_model_family_open" comment="Spoken action label for the row that opens a model family (Whisper, Kroko) and shows the variants inside it">Show variants</string>
     <string name="dictate__local_fallback_title" comment="Title of the toggle that enables on-device transcription as an offline fallback">Offline fallback</string>
     <string name="dictate__local_fallback_summary" comment="Explains the offline fallback toggle">When offline, transcribe on-device with the downloaded model after the provider fails</string>
+    <string name="dictate__openrouter_fallback_delay_title">OpenRouter fallback delay</string>
+    <string name="dictate__openrouter_fallback_delay_off">Off (failure only)</string>
+    <string name="dictate__openrouter_fallback_delay_seconds">%1$d seconds</string>
 
     <!-- Dictate recording settings -->
     <string name="dictate__recording_group" comment="Group title for recording-related settings">Recording</string>

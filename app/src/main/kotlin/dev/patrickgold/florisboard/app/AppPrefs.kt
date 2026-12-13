@@ -325,6 +325,11 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             default = false,
         )
 
+        val openRouterFallbackDelaySeconds = int(
+            key = "dictate__openrouter_fallback_delay_seconds",
+            default = 0,
+        )
+
         // Wear OS standalone (#106): when on, the paired watch is allowed to transcribe by itself and
         // the API key is included in the settings snapshot synced to it (stored private to the watch app).
         // On by default so the watch keeps working when the phone is out of range; it still tethers
