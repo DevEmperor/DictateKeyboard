@@ -136,7 +136,8 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
             } else null
             val matches = withContext(Dispatchers.Default) {
                 val limit = if (enhanced) GlidePathMatcher.SHORTLIST else MAX_SUGGESTION_COUNT
-                glideTypingClassifier.getMatches(snapshot, limit, enhanced)
+                val adjusted = state?.spatial?.adjust(snapshot) ?: snapshot
+                glideTypingClassifier.getMatches(adjusted, limit, enhanced)
             }
             if (!stillCurrent()) return@withLock
             val bonuses = if (enhanced && prefs.glide.contextual.get() && matches.isNotEmpty()) {
@@ -155,7 +156,7 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
             val suggestionList = shown.map { word ->
                 val winner = suggestions.first()
                 val feedback = if (state != null) {
-                    correction(layout, state.generation, winner, word)
+                    correction(layout, state.generation, winner, word, GlideSpatialModel.sample(snapshot, word))
                 } else null
                 WordSuggestionCandidate(
                     keyboardManager.fixCase(word), confidence = 1.0,
@@ -177,10 +178,12 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
         generation: Long,
         winner: String,
         chosen: String,
+        sample: List<GlideSpatialModel.Residual>,
     ): () -> Unit = {
         if (layout == subtypeManager.activeSubtype.toShortString()) {
             GlideLearningStore.update(appContext, layout, generation) { current ->
                 current.copy(corrections = current.corrections.note(winner, chosen))
+                    .withSpatial(current.spatial.learn(sample))
             }
         }
     }
