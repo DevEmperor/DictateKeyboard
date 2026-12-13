@@ -54,11 +54,12 @@ jobs:
           base64 --decode .github/ci/debug.keystore.base64 > "$HOME/.android/debug.keystore"
           chmod 600 "$HOME/.android/debug.keystore"
 
-      - name: On-device model unit tests
+      - name: On-device model and glide unit tests
         run: |
           ./gradlew :app:testDebugUnitTest --no-daemon --no-configuration-cache --max-workers=2 \
             -Dorg.gradle.jvmargs=-Xmx2048m -Pkotlin.compiler.execution.strategy=in-process \
-            --tests 'dev.patrickgold.florisboard.dictate.provider.*'
+            --tests 'dev.patrickgold.florisboard.dictate.provider.*' \
+            --tests 'dev.patrickgold.florisboard.ime.text.gestures.*'
 
       - name: Build debug APK
         run: |

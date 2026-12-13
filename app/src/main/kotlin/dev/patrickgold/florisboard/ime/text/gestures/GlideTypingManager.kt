@@ -18,6 +18,7 @@ package dev.patrickgold.florisboard.ime.text.gestures
 
 import android.content.Context
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.editorInstance
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKey
 import dev.patrickgold.florisboard.keyboardManager
@@ -25,11 +26,13 @@ import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.florisboard.subtypeManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.florisboard.lib.kotlin.collectLatestIn
-import kotlin.math.min
 
 /**
  * Handles the [GlideTypingClassifier]. Basically responsible for linking [GlideTypingGesture.Detector]
@@ -46,7 +49,10 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
     private val subtypeManager by context.subtypeManager()
 
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
-    private var glideTypingClassifier = StatisticalGlideTypingClassifier(context)
+    private val editorInstance by context.editorInstance()
+    private val glideTypingClassifier = StatisticalGlideTypingClassifier(context)
+    private val decoding = Mutex()
+    private var preview: Job? = null
     private var lastTime = System.currentTimeMillis()
 
     init {
@@ -57,24 +63,32 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
         prefs.dictionary.enableSystemUserDictionary.asFlow().collectLatestIn(scope) { invalidateWordData() }
     }
 
+    override fun onGlideStart() {
+        // Also reset after an interrupted touch stream that never delivered UP or CANCEL.
+        onGlideCancelled()
+    }
+
     override fun onGlideComplete(data: GlideTypingGesture.Detector.PointerData) {
-        updateSuggestionsAsync(MAX_SUGGESTION_COUNT, true) {
-            glideTypingClassifier.clear()
-        }
+        preview?.cancel()
+        val snapshot = glideTypingClassifier.snapshot(data.positions.lastOrNull())
+        glideTypingClassifier.clear()
+        if (snapshot != null) updateSuggestionsAsync(snapshot, commit = true)
     }
 
     override fun onGlideCancelled() {
+        preview?.cancel()
         glideTypingClassifier.clear()
     }
 
     override fun onGlideAddPoint(point: GlideTypingGesture.Detector.Position) {
-        val normalized = GlideTypingGesture.Detector.Position(point.x, point.y)
-
-        this.glideTypingClassifier.addGesturePoint(normalized)
+        glideTypingClassifier.addGesturePoint(point)
 
         val time = System.currentTimeMillis()
-        if (prefs.glide.showPreview.get() && time - lastTime > prefs.glide.previewRefreshDelay.get()) {
-            updateSuggestionsAsync(1, false) {}
+        if (prefs.glide.showPreview.get() && preview?.isActive != true &&
+            time - lastTime > prefs.glide.previewRefreshDelay.get()
+        ) {
+            val snapshot = glideTypingClassifier.snapshot() ?: return
+            preview = updateSuggestionsAsync(snapshot, commit = false)
             lastTime = time
         }
     }
@@ -102,40 +116,29 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
         }
     }
 
-    /**
-     * Asks gesture classifier for suggestions and then passes that on to the smartbar.
-     * Also commits the most confident suggestion if [commit] is set. All happens on an async executor.
-     * NB: only fetches [MAX_SUGGESTION_COUNT] suggestions.
-     *
-     * @param callback Called when this function completes. Takes a boolean, which indicates if suggestions
-     * were successfully set.
-     */
-    private fun updateSuggestionsAsync(maxSuggestionsToShow: Int, commit: Boolean, callback: (Boolean) -> Unit) {
-        if (!glideTypingClassifier.ready) {
-            callback.invoke(false)
-            return
-        }
-
-        scope.launch(Dispatchers.Default) {
-            val suggestions = glideTypingClassifier.getSuggestions(MAX_SUGGESTION_COUNT, true)
-
-            withContext(Dispatchers.Main) {
-                val suggestionList = buildList {
-                    suggestions.subList(
-                        1.coerceAtMost(min(commit.compareTo(false), suggestions.size)),
-                        maxSuggestionsToShow.coerceAtMost(suggestions.size)
-                    ).map { keyboardManager.fixCase(it) }.forEach {
-                        add(WordSuggestionCandidate(it, confidence = 1.0))
-                    }
-                }
-
-                // On completion, keep the alternatives in the suggestion strip: holdNext makes the
-                // resetSuggestions that the commit below triggers a no-op, so they aren't wiped (issue #127).
-                nlpManager.suggestDirectly(suggestionList, holdNext = commit)
-                if (commit && suggestions.isNotEmpty()) {
-                    keyboardManager.commitGesture(suggestions.first())
-                }
-                callback.invoke(true)
+    // Enter the FIFO mutex directly from the input thread. Each final decode and its commit
+    // finish together, so rapid swipes cannot commit out of order. Cancelling a preview while
+    // it computes prevents it from publishing upon returning to the main dispatcher.
+    private fun updateSuggestionsAsync(
+        snapshot: StatisticalGlideTypingClassifier.Snapshot,
+        commit: Boolean,
+    ): Job = scope.launch(Dispatchers.Main.immediate) {
+        val editor = editorInstance.activeInfo
+        decoding.withLock {
+            val suggestions = withContext(Dispatchers.Default) {
+                glideTypingClassifier.getSuggestions(snapshot, MAX_SUGGESTION_COUNT)
+            }
+            if (editorInstance.activeInfo !== editor || subtypeManager.activeSubtype != snapshot.subtype) {
+                return@withLock
+            }
+            val shown = if (commit) suggestions.drop(1) else suggestions.take(1)
+            val suggestionList = shown.map {
+                WordSuggestionCandidate(keyboardManager.fixCase(it), confidence = 1.0)
+            }
+            // On completion keep the alternatives in the strip through the commit (issue #127).
+            nlpManager.suggestDirectly(suggestionList, holdNext = commit && suggestions.isNotEmpty())
+            if (commit && suggestions.isNotEmpty()) {
+                keyboardManager.commitGesture(suggestions.first())
             }
         }
     }

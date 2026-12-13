@@ -59,7 +59,7 @@ class StatisticalGlideTypingClassifier internal constructor(
     private val gesture = Gesture()
     private var keyMap = GlideKeyMap(emptyList(), Locale.ROOT)
     private var words: List<String> = emptyList()
-    private var keys: ArrayList<TextKey> = arrayListOf()
+    private var keys: List<TextKey> = emptyList()
     private lateinit var pruner: Pruner
     private var wordDataSubtype: Subtype? = null
     private var layoutSubtype: Subtype? = null
@@ -71,7 +71,7 @@ class StatisticalGlideTypingClassifier internal constructor(
     /**
      * The minimum distance between points to be added to a gesture.
      */
-    private var distanceThresholdSquared = 0
+    private var distanceThresholdSquared = 0f
 
     companion object {
         /**
@@ -100,12 +100,6 @@ class StatisticalGlideTypingClassifier internal constructor(
         private const val LOCATION_STD = 0.5109f
 
         /**
-         * This is a very small cache that caches suggestions, so that they aren't recalculated e.g when releasing
-         * a pointer when the suggestions were already calculated. Avoids a lot of micro pauses.
-         */
-        private const val SUGGESTION_CACHE_SIZE = 5
-
-        /**
          * For multiple subtypes, the pruner is cached.
          */
         private const val PRUNER_CACHE_SIZE = 5
@@ -120,10 +114,15 @@ class StatisticalGlideTypingClassifier internal constructor(
                 gesture.addPoint(position.x, position.y)
             }
         } else {
+            // Composition can set the layout before measurement, and resizing can reuse the same
+            // TextKey instances. Sample the live geometry once per stroke (DevEmperor #458).
+            val width = keys.firstOrNull { it.visibleBounds.width > 0f }?.visibleBounds?.width ?: 0f
+            distanceThresholdSquared = (width / 4f).pow(2)
             gesture.addPoint(position.x, position.y)
         }
     }
 
+    @Synchronized
     override fun setLayout(keyViews: List<TextKey>, subtype: Subtype) {
         setWordData(subtype)
         // stop duplicate calls
@@ -134,12 +133,9 @@ class StatisticalGlideTypingClassifier internal constructor(
         // if only layout changed but not subtype
         val layoutChanged = layoutSubtype == subtype
 
-        keys.clear()
-        keys.addAll(keyViews)
+        keys = keyViews.toList()
         keyMap = GlideKeyMap(keyViews, subtype.primaryLocale.base)
         layoutSubtype = subtype
-        distanceThresholdSquared = (keyViews.first().visibleBounds.width / 4).toInt()
-        distanceThresholdSquared *= distanceThresholdSquared
 
         if (
             (wordDataSubtype == layoutSubtype)
@@ -149,6 +145,7 @@ class StatisticalGlideTypingClassifier internal constructor(
         }
     }
 
+    @Synchronized
     override fun setWordData(subtype: Subtype) {
         // stop duplicate calls..
         if (wordDataSubtype == subtype) {
@@ -163,14 +160,13 @@ class StatisticalGlideTypingClassifier internal constructor(
         }
     }
 
+    @Synchronized
     override fun invalidateWordData(subtype: Subtype) {
         // Nothing built yet: leave it that way. Building here would load the whole dictionary early for a
         // keyboard that may never be opened, and the first real build reads the new words regardless.
         if (wordDataSubtype == null) return
-        // The pruner is keyed by subtype and outlives a rebuild, and the suggestion cache answers by gesture
-        // shape — both would keep handing out the vocabulary from before the user's edit.
+        // Cached pruners would continue returning the old vocabulary after an edit.
         prunerCache.evictAll()
-        lruSuggestionCache.evictAll()
         wordDataSubtype = null
         setWordData(subtype)
     }
@@ -200,27 +196,40 @@ class StatisticalGlideTypingClassifier internal constructor(
         }
     }
 
-    private val lruSuggestionCache = LruCache<Pair<Gesture, Int>, List<String>>(SUGGESTION_CACHE_SIZE)
-    override fun getSuggestions(maxSuggestionCount: Int, gestureCompleted: Boolean): List<String> {
-        return when (val cached = lruSuggestionCache.get(Pair(this.gesture, maxSuggestionCount))) {
-            null -> {
-                val suggestions = unCachedGetSuggestions(maxSuggestionCount)
-                lruSuggestionCache.put(Pair(this.gesture.clone(), maxSuggestionCount), suggestions)
+    internal class Snapshot(
+        val gesture: Gesture,
+        val keyMap: GlideKeyMap,
+        val keys: List<TextKey>,
+        val pruner: Pruner,
+        val subtype: Subtype,
+    )
 
-                suggestions
-            }
-            else -> {
-                cached
-            }
+    // Copy the live stroke on the input thread. Preview results must never be cached under
+    // a newer stroke or read points belonging to a subsequent word.
+    @Synchronized
+    internal fun snapshot(endpoint: GlideTypingGesture.Detector.Position? = null): Snapshot? {
+        if (!ready || gesture.isEmpty) return null
+        val copy = gesture.clone()
+        // The final sample is significant even if it falls inside the point spacing threshold.
+        if (endpoint != null && (endpoint.x != copy.getLastX() || endpoint.y != copy.getLastY())) {
+            copy.addPoint(endpoint.x, endpoint.y)
         }
+        return Snapshot(copy, keyMap, keys, pruner, currentSubtype!!)
     }
 
-    private fun unCachedGetSuggestions(maxSuggestionCount: Int): List<String> {
+    override fun getSuggestions(maxSuggestionCount: Int, gestureCompleted: Boolean): List<String> =
+        snapshot()?.let { getSuggestions(it, maxSuggestionCount) }.orEmpty()
+
+    internal fun getSuggestions(snapshot: Snapshot, maxSuggestionCount: Int): List<String> {
+        val gesture = snapshot.gesture
+        val keyMap = snapshot.keyMap
+        val keys = snapshot.keys
+        val pruner = snapshot.pruner
         val candidates = arrayListOf<String>()
         val candidateWeights = arrayListOf<Float>()
-        val key = keys.firstOrNull() ?: return listOf()
+        val key = keys.firstOrNull { it.visibleBounds.width > 0f && it.visibleBounds.height > 0f } ?: return listOf()
         val radius = min(key.visibleBounds.height, key.visibleBounds.width)
-        var remainingWords = pruner.pruneByExtremities(gesture, this.keys)
+        var remainingWords = pruner.pruneByExtremities(gesture, keys)
         val userGesture = gesture.resample(SAMPLING_POINTS)
         val normalizedUserGesture: Gesture = userGesture.normalizeByBoxSide()
         remainingWords = pruner.pruneByLength(gesture, remainingWords, keyMap, keys)
@@ -240,7 +249,7 @@ class StatisticalGlideTypingClassifier internal constructor(
                 val locationProbability = calcGaussianProbability(locationDistance, 0.0f, LOCATION_STD * radius)
                 bestMatch = max(bestMatch, shapeProbability * locationProbability)
             }
-            val frequency = 255f * vocabulary.frequency(currentSubtype!!, word).toFloat()
+            val frequency = 255f * vocabulary.frequency(snapshot.subtype, word).toFloat()
             val confidence = 1.0f / (bestMatch * frequency)
 
             var candidateDistanceSortedIndex = 0
@@ -362,7 +371,7 @@ class StatisticalGlideTypingClassifier internal constructor(
         ): ArrayList<String> {
             val remainingWords = ArrayList<String>()
 
-            val key = keys.firstOrNull() ?: return arrayListOf()
+            val key = keys.firstOrNull { it.visibleBounds.width > 0f && it.visibleBounds.height > 0f } ?: return arrayListOf()
             val radius = min(key.visibleBounds.height, key.visibleBounds.width)
             val userLength = userGesture.getLength()
             for (word in words) {
@@ -539,73 +548,53 @@ class StatisticalGlideTypingClassifier internal constructor(
             }
         }
 
+        internal val pointCount: Int get() = size
+
         val isEmpty: Boolean
             get() = size == 0
 
         fun addPoint(x: Float, y: Float) {
             if (size >= MAX_SIZE) {
-                return
+                // Bound memory without ever losing the end of an exceptionally long swipe.
+                for (i in 1 until MAX_SIZE / 2) {
+                    xs[i] = xs[2 * i]
+                    ys[i] = ys[2 * i]
+                }
+                size = MAX_SIZE / 2
             }
             xs[size] = x
             ys[size] = y
             size += 1
         }
 
-        /**
-         * Resamples the gesture into a new gesture with the chosen number of points by oversampling
-         * it.
-         *
-         * @param numPoints The number of points that the new gesture will have. Must be superior to
-         * the number of points in the current gesture.
-         * @return An oversampled copy of the gesture.
-         */
+        /** Interpolate on the original polyline, including both endpoints, without accumulating turn drift. */
         fun resample(numPoints: Int): Gesture {
-            val interpointDistance = (getLength() / numPoints)
-            val resampledGesture = Gesture()
-            resampledGesture.addPoint(xs[0], ys[0])
-            var lastX = xs[0]
-            var lastY = ys[0]
-            var newX: Float
-            var newY: Float
-            var cumulativeError = 0.0f
-
-            // otherwise nothing happens if size is only 1:
-            if (this.size == 1) {
-                for (i in 0 until SAMPLING_POINTS) {
-                    resampledGesture.addPoint(xs[0], ys[0])
+            require(numPoints in 1..MAX_SIZE)
+            val result = Gesture()
+            if (isEmpty) return result
+            result.addPoint(xs[0], ys[0])
+            if (numPoints == 1) return result
+            val length = getLength()
+            var sample = 1
+            var start = 0f
+            for (i in 1 until size) {
+                val x = xs[i - 1]
+                val y = ys[i - 1]
+                val segment = distance(x, y, xs[i], ys[i])
+                if (segment == 0f) continue
+                val end = start + segment
+                while (sample < numPoints - 1) {
+                    val target = length * sample / (numPoints - 1)
+                    if (target > end) break
+                    val t = ((target - start) / segment).coerceIn(0f, 1f)
+                    result.addPoint(x + (xs[i] - x) * t, y + (ys[i] - y) * t)
+                    sample++
                 }
+                start = end
             }
-
-            for (i in 0 until size - 1) {
-                // We calculate the unit vector from the two points we're between in the actual
-                // gesture
-                var dx = xs[i + 1] - xs[i]
-                var dy = ys[i + 1] - ys[i]
-                val norm = sqrt(dx.pow(2.0f) + dy.pow(2.0f))
-                dx /= norm
-                dy /= norm
-
-                // The number of evenly sampled points that fit between the two actual points
-                var numNewPoints = norm / interpointDistance
-
-                // The number of point that'd fit between the two actual points is often not round,
-                // which means we'll get an increasingly large error as we resample the gesture
-                // and round down that number. To compensate for this we keep track of the error
-                // and add additional points when it gets too large.
-                cumulativeError += numNewPoints - numNewPoints.toInt()
-                if (cumulativeError > 1) {
-                    numNewPoints = (numNewPoints.toInt() + cumulativeError.toInt()).toFloat()
-                    cumulativeError %= 1
-                }
-                for (j in 0 until numNewPoints.toInt()) {
-                    newX = lastX + dx * interpointDistance
-                    newY = lastY + dy * interpointDistance
-                    lastX = newX
-                    lastY = newY
-                    resampledGesture.addPoint(newX, newY)
-                }
-            }
-            return resampledGesture
+            // Also covers stationary strokes and ideal paths made up of one repeated letter.
+            repeat(numPoints - sample) { result.addPoint(getLastX(), getLastY()) }
+            return result
         }
 
         fun normalizeByBoxSide(): Gesture {
@@ -684,9 +673,12 @@ class StatisticalGlideTypingClassifier internal constructor(
         }
 
         override fun hashCode(): Int {
-            var result = xs.contentHashCode()
-            result = 31 * result + ys.contentHashCode()
-            result = 31 * result + size
+            var result = size
+            for (i in 0 until size) {
+                // Equality treats positive and negative zero as the same coordinate.
+                result = 31 * result + (xs[i] + 0f).hashCode()
+                result = 31 * result + (ys[i] + 0f).hashCode()
+            }
             return result
         }
     }

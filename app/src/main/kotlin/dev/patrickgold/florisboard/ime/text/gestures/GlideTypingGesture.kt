@@ -131,6 +131,9 @@ class GlideTypingGesture {
                         return false
                     }
                     if (pointerData.isActuallyGesture == true) {
+                        // ACTION_UP can be beyond the last batched MOVE, particularly on fast swipes.
+                        val index = event.actionIndex
+                        pointerData.positions.add(Position(event.getX(index), event.getY(index)))
                         listeners.forEach { listener -> listener.onGlideComplete(pointerData) }
                     }
                     resetState()
