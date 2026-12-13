@@ -430,12 +430,11 @@ class NlpManager(context: Context) {
     }
 
     fun suggestDirectly(suggestions: List<SuggestionCandidate>, holdNext: Boolean = false) {
-        // Glide's alternatives reach the strip without passing through [suggest], so the word switch has
-        // to be honoured here as well — otherwise "Display suggestions" off would go on filling the strip
-        // after every swipe, which is the same complaint one path further along (issue #297). The word is
-        // still committed; only the alternatives are withheld, and holding the next suggest is left alone
-        // so nothing changes for the case this was written for (#127).
-        val wanted = wordSuggestionsWanted()
+        // Opting into glide feedback allows correction chips without enabling suggestions
+        // for ordinary typing. These callbacks exist only on eligible, completed strokes.
+        val wanted = wordSuggestionsWanted() || suggestions.any {
+            (it as? WordSuggestionCandidate)?.onGlideCorrection != null
+        }
         // A glide into one of the keyboard's own fields: the alternatives belong to that field's strip,
         // and holding the app's next suggest would only swallow the first one after the field closes.
         if (fieldCandidates != null) {
@@ -726,7 +725,12 @@ class NlpManager(context: Context) {
                 return@runBlocking
             }
             val candidates = when {
-                isSuggestionOn() -> mathCandidates().ifEmpty {
+                !isSuggestionOn() -> internalSuggestionsGuard.withLock {
+                    internalSuggestions.second.filter {
+                        (it as? WordSuggestionCandidate)?.onGlideCorrection != null
+                    }
+                }
+                else -> mathCandidates().ifEmpty {
                     val content = editorInstance.activeContent
                     chooseStripCandidates(
                         words = buildList {
@@ -747,7 +751,6 @@ class NlpManager(context: Context) {
                         isAtWordBoundary = content.currentWordText.isEmpty() || content.phantomSpacePending,
                     )
                 }
-                else -> emptyList()
             }
             activeCandidates = candidates
             autoExpandCollapseSmartbarActions(candidates, NlpInlineAutofill.suggestions.value)

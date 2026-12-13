@@ -17,6 +17,12 @@
 package dev.patrickgold.florisboard.app.settings.gestures
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Switch
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.semantics.Role
+import dev.patrickgold.jetpref.datastore.model.collectAsState
+import dev.patrickgold.jetpref.material.ui.JetPrefListItem
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -72,30 +78,50 @@ fun GesturesScreen() = FlorisScreen {
             )
         }
         PreferenceGroup(title = stringRes(R.string.pref__glide__title)) {
-            SwitchPreference(
-                prefs.glide.enabled,
-                modifier = Modifier.settingsSearchAnchor("pref__glide__enabled__label"),
-                title = stringRes(R.string.pref__glide__enabled__label),
-                summary = stringRes(R.string.pref__glide__enabled__summary),
+            val adaptive by prefs.glide.adaptiveLearning.collectAsState()
+            val independent by prefs.glide.independentLearning.collectAsState()
+            val words by prefs.suggestion.learnTypedWords.collectAsState()
+            val dictionary by prefs.dictionary.enableFlorisUserDictionary.collectAsState()
+            val glideEnabled by prefs.glide.enabled.collectAsState()
+            val enhanced by prefs.glide.enhanced.collectAsState()
+            val learning = adaptive && (independent || (words && dictionary)) && glideEnabled && enhanced
+            JetPrefListItem(
+                modifier = Modifier.settingsSearchAnchor("glide_adaptiveLearning").toggleable(value = learning, role = Role.Switch) { on ->
+                    scope.launch {
+                        if (on) {
+                            prefs.glide.enabled.set(true)
+                            prefs.glide.enhanced.set(true)
+                            prefs.smartbar.enabled.set(true)
+                            prefs.glide.independentLearning.set(true)
+                        }
+                        prefs.glide.adaptiveLearning.set(on)
+                    }
+                },
+                text = stringRes(R.string.glide_adaptiveLearning),
+                secondaryText = stringRes(R.string.glide_adaptiveLearning_summary),
+                trailing = { Switch(checked = learning, onCheckedChange = null) },
             )
-            SwitchPreference(
-                prefs.glide.enhanced,
-                title = stringRes(R.string.glide_enhanced),
-                summary = stringRes(R.string.glide_enhanced_summary),
-                enabledIf = { prefs.glide.enabled isEqualTo true },
-            )
+            if (!learning) {
+                SwitchPreference(
+                    prefs.glide.enabled,
+                    modifier = Modifier.settingsSearchAnchor("pref__glide__enabled__label"),
+                    title = stringRes(R.string.pref__glide__enabled__label),
+                    summary = stringRes(R.string.pref__glide__enabled__summary),
+                )
+                SwitchPreference(
+                    prefs.glide.enhanced,
+                    title = stringRes(R.string.glide_enhanced),
+                    summary = stringRes(R.string.glide_enhanced_summary),
+                    enabledIf = { prefs.glide.enabled isEqualTo true },
+                )
+            }
             SwitchPreference(
                 prefs.glide.contextual,
                 title = stringRes(R.string.glide_contextual),
                 summary = stringRes(R.string.glide_contextual_summary),
                 enabledIf = { prefs.glide.enabled isEqualTo true && prefs.glide.enhanced isEqualTo true },
             )
-            SwitchPreference(
-                prefs.glide.adaptiveLearning,
-                title = stringRes(R.string.glide_adaptiveLearning),
-                summary = stringRes(R.string.glide_adaptiveLearning_summary),
-                enabledIf = { prefs.glide.enabled isEqualTo true && prefs.glide.enhanced isEqualTo true },
-            )
+            GlideFileActions()
             Preference(
                 title = stringRes(R.string.glide_reset),
                 onClick = { reset.value = true },

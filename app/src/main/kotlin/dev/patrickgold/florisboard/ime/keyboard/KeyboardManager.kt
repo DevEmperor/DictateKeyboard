@@ -783,7 +783,8 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         val info = editorInstance.activeInfo
         val attrs = info.inputAttributes
         if (!prefs.glide.enhanced.get() || !prefs.glide.adaptiveLearning.get() ||
-            !prefs.wordLearningIsOn || !nlpManager.wordSuggestionsWanted() || !UserManagerCompat.isUserUnlocked(appContext) ||
+            (!prefs.glide.independentLearning.get() && !prefs.wordLearningIsOn) ||
+            !UserManagerCompat.isUserUnlocked(appContext) ||
             activeState.isIncognitoMode || info.imeOptions.flagNoPersonalizedLearning ||
             activeInternalField() != null || attrs.type != InputAttributes.Type.TEXT ||
             attrs.flagTextNoSuggestions || attrs.flagTextAutoComplete

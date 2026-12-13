@@ -65,7 +65,10 @@ internal class GlideCorrections private constructor(
             val salt = ByteArray(16).also { input.readFully(it) }
             val counts = linkedMapOf<Long, Int>()
             repeat(input.readInt().also { require(it in 0..CAPACITY) }) {
-                counts[input.readLong()] = input.readByte().toInt().also { require(it in -MAX_VOTES..MAX_VOTES) }
+                val key = input.readLong()
+                val votes = input.readByte().toInt()
+                require(key !in counts && votes != 0 && votes in -MAX_VOTES..MAX_VOTES)
+                counts[key] = votes
             }
             return GlideCorrections(salt, counts)
         }
@@ -85,13 +88,54 @@ internal class GlideLearningHistory {
     private val layouts = linkedMapOf<String, GlideLearningState>()
     private var generation = 0L
 
-    fun read(scope: String) = layouts[scope] ?: GlideLearningState(generation)
+    val size get() = layouts.size
+
+    // toShortString starts with a timestamp which changes when a subtype is recreated.
+    // Migrate existing records on read. A currency change does not change key geometry.
+    private fun portable(scope: String): String {
+        val parts = scope.split('/', limit = 4)
+        return if (parts.size == 4 && parts[0].toLongOrNull() != null) {
+            "${parts[1]}/${parts[3]}"
+        } else scope
+    }
+
+    fun read(scope: String) = layouts[portable(scope)] ?: GlideLearningState(generation)
+
+    /** A restore invalidates all outstanding callbacks, even after an earlier reset. */
+    fun restored(incoming: GlideLearningHistory, replace: Boolean): GlideLearningHistory {
+        val result = GlideLearningHistory()
+        result.generation = generation + 1
+        if (!replace) {
+            layouts.forEach { (key, value) -> result.layouts[key] = value.copy(generation = result.generation) }
+        }
+        for ((key, value) in incoming.layouts) {
+            if (key !in result.layouts && result.size < MAX_LAYOUTS) {
+                result.layouts[key] = value.copy(generation = result.generation)
+            }
+        }
+        return result
+    }
+
+    fun validateBackup() {
+        for ((key, state) in layouts) {
+            require(key.length in 3..512 && '/' in key && key.none { it.isISOControl() })
+            for ((name, value) in state.extras) {
+                require(value.length <= 1024)
+                require(when (name) {
+                    "spatial" -> state.spatial.encode() == value
+                    "ranker" -> state.ranker.encode() == value
+                    else -> false
+                })
+            }
+        }
+    }
 
     fun update(scope: String, expectedGeneration: Long, change: (GlideLearningState) -> GlideLearningState): Boolean {
         if (generation != expectedGeneration) return false
         val changed = change(read(scope))
-        layouts.remove(scope)
-        layouts[scope] = changed.copy(generation = generation)
+        val key = portable(scope)
+        layouts.remove(key)
+        layouts[key] = changed.copy(generation = generation)
         if (layouts.size > MAX_LAYOUTS) layouts.remove(layouts.keys.first())
         return true
     }
@@ -122,15 +166,17 @@ internal class GlideLearningHistory {
         fun load(input: DataInputStream): GlideLearningHistory {
             require(input.readInt() == VERSION)
             val history = GlideLearningHistory()
+            val seen = mutableSetOf<String>()
             repeat(input.readInt().also { require(it in 0..MAX_LAYOUTS) }) {
                 val scope = input.readUTF()
+                require(seen.add(scope))
                 val corrections = GlideCorrections.read(input)
                 val extras = buildMap {
                     repeat(input.readInt().also { require(it in 0..8) }) {
-                        put(input.readUTF(), input.readUTF())
+                        require(put(input.readUTF(), input.readUTF()) == null)
                     }
                 }
-                history.layouts[scope] = GlideLearningState(corrections = corrections, extras = extras)
+                history.layouts[history.portable(scope)] = GlideLearningState(corrections = corrections, extras = extras)
             }
             return history
         }
