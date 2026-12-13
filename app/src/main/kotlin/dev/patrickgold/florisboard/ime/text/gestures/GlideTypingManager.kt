@@ -44,6 +44,7 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
         private const val MAX_SUGGESTION_COUNT = 8
     }
 
+    private val appContext = context.applicationContext
     private val prefs by FlorisPreferenceStore
     private val keyboardManager by context.keyboardManager()
     private val nlpManager by context.nlpManager()
@@ -129,6 +130,10 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
             fun stillCurrent() = editorInstance.activeInfo === editor && subtypeManager.activeSubtype == snapshot.subtype
             if (!stillCurrent()) return@withLock
             val enhanced = commit && prefs.glide.enhanced.get()
+            val layout = snapshot.subtype.toShortString()
+            val state = if (enhanced && keyboardManager.glideLearningAllowed()) {
+                GlideLearningStore.read(appContext, layout)
+            } else null
             val matches = withContext(Dispatchers.Default) {
                 val limit = if (enhanced) GlidePathMatcher.SHORTLIST else MAX_SUGGESTION_COUNT
                 glideTypingClassifier.getMatches(snapshot, limit, enhanced)
@@ -140,16 +145,42 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
                 nlpManager.glideContextBonuses(snapshot.subtype, close)
             } else emptyMap()
             if (!stillCurrent()) return@withLock
-            val suggestions = matches.sortedByDescending { it.logScore + (bonuses[it.word] ?: 0.0) }
-                .take(MAX_SUGGESTION_COUNT).map { it.word }
+            if (state != null && !keyboardManager.glideLearningAllowed()) return@withLock
+            val contextual = matches.sortedByDescending { it.logScore + (bonuses[it.word] ?: 0.0) }
+            val leader = contextual.firstOrNull()?.word.orEmpty()
+            val suggestions = contextual.sortedByDescending {
+                it.logScore + (bonuses[it.word] ?: 0.0) + (state?.corrections?.bonus(leader, it.word) ?: 0.0)
+            }.take(MAX_SUGGESTION_COUNT).map { it.word }
             val shown = if (commit) suggestions.drop(1) else suggestions.take(1)
-            val suggestionList = shown.map {
-                WordSuggestionCandidate(keyboardManager.fixCase(it), confidence = 1.0)
+            val suggestionList = shown.map { word ->
+                val winner = suggestions.first()
+                val feedback = if (state != null) {
+                    correction(layout, state.generation, winner, word)
+                } else null
+                WordSuggestionCandidate(
+                    keyboardManager.fixCase(word), confidence = 1.0,
+                    glideOriginal = if (enhanced) keyboardManager.fixCase(winner) else null,
+                    onGlideCorrection = feedback,
+                )
             }
             // On completion keep the alternatives in the strip through the commit (issue #127).
             nlpManager.suggestDirectly(suggestionList, holdNext = commit && suggestions.isNotEmpty())
             if (commit && suggestions.isNotEmpty()) {
                 keyboardManager.commitGesture(suggestions.first())
+            }
+        }
+    }
+
+    // Keep neither a gesture snapshot nor editor content alive in the suggestion strip.
+    private fun correction(
+        layout: String,
+        generation: Long,
+        winner: String,
+        chosen: String,
+    ): () -> Unit = {
+        if (layout == subtypeManager.activeSubtype.toShortString()) {
+            GlideLearningStore.update(appContext, layout, generation) { current ->
+                current.copy(corrections = current.corrections.note(winner, chosen))
             }
         }
     }

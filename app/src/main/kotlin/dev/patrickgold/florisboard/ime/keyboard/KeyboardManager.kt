@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
+import androidx.core.os.UserManagerCompat
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
@@ -777,6 +778,26 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         lastTypedWord = word.takeIf { wasTyped }
     }
 
+    /** Apply the same restrictions at recognition and again when the user picks an alternative. */
+    internal fun glideLearningAllowed(): Boolean {
+        val info = editorInstance.activeInfo
+        val attrs = info.inputAttributes
+        if (!prefs.glide.enhanced.get() || !prefs.glide.adaptiveLearning.get() ||
+            !prefs.wordLearningIsOn || !nlpManager.wordSuggestionsWanted() || !UserManagerCompat.isUserUnlocked(appContext) ||
+            activeState.isIncognitoMode || info.imeOptions.flagNoPersonalizedLearning ||
+            activeInternalField() != null || attrs.type != InputAttributes.Type.TEXT ||
+            attrs.flagTextNoSuggestions || attrs.flagTextAutoComplete
+        ) return false
+        val keyguard = appContext.systemService(AndroidKeyguardManager::class)
+        if (keyguard.isDeviceLocked || keyguard.isKeyguardLocked) return false
+        return when (attrs.variation) {
+            InputAttributes.Variation.NORMAL, InputAttributes.Variation.LONG_MESSAGE,
+            InputAttributes.Variation.SHORT_MESSAGE, InputAttributes.Variation.WEB_EDIT_TEXT,
+            InputAttributes.Variation.EMAIL_SUBJECT -> true
+            else -> false
+        }
+    }
+
     /**
      * Writes [candidate] into the editor.
      *
@@ -796,6 +817,15 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         scope.launch {
             candidate.sourceProvider?.notifySuggestionAccepted(subtypeManager.activeSubtype, candidate)
         }
+        // A glide correction has its own feedback path. The replaced word should never
+        // become the previous word of a learned pair with its replacement.
+        val glide = (candidate as? WordSuggestionCandidate)?.takeIf { it.glideOriginal != null }
+        val correction = if (byUser && glide?.onGlideCorrection != null &&
+            glideLearningAllowed() && nlpManager.activeCandidates.any { it === candidate } &&
+            editorInstance.activeContent.selection.isCursorMode &&
+            editorInstance.textCompletionWouldReplace() == glide.glideOriginal
+        ) glide.onGlideCorrection else null
+
         // Tapping one of your own words counts as using it (issue #375). Restricted to words the
         // keyboard already holds — [SuggestionCandidate.isLearned] is set by the provider that found
         // them — because a tap on an ordinary dictionary word says nothing about personal vocabulary,
@@ -805,7 +835,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         // auto-correction path commits through here too, and a silent swap is not a choice. Counting it
         // would also contradict the rule one screen up, where a word that *was* auto-corrected is
         // deliberately not offered for learning — the same event must not walk in through the other door.
-        if (byUser && candidate is WordSuggestionCandidate) {
+        if (byUser && candidate is WordSuggestionCandidate && glide == null) {
             if (candidate.isLearned) {
                 nlpManager.learnPickedWord(candidate.text.toString())
             }
@@ -839,7 +869,11 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             // itself — commitCompletion would treat the trailing token as something to replace. The
             // completion brings its own "=" when none was typed yet (issue #440).
             is MathSuggestionCandidate -> editorInstance.commitText(candidate.completion)
-            else -> editorInstance.commitCompletion(candidate)
+            else -> {
+                // Do not retain the learning callback in the editor's phantom-space undo state.
+                val completion = glide?.copy(glideOriginal = null, onGlideCorrection = null) ?: candidate
+                if (editorInstance.commitCompletion(completion)) correction?.invoke()
+            }
         }
     }
 

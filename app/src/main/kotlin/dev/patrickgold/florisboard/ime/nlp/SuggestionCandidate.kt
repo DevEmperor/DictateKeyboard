@@ -136,6 +136,9 @@ data class WordSuggestionCandidate(
     override val isEligibleForUserRemoval: Boolean = true,
     override val sourceProvider: SuggestionProvider? = null,
     override val isLearned: Boolean = false,
+    /** Set only on alternatives for a completed glide, never for a live preview. */
+    val glideOriginal: String? = null,
+    val onGlideCorrection: (() -> Unit)? = null,
 ) : SuggestionCandidate {
     override val icon: ImageVector? = null
 }

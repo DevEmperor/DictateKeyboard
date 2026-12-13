@@ -17,7 +17,17 @@
 package dev.patrickgold.florisboard.app.settings.gestures
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import dev.patrickgold.florisboard.ime.text.gestures.GlideLearningStore
+import dev.patrickgold.jetpref.datastore.ui.Preference
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
@@ -40,6 +50,27 @@ fun GesturesScreen() = FlorisScreen {
     previewFieldVisible = true
 
     content {
+        val context = LocalContext.current.applicationContext
+        val scope = rememberCoroutineScope()
+        val reset = remember { mutableStateOf(false) }
+        if (reset.value) {
+            AlertDialog(
+                onDismissRequest = { reset.value = false },
+                title = { Text(stringRes(R.string.glide_reset)) },
+                text = { Text(stringRes(R.string.glide_reset_summary)) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        scope.launch {
+                            GlideLearningStore.clear(context)
+                            reset.value = false
+                        }
+                    }) { Text(stringRes(R.string.action__reset)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { reset.value = false }) { Text(stringRes(R.string.action__cancel)) }
+                },
+            )
+        }
         PreferenceGroup(title = stringRes(R.string.pref__glide__title)) {
             SwitchPreference(
                 prefs.glide.enabled,
@@ -58,6 +89,16 @@ fun GesturesScreen() = FlorisScreen {
                 title = stringRes(R.string.glide_contextual),
                 summary = stringRes(R.string.glide_contextual_summary),
                 enabledIf = { prefs.glide.enabled isEqualTo true && prefs.glide.enhanced isEqualTo true },
+            )
+            SwitchPreference(
+                prefs.glide.adaptiveLearning,
+                title = stringRes(R.string.glide_adaptiveLearning),
+                summary = stringRes(R.string.glide_adaptiveLearning_summary),
+                enabledIf = { prefs.glide.enabled isEqualTo true && prefs.glide.enhanced isEqualTo true },
+            )
+            Preference(
+                title = stringRes(R.string.glide_reset),
+                onClick = { reset.value = true },
             )
             SwitchPreference(
                 prefs.glide.showTrail,
