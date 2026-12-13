@@ -19,6 +19,7 @@ package dev.patrickgold.florisboard.app.settings.advanced
 import android.content.ContentUris
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
+import dev.patrickgold.florisboard.ime.text.gestures.GlideLearningStore
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -104,6 +105,7 @@ object Backup {
     const val PERSONAL_DICTIONARY_JSON_NAME = "personal_dictionary.json"
     const val LEARNED_WORDS_JSON_NAME = "learned_words.json"
     const val LEARNED_BIGRAMS_JSON_NAME = "learned_bigrams.json"
+    const val GLIDE_FILE = "learning.dkglide"
     const val DICTIONARY_DIR = "dictionary"
     // The user's own symbol pages (issue #342). A setting, so it travels with the preferences, but a file of
     // its own beside them, as on the device; an archive without it is one whose every key was the default.
@@ -132,6 +134,7 @@ object Backup {
         var providerCredentials by mutableStateOf(true)
         var dictatePrompts by mutableStateOf(true)
         var dictateHistory by mutableStateOf(true)
+        var glideLearning by mutableStateOf(false)
         var personalDictionary by mutableStateOf(true)
         var imeKeyboard by mutableStateOf(true)
         var imeTheme by mutableStateOf(true)
@@ -162,7 +165,7 @@ object Backup {
         }
 
         fun atLeastOneSelected(): Boolean {
-            return jetprefDatastore || dictatePrompts || dictateHistory || personalDictionary || imeKeyboard || imeTheme || clipboardTextItems || clipboardImageItems || clipboardVideoItems
+            return jetprefDatastore || dictatePrompts || dictateHistory || personalDictionary || glideLearning || imeKeyboard || imeTheme || clipboardTextItems || clipboardImageItems || clipboardVideoItems
         }
     }
 
@@ -277,6 +280,9 @@ fun BackupScreen() = FlorisScreen {
                     }
                 }
             }
+        }
+        if (backupFilesSelector.glideLearning) {
+            workspace.inputDir.subFile(Backup.GLIDE_FILE).writeBytes(GlideLearningStore.export(context))
         }
         if (backupFilesSelector.personalDictionary) {
             // Both halves of the user's vocabulary (issue #318): the entries they curated themselves and
@@ -524,6 +530,11 @@ internal fun BackupFilesSelector(
             onClick = { filesSelector.personalDictionary = !filesSelector.personalDictionary },
             checked = filesSelector.personalDictionary,
             text = stringRes(R.string.backup_and_restore__back_up__files_personal_dictionary),
+        )
+        CheckboxListItem(
+            onClick = { filesSelector.glideLearning = !filesSelector.glideLearning },
+            checked = filesSelector.glideLearning,
+            text = stringRes(R.string.glide_backup_label),
         )
         CheckboxListItem(
             onClick = { filesSelector.imeKeyboard = !filesSelector.imeKeyboard },

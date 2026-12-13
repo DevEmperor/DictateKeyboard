@@ -4,7 +4,16 @@
     <string name="glide_contextual">Use sentence context</string>
     <string name="glide_contextual_summary">Use the preceding two words to choose between similar swipes when next-word prediction is enabled.</string>
     <string name="glide_adaptiveLearning">Learn from glide corrections</string>
-    <string name="glide_adaptiveLearning_summary">Adapt to alternatives you choose on this device. Requires word learning. Switching this off pauses learning and personalisation.</string>
+    <string name="glide_adaptiveLearning_summary">Turn on enhanced glide typing and the suggestion bar. Learn on this device from corrections you choose. Turning this off pauses learning and keeps glide typing on.</string>
     <string name="glide_reset">Reset glide learning</string>
     <string name="glide_reset_summary">Forget glide corrections and calibration for all layouts on this device? Your personal dictionary will stay intact.</string>
+    <string name="glide_export">Export glide learning</string>
+    <string name="glide_export_summary">Save a private, unencrypted file with corrections, calibration and ranking for all layouts.</string>
+    <string name="glide_import">Import glide learning</string>
+    <string name="glide_import_confirm">Replace current glide learning for all layouts with this file? Settings and personal dictionaries will stay unchanged.</string>
+    <string name="glide_exported">Glide learning exported</string>
+    <string name="glide_imported">Glide learning restored</string>
+    <string name="glide_export_failed">Could not save glide learning. Try another location.</string>
+    <string name="glide_import_failed">Could not restore this file. Check that it is a valid glide backup.</string>
+    <string name="glide_backup_label">Glide learning</string>
 </resources>

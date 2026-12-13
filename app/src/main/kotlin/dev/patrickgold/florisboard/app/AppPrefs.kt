@@ -1299,6 +1299,12 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "glide__adaptiveLearning",
             default = false,
         )
+        // The original switch was conditional on dictionary learning. Preserve that
+        // consent boundary for existing installs until the new standalone switch is used.
+        val independentLearning = boolean(
+            key = "glide__independent_learning",
+            default = false,
+        )
         val showTrail = boolean(
             key = "glide__show_trail",
             default = true,

@@ -17,6 +17,7 @@
 package dev.patrickgold.florisboard.app.settings.advanced
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import dev.patrickgold.florisboard.ime.text.gestures.GlideLearningStore
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -191,6 +192,10 @@ fun RestoreScreen() = FlorisScreen {
     suspend fun performRestore() {
         val workspace = restoreWorkspace!!
         val shouldReset = importStrategy == ImportStrategy.Erase
+        if (restoreFilesSelector.glideLearning) {
+            val file = workspace.outputDir.subFile(Backup.GLIDE_FILE)
+            if (file.isFile) file.inputStream().use { GlideLearningStore.restore(context, it, replace = shouldReset) }
+        }
         if (restoreFilesSelector.jetprefDatastore) {
             val file = workspace.outputDir
                 .subDir(AndroidAppDataStorage.JETPREF_DIR_NAME)
