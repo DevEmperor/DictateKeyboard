@@ -61,6 +61,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
@@ -69,6 +70,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -447,7 +449,7 @@ private fun RewordingProviderPreference(entries: List<Pair<String, String>>, sho
  * Active-transcription-provider picker (issue #104). Opens a dialog listing the transcription-capable
  * providers as radio options, with the **offline fallback** toggle as an extra checkbox item at the
  * bottom of the same dialog. The checkbox is hidden when the chosen provider is the on-device one (a
- * local fallback is meaningless there). Both the selection and the toggle are committed on confirm.
+ * local fallback is meaningless there). The selection and fallback settings are committed on confirm.
  */
 @Composable
 private fun TranscriptionProviderPreference(entries: List<Pair<String, String>>) {
@@ -456,6 +458,7 @@ private fun TranscriptionProviderPreference(entries: List<Pair<String, String>>)
     val scope = rememberCoroutineScope()
     val selectedId by prefs.dictate.transcriptionProviderId.collectAsState()
     val fallbackEnabled by prefs.dictate.localFallbackEnabled.collectAsState()
+    val fallbackDelay by prefs.dictate.openRouterFallbackDelaySeconds.collectAsState()
     var open by remember { mutableStateOf(false) }
 
     Preference(
@@ -469,6 +472,7 @@ private fun TranscriptionProviderPreference(entries: List<Pair<String, String>>)
     if (open) {
         var sel by remember { mutableStateOf(selectedId) }
         var fb by remember { mutableStateOf(fallbackEnabled) }
+        var delaySeconds by remember { mutableIntStateOf(fallbackDelay) }
         val selectionIsLocal =
             ProviderRegistry.byId(sel)?.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE
         JetPrefAlertDialog(
@@ -479,6 +483,7 @@ private fun TranscriptionProviderPreference(entries: List<Pair<String, String>>)
                 scope.launch {
                     prefs.dictate.transcriptionProviderId.set(sel)
                     prefs.dictate.localFallbackEnabled.set(fb)
+                    prefs.dictate.openRouterFallbackDelaySeconds.set(delaySeconds)
                 }
                 open = false
             },
@@ -531,10 +536,44 @@ private fun TranscriptionProviderPreference(entries: List<Pair<String, String>>)
                         }
                     }
                 }
+                if (sel == ProviderRegistry.OPENROUTER.id && fb) {
+                    OpenRouterFallbackDelayPreference(delaySeconds) { delaySeconds = it }
+                }
             }
         }
     }
 }
+
+@Composable
+private fun OpenRouterFallbackDelayPreference(seconds: Int, onSelect: (Int) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        Preference(
+            title = stringRes(R.string.dictate__openrouter_fallback_delay_title),
+            summary = openRouterFallbackDelayLabel(seconds),
+            onClick = { expanded = true },
+        )
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            listOf(0, 2, 4, 8).forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(openRouterFallbackDelayLabel(option)) },
+                    onClick = {
+                        expanded = false
+                        onSelect(option)
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun openRouterFallbackDelayLabel(seconds: Int): String =
+    if (seconds <= 0) {
+        stringRes(R.string.dictate__openrouter_fallback_delay_off)
+    } else {
+        stringResource(R.string.dictate__openrouter_fallback_delay_seconds, seconds)
+    }
 
 /**
  * The job icons at the end of a provider row: a microphone where it transcribes, the rewording icon where
