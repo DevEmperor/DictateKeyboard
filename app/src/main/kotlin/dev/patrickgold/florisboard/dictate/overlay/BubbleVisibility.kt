@@ -40,6 +40,9 @@ object BubbleVisibility {
      * message is a toast, which is a window of its own, the text is on the clipboard, and the kept audio
      * stays kept — so the moment a field is focused again the button is back, still in the error state,
      * and one tap re-sends the recording (#160).
+     *
+     * The controller asks the same question to end a success or error flash early: work that starts while
+     * the flash is up takes over the button at once (#502).
      */
     fun pinsBubble(state: DictateController.UiState): Boolean = when (state) {
         is DictateController.UiState.Recording,

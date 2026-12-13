@@ -162,6 +162,25 @@ class WordRunTest {
         }
     }
 
+    @Test
+    fun `before the at sign the local part's dot still ends the word`() {
+        assertFalse(WordRun.continuesRun("vorname", '.'))
+        assertFalse(WordRun.continuesRun("my", '-'))
+        val noAt = "vorname.nachname"
+        assertEquals(noAt.indexOf("nachname"), WordRun.runStart(noAt, noAt.indexOf("nachname")))
+    }
+
+    @Test
+    fun `malformed local parts do not form a single run`() {
+        // A full stop right before a mention, a doubled dot, a dot before the at sign: all stay apart.
+        assertFalse(WordRun.isOneRun("Satz.@anna"))
+        assertFalse(WordRun.isOneRun("a..b@example.com"))
+        assertFalse(WordRun.isOneRun("name.@example.com"))
+        assertFalse(WordRun.isOneRun("name-@example.com"))
+        // Other punctuation never joins, whatever follows.
+        assertFalse(WordRun.isOneRun("hallo,welt@example.com"))
+    }
+
     // ── The shape that may be learned verbatim ───────────────────────────────────────────────────
 
     @Test

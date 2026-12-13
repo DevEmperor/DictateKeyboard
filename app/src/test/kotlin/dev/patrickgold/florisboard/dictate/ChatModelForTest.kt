@@ -50,6 +50,7 @@ class ChatModelForTest {
     @Test
     fun `an explicit choice is used verbatim`() {
         assertEquals("gemini-3.6-flash", chatModelFor(account(chat = "gemini-3.6-flash"), gemini))
+        assertEquals("mistral-small-latest", chatModelFor(account(chat = "mistral-small-latest"), ProviderRegistry.MISTRAL))
         // Including one the provider has since retired: the error then names the model the user picked,
         // which is the honest outcome and what the reporter asked for.
         assertEquals("gemini-2.5-flash", chatModelFor(account(chat = "gemini-2.5-flash"), gemini))

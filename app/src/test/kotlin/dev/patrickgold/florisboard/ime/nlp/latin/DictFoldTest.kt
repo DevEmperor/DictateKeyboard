@@ -48,6 +48,18 @@ class DictFoldTest {
         }
     }
 
+    @Test
+    fun `french and afrikaans use the same accent and ligature keys`() {
+        val keys = mapOf(
+            "hôte" to "hote", "œuvre" to "oeuvre", "wêreld" to "wereld", "naïef" to "naief", "garçon" to "garcon",
+        )
+        for (lang in listOf("fr", "af")) {
+            for ((word, key) in keys) {
+                assertEquals(key, DictFold.foldKey(lang, word), "$lang / $word")
+            }
+        }
+    }
+
     // --- french: base-letter typing reaches accented spellings -----------------------------------
 
     @Test

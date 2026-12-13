@@ -292,11 +292,21 @@ private class OpenAiRealtimeSession(
 }
 
 /**
- * Soniox streaming transcription over `wss://stt-rt.soniox.com/transcribe-websocket`. The API key and
- * config go in the first JSON message (no auth header); 16 kHz mono PCM16 is streamed as raw binary
- * frames. Each `tokens[]` message carries `is_final` tokens (permanent) plus a replaceable tail; the full
- * text (permanent + tail) is emitted as the partial, and the permanent text as the final on flush. An
- * empty frame flushes; the server replies `finished:true` and closes.
+ * Soniox streaming transcription over `wss://stt-rt.soniox.com/transcribe-websocket`. The API key goes in
+ * the `Authorization: Bearer` header of the upgrade request, the config in the first JSON message; 16 kHz
+ * mono PCM16 is streamed as raw binary frames. Each `tokens[]` message carries `is_final` tokens
+ * (permanent) plus a replaceable tail; the full text (permanent + tail) is emitted as the partial, and the
+ * permanent text as the final on flush. An empty frame flushes; the server replies `finished:true` and
+ * closes.
+ *
+ * The key used to travel as `api_key` in the config message. Soniox refuses that from 2027-01-15 (#475;
+ * docs.soniox.com/authentication/migrate-websocket-authentication, read 2026-11-11). Asked of the endpoint
+ * the same day: the header alone transcribes exactly as the config key did; a key in both places must be
+ * the same one, or the stream is refused with 400.
+ *
+ * A refusal arrives as a frame, not as a failed handshake: the upgrade succeeds, the server answers the
+ * config with `{"error_code":401,"error_type":"unauthenticated","error_message":…}` and closes normally
+ * (1000). Unread, that looked like a dictation that simply said nothing.
  *
  * [wsUrl] is the streaming host of the account's data-residency region (#403), taken as given: Soniox
  * publishes it per region alongside the REST one, and a key is only a credential inside its own region.
@@ -323,7 +333,10 @@ private class SonioxRealtimeSession(
 
     fun connect() {
         val url = wsUrl?.takeIf { it.isNotBlank() } ?: URL
-        ws = client.newWebSocket(Request.Builder().url(url).build(), listener)
+        ws = client.newWebSocket(
+            Request.Builder().url(url).header("Authorization", "Bearer $apiKey").build(),
+            listener,
+        )
     }
 
     private val listener = object : WebSocketListener() {
@@ -339,6 +352,13 @@ private class SonioxRealtimeSession(
 
         override fun onMessage(webSocket: WebSocket, text: String) {
             val obj = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull() ?: return
+            // An error ends the stream, and whatever it had transcribed is not the whole dictation:
+            // failing makes the controller transcribe the recording instead.
+            obj["error_code"]?.let { code ->
+                val message = obj["error_message"]?.jsonPrimitive?.contentOrNull ?: ""
+                emitError(RuntimeException("Soniox realtime error ${code.jsonPrimitive.content}: $message"))
+                return
+            }
             obj["tokens"]?.jsonArray?.let { tokens ->
                 val tail = StringBuilder()
                 for (tk in tokens) {
@@ -359,7 +379,6 @@ private class SonioxRealtimeSession(
     }
 
     private fun config(): String = buildJsonObject {
-        put("api_key", apiKey)
         put("model", model)
         put("audio_format", "pcm_s16le")
         put("sample_rate", 16_000)
@@ -890,12 +909,14 @@ private class MistralRealtimeSession(
  * Text that is still unsettled when the socket closes is emitted as a final segment, so the tail of a
  * dictation survives a close that arrives before the last `is_final`/`EndOfTurn`.
  */
-private class DeepgramRealtimeSession(
+internal class DeepgramRealtimeSession(
     private val client: OkHttpClient,
     private val apiKey: String,
     private val model: String,
     private val language: String?,
     private val callbacks: RealtimeCallbacks,
+    /** Scheme and host — Deepgram's own, except in tests. */
+    private val host: String = HOST,
 ) : RealtimeSession {
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
@@ -917,7 +938,7 @@ private class DeepgramRealtimeSession(
 
     private fun listenUrl(): String {
         val lang = pinnedLanguage?.let { "&language=$it" }.orEmpty()
-        return "wss://api.deepgram.com/v1/listen?model=$model" +
+        return "$host/v1/listen?model=$model" +
             "&encoding=linear16&sample_rate=16000&channels=1&interim_results=true&punctuate=true$lang"
     }
 
@@ -931,8 +952,10 @@ private class DeepgramRealtimeSession(
             ?.takeIf { model.endsWith("multi") }
             ?.let { "&language_hint=${it.substringBefore('-')}" }
             .orEmpty()
-        return "wss://api.deepgram.com/v2/listen?model=$model&encoding=linear16&sample_rate=16000$hint"
+        return "$host/v2/listen?model=$model&encoding=linear16&sample_rate=16000$hint"
     }
+
+    private companion object { const val HOST = "wss://api.deepgram.com" }
 
     private val listener = object : WebSocketListener() {
         override fun onMessage(webSocket: WebSocket, text: String) {
@@ -954,6 +977,21 @@ private class DeepgramRealtimeSession(
         override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
             android.util.Log.w("DictateRT", "deepgram realtime WS failed (http=${response?.code}): ${t.message}")
             emitError(t)
+        }
+
+        // The close *is* Deepgram's end of stream: it answers CloseStream with the last Results, a Metadata
+        // message and its own close frame, 0.18 s after the stop (measured 2026-11-02). OkHttp reports a
+        // close the server starts as onClosing and waits for ours before onClosed, so taken only there the
+        // end went unnoticed and every dictation sat out the 1.2 s silence window instead (#447).
+        // Nova closes with 1000, Flux with an empty close frame, which OkHttp reads as 1005 (both measured,
+        // with and without a pause before the stop). Any other code is Deepgram failing or refusing the
+        // stream, and the recording is worth more than what it settled before that.
+        override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
+            if (code == 1000 || code == 1005) {
+                finishClosed(webSocket)
+            } else {
+                emitError(RuntimeException("Deepgram closed the realtime stream ($code): $reason"))
+            }
         }
         override fun onClosed(webSocket: WebSocket, code: Int, reason: String) = finishClosed(webSocket)
     }

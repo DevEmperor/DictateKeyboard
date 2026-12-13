@@ -135,13 +135,6 @@ APK's `assets/licenses/qwen-native.txt`.
 
 ---
 
-> [!NOTE]
-> This is a complete rebuild of Dictate as a full, standalone keyboard on top of
-> [**FlorisBoard**](https://github.com/florisboard/florisboard), replacing the original Java
-> app that powered Dictate v1–v3.
-
----
-
 ## 🎬 See it in action
 
 <table>
@@ -316,9 +309,9 @@ speech server next to it for dictation — or use the on-device engine below and
 entirely.
 
 **No server at all:** Dictate can also transcribe **fully on your device** with a downloadable
-model (Whisper, Parakeet, FastConformer, Canary, GigaAM, SenseVoice, Dolphin, or a live-typing Kroko model). No account, no
-network, no audio leaving the phone — offered right in the setup wizard, and under
-*Settings → AI providers → On-device (offline)*.
+model (Whisper, Parakeet, FastConformer, Canary, GigaAM, SenseVoice, Dolphin, Cohere Transcribe 2 Nano
+on ARM64, or a live-typing Kroko model). No account, no network, no audio leaving the phone.
+Find these options in the setup wizard and under *Settings → AI providers → On-device (offline)*.
 
 <br>
 

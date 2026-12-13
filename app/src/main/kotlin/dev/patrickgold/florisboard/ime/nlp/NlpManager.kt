@@ -146,7 +146,13 @@ class NlpManager(context: Context) {
     private val providersForceSuggestionOn = mutableMapOf<String, Boolean>()
 
     private val internalSuggestionsGuard = Mutex()
-    private var internalSuggestions by Delegates.observable(SystemClock.uptimeMillis() to listOf<SuggestionCandidate>()) { _, _, _ ->
+    private data class Suggestions(
+        val time: Long,
+        val candidates: List<SuggestionCandidate>,
+        val word: String? = null,
+    )
+
+    private var internalSuggestions by Delegates.observable(Suggestions(SystemClock.uptimeMillis(), emptyList())) { _, _, _ ->
         scope.launch { assembleCandidates() }
     }
 
@@ -333,16 +339,22 @@ class NlpManager(context: Context) {
             return
         }
         val reqTime = SystemClock.uptimeMillis()
+        val word = content.composingText.toString()
         suggestJob?.cancel()
         suggestJob = scope.launch {
             val candidates = computeSuggestions(subtype, content)
             internalSuggestionsGuard.withLock {
-                if (internalSuggestions.first < reqTime) {
-                    internalSuggestions = reqTime to candidates
+                if (internalSuggestions.time < reqTime) {
+                    internalSuggestions = Suggestions(reqTime, candidates, word)
                 }
             }
         }
     }
+
+    // Strip assembly runs asynchronously. Keep the word with the candidates actually published,
+    // so a newly computed word can never validate the previous strip's auto-correction.
+    @Volatile
+    private var displayedSuggestions = Suggestions(0L, emptyList())
 
     /**
      * The candidates for a keyboard-internal field (issue #424) — the translate bar or one of the searches —
@@ -444,19 +456,32 @@ class NlpManager(context: Context) {
         val reqTime = SystemClock.uptimeMillis()
         holdNextSuggest = holdNext
         runBlocking {
-            internalSuggestions = reqTime to if (wanted) suggestions else emptyList()
+            internalSuggestionsGuard.withLock { internalSuggestions = Suggestions(reqTime, if (wanted) suggestions else emptyList()) }
         }
     }
 
     fun clearSuggestions() {
         val reqTime = SystemClock.uptimeMillis()
         runBlocking {
-            internalSuggestions = reqTime to emptyList()
+            internalSuggestionsGuard.withLock { internalSuggestions = Suggestions(reqTime, emptyList()) }
         }
     }
 
-    fun getAutoCommitCandidate(): SuggestionCandidate? {
-        return activeCandidates.firstOrNull { it.isEligibleForAutoCommit }
+    /**
+     * The candidate Space may swap in for [composingWord], if the strip holds one *for that word*.
+     *
+     * The strip is computed off the typing path and can lag behind it — most of all for the first words
+     * after a word list loads. Asked without checking, Space took whatever eligible candidate was still
+     * standing there from the word before and wrote it over the new one: `Ek Ek` when Afrikaans was added
+     * (only that trigger was removed then), and on Polish, where a restored `Cześć` sits eligible in the
+     * strip, `Cześć Cześć` for "czesc wiem" (issue #451). A word whose suggestions have not arrived yet
+     * now stands as typed.
+     */
+    fun getAutoCommitCandidate(composingWord: CharSequence): SuggestionCandidate? {
+        val displayed = displayedSuggestions
+        val forWord = displayed.word
+        if (forWord != null && forWord != composingWord.toString()) return null
+        return displayed.candidates.firstOrNull { it.isEligibleForAutoCommit }
     }
 
     /** Outcome of [addToUserDictionary], so the caller knows what (if anything) to tell the user. */
@@ -720,10 +745,12 @@ class NlpManager(context: Context) {
                         isAtWordBoundary = spot.isAtWordBoundary,
                     )
                 }
+                displayedSuggestions = Suggestions(0L, shown)
                 activeCandidates = shown
                 autoExpandCollapseSmartbarActions(shown, null)
                 return@runBlocking
             }
+            var source = Suggestions(0L, emptyList())
             val candidates = when {
                 !isSuggestionOn() -> internalSuggestionsGuard.withLock {
                     internalSuggestions.second.filter {
@@ -735,7 +762,8 @@ class NlpManager(context: Context) {
                     chooseStripCandidates(
                         words = buildList {
                             internalSuggestionsGuard.withLock {
-                                addAll(internalSuggestions.second)
+                                source = internalSuggestions
+                                addAll(source.candidates)
                             }
                         },
                         clip = clipboardSuggestionProvider.suggest(
@@ -752,6 +780,7 @@ class NlpManager(context: Context) {
                     )
                 }
             }
+            displayedSuggestions = source.copy(candidates = candidates)
             activeCandidates = candidates
             autoExpandCollapseSmartbarActions(candidates, NlpInlineAutofill.suggestions.value)
         }

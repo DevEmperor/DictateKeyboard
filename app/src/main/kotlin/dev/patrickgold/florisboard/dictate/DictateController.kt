@@ -58,6 +58,7 @@ import dev.patrickgold.florisboard.dictate.data.history.DictateHistorySource
 import dev.patrickgold.florisboard.dictate.data.history.DictateHistoryStore
 import dev.patrickgold.florisboard.dictate.data.stats.DictateStats
 import dev.patrickgold.florisboard.dictate.field.TranscriptHandover
+import dev.patrickgold.florisboard.dictate.provider.rewordingKeyFor
 import dev.patrickgold.florisboard.dictate.provider.ChatRequest
 import dev.patrickgold.florisboard.dictate.provider.DictateApiException
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
@@ -1243,6 +1244,7 @@ object DictateController {
         ) return
         outputTarget = OutputTarget.RECOGNITION_SERVICE
         recognitionFieldSensitive = sensitiveField
+        pttStopPending = false
         startRecording(context)
     }
 
@@ -1255,7 +1257,14 @@ object DictateController {
 
     /** Stops the recognition recording and transcribes it; the result flows to the recognition callback. */
     fun stopRecognition(context: Context) {
-        if (_state.value is UiState.Recording) stopAndTranscribe(context)
+        if (_state.value is UiState.Recording) {
+            stopAndTranscribe(context)
+        } else if (startJob?.isActive == true) {
+            // Still starting (audio focus, Bluetooth): end it the moment the recorder exists, as a released
+            // push-to-talk does (#489). Dropped here, the recording ran on until the silence timer ended it.
+            pttStopSends = true
+            pttStopPending = true
+        }
     }
 
     /** Aborts a recognition recording without transcribing (the caller cancelled). */
@@ -1608,7 +1617,19 @@ object DictateController {
                     // Most common cause is the missing RECORD_AUDIO permission (granted in onboarding).
                     appContext.getString(R.string.dictate__error_recording_failed, t.message ?: ""),
                 )
+                endRecognitionWithout("recordingFailed")
             }
+        }
+    }
+
+    /**
+     * Ends a system voice-input request that never reached [transcribe], whose outcome hook is the only one
+     * the caller hears (#489). Without it a request whose microphone failed, or that was stopped before a
+     * single sample, left the calling keyboard waiting for a result that never came.
+     */
+    private fun endRecognitionWithout(outcome: String) {
+        if (outputTarget == OutputTarget.RECOGNITION_SERVICE) {
+            dev.patrickgold.florisboard.dictate.recognition.RecognitionBridge.completeOutcome(outcome)
         }
     }
 
@@ -1741,6 +1762,7 @@ object DictateController {
             } else {
                 carry?.delete()
                 _state.value = UiState.Error(context.getString(R.string.dictate__error_no_audio))
+                endRecognitionWithout("noSpeech")
             }
             return
         }
@@ -2326,7 +2348,20 @@ object DictateController {
         // so it never opened with the trigger, whatever the rest of it happens to start with.
         val spokenCommand = commandTrigger().takeIf { it.isNotEmpty() }
             ?.let { CommandTrigger.instructionFor(rawText, it) }
-        val isLive = live || spokenCommand != null
+        // A live prompt that cannot be sent — its provider wants a key and has none — becomes a plain
+        // dictation, and the notice below says why the text was not reworded. It used to fail after the
+        // whole recording, with "Check your API key" right behind "Transcribing…": read by someone on the
+        // on-device engine who had taken the unlabelled chip for the dictation button, that said
+        // transcription needed a key (e-mail, 2026-10-19). Turning the chip away before the recording was
+        // the alternative; it saves the user nothing they wanted, while the transcript is exactly that.
+        val wantsLive = live || spokenCommand != null
+        val isLive = wantsLive && rewordingHasCredential()
+        if (wantsLive && !isLive) {
+            swallowedRewording = DictateApiException(
+                DictateApiException.Kind.INVALID_API_KEY,
+                appContext.getString(R.string.dictate__error_no_api_key),
+            )
+        }
         val text = TranscriptHandover.continuation(handedOver, rawText)
         val finalText = if (isLive) {
             // The spoken transcript is an instruction; send it to GPT (optionally operating on the current
@@ -4185,7 +4220,7 @@ object DictateController {
             }
         }
 
-        if (rewordingApiKey().isBlank()) {
+        if (!rewordingHasCredential()) {
             _state.value = UiState.Error(
                 message = appContext.getString(R.string.dictate__error_no_api_key),
                 kind = DictateApiException.Kind.INVALID_API_KEY,
@@ -4302,7 +4337,7 @@ object DictateController {
         if (DictatePromptDefaults.hasNoWords(transcript)) return transcript
         // No rewording key (not even a shared transcription one) → nothing here can run; return the raw
         // transcript instead of flashing "Formatting…" and looping through doomed throw/catch calls.
-        if (rewordingApiKey().isBlank()) return transcript
+        if (!rewordingHasCredential()) return transcript
         var text = transcript
 
         // 1) Auto-formatting (spoken cues → Markdown). Low-level prompt, no be-precise suffix.
@@ -4371,7 +4406,7 @@ object DictateController {
         _pendingPrompts.value = emptyList()
         // Nothing left to rework: the user took the whole live preview over and said nothing after (#421).
         if (queued.isEmpty() || text.isBlank()) return text
-        if (rewordingApiKey().isBlank()) return text
+        if (!rewordingHasCredential()) return text
         var result = text
         for (p in queued) {
             val raw = p.prompt.orEmpty()
@@ -4416,7 +4451,10 @@ object DictateController {
      * a self-hosted transcription server that sleeps between jobs (or unloads its model when idle) gets
      * the same head start. One account doing both jobs is woken once.
      */
-    private fun warmUpRewordingServer() = warmUp(rewordingAccount(), apiKey = rewordingApiKey())
+    private fun warmUpRewordingServer() {
+        val account = rewordingAccount()
+        warmUp(account, apiKey = rewordingKeyFor(account, transcriptionAccount()))
+    }
 
     private fun warmUp(account: ProviderAccount, apiKey: String = account.apiKey) {
         if (!account.customWarmUp) return
@@ -4479,7 +4517,7 @@ object DictateController {
     ): String {
         val account = rewordingAccount()
         // Blank rewording key falls back to the transcription account's key (legacy "reuse" behavior).
-        val apiKey = account.apiKey.ifBlank { transcriptionAccount().apiKey }
+        val apiKey = rewordingKeyFor(account, transcriptionAccount())
         if (apiKey.isBlank() && requiresKey(account)) {
             throw DictateApiException(DictateApiException.Kind.INVALID_API_KEY, "No API key set")
         }
@@ -4639,9 +4677,10 @@ object DictateController {
         return prefs.dictate.providerAccounts.get().getOrEmpty(id)
     }
 
-    /** Effective rewording key: the rewording account's, falling back to the transcription account's. */
-    private fun rewordingApiKey(): String =
-        rewordingAccount().apiKey.ifBlank { transcriptionAccount().apiKey }
+    private fun rewordingHasCredential(): Boolean {
+        val account = rewordingAccount()
+        return !requiresKey(account) || rewordingKeyFor(account, transcriptionAccount()).isNotBlank()
+    }
 
     private fun promptsDb(context: Context) = PromptsDatabaseHelper.getInstance(context)
 

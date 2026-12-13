@@ -11,7 +11,7 @@
 #   app/libs/onnxruntime-android-<VERSION>.jar   – the generic ONNX Runtime Java API
 #   app/src/main/jniLibs/arm64-v8a/*.so         – the native runtime + JNI bridges
 #
-# Usage:  scripts/fetch-sherpa-onnx.sh [--force]
+# Usage:  tools/fetch-sherpa-onnx.sh [--force]
 #
 set -euo pipefail
 
