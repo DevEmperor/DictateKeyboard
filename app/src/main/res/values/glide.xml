@@ -3,4 +3,8 @@
     <string name="glide_enhanced_summary">Allow less precise starts, turns and endings. May take longer to recognise words.</string>
     <string name="glide_contextual">Use sentence context</string>
     <string name="glide_contextual_summary">Use the preceding two words to choose between similar swipes when next-word prediction is enabled.</string>
+    <string name="glide_adaptiveLearning">Learn from glide corrections</string>
+    <string name="glide_adaptiveLearning_summary">Adapt to alternatives you choose on this device. Requires word learning. Switching this off pauses learning and personalisation.</string>
+    <string name="glide_reset">Reset glide learning</string>
+    <string name="glide_reset_summary">Forget glide corrections and calibration for all layouts on this device? Your personal dictionary will stay intact.</string>
 </resources>

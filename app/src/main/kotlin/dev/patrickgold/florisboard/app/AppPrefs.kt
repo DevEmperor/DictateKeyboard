@@ -1295,6 +1295,10 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "glide__contextual",
             default = true,
         )
+        val adaptiveLearning = boolean(
+            key = "glide__adaptiveLearning",
+            default = false,
+        )
         val showTrail = boolean(
             key = "glide__show_trail",
             default = true,
