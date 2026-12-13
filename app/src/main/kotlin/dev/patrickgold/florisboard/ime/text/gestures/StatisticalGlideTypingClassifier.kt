@@ -23,9 +23,8 @@ import dev.patrickgold.florisboard.ime.text.keyboard.TextKey
 import dev.patrickgold.florisboard.nlpManager
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.exp
+import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -220,55 +219,57 @@ class StatisticalGlideTypingClassifier internal constructor(
     override fun getSuggestions(maxSuggestionCount: Int, gestureCompleted: Boolean): List<String> =
         snapshot()?.let { getSuggestions(it, maxSuggestionCount) }.orEmpty()
 
-    internal fun getSuggestions(snapshot: Snapshot, maxSuggestionCount: Int): List<String> {
+    internal fun getSuggestions(snapshot: Snapshot, maxSuggestionCount: Int): List<String> =
+        getMatches(snapshot, maxSuggestionCount, enhanced = false).map { it.word }
+
+    internal fun getMatches(snapshot: Snapshot, maxSuggestionCount: Int, enhanced: Boolean): List<GlideMatch> {
+        if (maxSuggestionCount <= 0) return emptyList()
         val gesture = snapshot.gesture
         val keyMap = snapshot.keyMap
         val keys = snapshot.keys
-        val pruner = snapshot.pruner
-        val candidates = arrayListOf<String>()
-        val candidateWeights = arrayListOf<Float>()
-        val key = keys.firstOrNull { it.visibleBounds.width > 0f && it.visibleBounds.height > 0f } ?: return listOf()
+        val key = keys.firstOrNull { it.visibleBounds.width > 0f && it.visibleBounds.height > 0f } ?: return emptyList()
         val radius = min(key.visibleBounds.height, key.visibleBounds.width)
-        var remainingWords = pruner.pruneByExtremities(gesture, keys)
+        val endpoints = snapshot.pruner.pruneByExtremities(gesture, keys, enhanced)
         val userGesture = gesture.resample(SAMPLING_POINTS)
-        val normalizedUserGesture: Gesture = userGesture.normalizeByBoxSide()
-        remainingWords = pruner.pruneByLength(gesture, remainingWords, keyMap, keys)
-
-        for (word in remainingWords) {
-            // A word has one ideal path per way of swiping it (a doubled letter with or without its loop, a
-            // long-press letter through each key that offers it); it is as good as the best of them, and is
-            // ranked once — ranking every path separately let a worse path of a word stay in the list below
-            // its better one.
-            var bestMatch = 0.0f
-            for (idealGesture in Gesture.generateIdealGestures(word, keyMap)) {
-                val wordGesture = idealGesture.resample(SAMPLING_POINTS)
-                val normalizedGesture: Gesture = wordGesture.normalizeByBoxSide()
-                val shapeDistance = calcShapeDistance(normalizedGesture, normalizedUserGesture)
-                val locationDistance = calcLocationDistance(wordGesture, userGesture)
-                val shapeProbability = calcGaussianProbability(shapeDistance, 0.0f, SHAPE_STD)
-                val locationProbability = calcGaussianProbability(locationDistance, 0.0f, LOCATION_STD * radius)
-                bestMatch = max(bestMatch, shapeProbability * locationProbability)
-            }
-            val frequency = 255f * vocabulary.frequency(snapshot.subtype, word).toFloat()
-            val confidence = 1.0f / (bestMatch * frequency)
-
-            var candidateDistanceSortedIndex = 0
-            while (candidateDistanceSortedIndex < candidateWeights.size
-                && candidateWeights[candidateDistanceSortedIndex] <= confidence
-            ) {
-                candidateDistanceSortedIndex++
-            }
-            if (candidateDistanceSortedIndex < maxSuggestionCount) {
-                candidateWeights.add(candidateDistanceSortedIndex, confidence)
-                candidates.add(candidateDistanceSortedIndex, word)
-                if (candidateWeights.size > maxSuggestionCount) {
-                    candidateWeights.removeAt(maxSuggestionCount)
-                    candidates.removeAt(maxSuggestionCount)
+        val normalizedUserGesture = userGesture.normalizeByBoxSide()
+        val candidates = arrayListOf<Pair<GlideMatch, Gesture>>()
+        val limit = if (enhanced) GlidePathMatcher.SHORTLIST else maxSuggestionCount
+        for (word in snapshot.pruner.pruneByLength(gesture, endpoints, keyMap, keys)) {
+            // Compare in log space. Gaussian normalizers are constant across this stroke.
+            // Retain one path per word, including alternative popup keys and double-letter loops.
+            var bestPath: Gesture? = null
+            var bestShape = Double.POSITIVE_INFINITY
+            var bestLocation = Double.POSITIVE_INFINITY
+            for (ideal in Gesture.generateIdealGestures(word, keyMap)) {
+                val path = ideal.resample(SAMPLING_POINTS)
+                val shape = calcShapeDistance(path.normalizeByBoxSide(), normalizedUserGesture)
+                val location = calcLocationDistance(path, userGesture)
+                val shapeCost = 0.5 * (shape / SHAPE_STD).toDouble().pow(2)
+                val locationCost = 0.5 * (location / (LOCATION_STD * radius)).toDouble().pow(2)
+                if (shapeCost + locationCost < bestShape + bestLocation) {
+                    bestShape = shapeCost
+                    bestLocation = locationCost
+                    bestPath = ideal
                 }
             }
+            val path = bestPath ?: continue
+            val logFrequency = ln(vocabulary.frequency(snapshot.subtype, word).coerceIn(1e-9, 1.0))
+            val score = logFrequency - bestShape - bestLocation
+            if (!score.isFinite() || candidates.size == limit && score <= candidates.last().first.logScore) continue
+            val match = GlideMatch(word, score, bestShape, bestLocation, logFrequency, 0.0)
+            val position = candidates.indexOfFirst { it.first.logScore < score }
+            candidates.add(if (position < 0) candidates.size else position, match to path)
+            if (candidates.size > limit) candidates.removeAt(limit)
         }
 
-        return candidates
+        if (!enhanced) return candidates.map { it.first }
+        val matcher = GlidePathMatcher(gesture, radius)
+        return candidates.map { (match, ideal) ->
+            // Give the flexible alignment part of the weight of the rigid comparison.
+            val penalty = matcher.penalty(ideal)
+            val score = match.logFrequency - 0.7 * (match.shapeCost + match.locationCost) - penalty
+            match.copy(logScore = score, pathPenalty = penalty)
+        }.sortedByDescending { it.logScore }.take(maxSuggestionCount)
     }
 
     override fun clear() {
@@ -286,13 +287,6 @@ class StatisticalGlideTypingClassifier internal constructor(
             totalDistance += distance
         }
         return totalDistance / SAMPLING_POINTS / 2
-    }
-
-    private fun calcGaussianProbability(value: Float, mean: Float, standardDeviation: Float): Float {
-        val factor = 1.0 / (standardDeviation * sqrt(2 * PI))
-        val exponent = ((value - mean) / standardDeviation).toDouble().pow(2.0)
-        val probability = factor * exp(-1.0 / 2 * exponent)
-        return probability.toFloat()
     }
 
     private fun calcShapeDistance(gesture1: Gesture, gesture2: Gesture): Float {
@@ -333,6 +327,7 @@ class StatisticalGlideTypingClassifier internal constructor(
         fun pruneByExtremities(
             userGesture: Gesture,
             keys: Iterable<TextKey>,
+            enhanced: Boolean = false,
         ): ArrayList<String> {
             // A word whose first or last letter has more than one key is filed under each of them, and two of
             // those keys can both be among the closest — it is still one candidate.
@@ -341,8 +336,8 @@ class StatisticalGlideTypingClassifier internal constructor(
             val startY = userGesture.getFirstY()
             val endX = userGesture.getLastX()
             val endY = userGesture.getLastY()
-            val startKeys = findNClosestKeys(startX, startY, 2, keys)
-            val endKeys = findNClosestKeys(endX, endY, 2, keys)
+            val startKeys = findNClosestKeys(startX, startY, if (enhanced) 3 else 2, keys)
+            val endKeys = findNClosestKeys(endX, endY, if (enhanced) 4 else 2, keys)
             for (startKey in startKeys) {
                 for (endKey in endKeys) {
                     val keyPair = Pair(startKey, endKey)

@@ -340,6 +340,61 @@ class GlideAccentTest {
 
     // ── The measurement ───────────────────────────────────────────────────────────────────────────────────
 
+    /**
+     * Compare both decoders on identical synthetic strokes, with no language or personal ranking.
+     * The moving average rounds turns. Removing the last eight 12px steps simulates lifting
+     * about one key early. Timings measure only matching on this JVM, not phone input latency.
+     */
+    @Test
+    fun compareEnglishGlideMatching() {
+        val dictionary = requireNotNull(repoFile("app/src/main/assets/ime/dict/en.json"))
+        val freq = EvalKeyboard.parseDict(dictionary.readText())
+        val board = board("qwerty", "en", "en")
+        val glide = classifier(board, freq)
+        val words = freq.keys.filter { it.length in 4..12 && it.all { c -> c in 'a'..'z' } }
+            .sortedWith(compareByDescending<String> { freq.getValue(it) }.thenBy { it })
+            .take(200)
+        assertEquals(200, words.size)
+        val random = Random(458)
+        val limit = GlidePathMatcher.SHORTLIST
+        for (noisy in listOf(false, true)) {
+            val strokes = words.map { word ->
+                val raw = trace(board, word, random = if (noisy) random else null)
+                val points = if (!noisy) raw else raw.dropLast(minOf(8, raw.size / 3)).mapIndexed { i, p ->
+                    if (i == 0) p else {
+                        val window = raw.subList(maxOf(0, i - 5), minOf(raw.size, i + 6))
+                        GlideTypingGesture.Detector.Position(
+                            window.sumOf { it.x.toDouble() }.toFloat() / window.size,
+                            window.sumOf { it.y.toDouble() }.toFloat() / window.size,
+                        )
+                    }
+                }
+                glide.clear()
+                points.forEach { glide.addGesturePoint(it) }
+                requireNotNull(glide.snapshot(points.last()))
+            }
+            val scenario = if (noisy) "rounded+jitter+early" else "clean"
+            for (enhanced in listOf(false, true)) {
+                strokes.take(10).forEach { glide.getMatches(it, limit, enhanced) }
+                val times = LongArray(words.size)
+                val ranks = words.mapIndexed { i, word ->
+                    val start = System.nanoTime()
+                    val matches = glide.getMatches(strokes[i], limit, enhanced)
+                    times[i] = System.nanoTime() - start
+                    matches.indexOfFirst { it.word == word }
+                }
+                times.sort()
+                val top1 = ranks.count { it == 0 }
+                val top3 = ranks.count { it in 0..2 }
+                val recall = ranks.count { it >= 0 }
+                val p95 = times[times.size * 95 / 100 - 1] / 1e6
+                println("English $scenario enhanced=$enhanced n=${words.size} " +
+                    "top1=$top1 top3=$top3 top$limit=$recall p95=${p95}ms")
+                if (!noisy) assertTrue(top1 >= 0.95 * words.size, "clean enhanced=$enhanced top1=$top1")
+            }
+        }
+    }
+
     private data class Lang(val code: String, val layout: String, val popups: String)
 
     /**
