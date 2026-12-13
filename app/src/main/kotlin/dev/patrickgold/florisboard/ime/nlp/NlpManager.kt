@@ -651,6 +651,25 @@ class NlpManager(context: Context) {
         }
     }
 
+    /** Context is read once on release. No editor text is cached or sent to a service. */
+    internal suspend fun glideContextBonuses(subtype: Subtype, words: List<String>): Map<String, Double> {
+        if (words.size < 2 || !prefs.suggestion.enabled.get() || !prefs.suggestion.nextWordPrediction.get()) {
+            return emptyMap()
+        }
+        val provider = getSuggestionProvider(subtype) as? LatinLanguageProvider ?: return emptyMap()
+        val state = keyboardManager.activeState
+        if (subtype != subtypeManager.activeSubtype || keyboardManager.fieldTakesKeys ||
+            state.isIncognitoMode || state.keyVariation != KeyVariation.NORMAL || !state.isComposingEnabled
+        ) return emptyMap()
+        val info = editorInstance.activeInfo
+        if (!info.isRichInputEditor || info.inputAttributes.flagTextNoSuggestions ||
+            info.imeOptions.flagNoPersonalizedLearning
+        ) return emptyMap()
+        val content = editorInstance.activeContent
+        if (content.selection.isSelectionMode) return emptyMap()
+        return provider.glideContextBonuses(subtype, content, words)
+    }
+
     fun getListOfWords(subtype: Subtype): List<String> {
         return runBlocking { getSuggestionProvider(subtype).getListOfWords(subtype) }
     }

@@ -54,6 +54,12 @@ fun GesturesScreen() = FlorisScreen {
                 enabledIf = { prefs.glide.enabled isEqualTo true },
             )
             SwitchPreference(
+                prefs.glide.contextual,
+                title = stringRes(R.string.glide_contextual),
+                summary = stringRes(R.string.glide_contextual_summary),
+                enabledIf = { prefs.glide.enabled isEqualTo true && prefs.glide.enhanced isEqualTo true },
+            )
+            SwitchPreference(
                 prefs.glide.showTrail,
                 modifier = Modifier.settingsSearchAnchor("pref__glide__show_trail__label"),
                 title = stringRes(R.string.pref__glide__show_trail__label),

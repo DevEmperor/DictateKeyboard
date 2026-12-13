@@ -468,14 +468,34 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             }
         }
 
-    // Context model. Per-language "w1 w2" -> count and "w1 w2 w3" -> count tables, read from a
-    // downloaded <lang>_bigrams.txt / <lang>_trigrams.txt or the bundled English bigram asset. A
-    // language without a file gets [NgramIndex.EMPTY] and context simply doesn't apply.
-    //
-    // The bigram table re-ranks corrections by the previous word AND feeds prediction; the trigram
-    // table (issue #334) feeds prediction only — see [nextWordPredictions] for why it goes no further.
-    private val bigramsByLang = guardedByLock { mutableMapOf<String, Bigrams>() }
-    private val trigramsByLang = guardedByLock { mutableMapOf<String, NgramIndex>() }
+    // Loading and invalidation still go through the locks below. Glide reads only fully published
+    // immutable tables so releasing a swipe never waits for a multi-megabyte file to be parsed.
+    private val readyBigrams = ConcurrentHashMap<String, Bigrams>()
+    private val readyTrigrams = ConcurrentHashMap<String, NgramIndex>()
+    private val bigramsByLang = guardedByLock { readyBigrams }
+    private val trigramsByLang = guardedByLock { readyTrigrams }
+
+    internal fun glideContextBonuses(
+        subtype: Subtype,
+        content: EditorContent,
+        words: List<String>,
+    ): Map<String, Double> {
+        val before = content.textBeforeSelection
+        if (!isAtPredictionPoint(before, content.phantomSpacePending)) return emptyMap()
+        val lang = dictLangFor(subtype) ?: return emptyMap()
+        val bigrams = readyBigrams[lang]?.index
+        val trigrams = readyTrigrams[lang]
+        if (bigrams == null || trigrams == null) {
+            // Cold start or newly installed dictionary. Keep editor text out of the background job.
+            ioScope.launch {
+                if (bigrams == null) bigramsFor(subtype)
+                if (trigrams == null) trigramsFor(subtype)
+            }
+        }
+        return GlideContext.bonuses(
+            lang, before, words, bigrams ?: NgramIndex.EMPTY, trigrams ?: NgramIndex.EMPTY,
+        )
+    }
 
     /**
      * The bigram table and, for the one language that needs it, the per-word counts the apostrophe
