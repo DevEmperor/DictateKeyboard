@@ -1022,6 +1022,50 @@ class OpenAiCompatibleClientNetworkTest : FunSpec({
         }
     }
 
+    test("a rejected key is still a key problem") {
+        MockWebServer().use { server ->
+            server.enqueue(
+                MockResponse().setResponseCode(401).setBody(
+                    """{"error":{"message":"Incorrect API key provided.","type":"invalid_request_error",""" +
+                        """"code":"invalid_api_key"}}""",
+                ),
+            )
+            val client = OpenAiCompatibleClient(ProviderConfig(baseUrl = server.url("/v1/").toString(), apiKey = "x"))
+
+            shouldThrow<DictateApiException> {
+                client.complete(ChatRequest.ofUser("gpt-6-luna", "Fix my typos"))
+            }.kind shouldBe DictateApiException.Kind.INVALID_API_KEY
+        }
+    }
+
+    fun geminiClient(server: MockWebServer) = OpenAiCompatibleClient(
+        ProviderConfig(
+            baseUrl = server.url("/v1beta/openai/").toString(),
+            apiKey = "test",
+            transcriptionApi = TranscriptionApi.GEMINI_GENERATE_CONTENT,
+        ),
+    )
+
+    test("a rejected Gemini transcription key fails after one request") {
+        val audio = createTempFile(suffix = ".wav").toFile().apply { writeBytes("RIFF-test-audio".encodeToByteArray()) }
+        try {
+            MockWebServer().use { server ->
+                server.enqueue(
+                    MockResponse().setResponseCode(400).setBody(
+                        """{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.",""" +
+                            """"status":"INVALID_ARGUMENT"}}""",
+                    ),
+                )
+                shouldThrow<DictateApiException> {
+                    geminiClient(server).transcribe(TranscriptionRequest(audio, "gemini-3.5-transcribe"))
+                }.kind shouldBe DictateApiException.Kind.INVALID_API_KEY
+                server.requestCount shouldBe 1
+            }
+        } finally {
+            audio.delete()
+        }
+    }
+
     // A wrong key is a 403 at Scaleway, not a 401, and the credentials step of the connection test is the
     // catalog request below — so it is the one that has to name the key.
     test("a wrong Scaleway key is named as one, though it arrives as a 403") {
