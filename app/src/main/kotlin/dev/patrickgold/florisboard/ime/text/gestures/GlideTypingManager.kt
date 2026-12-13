@@ -20,6 +20,7 @@ import android.content.Context
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.editorInstance
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
+import dev.patrickgold.florisboard.ime.nlp.latin.GlideContext
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKey
 import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.florisboard.nlpManager
@@ -125,14 +126,22 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
     ): Job = scope.launch(Dispatchers.Main.immediate) {
         val editor = editorInstance.activeInfo
         decoding.withLock {
-            val suggestions = withContext(Dispatchers.Default) {
-                glideTypingClassifier.getMatches(snapshot, MAX_SUGGESTION_COUNT,
-                    enhanced = commit && prefs.glide.enhanced.get(),
-                ).map { it.word }
+            fun stillCurrent() = editorInstance.activeInfo === editor && subtypeManager.activeSubtype == snapshot.subtype
+            if (!stillCurrent()) return@withLock
+            val enhanced = commit && prefs.glide.enhanced.get()
+            val matches = withContext(Dispatchers.Default) {
+                val limit = if (enhanced) GlidePathMatcher.SHORTLIST else MAX_SUGGESTION_COUNT
+                glideTypingClassifier.getMatches(snapshot, limit, enhanced)
             }
-            if (editorInstance.activeInfo !== editor || subtypeManager.activeSubtype != snapshot.subtype) {
-                return@withLock
-            }
+            if (!stillCurrent()) return@withLock
+            val bonuses = if (enhanced && prefs.glide.contextual.get() && matches.isNotEmpty()) {
+                val threshold = matches.first().logScore - GlideContext.MAX_BONUS
+                val close = matches.takeWhile { it.logScore >= threshold }.map { it.word }
+                nlpManager.glideContextBonuses(snapshot.subtype, close)
+            } else emptyMap()
+            if (!stillCurrent()) return@withLock
+            val suggestions = matches.sortedByDescending { it.logScore + (bonuses[it.word] ?: 0.0) }
+                .take(MAX_SUGGESTION_COUNT).map { it.word }
             val shown = if (commit) suggestions.drop(1) else suggestions.take(1)
             val suggestionList = shown.map {
                 WordSuggestionCandidate(keyboardManager.fixCase(it), confidence = 1.0)
