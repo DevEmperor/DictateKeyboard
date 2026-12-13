@@ -1,0 +1,4 @@
+<resources>
+    <string name="glide_enhanced">Enhanced glide typing (experimental)</string>
+    <string name="glide_enhanced_summary">Allow less precise starts, turns and endings. May take longer to recognise words.</string>
+</resources>

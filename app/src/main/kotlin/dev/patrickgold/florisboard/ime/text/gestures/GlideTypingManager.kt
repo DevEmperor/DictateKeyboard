@@ -126,7 +126,9 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
         val editor = editorInstance.activeInfo
         decoding.withLock {
             val suggestions = withContext(Dispatchers.Default) {
-                glideTypingClassifier.getSuggestions(snapshot, MAX_SUGGESTION_COUNT)
+                glideTypingClassifier.getMatches(snapshot, MAX_SUGGESTION_COUNT,
+                    enhanced = commit && prefs.glide.enhanced.get(),
+                ).map { it.word }
             }
             if (editorInstance.activeInfo !== editor || subtypeManager.activeSubtype != snapshot.subtype) {
                 return@withLock
