@@ -126,8 +126,10 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
         commit: Boolean,
     ): Job = scope.launch(Dispatchers.Main.immediate) {
         val editor = editorInstance.activeInfo
+        val field = keyboardManager.activeInternalField()
         decoding.withLock {
-            fun stillCurrent() = editorInstance.activeInfo === editor && subtypeManager.activeSubtype == snapshot.subtype
+            fun stillCurrent() = editorInstance.activeInfo === editor &&
+                keyboardManager.activeInternalField() == field && subtypeManager.activeSubtype == snapshot.subtype
             if (!stillCurrent()) return@withLock
             val enhanced = commit && prefs.glide.enhanced.get()
             val layout = snapshot.subtype.toShortString()
@@ -147,27 +149,23 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
             } else emptyMap()
             if (!stillCurrent()) return@withLock
             if (state != null && !keyboardManager.glideLearningAllowed()) return@withLock
-            val contextual = matches.sortedByDescending { it.logScore + (bonuses[it.word] ?: 0.0) }
-            val leader = contextual.firstOrNull()?.word.orEmpty()
-            val suggestions = contextual.sortedByDescending {
-                it.logScore + (bonuses[it.word] ?: 0.0) + (state?.corrections?.bonus(leader, it.word) ?: 0.0)
-            }.take(MAX_SUGGESTION_COUNT).map { it.word }
+            val suggestions = rankGlideMatches(matches, bonuses, state).take(MAX_SUGGESTION_COUNT)
             val shown = if (commit) suggestions.drop(1) else suggestions.take(1)
-            val suggestionList = shown.map { word ->
+            val suggestionList = shown.map { choice ->
                 val winner = suggestions.first()
                 val feedback = if (state != null) {
-                    correction(layout, state.generation, winner, word, GlideSpatialModel.sample(snapshot, word))
+                    correction(layout, state.generation, winner, choice, GlideSpatialModel.sample(snapshot, choice.word))
                 } else null
                 WordSuggestionCandidate(
-                    keyboardManager.fixCase(word), confidence = 1.0,
-                    glideOriginal = if (enhanced) keyboardManager.fixCase(winner) else null,
+                    keyboardManager.fixCase(choice.word), confidence = 1.0,
+                    glideOriginal = if (enhanced) keyboardManager.fixCase(winner.word) else null,
                     onGlideCorrection = feedback,
                 )
             }
             // On completion keep the alternatives in the strip through the commit (issue #127).
             nlpManager.suggestDirectly(suggestionList, holdNext = commit && suggestions.isNotEmpty())
             if (commit && suggestions.isNotEmpty()) {
-                keyboardManager.commitGesture(suggestions.first())
+                keyboardManager.commitGesture(suggestions.first().word)
             }
         }
     }
@@ -176,14 +174,15 @@ class GlideTypingManager(context: Context) : GlideTypingGesture.Listener {
     private fun correction(
         layout: String,
         generation: Long,
-        winner: String,
-        chosen: String,
+        winner: RankedGlide,
+        chosen: RankedGlide,
         sample: List<GlideSpatialModel.Residual>,
     ): () -> Unit = {
         if (layout == subtypeManager.activeSubtype.toShortString()) {
             GlideLearningStore.update(appContext, layout, generation) { current ->
-                current.copy(corrections = current.corrections.note(winner, chosen))
+                current.copy(corrections = current.corrections.note(winner.word, chosen.word))
                     .withSpatial(current.spatial.learn(sample))
+                    .withRanker(current.ranker.corrected(chosen.features, winner.features))
             }
         }
     }
