@@ -415,6 +415,57 @@ class OpenAiCompatibleClientNetworkTest : FunSpec({
         }
     }
 
+    // Together's /models, shortened from the live answer of 2026-11-03: an array, no `data` around it.
+    test("a model list sent as a bare array is read like one wrapped in data") {
+        MockWebServer().use { server ->
+            server.enqueue(
+                MockResponse().setResponseCode(200).setBody(
+                    """[{"id":"openai/gpt-oss-120b","object":"model","type":"chat","running":false},""" +
+                        """{"id":"deepseek-ai/DeepSeek-V4.1-Flash","object":"model","type":"chat"}]""",
+                ),
+            )
+            val client = OpenAiCompatibleClient(
+                ProviderConfig(baseUrl = server.url("/v1/").toString(), apiKey = "test"),
+            )
+
+            client.listModels().map { it.id } shouldBe listOf("deepseek-ai/DeepSeek-V4.1-Flash", "openai/gpt-oss-120b")
+        }
+    }
+
+    // Mistral at "high", the shape asked of the endpoint on 2026-11-04 (thinking text shortened).
+    fun mistralParts(text: String?) = MockResponse().setResponseCode(200).setBody(
+        """{"choices":[{"finish_reason":"${if (text == null) "length" else "stop"}","message":{"role":"assistant",""" +
+            """"content":[{"type":"thinking","thinking":[{"type":"text","text":"The user wants"}],"closed":true}""" +
+            (if (text == null) "" else """,{"type":"text","text":"$text"}""") + "]}}]}",
+    )
+
+    test("an answer sent as parts is read from its text parts, without the thinking") {
+        MockWebServer().use { server ->
+            server.enqueue(mistralParts("This is a test."))
+            val client = OpenAiCompatibleClient(
+                ProviderConfig(baseUrl = server.url("/v1/").toString(), apiKey = "test"),
+            )
+
+            client.complete(ChatRequest.ofUser("mistral-small-latest", "Fix: this are a test.", reasoningEffort = "high"))
+                .text shouldBe "This is a test."
+        }
+    }
+
+    test("parts that hold nothing but thinking count as an answer thought away") {
+        MockWebServer().use { server ->
+            server.enqueue(mistralParts(null))
+            server.enqueue(MockResponse().setResponseCode(200).setBody("""{"choices":[{"message":{"content":"Hi."}}]}"""))
+            val client = OpenAiCompatibleClient(
+                ProviderConfig(baseUrl = server.url("/v1/").toString(), apiKey = "test"),
+            )
+
+            client.complete(ChatRequest.ofUser("mistral-small-latest", "Fix my typos", reasoningEffort = "high"))
+                .text shouldBe "Hi."
+            server.takeRequest()
+            server.takeRequest().body.readUtf8() shouldContain "\"reasoning_effort\":\"low\""
+        }
+    }
+
     // Issue #304: a thinking model that spends its whole answer on the thinking comes back as a perfectly
     // valid 200 with nothing in it. The one remedy on this side is to ask again with less thinking.
     test("a reasoning-only answer is asked again with the thinking turned down") {

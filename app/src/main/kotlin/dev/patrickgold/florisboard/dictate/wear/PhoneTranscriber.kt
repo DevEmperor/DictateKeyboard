@@ -16,6 +16,7 @@ import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptsDatabaseHelper
 import dev.patrickgold.florisboard.dictate.dictateProxyConfig
+import dev.patrickgold.florisboard.dictate.provider.rewordingKeyFor
 import dev.patrickgold.florisboard.dictate.provider.DictateRewording
 import dev.patrickgold.florisboard.dictate.provider.LocalTranscriptionProvider
 import dev.patrickgold.florisboard.dictate.provider.OpenAiCompatibleClient
@@ -95,9 +96,9 @@ object PhoneTranscriber {
         val accounts = prefs.dictate.providerAccounts.get()
         val rewordingAccount = accounts.getOrEmpty(prefs.dictate.rewordingProviderId.get())
         val rewordingPreset = presetFor(rewordingAccount)
-        val transcriptionKey = accounts.getOrEmpty(prefs.dictate.transcriptionProviderId.get()).apiKey
-        val apiKey = rewordingAccount.apiKey.ifBlank { transcriptionKey }
-        if (apiKey.isBlank() && rewordingPreset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE) return transcript
+        val transcriptionAccount = accounts.getOrEmpty(prefs.dictate.transcriptionProviderId.get())
+        val apiKey = rewordingKeyFor(rewordingAccount, transcriptionAccount)
+        if (apiKey.isBlank() && rewordingAccount.requiresCredential) return transcript
 
         val chatModel = chatModelFor(rewordingAccount, rewordingPreset)
         val client = OpenAiCompatibleClient.from(

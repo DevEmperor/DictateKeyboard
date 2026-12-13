@@ -10,6 +10,7 @@
 
 package dev.patrickgold.florisboard.dictate.provider
 
+import dev.patrickgold.florisboard.app.PreferenceJson
 import dev.patrickgold.florisboard.lib.devtools.flogError
 import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import kotlinx.serialization.Serializable
@@ -189,6 +190,22 @@ fun singleCallApplies(transcriptionViaChat: Boolean, preset: ProviderPreset, mod
         preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE &&
         !(preset.id == ProviderRegistry.GEMINI.id && ProviderRegistry.isGeminiTranscribeModel(model))
 
+/** A transcription credential may only be reused for the same provider endpoint. */
+fun rewordingKeyFor(rewording: ProviderAccount, transcription: ProviderAccount): String {
+    if (rewording.apiKey.isNotBlank()) return rewording.apiKey
+    if (rewording.isCustom && transcription.isCustom) {
+        // URI equality ignores host case but preserves case-sensitive path and query components.
+        fun endpoint(account: ProviderAccount) = runCatching {
+            java.net.URI(account.customBaseUrl.trim().trimEnd('/')).takeIf { it.host != null }
+        }.getOrNull()
+        val target = endpoint(rewording) ?: return ""
+        return if (target == endpoint(transcription)) transcription.apiKey else ""
+    }
+    return if (rewording.providerId == transcription.providerId &&
+        rewording.customBaseUrl == transcription.customBaseUrl
+    ) transcription.apiKey else ""
+}
+
 /**
  * The model to reword with for [account] — the one the settings dialog says will be used, which is not
  * always the one [ProviderAccount.chatModel] holds (issue #313).
@@ -283,7 +300,7 @@ data class ProviderAccounts(
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
         override fun serialize(value: ProviderAccounts): String =
-            json.encodeToString(value)
+            PreferenceJson.encode(json.encodeToString(value))
 
         override fun deserialize(value: String): ProviderAccounts =
             deserializeOrNull(value) ?: Empty
@@ -319,7 +336,7 @@ data class ProviderAccounts(
         }
 
         private fun decodeOrNull(value: String): ProviderAccounts? = try {
-            json.decodeFromString<ProviderAccounts>(value)
+            json.decodeFromString<ProviderAccounts>(PreferenceJson.decode(value))
         } catch (e: Exception) {
             flogError { "Failed to deserialize ProviderAccounts: $e" }
             null

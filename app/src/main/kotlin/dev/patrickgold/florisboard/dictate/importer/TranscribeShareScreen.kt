@@ -87,6 +87,7 @@ import dev.patrickgold.florisboard.dictate.data.prompts.PromptModel
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptsDatabaseHelper
 import dev.patrickgold.florisboard.dictate.data.prompts.snippetBody
 import dev.patrickgold.florisboard.dictate.dictateProxyConfig
+import dev.patrickgold.florisboard.dictate.provider.rewordingKeyFor
 import dev.patrickgold.florisboard.dictate.provider.DictateRewording
 import dev.patrickgold.florisboard.dictate.provider.OpenAiCompatibleClient
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
@@ -194,9 +195,8 @@ fun TranscribeShareScreen(uris: List<Uri>, onClose: () -> Unit) {
         error = null
         needsKey = false
         val account = ImportTranscriber.accountFor(prefs)
-        val preset = ImportTranscriber.presetFor(account)
         refreshProvider()
-        if (account.apiKey.isBlank() && preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE) {
+        if (account.apiKey.isBlank() && account.requiresCredential) {
             // Checked before the file is touched: failing at the upload would say the same thing three
             // seconds later and with a worse message.
             busy = false
@@ -715,10 +715,8 @@ private suspend fun rewordWith(context: Context, promptBody: String, transcript:
         account.isCustom -> ProviderRegistry.custom(account.customBaseUrl, realtime = account.customRealtime)
         else -> ProviderRegistry.byId(account.providerId) ?: ProviderRegistry.OPENAI
     }
-    val apiKey = account.apiKey.ifBlank {
-        accounts.getOrEmpty(prefs.dictate.transcriptionProviderId.get()).apiKey
-    }
-    if (apiKey.isBlank() && preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE) {
+    val apiKey = rewordingKeyFor(account, accounts.getOrEmpty(prefs.dictate.transcriptionProviderId.get()))
+    if (apiKey.isBlank() && account.requiresCredential) {
         throw IllegalStateException(context.getString(R.string.dictate__error_no_api_key))
     }
     val client = OpenAiCompatibleClient.from(

@@ -737,7 +737,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
      * question.
      */
     private fun endOfWord(): SuggestionCandidate? {
-        val candidate = nlpManager.getAutoCommitCandidate()
+        val candidate = nlpManager.getAutoCommitCandidate(editorInstance.activeContent.composingText)
         if (candidate != null) {
             commitAutoCorrection(candidate)
             lastTypedWord = null
@@ -872,7 +872,8 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             else -> {
                 // Do not retain the learning callback in the editor's phantom-space undo state.
                 val completion = glide?.copy(glideOriginal = null, onGlideCorrection = null) ?: candidate
-                if (editorInstance.commitCompletion(completion)) correction?.invoke()
+                // A tap replaces the word on both sides of the cursor. Space can split it.
+                if (editorInstance.commitCompletion(completion, wholeWord = byUser)) correction?.invoke()
             }
         }
     }
@@ -2180,7 +2181,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             KeyCode.VIEW_SYMBOLS2 -> activeState.keyboardMode = KeyboardMode.SYMBOLS2
             else -> {
                 if (activeState.imeUiMode == ImeUiMode.MEDIA) {
-                    nlpManager.getAutoCommitCandidate()?.let { commitAutoCorrection(it) }
+                    nlpManager.getAutoCommitCandidate(editorInstance.activeContent.composingText)?.let { commitAutoCorrection(it) }
                     editorInstance.commitText(data.asString(isForDisplay = false))
                     return@batchEdit
                 }
