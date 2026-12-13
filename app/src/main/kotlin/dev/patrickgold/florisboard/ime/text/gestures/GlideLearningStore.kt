@@ -7,6 +7,7 @@ import android.content.Context
 import android.util.AtomicFile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -70,7 +71,7 @@ internal object GlideLearningStore {
         }
     }
 
-    suspend fun clear(context: Context) = withContext(Dispatchers.IO) {
+    suspend fun clear(context: Context) = withContext(Dispatchers.IO + NonCancellable) {
         lock.withLock {
             val history = cached ?: GlideLearningHistory().also { cached = it }
             history.clear()
