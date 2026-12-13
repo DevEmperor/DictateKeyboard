@@ -753,7 +753,7 @@ class NlpManager(context: Context) {
             var source = Suggestions(0L, emptyList())
             val candidates = when {
                 !isSuggestionOn() -> internalSuggestionsGuard.withLock {
-                    internalSuggestions.second.filter {
+                    internalSuggestions.candidates.filter {
                         (it as? WordSuggestionCandidate)?.onGlideCorrection != null
                     }
                 }
