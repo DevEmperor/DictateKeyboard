@@ -77,6 +77,15 @@ object DictFold {
      */
     private val ACCENT_FOLDED = setOf("fr", "af", "pl")
 
+    /**
+     * Languages that write the same apostrophe with three code points: ASCII `'`, typographic `’`
+     * (U+2019) and modifier letter `ʼ` (U+02BC, also offered on the Ukrainian `ь`). They are
+     * one letter to a reader and must be one key to the dictionary and the learned-word store
+     * (issue #506). Scope is Ukrainian and Belarusian, the two languages where an apostrophe inside a
+     * word is orthography rather than elision punctuation.
+     */
+    private val APOSTROPHE_FOLDED = setOf("uk", "be")
+
     /** Whether [lang] is one of [ACCENT_FOLDED] — the languages whose spellings differ by accents alone. */
     fun foldsAccents(lang: String): Boolean = lang in ACCENT_FOLDED
 
@@ -86,15 +95,17 @@ object DictFold {
      * Without that, a word learned before the change is filed under a key nothing asks for any more.
      *
      * 1: Polish starts folding its accents (issue #451).
+     * 2: Ukrainian and Belarusian apostrophes fold to `'` (issue #506).
      */
-    const val REVISION = 1
+    const val REVISION = 2
 
     /**
      * Whether [lang] folds to something other than its lowercase form. Callers use this to skip folded
      * lookup/index work for the languages that don't need it, so English and the rest stay on their
      * original code path.
      */
-    fun hasNonTrivialFold(lang: String): Boolean = lang in ARABIC_SCRIPT || lang in ACCENT_FOLDED
+    fun hasNonTrivialFold(lang: String): Boolean =
+        lang in ARABIC_SCRIPT || lang in ACCENT_FOLDED || lang in APOSTROPHE_FOLDED
 
     /**
      * The dictionary key for [word] in [lang]. Both the stored words and the typed word go through this,
@@ -103,8 +114,18 @@ object DictFold {
     fun foldKey(lang: String, word: String): String = when {
         lang in ARABIC_SCRIPT -> foldArabic(word)
         lang in ACCENT_FOLDED -> foldAccents(word)
+        lang in APOSTROPHE_FOLDED -> foldApostrophes(word)
         else -> word.lowercase()
     }
+
+    /**
+     * Lowercases a Ukrainian/Belarusian word and writes every apostrophe form as ASCII `'`, so a word
+     * typed with `’` or `ʼ` reaches the same dictionary entry and learned-word key as one typed with
+     * `'` (issue #506).
+     */
+    fun foldApostrophes(word: String): String = word.lowercase()
+        .replace('’', '\'')
+        .replace('ʼ', '\'')
 
     /**
      * Reduces accented letters to their base letters for dictionary lookup. NFD covers acute, grave,
