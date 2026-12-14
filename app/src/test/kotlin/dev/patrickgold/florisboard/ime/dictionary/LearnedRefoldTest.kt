@@ -69,6 +69,19 @@ class LearnedRefoldTest {
     }
 
     @Test
+    fun `ukrainian apostrophe spellings merge under the ascii key (issue #506)`() {
+        val plan = LearnedRefold.words(
+            listOf(
+                word(1, "м’ясо", "м’ясо", 2, 100, lang = "uk"),
+                word(2, "м'ясо", "м'ясо", 3, 200, lang = "uk"),
+            ),
+            fold,
+        )
+        assertEquals(listOf(word(2, "м'ясо", "м'ясо", 5, 200, lang = "uk")), plan.updates)
+        assertEquals(listOf(1L), plan.deletes)
+    }
+
+    @Test
     fun `pairs are re-keyed by their previous word and merged`() {
         val rows = listOf(
             LearnedBigramEntry(id = 1, prev = "dzięki", word = "Kasiu", lang = "pl", count = 2, lastUsed = 100),

@@ -164,6 +164,16 @@ class PopupMappingsTest {
     }
 
     @Test
+    fun `the ukrainian soft sign offers the ascii apostrophe first`() {
+        // Issue #506: `ʼ` (U+02BC) used to come first, and nothing folded it to `'` before lookup. It is
+        // folded now, but the character people expect is still the one that should sit under the finger.
+        val softSign = mapping("uk")["ь"]!!.jsonObject
+        val relevant = softSign["relevant"]!!.jsonArray
+        assertEquals("'", relevant[0].jsonObject["label"]?.jsonPrimitive?.content)
+        assertEquals("ʼ", relevant[1].jsonObject["label"]?.jsonPrimitive?.content)
+    }
+
+    @Test
     fun `every shipped mapping is readable`() {
         val files = mappingsDir.listFiles().orEmpty().filter { it.name.endsWith(".json") }
         assertTrue(files.size > 40, "only found ${files.size} popup mappings")

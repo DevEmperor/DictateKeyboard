@@ -1428,7 +1428,10 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
     // --- Where a word ends (issue #318, round 3) ------------------------------------------------------
 
     override fun continuesWord(composingWord: String, char: Char): Boolean =
-        WordRun.continuesRun(composingWord, char)
+        WordRun.continuesRun(
+            composingWord, char,
+            normalizeLang(subtypeManager.activeSubtype.primaryLocale.language),
+        )
 
     // --- Words a language always capitalises (issue #333) ---------------------------------------------
 
@@ -1469,7 +1472,11 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             subtype, textBeforeSelection, breakIterators, localLastCommitPosition,
         )
         val end = textBeforeSelection.length
-        val start = WordRun.runStart(textBeforeSelection, if (base.isValid) base.start else end)
+        val start = WordRun.runStart(
+            textBeforeSelection,
+            if (base.isValid) base.start else end,
+            normalizeLang(subtype.primaryLocale.language),
+        )
         return when {
             base.isValid -> if (start < base.start) EditorRange(start, base.end) else base
             start < end -> EditorRange(start, end)
