@@ -13,6 +13,7 @@ package dev.patrickgold.florisboard.dictate.recognition
 import android.content.Intent
 import android.os.Bundle
 import android.speech.RecognizerIntent
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
@@ -43,11 +44,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.lifecycleScope
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.apptheme.FlorisAppTheme
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.ui.AudioReactiveCloudOrbView
+import kotlinx.coroutines.flow.combine
+import org.florisboard.lib.kotlin.collectIn
 
 /**
  * The classic voice-input popup — `RecognizerIntent.ACTION_RECOGNIZE_SPEECH` (issue #67). Many keyboards
@@ -58,6 +62,7 @@ import dev.patrickgold.florisboard.dictate.ui.AudioReactiveCloudOrbView
  */
 class RecognitionActivity : ComponentActivity() {
 
+    private val prefs by FlorisPreferenceStore
     private var session: RecognitionSession? = null
     private var orb: AudioReactiveCloudOrbView? = null
     private var finished = false
@@ -70,6 +75,24 @@ class RecognitionActivity : ComponentActivity() {
         val cloud = AudioReactiveCloudOrbView(this)
         orb = cloud
         session = RecognitionSession(applicationContext, host).also { it.start() }
+
+        // Issue #512: the external voice-input interface (e.g. SwiftKey's microphone button) does not run
+        // in the IME window, so the flag FlorisImeService holds there never reached this screen. Hold it
+        // for exactly the states that have work in flight, exactly like the keyboard, and let the flow
+        // clear it on idle/error/cancel; onDestroy clears it once more so a finishing activity can never
+        // leave the window flag behind.
+        combine(
+            DictateController.state,
+            prefs.dictate.keepScreenAwake.asFlow(),
+        ) { state, keepScreenAwake ->
+            RecognitionScreenAwake.shouldKeepScreenOn(keepScreenAwake, state)
+        }.collectIn(lifecycleScope) { keepOn ->
+            if (keepOn) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            } else {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+        }
 
         setContent {
             val prefs by FlorisPreferenceStore
@@ -203,6 +226,9 @@ class RecognitionActivity : ComponentActivity() {
         session = null
         orb?.stop()
         orb = null
+        // The state flow normally clears this on idle/cancel; this is the lifecycle-teardown guarantee,
+        // e.g. the activity being finished while a recording is still being torn down.
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         super.onDestroy()
     }
 }
