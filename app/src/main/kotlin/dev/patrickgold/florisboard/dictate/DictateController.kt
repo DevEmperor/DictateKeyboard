@@ -1365,18 +1365,44 @@ object DictateController {
      *
      * [sensitiveField] keeps the dictation out of the history (#383). Only the voice IME can say so, because
      * it is the one entry point that sees the caller's field.
+     *
+     * Returns what became of the request, because only a [RecognitionStart.STARTED] one will ever produce an
+     * outcome, and the session has to end the others itself.
      */
-    fun startRecognition(context: Context, sensitiveField: Boolean = false) {
-        // Busy with another dictation → ignore; the service will time out and report an error.
-        if (_state.value is UiState.Recording ||
-            _state.value is UiState.Transcribing ||
-            _state.value is UiState.Rewording
-        ) return
+    fun startRecognition(context: Context, sensitiveField: Boolean = false): RecognitionStart {
+        // Another dictation owns the controller. This used to return without a word, and the session waited
+        // for an outcome that never came. It stayed registered for as long as the calling app kept its
+        // recognizer, and that hid the floating button in every app until the process died: switching the
+        // accessibility service off and on did not bring it back, only a restart did (mail 2026-12-15).
+        // Worse, the session's later stop or timeout reached the other dictation and stopped or discarded it.
+        if (isBusyForRecognition()) return RecognitionStart.BUSY
+        val previousTarget = outputTarget
+        val previousSensitive = recognitionFieldSensitive
         outputTarget = OutputTarget.RECOGNITION_SERVICE
         recognitionFieldSensitive = sensitiveField
         pttStopPending = false
+        val jobBefore = startJob
         startRecording(context)
+        if (startJob !== jobBefore) return RecognitionStart.STARTED
+        // startRecording refused it (no key for the provider) and reports that on its own surfaces. Nothing will
+        // answer the caller, so nothing of the request may stay latched either.
+        outputTarget = previousTarget
+        recognitionFieldSensitive = previousSensitive
+        return RecognitionStart.REFUSED
     }
+
+    /** What [startRecognition] did with a voice-input request. */
+    enum class RecognitionStart { STARTED, BUSY, REFUSED }
+
+    /**
+     * Whether a keyboard or floating-button dictation owns the controller, so a system voice-input request
+     * cannot have it: recording, being sent or reworded, or still starting (audio focus, Bluetooth).
+     */
+    fun isBusyForRecognition(): Boolean =
+        _state.value is UiState.Recording ||
+            _state.value is UiState.Transcribing ||
+            _state.value is UiState.Rewording ||
+            startJob?.isCompleted == false
 
     /**
      * Whether the field the current voice-input request is for must stay out of the history: set by
@@ -1385,20 +1411,38 @@ object DictateController {
     @Volatile
     private var recognitionFieldSensitive = false
 
-    /** Stops the recognition recording and transcribes it; the result flows to the recognition callback. */
-    fun stopRecognition(context: Context) {
-        if (_state.value is UiState.Recording) {
-            stopAndTranscribe(context)
-        } else if (startJob?.isActive == true) {
-            // Still starting (audio focus, Bluetooth): end it the moment the recorder exists, as a released
-            // push-to-talk does (#489). Dropped here, the recording ran on until the silence timer ended it.
-            pttStopSends = true
-            pttStopPending = true
+    /**
+     * Stops the recognition recording and transcribes it; the result flows to the recognition callback.
+     *
+     * Returns whether an outcome will still follow. False means nothing of the request is left, and the
+     * session has to end itself rather than wait.
+     */
+    fun stopRecognition(context: Context): Boolean {
+        // Only the request's own dictation. Another target means a keyboard or floating-button dictation owns
+        // the controller, and a voice-input request must never stop it.
+        if (outputTarget != OutputTarget.RECOGNITION_SERVICE) return false
+        return when {
+            _state.value is UiState.Recording -> {
+                stopAndTranscribe(context)
+                true
+            }
+            startJob?.isActive == true -> {
+                // Still starting (audio focus, Bluetooth): end it the moment the recorder exists, as a released
+                // push-to-talk does (#489). Dropped here, the recording ran on until the silence timer ended it.
+                pttStopSends = true
+                pttStopPending = true
+                true
+            }
+            // Already on its way: the outcome hook answers once the transcription or the rewording ends.
+            _state.value is UiState.Transcribing || _state.value is UiState.Rewording -> true
+            else -> false
         }
     }
 
     /** Aborts a recognition recording without transcribing (the caller cancelled). */
     fun cancelRecognition() {
+        // Never another surface's dictation, for the reason in [stopRecognition].
+        if (outputTarget != OutputTarget.RECOGNITION_SERVICE) return
         // A resend (#409) has no recording left to stop — what is in flight is the request itself, and
         // leaving the voice-input view has to take it with it rather than pay for an answer nobody is
         // registered to receive any more (issue #192's rule). Both calls no-op outside their own state.

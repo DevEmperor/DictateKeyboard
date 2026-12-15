@@ -64,8 +64,27 @@ class RecognitionSession(
     private var completed = false
 
     fun start() {
+        // A keyboard or floating-button dictation owns the controller: refused before it is registered.
+        // Registered, even for a moment, it would hide the floating button in the middle of that dictation.
+        if (DictateController.isBusyForRecognition()) {
+            endWithout(SpeechRecognizer.ERROR_RECOGNIZER_BUSY)
+            return
+        }
         RecognitionBridge.register(this)
-        DictateController.startRecognition(appContext, sensitiveField)
+        // Only a started request ever gets an outcome. Any other one must end here: left registered, it hid the
+        // floating button for as long as the caller kept its recognizer (RecognitionBridge.active), and its
+        // stop or timeout later reached a dictation that was not its own.
+        when (DictateController.startRecognition(appContext, sensitiveField)) {
+            DictateController.RecognitionStart.STARTED -> Unit
+            DictateController.RecognitionStart.BUSY -> {
+                endWithout(SpeechRecognizer.ERROR_RECOGNIZER_BUSY)
+                return
+            }
+            DictateController.RecognitionStart.REFUSED -> {
+                endWithout(SpeechRecognizer.ERROR_CLIENT)
+                return
+            }
+        }
         watchdog = scope.launch {
             val startedMs = System.currentTimeMillis()
             var speechStarted = false
@@ -128,7 +147,11 @@ class RecognitionSession(
         stopping = true
         watchdog?.cancel()
         host.onEndOfSpeech()
-        DictateController.stopRecognition(appContext)
+        if (!DictateController.stopRecognition(appContext)) {
+            // Nothing of this request is recording or being sent any more (a screen-off stash took it, say), so
+            // no outcome will come. Waiting for one kept the session registered and the floating button hidden.
+            endWithout(SpeechRecognizer.ERROR_NO_MATCH)
+        }
     }
 
     /** Abandon the recording without transcribing (the caller cancelled / went away). */
@@ -177,6 +200,16 @@ class RecognitionSession(
             beginningSent = true
             host.onBeginningOfSpeech()
         }
+    }
+
+    /** Ends a request that has no recording of its own (refused, or gone): the controller is not touched. */
+    private fun endWithout(code: Int) {
+        if (completed) return
+        completed = true
+        watchdog?.cancel()
+        scope.cancel()
+        RecognitionBridge.unregister(this)
+        host.onError(code)
     }
 
     private fun failAndCancel(code: Int) {
