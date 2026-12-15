@@ -492,6 +492,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Длительность долгого нажатия</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Пробел возвращает к буквам</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">В раскладке символов или цифр пробел возвращает к клавиатуре с буквами.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter как нажатие клавиши</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Для терминалов: Enter выполняет строку. Удерживайте для переноса строки.</string>
+    <string name="settings__search__keywords__enter_key_press">терминал Termius Termux SSH командная строка консоль клавиша Enter Return выполнить отправить</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Индикатор инкогнито</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Умная панель</string>

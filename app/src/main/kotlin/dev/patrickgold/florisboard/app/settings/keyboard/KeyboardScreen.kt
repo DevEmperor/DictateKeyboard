@@ -212,6 +212,12 @@ fun KeyboardScreen() = FlorisScreen {
                 title = stringRes(R.string.pref__keyboard__space_bar_switches_to_characters__label),
                 summary = stringRes(R.string.pref__keyboard__space_bar_switches_to_characters__summary),
             )
+            SwitchPreference(
+                prefs.keyboard.enterSendsKeyPress,
+                modifier = Modifier.settingsSearchAnchor("pref__keyboard__enter_sends_key_press__label"),
+                title = stringRes(R.string.pref__keyboard__enter_sends_key_press__label),
+                summary = stringRes(R.string.pref__keyboard__enter_sends_key_press__summary),
+            )
         }
     }
 }

@@ -696,6 +696,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">長按延遲時間</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">空白鍵回到字母</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">在符號或數字模式下，空白鍵會回到字母鍵盤。</string>
+    <string name="pref__keyboard__enter_sends_key_press__label" comment="Preference title. Enter is pressed like a hardware keyboard's Enter key instead of typing a line break; terminal apps need that to run a command.">Enter 以按鍵送出</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary" comment="Preference summary. Runs the line = a terminal executes what was typed. While this is on, long-pressing Enter offers the line break instead. The settings list shows two lines of a summary at most.">適用於終端機：Enter 會執行這一行。長按可換行。</string>
+    <string name="settings__search__keywords__enter_key_press" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which makes Enter act like a hardware keyboard's Enter key, for terminal apps. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">終端機 Termius Termux SSH 命令列 主控台 Enter 鍵 Return 執行 送出</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">無痕指示</string>
 
     <!-- Smartbar strings -->

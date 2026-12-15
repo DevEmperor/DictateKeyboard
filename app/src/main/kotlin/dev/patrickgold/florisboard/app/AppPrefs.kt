@@ -1612,6 +1612,14 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "keyboard__space_bar_switches_to_characters",
             default = true,
         )
+        // Enter as a hardware keyboard's Enter (KEYCODE_ENTER) wherever it would otherwise type a line break.
+        // A terminal runs its line only on that key and reads a typed "\n" as Ctrl+J. Off by default: an app
+        // with "Enter sends" for hardware keyboards would send on it. While on, the long-press entry of Enter
+        // types the line break instead (see KeyboardManager.handleEnter).
+        val enterSendsKeyPress = boolean(
+            key = "keyboard__enter_sends_key_press",
+            default = false,
+        )
         val incognitoDisplayMode = enum(
             key = "keyboard__incognito_indicator",
             default = IncognitoDisplayMode.DISPLAY_BEHIND_KEYBOARD,

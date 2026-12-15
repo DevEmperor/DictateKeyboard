@@ -411,6 +411,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Verzögerung bei langem Tastendruck</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Leertaste kehrt zu Buchstaben zurück</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">Im Symbol- oder Zahlenlayout kehrt die Leertaste zur Buchstabentastatur zurück.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter als Tastendruck</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Für Terminals: Enter führt die Zeile aus. Lange drücken für einen Zeilenumbruch.</string>
+    <string name="settings__search__keywords__enter_key_press">Terminal Termius Termux SSH Kommandozeile Konsole Eingabetaste Return Zeile ausführen absenden</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Inkognito-Indikator</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Schnellzugriffsleiste</string>

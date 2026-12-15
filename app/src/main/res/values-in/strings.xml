@@ -484,6 +484,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Tundaan tekan lama tombol</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Bilah spasi kembali ke huruf</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">Pada tata letak simbol/angka, bilah spasi kembali ke papan ketik huruf.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter sebagai tekanan tombol</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Untuk terminal: Enter menjalankan baris. Tekan lama untuk baris baru.</string>
+    <string name="settings__search__keywords__enter_key_press">terminal Termius Termux SSH baris perintah konsol tombol Enter Return jalankan kirim</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Indikator samaran</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Smartbar</string>

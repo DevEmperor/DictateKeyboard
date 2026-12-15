@@ -470,6 +470,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">キー長押しの遅延時間</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">スペースバーで文字に戻る</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">記号／数字レイアウトで、スペースバーを押すと文字キーボードに戻ります。</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter をキー入力として送信</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">ターミナル向け：Enter で行を実行します。長押しで改行します。</string>
+    <string name="settings__search__keywords__enter_key_press">ターミナル Termius Termux SSH コマンドライン コンソール Enter キー Return 実行 送信</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">シークレットインジケーター</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">スマートバー</string>

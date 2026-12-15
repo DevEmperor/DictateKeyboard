@@ -395,6 +395,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Retard de la premuda de tecla llarga</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">L\'espai torna a les lletres</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">En la disposició de símbols/números, l\'espai torna al teclat de lletres.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Retorn com a pulsació de tecla</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Per a terminals: Retorn executa la línia. Manteniu premut per a un salt de línia.</string>
+    <string name="settings__search__keywords__enter_key_press">terminal Termius Termux SSH línia d’ordres consola tecla de retorn Enter Return executar enviar</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Indicador d\'incògnit</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Barra intel·ligent</string>

@@ -497,6 +497,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Hosszú gombnyomás késleltetése</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Szóköz visszavált betűkre</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">A szimbólum- vagy számelrendezésben a szóköz visszavált a betűs billentyűzetre.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter billentyűleütésként</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Terminálokhoz: az Enter lefuttatja a sort. Hosszan nyomva sortörést szúr be.</string>
+    <string name="settings__search__keywords__enter_key_press">terminál Termius Termux SSH parancssor konzol Enter billentyű Return futtatás küldés</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Inkognitó jelző</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Okossáv</string>

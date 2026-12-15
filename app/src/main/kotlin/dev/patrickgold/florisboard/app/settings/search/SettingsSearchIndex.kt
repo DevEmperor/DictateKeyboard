@@ -325,6 +325,9 @@ object SettingsSearchIndex {
         SettingsSearchEntry(R.string.pref__keyboard__merge_hint_popups_enabled__label, R.string.settings__keyboard__title, Routes.Settings.Keyboard, anchor = "pref__keyboard__merge_hint_popups_enabled__label"),
         SettingsSearchEntry(R.string.pref__keyboard__long_press_delay__label, R.string.settings__keyboard__title, Routes.Settings.Keyboard, anchor = "pref__keyboard__long_press_delay__label"),
         SettingsSearchEntry(R.string.pref__keyboard__space_bar_switches_to_characters__label, R.string.settings__keyboard__title, Routes.Settings.Keyboard, anchor = "pref__keyboard__space_bar_switches_to_characters__label"),
+        // Hand-added: a rerun of the generator no longer compiles (see the #395 note above).
+        SettingsSearchEntry(R.string.pref__keyboard__enter_sends_key_press__label, R.string.settings__keyboard__title, Routes.Settings.Keyboard, anchor = "pref__keyboard__enter_sends_key_press__label",
+            keywordsRes = R.string.settings__search__keywords__enter_key_press),
         SettingsSearchEntry(R.string.settings__localization__display_language_names_in__label, R.string.settings__localization__title, Routes.Settings.Localization, anchor = "settings__localization__display_language_names_in__label"),
         SettingsSearchEntry(R.string.settings__localization__display_keyboard_labels_in_subtype_language, R.string.settings__localization__title, Routes.Settings.Localization, anchor = "settings__localization__display_keyboard_labels_in_subtype_language"),
         SettingsSearchEntry(R.string.settings__localization__language_pack_title, R.string.settings__localization__title, Routes.Settings.Localization, anchor = "settings__localization__language_pack_title"),

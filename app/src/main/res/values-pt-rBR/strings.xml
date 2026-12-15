@@ -386,6 +386,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Atraso ao pressionar e segurar uma tecla</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Barra de espaço volta às letras</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">No layout de símbolos/números, a barra de espaço volta ao teclado de letras.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter como pressionamento de tecla</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Para terminais: Enter executa a linha. Toque e segure para uma quebra de linha.</string>
+    <string name="settings__search__keywords__enter_key_press">terminal Termius Termux SSH linha de comando console tecla Enter Return executar enviar</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Indicador anônimo</string>
     <string name="physical_keyboard__system_settings__title">Configurações do teclado físico</string>
     <!-- Smartbar strings -->

@@ -498,6 +498,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Закъснение при задържане на клавиш</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Интервалът връща към буквите</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">В подредбата със символи/цифри интервалът връща към буквената клавиатура.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter като натискане на клавиш</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">За терминали: Enter изпълнява реда. Задръжте за нов ред.</string>
+    <string name="settings__search__keywords__enter_key_press">терминал Termius Termux SSH команден ред конзола клавиш Enter Return изпълнение изпращане</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Индикатор за инкогнито</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Интелигентна лента</string>

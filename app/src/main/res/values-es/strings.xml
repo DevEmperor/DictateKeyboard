@@ -488,6 +488,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Retardo de la pulsación larga</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">La barra espaciadora vuelve a las letras</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">En el teclado de símbolos o números, la barra espaciadora vuelve al teclado de letras.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Intro como pulsación de tecla</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Para terminales: Intro ejecuta la línea. Mantén pulsado para un salto de línea.</string>
+    <string name="settings__search__keywords__enter_key_press">terminal Termius Termux SSH línea de comandos consola tecla Intro Enter Return ejecutar enviar</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Indicador de incógnito</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Barra inteligente</string>

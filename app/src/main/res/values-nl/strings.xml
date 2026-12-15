@@ -420,6 +420,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Lange toetsaanslagvertraging</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Spatiebalk keert terug naar letters</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">In de symbolen-/cijferindeling keert de spatiebalk terug naar het lettertoetsenbord.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter als toetsaanslag</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Voor terminals: Enter voert de regel uit. Lang indrukken voor een regeleinde.</string>
+    <string name="settings__search__keywords__enter_key_press">terminal Termius Termux SSH opdrachtregel console Enter-toets Return uitvoeren verzenden</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Incognito-indicator</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Slimme Balk</string>

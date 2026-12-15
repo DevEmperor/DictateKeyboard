@@ -380,6 +380,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">مدة الضغط المطوّل على المفتاح</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">شريط المسافة يعود إلى الأحرف</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">في تخطيط الرموز/الأرقام، يعيدك شريط المسافة إلى لوحة الأحرف.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter كضغطة مفتاح</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">للطرفيات: ينفّذ Enter السطر. اضغط مطولًا لإدراج سطر جديد.</string>
+    <string name="settings__search__keywords__enter_key_press">طرفية Termius Termux SSH سطر الأوامر مفتاح الإدخال Return تنفيذ إرسال</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">علامة وضع التخفي</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">الشريط الذكـي</string>

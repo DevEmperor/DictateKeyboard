@@ -489,6 +489,9 @@
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Uzun tuşa basma gecikmesi</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Boşluk çubuğu harflere döner</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">Sembol veya sayı düzeninde boşluk çubuğu harf klavyesine döner.</string>
+    <string name="pref__keyboard__enter_sends_key_press__label">Enter’ı tuş basışı olarak gönder</string>
+    <string name="pref__keyboard__enter_sends_key_press__summary">Terminaller için: Enter satırı çalıştırır. Satır sonu için uzun basın.</string>
+    <string name="settings__search__keywords__enter_key_press">terminal Termius Termux SSH komut satırı konsol Enter tuşu Return çalıştır gönder</string>
     <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Gizli mod göstergesi</string>
     <!-- Smartbar strings -->
     <string name="settings__smartbar__title" comment="Title of Smartbar screen">Akıllı Çubuk</string>
