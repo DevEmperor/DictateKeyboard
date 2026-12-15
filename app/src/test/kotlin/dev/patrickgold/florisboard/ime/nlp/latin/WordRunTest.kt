@@ -106,6 +106,40 @@ class WordRunTest {
         assertEquals(0, WordRun.runStart(afterDot, afterDot.length))
     }
 
+    // ── Apostrophes inside Ukrainian and Belarusian words (issue #506) ───────────────────────────
+
+    @Test
+    fun `all three apostrophe spellings continue a word in ukrainian and belarusian`() {
+        for (lang in listOf("uk", "be")) {
+            for (apostrophe in listOf('\'', '’', 'ʼ')) {
+                assertTrue(
+                    WordRun.continuesRun("м", apostrophe, lang),
+                    "$lang: '$apostrophe' after a letter",
+                )
+            }
+            // The run at the cursor reaches back over the apostrophe, exactly as the input path does.
+            assertEquals(0, WordRun.runStart("м'я", 2, lang), lang)
+            assertEquals(0, WordRun.runStart("м’я", 2, lang), lang)
+            assertEquals(0, WordRun.runStart("мʼя", 2, lang), lang)
+            assertTrue(WordRun.isOneRun("комп'ютер", lang))
+        }
+        // A blank or digit-ending run still has no word to join.
+        assertFalse(WordRun.continuesRun("", '\'', "uk"))
+        assertFalse(WordRun.continuesRun("3", '’', "uk"))
+    }
+
+    @Test
+    fun `other languages keep their old apostrophe boundary`() {
+        // ASCII and typographic apostrophes still end an English/French/German word.
+        assertFalse(WordRun.continuesRun("don", '\'', "en"))
+        assertFalse(WordRun.continuesRun("l", '’', "fr"))
+        assertFalse(WordRun.continuesRun("Satz", '\'', "de"))
+        // U+02BC is Unicode category Lm, so it was already a letter outside the apostrophe languages —
+        // that behaviour is deliberately left alone.
+        assertTrue(WordRun.continuesRun("don", 'ʼ', "en"))
+        assertFalse(WordRun.isOneRun("м'я", "en"))
+    }
+
     @Test
     fun `prose is left exactly where it was`() {
         val sentence = "Das war der Satz. Nächster"

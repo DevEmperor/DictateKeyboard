@@ -66,6 +66,20 @@ object WordRun {
     /** Longest run we glue together. Matches [TouchTrace]'s cap: beyond it nothing can be learned anyway. */
     const val MAX_LENGTH = 48
 
+    /**
+     * Languages in which an apostrophe between letters is part of the word, not a boundary (issue #506).
+     *
+     * Ukrainian and Belarusian write `м'ясо`, `п'ять`, `об'єкт`; the apostrophe is an ordinary letter
+     * there (the layout offers `'`, `’` and `ʼ`). Ending the run at it would auto-correct `комп` and
+     * `інтерв` and hand the composing region a different word from the one the user is typing. The scope
+     * is deliberate: in English `don't` is one word too, but the keyboard has always treated `'` there as
+     * a boundary and changing that is a separate decision, not this fix.
+     */
+    private val APOSTROPHE_LANGS = setOf("uk", "be")
+
+    /** The three apostrophe spellings the Ukrainian/Belarusian layouts can produce. */
+    private fun isApostrophe(char: Char): Boolean = char == '\'' || char == '’' || char == 'ʼ'
+
     /** The shortest thing that can pass for a domain suffix: `.de`, `.co`. */
     private const val MIN_TLD_LENGTH = 2
 
@@ -76,9 +90,13 @@ object WordRun {
      * digits answer true so that this function is total and [runStart] can replay it over a whole
      * candidate; the input path never asks about them, because they never ended a word in the first
      * place.
+     *
+     * [lang] is the active subtype's normalized language. It only widens the rule for the apostrophe
+     * languages listed in APOSTROPHE_LANGS; when it is null (older callers, tests) nothing changes.
      */
-    fun continuesRun(run: String, char: Char): Boolean = when {
+    fun continuesRun(run: String, char: Char, lang: String? = null): Boolean = when {
         run.isEmpty() -> false
+        lang in APOSTROPHE_LANGS && isApostrophe(char) -> run.last().isLetter()
         char.isLetterOrDigit() -> true
         // The trigger. One per address — a second `@` is somebody's typo or a different construction.
         char == '@' -> !run.contains('@') && run.any { it.isLetterOrDigit() }
@@ -100,7 +118,7 @@ object WordRun {
      * [MAX_LENGTH] — gives up rather than truncates, because half of a long run is not a word, and a
      * pasted wall of text without spaces must not turn every keystroke into a long scan.
      */
-    fun runStart(textBeforeCursor: CharSequence, defaultStart: Int): Int {
+    fun runStart(textBeforeCursor: CharSequence, defaultStart: Int, lang: String? = null): Int {
         val end = textBeforeCursor.length
         if (end == 0) return defaultStart
         var start = defaultStart.coerceIn(0, end)
@@ -110,7 +128,7 @@ object WordRun {
         }
         if (start >= defaultStart) return defaultStart
         val candidate = textBeforeCursor.subSequence(start, end).toString()
-        return if (isOneRun(candidate)) start else defaultStart
+        return if (isOneRun(candidate, lang)) start else defaultStart
     }
 
     /**
@@ -121,11 +139,11 @@ object WordRun {
      * backward walk swallows the leading punctuation people write on purpose — `_wichtig_` in markdown,
      * `@mention` in a chat — and hands the engine a word it then refuses to correct.
      */
-    fun isOneRun(text: String): Boolean {
+    fun isOneRun(text: String, lang: String? = null): Boolean {
         if (text.isEmpty() || !text[0].isLetterOrDigit()) return false
         val at = text.indexOf('@')
         for (i in 1 until text.length) {
-            if (continuesRun(text.substring(0, i), text[i])) continue
+            if (continuesRun(text.substring(0, i), text[i], lang)) continue
             if (i < at && joinsLocalPart(text, i)) continue
             return false
         }
