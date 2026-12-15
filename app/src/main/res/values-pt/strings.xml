@@ -1301,6 +1301,8 @@
     <string name="dictate__interrupted_recording">Interrompido ({time})</string>
     <string name="dictate__transcription_stopped">Parado, gravação guardada</string>
     <string name="dictate__transcription_stopped_in_history">Parado, gravação no Histórico</string>
+    <string name="dictate__longform_incomplete">Uma parte não foi transcrita</string>
+    <string name="dictate__longform_incomplete_in_history">Texto incompleto, gravação no Histórico</string>
     <string name="dictate__providers_summary_both">Transcrição: {transcription} · Reformulação: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Mantém o seu último ditado para que o botão flutuante o possa anular e o esquema clássico o possa reinserir.</string>
     <string name="dictate__remember_last_dictation_title">Memorizar último ditado</string>

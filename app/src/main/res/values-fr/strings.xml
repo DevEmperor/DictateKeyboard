@@ -1199,6 +1199,8 @@
     <string name="dictate__interrupted_recording">Interrompu ({time})</string>
     <string name="dictate__transcription_stopped">Arrêté, enregistrement conservé</string>
     <string name="dictate__transcription_stopped_in_history">Arrêté, enregistrement dans l’Historique</string>
+    <string name="dictate__longform_incomplete">Une partie n’a pas été transcrite</string>
+    <string name="dictate__longform_incomplete_in_history">Texte incomplet, enregistrement dans l’Historique</string>
     <string name="dictate__providers_summary_both">Transcription : {transcription} · Reformulation : {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Conserve votre dernière dictée pour que le bouton flottant puisse l’annuler et que la disposition classique puisse la réinsérer.</string>
     <string name="dictate__remember_last_dictation_title">Mémoriser la dernière dictée</string>

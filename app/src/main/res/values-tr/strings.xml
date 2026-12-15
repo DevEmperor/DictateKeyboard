@@ -1303,6 +1303,8 @@
     <string name="dictate__interrupted_recording">Kesildi ({time})</string>
     <string name="dictate__transcription_stopped">Durduruldu, kayıt saklandı</string>
     <string name="dictate__transcription_stopped_in_history">Durduruldu, kayıt Geçmiş’te</string>
+    <string name="dictate__longform_incomplete">Bir kısmı yazıya dökülmedi</string>
+    <string name="dictate__longform_incomplete_in_history">Metin eksik, kayıt Geçmiş’te</string>
     <string name="dictate__providers_summary_both">Yazıya dökme: {transcription} · Yeniden ifade: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Son diktenizi saklar; böylece yüzen düğme geri alabilir, klasik düzen yeniden ekleyebilir.</string>
     <string name="dictate__remember_last_dictation_title">Son dikteyi hatırla</string>

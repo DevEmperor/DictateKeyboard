@@ -1303,6 +1303,8 @@
     <string name="dictate__interrupted_recording">Interrumpido ({time})</string>
     <string name="dictate__transcription_stopped">Detenido, grabación guardada</string>
     <string name="dictate__transcription_stopped_in_history">Detenido, grabación en el Historial</string>
+    <string name="dictate__longform_incomplete">Una parte no se transcribió</string>
+    <string name="dictate__longform_incomplete_in_history">Texto incompleto, grabación en el Historial</string>
     <string name="dictate__providers_summary_both">Transcripción: {transcription} · Reformulación: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Conserva tu último dictado para que el botón flotante pueda deshacerlo y el diseño clásico pueda volver a insertarlo.</string>
     <string name="dictate__remember_last_dictation_title">Recordar último dictado</string>

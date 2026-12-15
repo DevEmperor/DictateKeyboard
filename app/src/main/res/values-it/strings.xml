@@ -1107,6 +1107,8 @@
     <string name="dictate__interrupted_recording">Interrotto ({time})</string>
     <string name="dictate__transcription_stopped">Fermato, registrazione conservata</string>
     <string name="dictate__transcription_stopped_in_history">Fermato, registrazione in Cronologia</string>
+    <string name="dictate__longform_incomplete">Una parte non è stata trascritta</string>
+    <string name="dictate__longform_incomplete_in_history">Testo incompleto, registrazione in Cronologia</string>
     <string name="dictate__providers_summary_both">Trascrizione: {transcription} · Riformulazione: {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Conserva l’ultima dettatura così il pulsante flottante può annullarla e il layout classico può reinserirla.</string>
     <string name="dictate__remember_last_dictation_title">Ricorda ultima dettatura</string>
