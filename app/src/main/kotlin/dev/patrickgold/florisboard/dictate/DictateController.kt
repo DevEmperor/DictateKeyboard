@@ -4975,6 +4975,12 @@ object DictateController {
                     input
                 }
                 val text = requestReword(raw, source, prompt.reasoning)
+                // Issue #259: a model may echo the instruction plus the input instead of applying it.
+                // Leave the field untouched rather than replacing the user's text with the prompt.
+                if (DictatePromptDefaults.looksLikeInstructionEcho(text, raw)) {
+                    _state.value = UiState.Idle
+                    return@launch
+                }
                 // commitText replaces the active selection if any, else inserts at the cursor.
                 val committed = writeToSink(sink, text)
                 // Don't declare success over a write the field refused (issue #277) — the reworded text
@@ -5041,6 +5047,22 @@ object DictateController {
             if (swallowedRewording == null) swallowedRewording = t
             text
         }
+
+    /**
+     * [rewordOrKeep] for a user-created prompt, with the prompt-echo guard added (issue #259).
+     *
+     * A model that does not apply the instruction sometimes returns it followed by the input. That output
+     * must not replace the running text, so it is discarded exactly like a failed rewording: the text the
+     * prompt was supposed to rewrite survives and the chain continues with the next prompt.
+     */
+    private suspend fun rewordUserPromptOrKeep(
+        text: String,
+        instruction: String,
+        block: suspend () -> String,
+    ): String {
+        val result = rewordOrKeep(text) { block() }
+        return if (DictatePromptDefaults.looksLikeInstructionEcho(result, instruction)) text else result
+    }
 
     /**
      * Surfaces a rewording failure that [rewordOrKeep] swallowed, *after* the text was committed — the
@@ -5119,7 +5141,7 @@ object DictateController {
             }
             if (!canReword) { noteSkippedRewording(context); continue }
             _state.value = UiState.Rewording(p.name ?: context.getString(R.string.dictate__status_rewording))
-            text = rewordOrKeep(text) {
+            text = rewordUserPromptOrKeep(text, instruction) {
                 requestReword(instruction, text, p.reasoning)
             }
         }
@@ -5166,7 +5188,7 @@ object DictateController {
             }
             if (!canReword) { noteSkippedRewording(context); continue }
             _state.value = UiState.Rewording(p.name ?: context.getString(R.string.dictate__status_rewording))
-            result = rewordOrKeep(result) {
+            result = rewordUserPromptOrKeep(result, raw) {
                 requestReword(raw, if (p.requiresSelection) result else null, p.reasoning)
             }
         }
