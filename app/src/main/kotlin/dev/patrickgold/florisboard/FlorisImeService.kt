@@ -47,6 +47,7 @@ import android.view.WindowManager
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import dev.patrickgold.florisboard.dictate.DictateController
+import dev.patrickgold.florisboard.dictate.DictateScreenAwake
 import dev.patrickgold.florisboard.app.FlorisAppActivity
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.ImeUiMode
@@ -310,16 +311,8 @@ class FlorisImeService : LifecycleInputMethodService() {
         // no recent touch input the screen then turned off almost immediately, killing the recording.
         // Driving it from the controller state at window level makes it independent of what UI is shown.
         // Also held through transcribing/rewording so the finished text can't be lost to a sleeping screen.
-        combine(
-            DictateController.state,
-            prefs.dictate.keepScreenAwake.asFlow(),
-        ) { state, keepAwake ->
-            keepAwake && (
-                state is DictateController.UiState.Recording ||
-                    state is DictateController.UiState.Transcribing ||
-                    state is DictateController.UiState.Rewording
-                )
-        }.collectIn(lifecycleScope) { keepOn ->
+        // The rule itself is shared with every other voice surface (DictateScreenAwake, #512).
+        DictateScreenAwake.flow(prefs.dictate.keepScreenAwake.asFlow()).collectIn(lifecycleScope) { keepOn ->
             val imeWindow = window?.window ?: return@collectIn
             if (keepOn) {
                 imeWindow.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)

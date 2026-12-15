@@ -58,6 +58,7 @@ import dev.patrickgold.florisboard.app.FlorisAppActivity
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.DictateLanguages
+import dev.patrickgold.florisboard.dictate.DictateScreenAwake
 import dev.patrickgold.florisboard.dictate.importer.TranscribeShareActivity
 import dev.patrickgold.florisboard.dictate.recognition.RecognitionBridge
 import dev.patrickgold.florisboard.dictate.DictateFloatingButtonDesign
@@ -1963,8 +1964,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * recording, so the bubble doesn't hold the screen on once dictation finishes.
      */
     private fun manageKeepScreenOn(state: DictateController.UiState) {
-        rootView?.keepScreenOn =
-            state is DictateController.UiState.Recording && prefs.dictate.keepScreenAwake.get()
+        // The shared rule (#512): also while the dictation is transcribed and reworded, as on the keyboard.
+        // This copy held the screen only while recording, so it could go dark before the text came back.
+        rootView?.keepScreenOn = DictateScreenAwake.shouldKeepScreenOn(prefs.dictate.keepScreenAwake.get(), state)
     }
 
     private fun startTicker() {

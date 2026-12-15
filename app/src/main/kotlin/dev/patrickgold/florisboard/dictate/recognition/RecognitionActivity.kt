@@ -49,8 +49,8 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.apptheme.FlorisAppTheme
 import dev.patrickgold.florisboard.dictate.DictateController
+import dev.patrickgold.florisboard.dictate.DictateScreenAwake
 import dev.patrickgold.florisboard.dictate.ui.AudioReactiveCloudOrbView
-import kotlinx.coroutines.flow.combine
 import org.florisboard.lib.kotlin.collectIn
 
 /**
@@ -81,12 +81,7 @@ class RecognitionActivity : ComponentActivity() {
         // for exactly the states that have work in flight, exactly like the keyboard, and let the flow
         // clear it on idle/error/cancel; onDestroy clears it once more so a finishing activity can never
         // leave the window flag behind.
-        combine(
-            DictateController.state,
-            prefs.dictate.keepScreenAwake.asFlow(),
-        ) { state, keepScreenAwake ->
-            RecognitionScreenAwake.shouldKeepScreenOn(keepScreenAwake, state)
-        }.collectIn(lifecycleScope) { keepOn ->
+        DictateScreenAwake.flow(prefs.dictate.keepScreenAwake.asFlow()).collectIn(lifecycleScope) { keepOn ->
             if (keepOn) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             } else {
@@ -95,7 +90,6 @@ class RecognitionActivity : ComponentActivity() {
         }
 
         setContent {
-            val prefs by FlorisPreferenceStore
             // Read once — theme/accent don't change during the few seconds this popup is open (and this
             // avoids the jetpref collectAsState clashing by name with the runtime one used for the flows).
             val theme = remember { prefs.other.settingsTheme.get() }

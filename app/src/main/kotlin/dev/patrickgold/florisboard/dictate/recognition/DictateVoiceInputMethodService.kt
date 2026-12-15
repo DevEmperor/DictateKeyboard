@@ -19,6 +19,7 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -30,6 +31,7 @@ import androidx.core.view.WindowInsetsCompat
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
+import dev.patrickgold.florisboard.dictate.DictateScreenAwake
 import dev.patrickgold.florisboard.dictate.ui.AudioReactiveCloudOrbView
 import dev.patrickgold.florisboard.ime.keyboard.IncognitoMode
 import kotlinx.coroutines.CoroutineScope
@@ -193,6 +195,21 @@ class DictateVoiceInputMethodService : InputMethodService() {
             .also { it.start() }
         s.launch { DictateController.audioLevel.collect { orb?.setLevel(it) } }
         s.launch { DictateController.state.collect { updateUi(it) } }
+        // "Keep screen awake" (#512). This input method has a window of its own, which the keyboard's flag
+        // never reached, so a dictation through HeliBoard's mic was lost when the screen timed out. Held
+        // for the same states as everywhere else, and a resend after a failure takes it again.
+        s.launch {
+            DictateScreenAwake.flow(prefs.dictate.keepScreenAwake.asFlow()).collect { setKeepScreenOn(it) }
+        }
+    }
+
+    private fun setKeepScreenOn(on: Boolean) {
+        val inputWindow = window?.window ?: return
+        if (on) {
+            inputWindow.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            inputWindow.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
     }
 
     override fun onFinishInputView(finishing: Boolean) {
@@ -233,6 +250,8 @@ class DictateVoiceInputMethodService : InputMethodService() {
     private fun endSession() {
         scope?.cancel()
         scope = null
+        // The collector that cleared it is gone with the scope, so the window would keep the screen on.
+        setKeepScreenOn(false)
         if (!committed) session?.cancel()
         session = null
         orb?.stop()

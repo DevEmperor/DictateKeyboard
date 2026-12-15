@@ -8,19 +8,18 @@
  *     http://www.apache.org/licenses/LICENSE-2.0
  */
 
-package dev.patrickgold.florisboard.dictate.recognition
+package dev.patrickgold.florisboard.dictate
 
-import dev.patrickgold.florisboard.dictate.DictateController
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * Issue #512: the external voice-input interface has to honour "Keep screen awake" for the whole
- * dictation, not only while the keyboard window is in front. The decision is kept pure so it can be
- * checked without an Activity; the Activity applies it to its window and clears it on teardown.
+ * Issue #512: every voice surface has to honour "Keep screen awake" for the whole dictation, not only the
+ * keyboard window. The keyboard, the voice-input popup, the voice input method and the floating button all
+ * ask [DictateScreenAwake], so this is the one place the rule is checked.
  */
-class RecognitionScreenAwakeTest {
+class DictateScreenAwakeTest {
 
     private val recording = DictateController.UiState.Recording(startedAtMs = 0L)
     private val transcribing = DictateController.UiState.Transcribing(startedAtMs = 0L)
@@ -28,35 +27,35 @@ class RecognitionScreenAwakeTest {
 
     @Test
     fun `work in flight keeps the screen awake when the setting is on`() {
-        assertTrue(RecognitionScreenAwake.shouldKeepScreenOn(true, recording))
-        assertTrue(RecognitionScreenAwake.shouldKeepScreenOn(true, transcribing))
-        assertTrue(RecognitionScreenAwake.shouldKeepScreenOn(true, rewording))
+        assertTrue(DictateScreenAwake.shouldKeepScreenOn(true, recording))
+        assertTrue(DictateScreenAwake.shouldKeepScreenOn(true, transcribing))
+        assertTrue(DictateScreenAwake.shouldKeepScreenOn(true, rewording))
     }
 
     @Test
     fun `the setting off never keeps the screen awake`() {
-        assertFalse(RecognitionScreenAwake.shouldKeepScreenOn(false, recording))
-        assertFalse(RecognitionScreenAwake.shouldKeepScreenOn(false, transcribing))
-        assertFalse(RecognitionScreenAwake.shouldKeepScreenOn(false, rewording))
+        assertFalse(DictateScreenAwake.shouldKeepScreenOn(false, recording))
+        assertFalse(DictateScreenAwake.shouldKeepScreenOn(false, transcribing))
+        assertFalse(DictateScreenAwake.shouldKeepScreenOn(false, rewording))
     }
 
     @Test
     fun `idle and terminal states clear the flag`() {
-        assertFalse(RecognitionScreenAwake.shouldKeepScreenOn(true, DictateController.UiState.Idle))
+        assertFalse(DictateScreenAwake.shouldKeepScreenOn(true, DictateController.UiState.Idle))
         assertFalse(
-            RecognitionScreenAwake.shouldKeepScreenOn(
+            DictateScreenAwake.shouldKeepScreenOn(
                 true,
                 DictateController.UiState.Error(message = "No internet connection"),
             ),
         )
         assertFalse(
-            RecognitionScreenAwake.shouldKeepScreenOn(
+            DictateScreenAwake.shouldKeepScreenOn(
                 true,
                 DictateController.UiState.Interrupted(seconds = 5L),
             ),
         )
         assertFalse(
-            RecognitionScreenAwake.shouldKeepScreenOn(
+            DictateScreenAwake.shouldKeepScreenOn(
                 true,
                 DictateController.UiState.Promo(DictateController.PromoKind.RATE),
             ),
