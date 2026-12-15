@@ -47,6 +47,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -115,6 +116,7 @@ fun DictateFloatingButtonScreen() = FlorisScreen {
         val appCount = apps.packages.size
 
         var serviceEnabled by remember { mutableStateOf(isOverlayServiceEnabled(context)) }
+        val serviceRunning by DictateAccessibilityService.running.collectAsState()
         var micGranted by remember { mutableStateOf(isMicGranted(context)) }
         DisposableEffect(lifecycleOwner) {
             val observer = LifecycleEventObserver { _, event ->
@@ -150,10 +152,13 @@ fun DictateFloatingButtonScreen() = FlorisScreen {
                     icon = Icons.Default.Accessibility,
                     modifier = Modifier.settingsSearchAnchor("dictate__floating_button_service_title"),
                     title = stringRes(R.string.dictate__floating_button_service_title),
-                    summary = if (serviceEnabled) {
-                        stringRes(R.string.dictate__floating_button_service_enabled)
-                    } else {
-                        stringRes(R.string.dictate__floating_button_service_disabled)
+                    // Switched on is not the same as running (see DictateAccessibilityService.running): the
+                    // switch can stay on with no service behind it, and the button then never appears
+                    // anywhere. Switching it off and on is what makes Android bind it again.
+                    summary = when {
+                        !serviceEnabled -> stringRes(R.string.dictate__floating_button_service_disabled)
+                        !serviceRunning -> stringRes(R.string.dictate__floating_button_service_not_running)
+                        else -> stringRes(R.string.dictate__floating_button_service_enabled)
                     },
                     onClick = {
                         if (serviceEnabled) {

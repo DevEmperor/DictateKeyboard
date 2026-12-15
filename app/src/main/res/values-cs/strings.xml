@@ -1283,6 +1283,7 @@
     <string name="dictate__floating_button_service_title">Služba přístupnosti</string>
     <string name="dictate__floating_button_service_enabled">Zapnuto · klepnutím otevřete nastavení systému</string>
     <string name="dictate__floating_button_service_disabled">Zatím nezapnuto · klepnutím nastavíte</string>
+    <string name="dictate__floating_button_service_not_running">Zapnuto, ale neběží · klepněte, pak vypněte a znovu zapněte</string>
     <string name="dictate__floating_button_disclosure_title">Zapnout plovoucí tlačítko</string>
     <string name="dictate__floating_button_disclosure_message">Aby se plovoucí tlačítko zobrazilo, Dictate potřebuje službu přístupnosti. Rozpozná, že je textové pole zaměřené v jakékoli aplikaci — aby se tlačítko mohlo zobrazit — a vloží přepsanou řeč do tohoto pole. Dictate čte pouze zaměřené pole, aby umístil váš text; nesbírá, neukládá ani nesdílí žádný jiný obsah obrazovky.\n\nNa další obrazovce najděte „Plovoucí tlačítko Dictate” a zapněte ho.</string>
     <string name="dictate__floating_button_disclosure_continue">Otevřít nastavení</string>

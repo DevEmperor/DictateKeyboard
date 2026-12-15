@@ -1284,6 +1284,7 @@
     <string name="dictate__floating_button_service_title">Usługa ułatwień dostępu</string>
     <string name="dictate__floating_button_service_enabled">Włączona · dotknij, aby otworzyć ustawienia systemowe</string>
     <string name="dictate__floating_button_service_disabled">Jeszcze nie włączona · dotknij, aby skonfigurować</string>
+    <string name="dictate__floating_button_service_not_running">Włączona, ale nie działa · dotknij, a potem wyłącz i włącz ponownie</string>
     <string name="dictate__floating_button_disclosure_title">Włącz pływający przycisk</string>
     <string name="dictate__floating_button_disclosure_message">Aby pokazać pływający przycisk, Dictate potrzebuje usługi ułatwień dostępu. Wykrywa, kiedy pole tekstowe ma fokus w dowolnej aplikacji — aby przycisk mógł się pojawić — i wstawia rozpoznaną mowę do tego pola. Dictate odczytuje tylko pole z fokusem, aby umieścić tekst; nie zbiera, nie przechowuje ani nie udostępnia innej zawartości ekranu.\n\nNa następnym ekranie znajdź „Pływający przycisk Dictate” i włącz go.</string>
     <string name="dictate__floating_button_disclosure_continue">Otwórz ustawienia</string>

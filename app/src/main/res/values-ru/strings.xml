@@ -1273,6 +1273,7 @@
     <string name="dictate__floating_button_service_title">Служба специальных возможностей</string>
     <string name="dictate__floating_button_service_enabled">Включена · нажмите, чтобы открыть системные настройки</string>
     <string name="dictate__floating_button_service_disabled">Ещё не включена · нажмите, чтобы настроить</string>
+    <string name="dictate__floating_button_service_not_running">Включена, но не работает · нажмите, затем выключите и снова включите</string>
     <string name="dictate__floating_button_disclosure_title">Включить плавающую кнопку</string>
     <string name="dictate__floating_button_disclosure_message">Чтобы показать плавающую кнопку, Dictate нужна служба специальных возможностей. Она определяет, что текстовое поле получило фокус в любом приложении — чтобы кнопка могла появиться — и вставляет распознанную речь в это поле. Dictate читает только поле в фокусе, чтобы поместить ваш текст; служба не собирает, не хранит и не передаёт другое содержимое экрана.\n\nНа следующем экране найдите «Плавающая кнопка Dictate» и включите её.</string>
     <string name="dictate__floating_button_disclosure_continue">Открыть настройки</string>

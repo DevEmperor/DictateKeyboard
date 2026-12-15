@@ -1145,6 +1145,7 @@
     <string name="dictate__floating_button_service_title">Service d’accessibilité</string>
     <string name="dictate__floating_button_service_enabled">Activé · touchez pour ouvrir les paramètres système</string>
     <string name="dictate__floating_button_service_disabled">Pas encore activé · touchez pour configurer</string>
+    <string name="dictate__floating_button_service_not_running">Activé, mais ne fonctionne pas · touchez, puis désactivez-le et réactivez-le</string>
     <string name="dictate__floating_button_disclosure_title">Activer le bouton flottant</string>
     <string name="dictate__floating_button_disclosure_message">Pour afficher le bouton flottant, Dictate a besoin du service d’accessibilité. Il détecte quand un champ de texte a le focus dans n’importe quelle application — afin que le bouton puisse apparaître — et insère votre parole transcrite dans ce champ. Dictate lit uniquement le champ ciblé pour placer votre texte ; il ne collecte, ne stocke ni ne partage aucun autre contenu de l’écran.\n\nSur l’écran suivant, trouvez « Bouton flottant de Dictate » et activez-le.</string>
     <string name="dictate__floating_button_disclosure_continue">Ouvrir les paramètres</string>

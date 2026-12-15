@@ -1262,6 +1262,7 @@
     <string name="dictate__floating_button_service_title">无障碍服务</string>
     <string name="dictate__floating_button_service_enabled">已启用 · 点按以打开系统设置</string>
     <string name="dictate__floating_button_service_disabled">尚未启用 · 点按以设置</string>
+    <string name="dictate__floating_button_service_not_running">已启用但未运行 · 点按后将其关闭再重新开启</string>
     <string name="dictate__floating_button_disclosure_title">启用悬浮按钮</string>
     <string name="dictate__floating_button_disclosure_message">若要显示悬浮按钮，Dictate 需要无障碍服务。它会检测任意应用中文本框何时获得焦点（以便按钮可以出现），并将转写的语音插入该文本框。Dictate 仅读取获得焦点的文本框，以便放置您的文本；它不会收集、存储或分享任何其他屏幕内容。\n\n在下一个屏幕中，找到“Dictate 悬浮按钮”并将其开启。</string>
     <string name="dictate__floating_button_disclosure_continue">打开设置</string>

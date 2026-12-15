@@ -140,6 +140,7 @@ class DictateAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
+        _running.value = true
         flogDebug { "DictateAccessibilityService connected" }
         createNotificationChannel()
         registerScreenReceiver()
@@ -1277,6 +1278,7 @@ class DictateAccessibilityService : AccessibilityService() {
     private fun clearInstance() {
         if (instance === this) {
             instance = null
+            _running.value = false
             // A bubble dictation belongs to this service, and nothing else ends it now that the keyboard
             // window closing no longer does (#293). Before the bubble and the microphone foreground go,
             // so the recorder closes cleanly and the audio is kept rather than lost.
@@ -1515,9 +1517,19 @@ class DictateAccessibilityService : AccessibilityService() {
         @Volatile
         private var instance: DictateAccessibilityService? = null
 
-        /** Whether the service is connected and able to detect focus / inject text. */
-        val isRunning: Boolean
-            get() = instance != null
+        private val _running = MutableStateFlow(false)
+
+        /**
+         * Whether Android runs the service right now: connected, able to detect focus and insert text.
+         *
+         * Not the same as being switched on in the accessibility settings. Android can leave the switch on, and
+         * even show "On" itself, while it runs no service behind it: for as long as a UiAutomation client is
+         * connected (measured on Android 13, 2026-12-15), and presumably where a vendor's app manager keeps the
+         * app from being started again. The floating button is then gone from every app, and the settings must
+         * say so instead of reporting "Enabled". Stock Android 13 rebinds a killed or crashed service within
+         * seconds, and a force-stop takes it off the enabled list altogether, so neither of those shows here.
+         */
+        val running: StateFlow<Boolean> = _running.asStateFlow()
 
         private val _editableFocused = MutableStateFlow(false)
 

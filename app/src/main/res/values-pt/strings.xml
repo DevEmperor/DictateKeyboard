@@ -1247,6 +1247,7 @@
     <string name="dictate__floating_button_service_title">Serviço de acessibilidade</string>
     <string name="dictate__floating_button_service_enabled">Ativado · toque para abrir as definições do sistema</string>
     <string name="dictate__floating_button_service_disabled">Ainda não ativado · toque para configurar</string>
+    <string name="dictate__floating_button_service_not_running">Ativado, mas não está em execução · toque, desative e volte a ativar</string>
     <string name="dictate__floating_button_disclosure_title">Ativar o botão flutuante</string>
     <string name="dictate__floating_button_disclosure_message">Para mostrar o botão flutuante, o Dictate precisa do serviço de acessibilidade. Deteta quando um campo de texto tem o foco em qualquer app — para que o botão possa aparecer — e insere a sua fala transcrita nesse campo. O Dictate só lê o campo focado para colocar o seu texto; não recolhe, armazena nem partilha qualquer outro conteúdo do ecrã.\n\nNo ecrã seguinte, encontre “Botão flutuante do Dictate” e ative-o.</string>
     <string name="dictate__floating_button_disclosure_continue">Abrir definições</string>

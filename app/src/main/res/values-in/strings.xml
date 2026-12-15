@@ -1222,6 +1222,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__floating_button_service_title">Layanan aksesibilitas</string>
     <string name="dictate__floating_button_service_enabled">Aktif · ketuk untuk membuka pengaturan sistem</string>
     <string name="dictate__floating_button_service_disabled">Belum aktif · ketuk untuk menyiapkan</string>
+    <string name="dictate__floating_button_service_not_running">Aktif, tetapi tidak berjalan · ketuk, lalu nonaktifkan dan aktifkan lagi</string>
     <string name="dictate__floating_button_disclosure_title">Aktifkan tombol mengambang</string>
     <string name="dictate__floating_button_disclosure_message">Untuk menampilkan tombol mengambang, Dictate memerlukan layanan aksesibilitas. Layanan ini mendeteksi ketika kolom teks mendapat fokus di aplikasi mana pun — agar tombol dapat muncul — dan menyisipkan ucapan Anda yang ditranskripsikan ke kolom tersebut. Dictate hanya membaca kolom yang difokuskan untuk menempatkan teks Anda; layanan ini tidak mengumpulkan, menyimpan, atau membagikan konten layar lainnya.\n\nDi layar berikutnya, temukan “Tombol mengambang Dictate” dan aktifkan.</string>
     <string name="dictate__floating_button_disclosure_continue">Buka pengaturan</string>

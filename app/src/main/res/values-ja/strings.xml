@@ -1202,6 +1202,7 @@
     <string name="dictate__floating_button_service_title">ユーザー補助サービス</string>
     <string name="dictate__floating_button_service_enabled">有効 · タップしてシステム設定を開く</string>
     <string name="dictate__floating_button_service_disabled">まだ有効ではありません · タップして設定</string>
+    <string name="dictate__floating_button_service_not_running">有効ですが停止中 · タップしてオフにし、もう一度オンにしてください</string>
     <string name="dictate__floating_button_disclosure_title">フローティングボタンを有効にする</string>
     <string name="dictate__floating_button_disclosure_message">フローティングボタンを表示するには、Dictate にユーザー補助サービスが必要です。任意のアプリでテキスト欄がフォーカスされたことを検出し（ボタンを表示できるように）、文字起こしした音声をその欄に挿入します。Dictate はテキストを配置するためにフォーカス中の欄のみを読み取り、その他の画面の内容を収集・保存・共有することはありません。\n\n次の画面で「Dictate のフローティングボタン」を見つけてオンにしてください。</string>
     <string name="dictate__floating_button_disclosure_continue">設定を開く</string>

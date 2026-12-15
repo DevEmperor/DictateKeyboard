@@ -1269,6 +1269,7 @@
     <string name="dictate__floating_button_service_title">Услуга за достъпност</string>
     <string name="dictate__floating_button_service_enabled">Включена · докоснете, за да отворите системните настройки</string>
     <string name="dictate__floating_button_service_disabled">Все още не е включена · докоснете, за да настроите</string>
+    <string name="dictate__floating_button_service_not_running">Включена, но не работи · докоснете, после я изключете и включете отново</string>
     <string name="dictate__floating_button_disclosure_title">Включване на плаващия бутон</string>
     <string name="dictate__floating_button_disclosure_message">За да се покаже плаващият бутон, Dictate се нуждае от услугата за достъпност. Тя разпознава кога текстово поле е на фокус в което и да е приложение — за да може бутонът да се появи — и вмъква разпознатата реч в това поле. Dictate чете само фокусираното поле, за да постави текста ви; не събира, не съхранява и не споделя друго съдържание от екрана.\n\nНа следващия екран намерете „Плаващ бутон на Dictate” и го включете.</string>
     <string name="dictate__floating_button_disclosure_continue">Отваряне на настройките</string>

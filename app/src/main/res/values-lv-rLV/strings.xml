@@ -1212,6 +1212,7 @@
     <string name="dictate__floating_button_service_title">Pieejamības pakalpojums</string>
     <string name="dictate__floating_button_service_enabled">Iespējots · pieskarieties, lai atvērtu sistēmas iestatījumus</string>
     <string name="dictate__floating_button_service_disabled">Vēl nav iespējots · pieskarieties, lai iestatītu</string>
+    <string name="dictate__floating_button_service_not_running">Iespējots, bet nedarbojas · pieskarieties, tad izslēdziet un atkal ieslēdziet</string>
     <string name="dictate__floating_button_disclosure_title">Iespējot peldošo pogu</string>
     <string name="dictate__floating_button_disclosure_message">Lai parādītu peldošo pogu, Dictate ir nepieciešams pieejamības pakalpojums. Tas nosaka, kad teksta lauks ir fokusēts jebkurā lietotnē — lai poga varētu parādīties — un ievieto jūsu transkribēto runu šajā laukā. Dictate nolasa tikai fokusēto lauku, lai novietotu jūsu tekstu; tas nevāc, neuzglabā un nekopīgo citu ekrāna saturu.\n\nNākamajā ekrānā atrodiet «Dictate peldošā poga» un ieslēdziet to.</string>
     <string name="dictate__floating_button_disclosure_continue">Atvērt iestatījumus</string>

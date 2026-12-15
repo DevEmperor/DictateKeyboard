@@ -1169,6 +1169,7 @@
     <string name="dictate__floating_button_service_title">Toegankelijkheidsservice</string>
     <string name="dictate__floating_button_service_enabled">Ingeschakeld · tik om systeeminstellingen te openen</string>
     <string name="dictate__floating_button_service_disabled">Nog niet ingeschakeld · tik om in te stellen</string>
+    <string name="dictate__floating_button_service_not_running">Ingeschakeld, maar niet actief · tik en zet het uit en weer aan</string>
     <string name="dictate__floating_button_disclosure_title">De zwevende knop inschakelen</string>
     <string name="dictate__floating_button_disclosure_message">Om de zwevende knop te tonen heeft Dictate de toegankelijkheidsservice nodig. Deze detecteert wanneer een tekstveld de focus heeft in een willekeurige app — zodat de knop kan verschijnen — en voegt je getranscribeerde spraak in dat veld in. Dictate leest alleen het gefocuste veld om je tekst te plaatsen; het verzamelt, bewaart of deelt geen andere scherminhoud.\n\nZoek op het volgende scherm “Zwevende knop van Dictate” en schakel deze in.</string>
     <string name="dictate__floating_button_disclosure_continue">Instellingen openen</string>

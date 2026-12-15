@@ -1137,6 +1137,7 @@
     <string name="dictate__floating_button_service_title">Servei d’accessibilitat</string>
     <string name="dictate__floating_button_service_enabled">Activat · toca per obrir la configuració del sistema</string>
     <string name="dictate__floating_button_service_disabled">Encara no activat · toca per configurar</string>
+    <string name="dictate__floating_button_service_not_running">Activat, però no funciona · toca, desactiva-ho i torna-ho a activar</string>
     <string name="dictate__floating_button_disclosure_title">Activa el botó flotant</string>
     <string name="dictate__floating_button_disclosure_message">Per mostrar el botó flotant, Dictate necessita el servei d’accessibilitat. Detecta quan un camp de text té el focus en qualsevol aplicació — perquè el botó pugui aparèixer — i insereix la teva parla transcrita en aquest camp. Dictate només llegeix el camp enfocat per col·locar el teu text; no recopila, emmagatzema ni comparteix cap altre contingut de la pantalla.\n\nA la pantalla següent, busca «Botó flotant de Dictate» i activa’l.</string>
     <string name="dictate__floating_button_disclosure_continue">Obre la configuració</string>

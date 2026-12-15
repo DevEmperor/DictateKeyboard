@@ -1053,6 +1053,7 @@
     <string name="dictate__floating_button_service_title">Servizio di accessibilità</string>
     <string name="dictate__floating_button_service_enabled">Attivo · tocca per aprire le impostazioni di sistema</string>
     <string name="dictate__floating_button_service_disabled">Non ancora attivo · tocca per configurare</string>
+    <string name="dictate__floating_button_service_not_running">Attivo, ma non in esecuzione · tocca, poi disattivalo e riattivalo</string>
     <string name="dictate__floating_button_disclosure_title">Attiva il pulsante flottante</string>
     <string name="dictate__floating_button_disclosure_message">Per mostrare il pulsante flottante, Dictate ha bisogno del servizio di accessibilità. Rileva quando un campo di testo è a fuoco in qualsiasi app — così il pulsante può comparire — e inserisce il tuo parlato trascritto in quel campo. Dictate legge solo il campo a fuoco per inserire il testo; non raccoglie, memorizza né condivide altri contenuti dello schermo.\n\nNella schermata successiva, trova «Pulsante flottante di Dictate» e attivalo.</string>
     <string name="dictate__floating_button_disclosure_continue">Apri impostazioni</string>

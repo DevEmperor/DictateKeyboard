@@ -1126,6 +1126,7 @@
     <string name="dictate__floating_button_service_title">خدمة إمكانية الوصول</string>
     <string name="dictate__floating_button_service_enabled">مُفعَّلة · اضغط لفتح إعدادات النظام</string>
     <string name="dictate__floating_button_service_disabled">غير مُفعَّلة بعد · اضغط للإعداد</string>
+    <string name="dictate__floating_button_service_not_running">مُفعَّلة لكنها لا تعمل · اضغط، ثم أوقفها وشغّلها من جديد</string>
     <string name="dictate__floating_button_disclosure_title">تفعيل الزر العائم</string>
     <string name="dictate__floating_button_disclosure_message">لإظهار الزر العائم، يحتاج Dictate إلى خدمة إمكانية الوصول. تكتشف متى يصبح حقل نصي في وضع التركيز في أي تطبيق — حتى يظهر الزر — وتُدرج كلامك المنسوخ في ذلك الحقل. لا يقرأ Dictate سوى الحقل المركَّز عليه لوضع نصك؛ ولا يجمع أو يخزن أو يشارك أي محتوى آخر من الشاشة.\n\nفي الشاشة التالية، ابحث عن «زر Dictate العائم» وقم بتفعيله.</string>
     <string name="dictate__floating_button_disclosure_continue">فتح الإعدادات</string>

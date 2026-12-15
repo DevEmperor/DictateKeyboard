@@ -1205,6 +1205,7 @@
     <string name="dictate__floating_button_service_title">Bedienungshilfe-Dienst</string>
     <string name="dictate__floating_button_service_enabled">Aktiviert · tippen, um die Systemeinstellungen zu öffnen</string>
     <string name="dictate__floating_button_service_disabled">Noch nicht aktiviert · tippen, um einzurichten</string>
+    <string name="dictate__floating_button_service_not_running">Aktiviert, läuft aber nicht · tippen, dann aus- und wieder einschalten</string>
     <string name="dictate__floating_button_disclosure_title">Floating-Button aktivieren</string>
     <string name="dictate__floating_button_disclosure_message">Um den schwebenden Button anzuzeigen, benötigt Dictate den Bedienungshilfe-Dienst. Er erkennt, wann in einer beliebigen App ein Textfeld fokussiert wird – damit der Button erscheinen kann – und fügt deine transkribierte Sprache in dieses Feld ein. Dictate liest nur das fokussierte Feld, um deinen Text einzufügen; es sammelt, speichert oder teilt keine anderen Bildschirminhalte.\n\nSuche auf dem nächsten Bildschirm „Dictate Floating-Button\" und schalte ihn ein.</string>
     <string name="dictate__floating_button_disclosure_continue">Einstellungen öffnen</string>

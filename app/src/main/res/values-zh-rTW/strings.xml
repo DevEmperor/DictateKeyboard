@@ -1946,6 +1946,7 @@
     <string name="dictate__floating_button_service_title" comment="Row that leads to the system accessibility settings">無障礙服務</string>
     <string name="dictate__floating_button_service_enabled" comment="Status when the accessibility service is on">已啟用 · 點一下開啟系統設定</string>
     <string name="dictate__floating_button_service_disabled" comment="Status when the accessibility service is off">尚未啟用 · 點一下進行設定</string>
+    <string name="dictate__floating_button_service_not_running" comment="Status when the accessibility service is switched on in the system settings but Android does not run it (after a force-stop or a crash); switching it off and on starts it again">已啟用但未執行 · 點一下後將其關閉再重新開啟</string>
     <string name="dictate__floating_button_disclosure_title" comment="Title of the prominent-disclosure dialog before enabling the accessibility service">啟用浮動按鈕</string>
     <string name="dictate__floating_button_disclosure_message" comment="Prominent disclosure shown before sending the user to the accessibility settings">為了顯示浮動按鈕，Dictate 需要無障礙服務。它會偵測任何應用程式中文字欄位是否取得焦點 —— 讓按鈕得以出現 —— 並把你轉錄出來的語音插入該欄位。Dictate 只會讀取取得焦點的欄位，以便把文字放在游標位置；它不會收集、儲存或分享其他畫面內容。\n\n在下一個畫面中，找到「Dictate 浮動按鈕」並開啟它。</string>
     <string name="dictate__floating_button_disclosure_continue" comment="Confirm button that opens the system accessibility settings">開啟設定</string>

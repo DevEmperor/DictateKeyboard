@@ -1249,6 +1249,7 @@
     <string name="dictate__floating_button_service_title">Erişilebilirlik hizmeti</string>
     <string name="dictate__floating_button_service_enabled">Etkin · sistem ayarlarını açmak için dokunun</string>
     <string name="dictate__floating_button_service_disabled">Henüz etkin değil · kurmak için dokunun</string>
+    <string name="dictate__floating_button_service_not_running">Etkin ama çalışmıyor · dokunun, ardından kapatıp yeniden açın</string>
     <string name="dictate__floating_button_disclosure_title">Kayan düğmeyi etkinleştir</string>
     <string name="dictate__floating_button_disclosure_message">Kayan düğmeyi göstermek için Dictate’in erişilebilirlik hizmetine ihtiyacı var. Herhangi bir uygulamada bir metin alanının odaklandığını algılar — böylece düğme görünebilir — ve yazıya dökülen konuşmanızı o alana ekler. Dictate metninizi yerleştirmek için yalnızca odaklanılan alanı okur; başka hiçbir ekran içeriğini toplamaz, saklamaz veya paylaşmaz.\n\nSonraki ekranda “Dictate kayan düğmesi” öğesini bulun ve açın.</string>
     <string name="dictate__floating_button_disclosure_continue">Ayarları aç</string>
