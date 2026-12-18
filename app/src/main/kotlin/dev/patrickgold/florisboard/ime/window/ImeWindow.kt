@@ -251,7 +251,13 @@ private fun ImeInnerWindow() {
         allowClip = false,
     ) {
         Column {
+            if (state.imeUiMode == ImeUiMode.TEXT) {
+                dev.patrickgold.florisboard.tabletop.TabletopEntry()
+            }
             when (state.imeUiMode) {
+                ImeUiMode.TABLETOP -> ProvideActualLayoutDirection {
+                    dev.patrickgold.florisboard.tabletop.TabletopPanel()
+                }
                 ImeUiMode.TEXT -> when {
                     // Locked to the classic dictation UI – the typing keyboard is never shown.
                     legacyLayout == DictateLegacyLayout.LOCKED ->

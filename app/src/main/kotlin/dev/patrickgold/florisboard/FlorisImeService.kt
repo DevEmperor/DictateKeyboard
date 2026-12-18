@@ -370,7 +370,13 @@ class FlorisImeService : LifecycleInputMethodService() {
         themeManager.configurationChangeCounter.update { it + 1 }
     }
 
+    private fun closeTabletop() {
+        dev.patrickgold.florisboard.tabletop.stopTabletopSession()
+        if (activeState.imeUiMode == ImeUiMode.TABLETOP) activeState.imeUiMode = ImeUiMode.TEXT
+    }
+
     override fun onDestroy() {
+        closeTabletop()
         super.onDestroy()
         // If the service is torn down mid-recording, finalize and keep the audio and release the mic
         // instead of leaking the (process-scoped) recorder (issue #147). No-op when not recording, and
@@ -382,6 +388,7 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
         flogInfo { "restarting=$restarting info=${info?.debugSummarize()}" }
+        closeTabletop()
         super.onStartInput(info, restarting)
         if (info == null) return
         val editorInfo = FlorisEditorInfo.wrap(info)
@@ -520,12 +527,14 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     override fun onFinishInputView(finishingInput: Boolean) {
         flogInfo { "finishing=$finishingInput" }
+        closeTabletop()
         super.onFinishInputView(finishingInput)
         editorInstance.handleFinishInputView()
     }
 
     override fun onFinishInput() {
         flogInfo { "(no args)" }
+        closeTabletop()
         super.onFinishInput()
         editorInstance.handleFinishInput()
         NlpInlineAutofill.clearInlineSuggestions()
@@ -550,6 +559,7 @@ class FlorisImeService : LifecycleInputMethodService() {
     }
 
     override fun onWindowHidden() {
+        closeTabletop()
         super.onWindowHidden()
         // Collapsing the keyboard during a recording finalizes and keeps the audio so far (instead of
         // discarding it): the next keyboard open then offers to send the interrupted recording. Outside

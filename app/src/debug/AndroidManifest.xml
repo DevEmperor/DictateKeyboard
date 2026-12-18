@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <application>
+        <activity android:name=".tabletop.CameraPermissionActivity" android:exported="false"
+            android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <provider android:name=".tabletop.PracticeProvider" android:exported="false"
+            android:authorities="${applicationId}.tabletop" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/tabletop_paths" />
+        </provider>
+    </application>
+</manifest>

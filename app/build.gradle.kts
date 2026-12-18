@@ -180,6 +180,14 @@ configure<ApplicationExtension> {
     // overrides as recorded findings and left every real issue unbaselined, so any fatal one failed
     // the release build (issue #332).
 
+    // MediaPipe can map the bundled hand landmarker directly from the APK.
+    androidResources.noCompress += "task"
+
+    // Keep the camera, model, permission and prototype UI out of distributable builds.
+    listOf("beta", "release", "benchmark").forEach {
+        sourceSets.getByName(it).kotlin.directories += "src/nonDebug/kotlin"
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -220,6 +228,9 @@ kover {
 }
 
 dependencies {
+    debugImplementation("androidx.camera:camera-camera2:1.4.2")
+    debugImplementation("androidx.camera:camera-lifecycle:1.4.2")
+    debugImplementation("com.google.mediapipe:tasks-vision:0.10.26")
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
     // testImplementation(composeBom)

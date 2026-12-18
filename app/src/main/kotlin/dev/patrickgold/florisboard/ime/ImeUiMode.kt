@@ -37,7 +37,8 @@ enum class ImeUiMode(val value: Int) {
      * region over it. Nothing about it is persisted — the session lives in
      * [dev.patrickgold.florisboard.dictate.scan.ScanController] and dies with the keyboard window.
      */
-    SCAN(8);
+    SCAN(8),
+    TABLETOP(9);
 
     companion object {
         fun fromInt(int: Int) = entries.firstOrNull { it.value == int } ?: TEXT

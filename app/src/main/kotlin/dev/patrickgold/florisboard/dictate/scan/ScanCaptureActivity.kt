@@ -67,6 +67,12 @@ class ScanCaptureActivity : ComponentActivity() {
         }
     }
 
+    // Only debug builds declare CAMERA (Tabletop). Android then requires a runtime
+    // grant even for the delegated TakePicture intent. Picking a photo needs none.
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        if (it) launchCapture() else finishWith(ScanStatus.CANCELLED)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sourcePackage = intent.getStringExtra(EXTRA_SOURCE_PACKAGE)
@@ -75,6 +81,17 @@ class ScanCaptureActivity : ComponentActivity() {
         // for a picture they have already got.
         if (savedInstanceState != null) return
 
+        if (dev.patrickgold.florisboard.BuildConfig.DEBUG &&
+            !intent.getBooleanExtra(EXTRA_PICK_EXISTING, false) &&
+            checkSelfPermission(android.Manifest.permission.CAMERA) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            permission.launch(android.Manifest.permission.CAMERA)
+        } else {
+            launchCapture()
+        }
+    }
+
+    private fun launchCapture() {
         val prepared = ScanHandoff.prepare(this)
         if (prepared == null) {
             finishWith(ScanStatus.FAILED)
