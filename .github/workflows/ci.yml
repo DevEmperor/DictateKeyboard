@@ -1,0 +1,82 @@
+name: CI
+
+# Builds the debug APK and runs the unit tests. This is how a change is verified from a machine
+# without the Android toolchain; see docs/shepit/build-and-verify.md.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The versions live in gradle/tools.versions.toml, the same file the native build script reads.
+      - name: Install the NDK and CMake
+        run: |
+          ndk=$(grep '^ndk ' gradle/tools.versions.toml | sed -E 's/.*"(.*)".*/\1/')
+          cmake=$(grep '^cmake ' gradle/tools.versions.toml | sed -E 's/.*"(.*)".*/\1/')
+          echo y | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk" "cmake;$cmake" > /dev/null
+
+      # Neither library is committed. Fetching sherpa-onnx is a download; building Bergamot compiles
+      # Marian from source and takes several minutes, so both are cached on the files that define them.
+      - name: Restore the native libraries
+        id: native
+        uses: actions/cache@v4
+        with:
+          path: |
+            app/libs/*.jar
+            app/src/main/jniLibs
+          key: native-${{ runner.os }}-${{ hashFiles('tools/fetch-sherpa-onnx.sh', 'tools/bergamot/**', 'gradle/tools.versions.toml') }}
+
+      - name: Fetch sherpa-onnx and build Bergamot
+        if: steps.native.outputs.cache-hit != 'true'
+        run: |
+          tools/fetch-sherpa-onnx.sh
+          tools/bergamot/build-android.sh
+
+      - name: Build the debug APK
+        run: ./gradlew :app:assembleDebug
+
+      - name: Run the unit tests
+        run: >-
+          ./gradlew
+          :app:testDebugUnitTest
+          :lib:android:testDebugUnitTest
+          :lib:compose:testDebugUnitTest
+          :lib:dictate-core:testDebugUnitTest
+          :lib:snygg:testDebugUnitTest
+          :lib:kotlin:test
+
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shepit-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload the test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: "**/build/reports/tests/"
+          if-no-files-found: ignore
