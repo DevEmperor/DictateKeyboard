@@ -47,7 +47,16 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
     val rootBounds = rootInsets.boundsDp
     val formFactor = rootInsets.formFactor
 
-    protected val baselineScreen = BaselineScreens.getValue(formFactor.typeGuess)
+    /**
+     * The form factor whose sizes apply. The near-square inner screen of a foldable has a window config of its
+     * own, as a tablet does, but it is held like a phone and no taller than one: with a tablet's rows the
+     * keyboard would cover more than half of it.
+     */
+    protected val sizeType: ImeFormFactor.Type = formFactor.typeGuess.let { type ->
+        if (type == ImeFormFactor.Type.TABLET_PORTRAIT && rootBounds.height < 900.dp) ImeFormFactor.Type.PHONE_PORTRAIT else type
+    }
+
+    protected val baselineScreen = BaselineScreens.getValue(sizeType)
 
     abstract val minKeyboardWidth: Dp
     abstract val maxKeyboardWidth: Dp
@@ -72,7 +81,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
     open val resizeHandleDrawCornerRadius: Dp by calculation { resizeHandleDrawSize / 2 }
 
     open val dockToFixedHeight: Dp by calculation {
-        when (formFactor.typeGuess) {
+        when (sizeType) {
             ImeFormFactor.Type.DESKTOP,
             ImeFormFactor.Type.LARGE_TABLET,
             ImeFormFactor.Type.TABLET_LANDSCAPE,
@@ -101,7 +110,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
         open val defPaddingHorizontal by calculation { rootBounds.width - defKeyboardWidth }
 
         override val minKeyboardWidth by calculation {
-            when (formFactor.typeGuess) {
+            when (sizeType) {
                 ImeFormFactor.Type.TABLET_PORTRAIT -> min(rootBounds.width - desiredMinPaddingHorizontal, 400.dp)
                 else -> min(rootBounds.width - desiredMinPaddingHorizontal, 250.dp)
             }.coerceIn(0.dp, rootBounds.width)
@@ -114,7 +123,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
         }
 
         override val minKeyboardHeight by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.27f
@@ -125,7 +134,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             (baselineScreen.height * factor).coerceAtMost(rootBounds.height)
         }
         override val maxKeyboardHeight by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.64f
@@ -136,7 +145,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             (baselineScreen.height * factor).coerceIn(minKeyboardHeight, rootBounds.height)
         }
         override val defKeyboardHeight by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.35f
@@ -148,7 +157,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
         }
 
         override val defKeyMarginH by calculation {
-            when (formFactor.typeGuess) {
+            when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET -> 6.dp
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 2.dp
@@ -158,7 +167,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             }
         }
         override val defKeyMarginV by calculation {
-            when (formFactor.typeGuess) {
+            when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET -> 6.dp
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 5.dp
@@ -169,7 +178,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
         }
 
         open val snapToCenterWidth: Dp by lazy {
-            when (formFactor.typeGuess) {
+            when (sizeType) {
                 ImeFormFactor.Type.DESKTOP -> 80.dp
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE,
@@ -198,7 +207,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             }
 
             override val desiredMinPaddingHorizontal by calculation {
-                when (formFactor.typeGuess) {
+                when (sizeType) {
                     ImeFormFactor.Type.DESKTOP,
                     ImeFormFactor.Type.LARGE_TABLET,
                     ImeFormFactor.Type.TABLET_LANDSCAPE,
@@ -208,7 +217,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
                 }
             }
             override val desiredDefPaddingHorizontal by calculation {
-                when (formFactor.typeGuess) {
+                when (sizeType) {
                     ImeFormFactor.Type.DESKTOP,
                     ImeFormFactor.Type.LARGE_TABLET,
                     ImeFormFactor.Type.TABLET_LANDSCAPE,
@@ -245,7 +254,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             // narrow for two full halves they shrink instead, and a gap of at least 64dp is kept so the
             // split still reads as one; the mode is offered from 600dp on, where that is comfortable.
             override val defSplitGap by calculation {
-                val targetHalfWidth = when (formFactor.typeGuess) {
+                val targetHalfWidth = when (sizeType) {
                     ImeFormFactor.Type.DESKTOP,
                     ImeFormFactor.Type.LARGE_TABLET -> 380.dp
                     ImeFormFactor.Type.TABLET_LANDSCAPE -> 360.dp
@@ -263,7 +272,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
 
     sealed class Floating(rootInsets: ImeInsets.Root) : ImeWindowConstraints(rootInsets) {
         override val minKeyboardWidth by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.25f
@@ -274,7 +283,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             (baselineScreen.width * factor).coerceAtMost(rootBounds.width)
         }
         override val maxKeyboardWidth by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.48f
@@ -285,7 +294,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             (baselineScreen.width * factor).coerceIn(minKeyboardWidth, rootBounds.width)
         }
         override val defKeyboardWidth by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.30f
@@ -297,7 +306,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
         }
 
         override val minKeyboardHeight by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET -> 0.25f
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.30f
@@ -308,7 +317,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             (baselineScreen.height * factor).coerceAtMost(rootBounds.height)
         }
         override val maxKeyboardHeight by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.55f
@@ -319,7 +328,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             (baselineScreen.height * factor).coerceIn(minKeyboardHeight, rootBounds.height)
         }
         override val defKeyboardHeight by calculation {
-            val factor = when (formFactor.typeGuess) {
+            val factor = when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 0.35f
@@ -331,7 +340,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
         }
 
         override val defKeyMarginH by calculation {
-            when (formFactor.typeGuess) {
+            when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 2.dp
@@ -341,7 +350,7 @@ sealed class ImeWindowConstraints(rootInsets: ImeInsets.Root) {
             }
         }
         override val defKeyMarginV by calculation {
-            when (formFactor.typeGuess) {
+            when (sizeType) {
                 ImeFormFactor.Type.DESKTOP,
                 ImeFormFactor.Type.LARGE_TABLET,
                 ImeFormFactor.Type.TABLET_LANDSCAPE -> 5.dp

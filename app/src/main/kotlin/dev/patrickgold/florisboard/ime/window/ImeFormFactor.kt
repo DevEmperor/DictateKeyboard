@@ -77,6 +77,13 @@ data class ImeFormFactor(
                 sizeClass.isAtLeastBreakpoint(BP.WIDTH_DP_EXPANDED_LOWER_BOUND, BP.HEIGHT_DP_MEDIUM_LOWER_BOUND) -> {
                     Type.TABLET_LANDSCAPE
                 }
+                // The near-square inner screen of a book-style foldable, about 750 by 830dp: too short for the
+                // tablet class above and too narrow for the one after it. As a phone it would share its
+                // window config with the narrow screen on the outside, so that splitting the keyboard here
+                // left the cover screen with two halves of slivers.
+                sizeClass.isAtLeastBreakpoint(BP.WIDTH_DP_MEDIUM_LOWER_BOUND, BP.HEIGHT_DP_MEDIUM_LOWER_BOUND) -> {
+                    Type.TABLET_PORTRAIT
+                }
                 sizeClass.isHeightAtLeastBreakpoint(BP.HEIGHT_DP_MEDIUM_LOWER_BOUND) -> {
                     Type.PHONE_PORTRAIT
                 }
