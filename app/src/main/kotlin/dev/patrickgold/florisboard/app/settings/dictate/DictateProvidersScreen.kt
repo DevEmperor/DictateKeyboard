@@ -108,6 +108,7 @@ import dev.patrickgold.florisboard.dictate.provider.ConnectionCheck
 import dev.patrickgold.florisboard.dictate.provider.ConnectionCheckSample
 import dev.patrickgold.florisboard.dictate.provider.ConnectionCheckScope
 import dev.patrickgold.florisboard.dictate.provider.DictateApiException
+import dev.patrickgold.florisboard.dictate.provider.LocalModelActivation
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
 import dev.patrickgold.florisboard.dictate.ModelRetirementText
 import dev.patrickgold.florisboard.dictate.provider.ModelCatalog
@@ -197,11 +198,11 @@ fun DictateProvidersScreen() = FlorisScreen {
         // server while being asked how the app should transcribe means to use it, so saving it makes it
         // active instead of leaving them to go and select it by hand.
         var activateOnSave by remember { mutableStateOf(false) }
-        // Set when the wizard sent the user here to pick an on-device model from the full list, which is
-        // the only situation where choosing one also switches the engine (issue #343). During setup that
-        // is the whole question being asked. Later it would move a working configuration underneath
-        // someone who only came to download a second model — quietly, on a screen they may not look at
-        // again.
+        // Set when the wizard sent the user here to pick an on-device model from the full list, where
+        // choosing one also switches the engine (issue #343). During setup that is the whole question being
+        // asked. Later it would move a working configuration underneath someone who only came to download
+        // a second model — quietly, on a screen they may not look at again — so then it only happens while
+        // nothing else can transcribe (see [LocalModelActivation]).
         var localFromSetup by remember { mutableStateOf(false) }
 
         fun writeKeyring(updated: ProviderAccounts) {
@@ -387,13 +388,20 @@ fun DictateProvidersScreen() = FlorisScreen {
                             prefs.dictate.transcriptionProviderId.set(id)
                             prefs.dictate.rewordingProviderId.set(id)
                         }
-                    } else if (makeActive && localFromSetup) {
+                    } else if (makeActive && (
+                            localFromSetup ||
+                                !LocalModelActivation.canTranscribe(accounts, activeTranscriptionId, isInstalled)
+                            )
+                    ) {
                         // Coming out of the setup wizard, picking an on-device model *is* answering "how
                         // should this app transcribe" — the wizard's own two recommendations already work
                         // that way, and the full list, one tap further on, used to leave the user with a
                         // downloaded model and a "no API key" error (issue #343).
                         //
-                        // Only there. Anywhere else this would switch a working configuration under
+                        // So does picking one while nothing else can transcribe, whichever way the user got
+                        // here: skipping the wizard led to the very same error.
+                        //
+                        // Only then. Anywhere else this would switch a working configuration under
                         // someone who came to try a second model, on a screen they might not look at
                         // again. Rewording is left alone in any case: the on-device engine has no chat
                         // side to offer.

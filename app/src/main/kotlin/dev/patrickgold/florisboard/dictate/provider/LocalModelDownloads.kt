@@ -11,6 +11,7 @@
 package dev.patrickgold.florisboard.dictate.provider
 
 import android.content.Context
+import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -63,6 +64,10 @@ object LocalModelDownloads {
                         _state.update { it + (spec.id to cur.copy(percent = pct)) }
                     }
                 }
+                // Here and not in a screen: a download takes minutes, and the dialog it was started from is
+                // usually closed by the time it lands. Before the tick, so a screen that is open redraws
+                // with what applies.
+                useIfNeeded(appContext, spec)
                 _state.update { it - spec.id }
                 _installedTick.update { it + 1 }
             } catch (_: CancellationException) {
@@ -74,6 +79,19 @@ object LocalModelDownloads {
                 jobs.remove(spec.id)
             }
         }
+    }
+
+    /** Selects a model that has just landed, and lets it transcribe, where nothing did: [LocalModelActivation]. */
+    private suspend fun useIfNeeded(context: Context, spec: LocalModelSpec) {
+        val prefs by FlorisPreferenceStore
+        val change = LocalModelActivation.afterDownload(
+            modelId = spec.id,
+            accounts = prefs.dictate.providerAccounts.get(),
+            activeProviderId = prefs.dictate.transcriptionProviderId.get(),
+            isModelInstalled = { it != spec.id && LocalModelManager.isInstalled(context, it) },
+        ) ?: return
+        prefs.dictate.providerAccounts.set(change.accounts)
+        if (change.takesOver) prefs.dictate.transcriptionProviderId.set(ProviderRegistry.LOCAL.id)
     }
 
     /** Cancels an in-flight download and clears its state (staging dir is cleaned up by the manager). */
