@@ -67,6 +67,32 @@ class ImeWindowConstraintsTest : FunSpec({
         }
     }
 
+    context("a book-style foldable") {
+        // A Galaxy Z Fold at its default display size: 1968x2184 inside and 1080x2520 outside.
+        fun screen(width: Int, height: Int) = with(Density(2.625f)) { ImeInsets.Root.of(IntRect(0, 0, width, height)) }
+
+        test("keeps apart what is set on its two screens") {
+            screen(1080, 2520).formFactor.typeGuess shouldBe ImeFormFactor.Type.PHONE_PORTRAIT
+            screen(1968, 2184).formFactor.typeGuess shouldBe ImeFormFactor.Type.TABLET_PORTRAIT
+            screen(2184, 1968).formFactor.typeGuess shouldBe ImeFormFactor.Type.TABLET_PORTRAIT
+        }
+
+        test("a phone held sideways is still a phone") {
+            screen(2520, 1080).formFactor.typeGuess shouldBe ImeFormFactor.Type.PHONE_LANDSCAPE
+        }
+
+        test("has a keyboard of the same height on both screens") {
+            val inside = ImeWindowConstraints.of(screen(1968, 2184), ImeWindowMode.Fixed.NORMAL)
+            val outside = ImeWindowConstraints.of(screen(1080, 2520), ImeWindowMode.Fixed.NORMAL)
+            inside.defKeyboardHeight shouldBe outside.defKeyboardHeight
+        }
+
+        test("leaves a gap between the thumbs when it is split") {
+            val constraints = ImeWindowConstraints.of(screen(1968, 2184), ImeWindowMode.Fixed.THUMBS)
+            constraints.defSplitGap.shouldBeGreaterThan(140.dp)
+        }
+    }
+
     context("for all root insets and fixed modes") {
         test("default props are fully visible") {
             checkAll(Arb.rootInsets(), Arb.enum<ImeWindowMode.Fixed>()) { rootInsets, fixedMode ->
