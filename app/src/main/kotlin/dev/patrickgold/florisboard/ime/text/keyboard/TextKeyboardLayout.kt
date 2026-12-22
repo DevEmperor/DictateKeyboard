@@ -137,14 +137,8 @@ fun TextKeyboardLayout(
 
     val controller = remember { TextKeyboardLayoutController(context) }.also {
         it.keyboard = keyboard
-        if (keyboard.mode == KeyboardMode.CHARACTERS) {
-            val keys = keyboard.keys().asSequence().toList()
-            // Feed key geometry to the autocorrect proximity model regardless of glide (which is off for
-            // many users); the glide classifier still only gets it when glide is enabled.
-            KeyProximityInfo.update(keys)
-            if (glideEnabled) {
-                glideTypingManager.setLayout(keys)
-            }
+        if (keyboard.mode == KeyboardMode.CHARACTERS && glideEnabled) {
+            glideTypingManager.setLayout(keyboard.keys().asSequence().toList())
         }
     }
     val touchEventChannel = remember { Channel<MotionEvent>(64) }
@@ -269,6 +263,12 @@ fun TextKeyboardLayout(
                 }
                 desiredKey.visibleBounds.applyFrom(desiredKey.touchBounds).deflateBy(keyMarginH, keyMarginV)
                 keyboard.layout(keyboardWidth, keyboardHeight, desiredKey, true, splitGap)
+                // Feed key geometry to the autocorrect proximity model regardless of glide (which is off for
+                // many users). From here, because only now do the keys have their places: any earlier it would
+                // be those they had before the keyboard was folded, split or resized.
+                if (keyboard.mode == KeyboardMode.CHARACTERS) {
+                    KeyProximityInfo.update(keyboard.keys().asSequence().toList())
+                }
             }
         }
 
