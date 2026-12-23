@@ -166,6 +166,18 @@
       ]
     },
     {
+      "id": "nano",
+      "label": "Nano (Ӿ)",
+      "slots": [
+        { "code": 1278, "label": "Ӿ" },
+        { "code":   36, "label": "$" },
+        { "code": 8364, "label": "€" },
+        { "code":  162, "label": "¢" },
+        { "code":  163, "label": "£" },
+        { "code":  165, "label": "¥" }
+      ]
+    },
+    {
       "id": "nigerian_naira",
       "label": "Nigerian naira (₦)",
       "slots": [
