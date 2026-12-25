@@ -37,7 +37,7 @@ You decide during setup and can change it at any time.
 
 | | What happens to your voice | What it costs |
 |---|---|---|
-| **[On the phone](https://github.com/DevEmperor/DictateKeyboard/wiki/On-device-transcription)** | Stays on the phone. You download a speech model once. | Nothing |
+| **[On the phone](https://github.com/DevEmperor/DictateKeyboard/wiki/On-device-transcription)** | Stays on the phone. You download a speech model once, for example Whisper or Parakeet. | Nothing |
 | **[Your own API key](https://github.com/DevEmperor/DictateKeyboard/wiki/Transcription-providers)** | Goes straight to the provider you picked. | You pay the provider |
 | **[Your own server](https://github.com/DevEmperor/DictateKeyboard/wiki/Transcription-providers#your-own-server)** | Goes to any server that speaks the OpenAI API. | Nothing |
 | **[Dictate Cloud](https://github.com/DevEmperor/DictateKeyboard/wiki/Dictate-Cloud)** | Passes through a server of mine that stores neither the recording nor the text. | Prepaid minutes from Google Play |
