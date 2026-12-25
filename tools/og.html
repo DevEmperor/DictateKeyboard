@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- The picture shown when the site is linked, and GitHub's social preview. `npm run og` renders it. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../src/style.css">
+<style>
+  html { font-size: 19px; }
+  body { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; width: 100vw; height: 100vh; min-height: 0; padding: 0 0 0 56px; background: var(--sky); overflow: hidden; }
+  h1 { font-size: 72px; }
+  p { margin-top: 26px; font-size: 27px; font-weight: 500; display: flex; align-items: center; gap: 14px; }
+  .race { grid-template-columns: 300px 300px; gap: 18px; padding-right: 48px; }
+  .race figcaption { font-size: 27px; }
+</style>
+<div>
+  <h1>Type it in 32 seconds, or say it in 11.</h1>
+  <p><img src="../public/media/icon.png" width="52" height="52" alt="">Dictate Keyboard for Android</p>
+</div>
+<div class="race">
+  <figure><figcaption>Typed <span>12 s</span></figcaption><video src="../public/media/race-typed.mp4" muted></video></figure>
+  <figure><figcaption>Spoken <span>11 s</span></figcaption><video src="../public/media/race-spoken.mp4" muted></video></figure>
+</div>

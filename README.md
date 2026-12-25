@@ -1,50 +1,43 @@
-# Dictate Keyboard — website
+# Dictate Keyboard website
 
-The marketing website for **Dictate Keyboard** (the Android app itself lives on the `main` branch of
-this repo). Built with React + Vite and deployed on Cloudflare Pages.
+The site behind [dictatekeyboard.com](https://dictatekeyboard.com). The Android app lives on the
+[`main`](https://github.com/DevEmperor/DictateKeyboard) branch; the two share no history and are never merged.
 
-## Run locally
-
-Requires a current Node.js LTS release.
+Plain HTML, one stylesheet, one script. Vite bundles them and fills in the few shared parts.
 
 ```bash
 npm install
-npm run dev
+npm run dev       # local preview
+npm run build     # → dist/
+npm run qa        # browser tests; CHROME=/usr/bin/chromium also runs the ones that need the clips to play
 ```
 
-Vite prints the local URL, normally `http://localhost:5173`.
+## What is where
 
-## Build & test
+| Path | What it is |
+|---|---|
+| `index.html`, `imprint.html`, `privacy.html`, `404.html` | the pages |
+| `partials/` | head, header and footer, pulled in with `{{> name}}` |
+| `facts.json` | price, rating, stars and the two race times, used as `{{name}}`. `npm run facts` refreshes them |
+| `src/` | stylesheet, script and the font ([Familjen Grotesk](https://github.com/Familjen/Familjen-Grotesk), OFL) |
+| `public/media/` | clips and pictures. `npm run og` renders the preview image |
+| `public/_headers` | security headers and caching on Cloudflare Pages |
 
-```bash
-npm run build   # production build → dist/
-npm run qa      # Playwright browser tests
-```
+Play links are written `{{play hero}}`. The word ends up in the Play Console as the campaign medium, so
+every button can be told apart there.
 
-## Branches, deployment & maintenance mode
+The clips are real recordings of Dictate Keyboard, cut and never sped up. "Typed" is entered at 36.2 words a
+minute, the mean of [Palin et al., MobileHCI 2019](https://userinterfaces.aalto.fi/typing37k/). "Spoken" is a synthetic
+voice at about 150 words a minute, an ordinary speaking pace, played into the phone's microphone input.
 
-This is a re-rooted branch that holds **only** the Dictate Keyboard website (it shares no history with the
-app's `main` branch — split out of the app repo's `website/` folder with `git subtree split`, preserving
-authorship). It is deployed with **Cloudflare Pages** (build command `npm run build`, output `dist`, root
-directory `/`).
+## Deployment
 
-Two branches:
+Cloudflare Pages builds both branches (`npm run build`, output `dist`):
 
-- **`website`** — production. Deployed to `dictatekeyboard.com`. Ships with the maintenance page on
-  (`const MAINTENANCE = true` in `src/main.jsx`).
-- **`website-dev`** — where you build the real site. Deployed as a Cloudflare **preview** (private via
-  Cloudflare Access) with `MAINTENANCE = false`, so the preview shows the real site.
-
-**Publish** = merge `website-dev` into `website`:
-
-```bash
-git checkout website && git merge website-dev && git push
-```
-
-The merge flips `MAINTENANCE` to `false` on production, so the real site goes live. Set it back to `true`
-on `website` to re-enable maintenance. `npm run dev` always shows the real site locally.
+- `website-dev` is the private preview.
+- `website` is dictatekeyboard.com. Publishing is a fast-forward: `git push origin website-dev:website`
 
 ## Credits
 
-**Dictate Keyboard** is created and maintained by [Jannis Zahn (@DevEmperor)](https://github.com/DevEmperor).
-Its keyboard foundation builds on the work of the FlorisBoard contributors.
+Dictate Keyboard is made by [Jannis Zahn](https://github.com/DevEmperor). Alexander Immler built the first
+version of this site.

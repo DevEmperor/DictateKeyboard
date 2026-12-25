@@ -1,0 +1,34 @@
+// Reads price, rating and stars from Google Play and GitHub and writes them to facts.json.
+// `npm run facts`, then look at the diff: the page states these numbers as facts.
+import { readFileSync, writeFileSync } from "node:fs";
+
+const file = new URL("../facts.json", import.meta.url);
+const facts = JSON.parse(readFileSync(file, "utf8"));
+const listing = async (country) => {
+  const url = `https://play.google.com/store/apps/details?id=net.devemperor.dictate&hl=en&gl=${country}`;
+  const html = await (await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } })).text();
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
+  const { price, priceCurrency } = data.offers[0];
+  return {
+    price: new Intl.NumberFormat("en", { style: "currency", currency: priceCurrency }).format(price),
+    rating: Number(data.aggregateRating.ratingValue),
+    ratings: data.aggregateRating.ratingCount,
+  };
+};
+
+const [us, de, repo] = await Promise.all([
+  listing("US"),
+  listing("DE"),
+  fetch("https://api.github.com/repos/DevEmperor/DictateKeyboard").then((response) => response.json()),
+]);
+const next = {
+  ...facts,
+  checked: new Date().toISOString().slice(0, 10),
+  priceUS: us.price,
+  priceDE: de.price,
+  rating: us.rating.toFixed(1),
+  ratings: String(us.ratings),
+  stars: String(repo.stargazers_count),
+};
+writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
+for (const key of Object.keys(next)) if (next[key] !== facts[key]) console.log(`${key}: ${facts[key]} → ${next[key]}`);

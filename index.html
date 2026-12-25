@@ -1,35 +1,21 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d1117" />
-    <link rel="icon" type="image/png" href="/media/dictate-icon.png" />
-    <link rel="apple-touch-icon" href="/media/dictate-icon.png" />
-    <meta
-      name="description"
-      content="Dictate Keyboard is an open-source Android voice keyboard with no subscription. Stream speech-to-text in realtime from your preferred provider, transcribe fully offline on-device, and rewrite with the AI model you choose."
-    />
-    <meta name="author" content="Jannis Zahn (DevEmperor)" />
-    <link rel="author" href="https://github.com/DevEmperor" />
-    <link rel="canonical" href="https://dictatekeyboard.com/" />
-    <meta property="og:site_name" content="Dictate Keyboard" />
-    <meta property="og:title" content="Dictate Keyboard — Your voice, any model, one keyboard." />
-    <meta
-      property="og:description"
-      content="Open-source voice typing for Android with no subscription. Stream in realtime from any provider or transcribe fully offline on-device — your key, your choice."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://dictatekeyboard.com/" />
-    <meta property="og:image" content="https://dictatekeyboard.com/media/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Dictate Keyboard — your voice, any model, one keyboard." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Dictate Keyboard — Your voice, any model, one keyboard." />
-    <meta name="twitter:description" content="Open-source Android voice keyboard. No subscription. Online or offline, your model, your key." />
-    <meta name="twitter:image" content="https://dictatekeyboard.com/media/og.png" />
-    <title>Dictate Keyboard — Open-source voice keyboard for Android</title>
+    {{> meta}}
+    <title>Dictate Keyboard: voice typing for Android</title>
+    <meta name="description" content="An Android keyboard that writes down what you say, in any app. Works offline, with your own API key or with prepaid minutes. {{priceUS}} once, no subscription, open source.">
+    <link rel="canonical" href="https://dictatekeyboard.com/">
+    <meta property="og:site_name" content="Dictate Keyboard">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dictatekeyboard.com/">
+    <meta property="og:title" content="Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.">
+    <meta property="og:description" content="An Android keyboard that writes down what you say, in any app. Bought once, no subscription.">
+    <meta property="og:image" content="https://dictatekeyboard.com/media/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Two phones with the same message. The typed one is half finished, the spoken one is already sent.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="module" src="/src/main.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -39,36 +25,186 @@
         "applicationCategory": "UtilitiesApplication",
         "url": "https://dictatekeyboard.com/",
         "downloadUrl": "https://play.google.com/store/apps/details?id=net.devemperor.dictate",
-        "description": "Open-source Android voice keyboard with no subscription. Realtime cloud or fully offline on-device speech-to-text, provider choice, and AI rewriting.",
         "image": "https://dictatekeyboard.com/media/og.png",
+        "description": "An Android keyboard that writes down what you say, in any app.",
         "author": { "@type": "Person", "name": "Jannis Zahn", "url": "https://github.com/DevEmperor" },
-        "license": "https://www.apache.org/licenses/LICENSE-2.0",
-        "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.77", "ratingCount": "603" }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Does Dictate Keyboard require a subscription?", "acceptedAnswer": { "@type": "Answer", "text": "No. Dictate Keyboard has no monthly subscription. Its source is available under Apache 2.0, offline transcription uses no cloud API, and any optional cloud provider bills its own API usage directly." } },
-          { "@type": "Question", "name": "Does Dictate Keyboard work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Download a supported Whisper or Parakeet model and transcription can run entirely on your Android device without a connection. Rewording, model downloads, and cloud transcription still require the relevant network service." } },
-          { "@type": "Question", "name": "Do I need an API key?", "acceptedAnswer": { "@type": "Answer", "text": "On-device transcription needs no cloud API key after its model has been downloaded. Hosted providers normally require your own key. Self-hosted or custom routes can differ, so follow the setup for the endpoint you configure." } },
-          { "@type": "Question", "name": "Where does my audio go?", "acceptedAnswer": { "@type": "Answer", "text": "In offline mode, audio stays on the device. In cloud mode, it goes to the provider you selected, not through a Dictate Keyboard developer server, unless you deliberately configure an HTTP/SOCKS proxy. Provider policies apply. Local history and audio retention are configurable inside the app." } },
-          { "@type": "Question", "name": "Can I keep my current keyboard?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use Dictate Keyboard as your complete keyboard, or enable its optional floating button while another keyboard remains active. The floating mode uses Android's Accessibility Service and is off by default." } },
-          { "@type": "Question", "name": "How is this different from subscription dictation apps?", "acceptedAnswer": { "@type": "Answer", "text": "Dictate Keyboard is Android-first and open source, offers downloaded offline models, works as a complete keyboard, and lets you choose the provider behind it. It trades a hosted cross-platform account for more local control and Android-native flexibility." } },
-          { "@type": "Question", "name": "Can I dictate long recordings and use Wear OS?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Long-form mode transcribes recordings in background segments, and Dictate Keyboard also supports Wear OS 3+ through the paired phone or in standalone mode." } }
-        ]
+        "license": "https://www.apache.org/licenses/LICENSE-2.0"
       }
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-    <!--
-      Cloudflare Web Analytics (cookieless, no banner) is enabled via the Cloudflare dashboard:
-      Pages project → Metrics/Web Analytics → enable. Cloudflare then auto-injects its beacon on the live
-      domain only — nothing to add here, and it never runs on localhost/previews.
-    -->
+    <a class="skip" href="#main">Skip to content</a>
+    {{> header}}
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <div class="pitch">
+            <h1>Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.</h1>
+            <p class="lead">Dictate Keyboard writes down what you say, in any Android app. It even puts the commas in.</p>
+            <div class="buy">
+              <a class="badge" href="{{play hero}}"><img src="/media/google-play.webp" alt="Get it on Google Play" width="564" height="168"></a>
+              <p>{{priceUS}} once, no subscription.<br>{{rating}} stars from {{ratings}} ratings.</p>
+            </div>
+          </div>
+          <div class="race" role="group" aria-label="The same message, typed and spoken">
+            <figure>
+              <figcaption>Typed <span class="clock" data-from="0.6" data-to="32.3">{{typedSeconds}} s</span></figcaption>
+              <video src="/media/race-typed.mp4" poster="/media/race-typed.webp" width="720" height="916" autoplay muted loop playsinline aria-label="Screen recording: a reply is typed letter by letter and sent after {{typedSeconds}} seconds."></video>
+            </figure>
+            <figure>
+              <figcaption>Spoken <span class="clock" data-from="0.6" data-to="11.4">{{spokenSeconds}} s</span></figcaption>
+              <video src="/media/race-spoken.mp4" poster="/media/race-spoken.webp" width="720" height="916" autoplay muted loop playsinline aria-label="Screen recording: the same reply is dictated, appears while it is being spoken and is sent after {{spokenSeconds}} seconds. The answer arrives while the other phone is still typing."></video>
+            </figure>
+            <p class="note">Two real screen recordings. The typing runs at 36 words a minute, the average of <a href="https://userinterfaces.aalto.fi/typing37k/resources/Mobile_typing_study.pdf">37,370 people in a study</a>. <button class="motion" type="button" hidden>Pause</button></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="tour wrap">
+        <article>
+          <div class="copy">
+            <h2>Say it angry, send it polite.</h2>
+            <p>Dictate your first version just the way it comes out. One tap on a prompt and it comes back friendlier, shorter, as a list or in another language.</p>
+            <p>Write prompts of your own, or pick one from the <a href="https://github.com/DevEmperor/DictateKeyboard/wiki/Rewording-and-prompts">community library</a>.</p>
+          </div>
+          <figure class="phone"><video src="/media/reword.mp4" poster="/media/reword.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: an annoyed complaint about an invoice is dictated, then a tap on Make Diplomatic turns it into a friendly request."></video></figure>
+        </article>
+        <article>
+          <div class="copy">
+            <h2>Read voice messages instead of sitting through them.</h2>
+            <p>Share a voice message from WhatsApp, Telegram or any other app with Dictate, and read what it says. Long recordings and videos work the same way.</p>
+          </div>
+          <figure class="phone"><video src="/media/voicenote.mp4" poster="/media/voicenote.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: a voice message of 29 seconds is shared with Dictate and appears as text a few seconds later."></video></figure>
+        </article>
+        <article>
+          <div class="copy">
+            <h2>Happy with your keyboard? Keep it.</h2>
+            <p>Dictate can also float above Gboard, SwiftKey or any other keyboard as a small round button. Tap it, talk, and the text lands in the field you were in.</p>
+          </div>
+          <figure class="phone"><video src="/media/floating.mp4" poster="/media/floating.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: with Gboard open, a tap on the floating button records a search that then appears in the search field."></video></figure>
+        </article>
+        <article>
+          <div class="copy">
+            <h2>It works on the plane, too.</h2>
+            <p>Download a speech model once and your phone does the listening by itself. No account, no internet, no cost per minute, and your voice never leaves the phone.</p>
+            <p>This recording is from a Galaxy A55, an ordinary mid-range phone.</p>
+          </div>
+          <figure class="phone"><video src="/media/offline.mp4" poster="/media/offline.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: a sentence is dictated with the on-device engine and appears in a note about a second after speaking."></video></figure>
+        </article>
+      </div>
+
+      <section class="look" data-theme="day">
+        <div class="wrap">
+          <div class="copy">
+            <h2>A whole keyboard around the microphone.</h2>
+            <p>Autocorrect, glide typing, clipboard history, emoji, GIFs, translation, a number pad. It is all there for the moments when you can’t talk, and it looks the way you want it to.</p>
+          </div>
+          <fieldset class="themes" hidden>
+            <legend class="sr">Keyboard theme</legend>
+            <label><input type="radio" name="theme" value="day" checked><span>Day</span></label>
+            <label><input type="radio" name="theme" value="night"><span>Night</span></label>
+            <label><input type="radio" name="theme" value="sand"><span>Sand</span></label>
+            <label><input type="radio" name="theme" value="deep"><span>Deep</span></label>
+            <label><input type="radio" name="theme" value="contrast"><span>High contrast</span></label>
+            <label><input type="radio" name="theme" value="eink"><span>E-ink</span></label>
+            <label><input type="radio" name="theme" value="orange"><span>Orange</span></label>
+            <label><input type="radio" name="theme" value="purple"><span>Purple</span></label>
+            <label><input type="radio" name="theme" value="green"><span>Green</span></label>
+          </fieldset>
+          <div class="keys"><img src="/media/theme-day.webp" alt="The Dictate keyboard with its tool row, the letter keys and the microphone at the top right" width="1080" height="676" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="wrist wrap">
+        <img src="/media/watch.webp" alt="Dictate recording on a round Wear OS watch" width="432" height="432" loading="lazy">
+        <div class="copy">
+          <h2>On your wrist as well.</h2>
+          <p>The Wear OS app is part of the purchase. It dictates through your phone, or on its own when the phone stayed at home.</p>
+        </div>
+      </section>
+
+      <section class="listen wrap" aria-labelledby="listen">
+        <h2 id="listen">Who does the listening?</h2>
+        <p class="lead">Turning speech into text is hard work for a computer. You choose which computer, and you can change your mind at any time.</p>
+        <dl>
+          <div>
+            <dt>Your phone</dt>
+            <dd>Works offline with a model you download once. Your voice stays on the phone.</dd>
+            <dd class="cost">Free</dd>
+          </div>
+          <div>
+            <dt>A service you pick</dt>
+            <dd>OpenAI, Google Gemini, Groq, Mistral, Deepgram, Soniox, ElevenLabs and others, with your own API key, or a server you run at home. Your voice goes straight there and nowhere else.</dd>
+            <dd class="cost">You pay them directly. An hour of speech is 4 cents at Groq and 18 cents at OpenAI.</dd>
+          </div>
+          <div>
+            <dt>Dictate Cloud</dt>
+            <dd>For everyone who doesn’t want to deal with keys. Your words pass through my server, which keeps neither the recording nor the text.</dd>
+            <dd class="cost">Prepaid minutes from Google Play. Nothing renews.</dd>
+          </div>
+        </dl>
+        <p>You don’t have to take my word for it. The app and that server are <a href="https://github.com/DevEmperor/DictateKeyboard">open source on GitHub</a>, where {{stars}} people have given the project a star.</p>
+      </section>
+
+      <section class="voices wrap" aria-label="Reviews from Google Play">
+        <blockquote class="big">
+          <p>“I’m an author, and I’m writing my current novel with this app.”</p>
+          <footer>Google Play review, translated from German</footer>
+        </blockquote>
+        <blockquote>
+          <p>“By far the best voice to text option out there.”</p>
+          <footer>Google Play review, August 2026</footer>
+        </blockquote>
+        <blockquote>
+          <p>“This just types out what I said without changing it. It works almost flawlessly.”</p>
+          <footer>Google Play review, October 2026</footer>
+        </blockquote>
+        <blockquote>
+          <p>“Incredibly capable and worth every penny.”</p>
+          <footer>Google Play review, October 2026</footer>
+        </blockquote>
+      </section>
+
+      <section class="faq wrap" aria-labelledby="faq">
+        <h2 id="faq">Before you buy</h2>
+        <div>
+          <details>
+            <summary>Do I need an API key?</summary>
+            <p>No. Dictate asks during setup how you want to use it. An offline model and Dictate Cloud both work without one. A key of your own is worth it if you dictate a lot, because it is the cheapest way to use the best services.</p>
+          </details>
+          <details>
+            <summary>Which languages does it understand?</summary>
+            <p>About a hundred, depending on the service you choose, and it can recognise by itself which one you are speaking. The offline models each cover fewer: one knows 25 European languages, others are made for Asian languages, Arabic or Russian.</p>
+          </details>
+          <details>
+            <summary>Will it run on my phone?</summary>
+            <p>It runs on Android 8 and newer. Offline dictation is quicker on a recent phone, and there are small models for older ones. There is no version for the iPhone.</p>
+          </details>
+          <details>
+            <summary>Can it see everything I type?</summary>
+            <p>Every keyboard can, so it matters what happens with it. What you type stays on your phone. Your voice goes only to the listener you picked, and text is sent out only when you use a prompt on it. There are no ads and no tracking.</p>
+          </details>
+          <details>
+            <summary>Is there a free version?</summary>
+            <p>Not on Google Play, but the source code is free and you can build the app yourself. If you buy it and it isn’t for you, you can <a href="https://support.google.com/googleplay/answer/2479637">ask Google Play for a refund</a> within 48 hours.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="last">
+        <div class="wrap">
+          <div>
+            <h2>Buy it once, keep it.</h2>
+            <p class="lead">{{priceUS}} in the US, {{priceDE}} in Germany, your local price everywhere else. All updates are included.</p>
+            <a class="badge" href="{{play footer}}"><img src="/media/google-play.webp" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+          </div>
+          <figure class="qr">
+            <img src="/media/qr.svg" alt="QR code for the Google Play page" width="196" height="196" loading="lazy">
+            <figcaption>On a computer? Point your phone here.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    {{> footer}}
   </body>
 </html>
