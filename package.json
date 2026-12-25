@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "facts": "node tools/facts.mjs",
     "qa": "playwright test",
-    "og": "node tools/og.mjs"
+    "og": "node tools/og.mjs",
+    "readme": "node tools/readme.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",

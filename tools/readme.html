@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- The pictures in the README of the app. `npm run readme -- <folder>` renders every figure into a file of its own.
+     They are built from the site's own parts, which the script below takes out of index.html. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../src/style.css">
+<style>
+  html { font-size: 17px; background: none; }
+  body { display: grid; gap: 40px; width: 830px; padding: 20px 0; background: none; }
+  figure[id] { position: relative; isolation: isolate; width: 830px; border-radius: 26px; overflow: hidden; }
+  figure[id].half { width: 408px; }
+  figure[id] h2 { font-size: 46px; }
+  figure[id].card { position: relative; top: 0; display: block; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  .card .cap { width: 92px; margin: 0; }
+  .card .phone { position: absolute; --phone: 232px; margin: 0; }
+  figure[id].half { height: 744px; text-align: center; padding: 26px 22px 0; }
+  figure[id].half h2 { font-size: 30px; line-height: 1.12; margin: 2px 0 0; text-wrap: balance; }
+  .half .cap { display: inline-block; }
+  .half .phone { left: 88px; top: 206px; }
+
+  #race { height: 610px; background: linear-gradient(#5accf6, #3fb8e6); text-align: center; padding-top: 44px; }
+  #race .scene { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: 440px; object-fit: cover; object-position: 50% 100%; mask-image: linear-gradient(transparent, #000 34%); }
+  #race .race { grid-template-columns: 292px 292px; gap: 34px; margin-top: 30px; }
+  #race .lane figcaption { font-size: 22px; }
+
+  #rewording { height: 420px; }
+  #rewording .left { position: absolute; left: 44px; top: 30px; width: 440px; display: grid; gap: 13px; justify-items: start; }
+  #rewording .bubble { display: block; font-size: 16px; padding: 12px 16px; }
+  #rewording .bubble.out { justify-self: end; border-radius: 1.3rem 1.3rem 0.35rem 1.3rem; background: linear-gradient(#5accf6, var(--sky)); }
+  #rewording .key { --face: #fff; font-size: 16px; }
+  #rewording .phone { right: 46px; top: 38px; }
+
+  #watch { height: 330px; }
+  #watch .left { position: absolute; left: 44px; top: 62px; width: 300px; }
+  #watch h2 { margin-top: 8px; }
+  #watch .watches { position: absolute; right: 34px; top: 40px; width: 430px; height: 250px; margin: 0; }
+
+  #themes { --fg: var(--ink); padding: 44px 34px; background: var(--mist) url("../src/keys.svg") 50% 0 / 170px; }
+  #themes .shelf { height: 256px; margin: 0; gap: 8px; }
+  #themes .shelf label:has(:checked) { flex-grow: 11.4; }
+  #themes .name { display: none; }
+
+  #languages { height: 330px; background: linear-gradient(150deg, #5accf6, #36b3e0); }
+  #languages .left { position: absolute; left: 40px; top: 40px; width: 350px; }
+  figure[id]#languages h2 { font-size: 31px; line-height: 1.12; }
+  #languages .tongues { margin-top: 26px; gap: 13px 9px; font-size: 16px; }
+  #languages .kb { position: absolute; right: 34px; top: 38px; width: 380px; }
+  #languages .kb .l-hi { opacity: 1; filter: none; }
+
+  #providers { padding: 34px 60px 48px; background: var(--mist) url("../src/keys.svg") 50% 0 / 170px; }
+  #providers .board .key { opacity: 1 !important; }
+
+  #buy-once { height: 400px; background: linear-gradient(#566080, #48526d); color: #fff; text-align: center; padding-top: 40px; }
+  #buy-once .scene { position: absolute; z-index: -1; left: 0; top: 60px; width: 100%; mask-image: linear-gradient(transparent, #000 26%); }
+
+  /* The lower half of a phone, hanging in from above, and what it shows. */
+  figure[id].shot { width: 408px; height: 560px; background: linear-gradient(#e2f4fc, #c3e7f8); }
+  .shot .phone { position: absolute; left: 34px; bottom: 84px; --phone: 340px; margin: 0; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 1rem 1.6rem rgb(20 60 90 / 0.28); }
+  .shot b { position: absolute; inset: auto 0 24px; text-align: center; font-size: 29px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+</style>
+
+<figure id="race">
+  <img class="scene" src="../public/media/hero-1920.webp" alt="">
+  <h2>Type it in 32 seconds, or say it in 11.</h2>
+</figure>
+
+<figure id="rewording" class="card c-slate">
+  <div class="left">
+    <img class="cap" src="../public/media/k-wand.webp" alt="">
+    <h2 style="font-size: 38px">Say it angry, send it polite.</h2>
+    <p class="bubble">Hey, this is the third time the invoice is wrong. Honestly, this is getting ridiculous. Just fix the address and send it again by Friday, please.</p>
+    <p class="bubble out">Hi, I noticed the invoice has an incorrect address again. Could you please update it and resend the corrected version by Friday? Thank you for your help.</p>
+  </div>
+  <div class="phone"><video src="../public/media/reword.mp4" data-at="16"></video></div>
+</figure>
+
+<figure id="live-text" class="card half c-sky"><img class="cap" src="../public/media/k-wave.webp" alt=""><h2>See the words while you say them.</h2><div class="phone"><video src="../public/media/live.mp4" data-at="8.6"></video></div></figure>
+<figure id="voice-messages" class="card half c-green"><img class="cap" src="../public/media/k-ear.webp" alt=""><h2>Read voice messages instead.</h2><div class="phone"><video src="../public/media/voicenote.mp4" data-at="9"></video></div></figure>
+<figure id="floating-button" class="card half c-coral"><img class="cap" src="../public/media/k-mic.webp" alt=""><h2>Keep the keyboard you like.</h2><div class="phone"><video src="../public/media/floating.mp4" data-at="3.4"></video></div></figure>
+<figure id="offline" class="card half c-ink"><img class="cap" src="../public/media/k-plane.webp" alt=""><h2>It works on the plane, too.</h2><div class="phone"><video src="../public/media/offline.mp4" data-at="7.4"></video></div></figure>
+
+<figure id="watch" class="card c-violet"><div class="left"><img class="cap" src="../public/media/k-watch.webp" alt=""><h2>On your wrist as well.</h2></div></figure>
+<figure id="themes" class="look"></figure>
+<figure id="languages" class="languages"><div class="left"><h2>Speak about a hundred languages, type in yours</h2></div></figure>
+<figure id="providers" class="listening"></figure>
+<figure id="buy-once"><img class="scene" src="../public/media/end-1920.webp" alt=""><h2>Buy it once, keep it.</h2></figure>
+
+<script type="module">
+  const site = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html");
+  const take = (selector, target) => document.querySelector(target).append(document.adoptNode(site.querySelector(selector)));
+  site.querySelector(".race .note").remove();
+  site.querySelector(".strip span").textContent = "19 services, your own server, or just the phone";
+  take(".race", "#race");
+  take(".watches", "#watch");
+  take(".shelf", "#themes");
+  take(".tongues", "#languages .left");
+  take(".kb", "#languages");
+  take(".board", "#providers");
+  for (const feature of site.querySelectorAll(".tour li")) {
+    const shot = document.createElement("figure");
+    shot.id = `keyboard-${feature.querySelector("input").value}`;
+    shot.className = "shot";
+    shot.append(document.adoptNode(feature.querySelector(".phone")), document.adoptNode(feature.querySelector("b")));
+    document.body.append(shot);
+  }
+  document.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+  document.querySelectorAll("video").forEach((video) => { video.autoplay = false; video.muted = true; video.preload = "auto"; video.pause(); });
+  document.body.dataset.ready = "";
+</script>

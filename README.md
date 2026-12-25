@@ -18,10 +18,10 @@ npm run qa        # browser tests; CHROME=/usr/bin/chromium also runs the ones t
 |---|---|
 | `index.html`, `imprint.html`, `privacy.html`, `404.html` | the pages |
 | `partials/` | head, header and footer, pulled in with `{{> name}}` |
-| `facts.json` | price, rating, installs, stars, the two race times and the prices behind the cost slider, used as `{{name}}`. `npm run facts` refreshes what Google Play and GitHub publish |
+| `facts.json` | price, rating, installs, stars, the two race times and the prices behind the cost slider, used as `{{name}}`. `npm run facts` refreshes what Google Play and GitHub publish. The badges in the README of the app read this file from `website-dev` |
 | `icons/` | pictograms, written `{{icon name}}` and put into the page as SVG. From [Material Symbols](https://fonts.google.com/icons) (Apache 2.0) and [Simple Icons](https://simpleicons.org) (CC0); `p-*` are the provider logos the app uses |
 | `src/` | stylesheet, script and the font ([Familjen Grotesk](https://github.com/Familjen/Familjen-Grotesk), OFL) |
-| `public/media/` | clips, screenshots and the keys rendered in Blender (`hero-*`, `end-*`, `k-*`). `npm run og` renders the preview image |
+| `public/media/` | clips, screenshots and the keys rendered in Blender (`hero-*`, `end-*`, `k-*`). `npm run og` renders the preview image, `npm run readme -- <folder>` the pictures in the README of the app (`tools/readme.html`) |
 | `public/_headers` | security headers and caching on Cloudflare Pages |
 
 Play links are written `{{play hero}}`. The word ends up in the Play Console as the campaign medium, so
