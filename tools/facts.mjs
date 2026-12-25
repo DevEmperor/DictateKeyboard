@@ -1,5 +1,6 @@
-// Reads price, rating and stars from Google Play and GitHub and writes them to facts.json.
+// Reads price, rating, installs and stars from Google Play and GitHub and writes them to facts.json.
 // `npm run facts`, then look at the diff: the page states these numbers as facts.
+// groqHour and openaiHour, the list prices behind the cost slider, are kept by hand.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const file = new URL("../facts.json", import.meta.url);
@@ -13,6 +14,7 @@ const listing = async (country) => {
     price: new Intl.NumberFormat("en", { style: "currency", currency: priceCurrency }).format(price),
     rating: Number(data.aggregateRating.ratingValue),
     ratings: data.aggregateRating.ratingCount,
+    installs: html.match(/\b\d[\d,]*\+(?="|<)/g)?.find((text) => text.includes(",")),
   };
 };
 
@@ -28,6 +30,7 @@ const next = {
   priceDE: de.price,
   rating: us.rating.toFixed(1),
   ratings: String(us.ratings),
+  installs: us.installs ?? facts.installs,
   stars: String(repo.stargazers_count),
 };
 writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);

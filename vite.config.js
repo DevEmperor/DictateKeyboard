@@ -14,7 +14,16 @@ const playLink = (medium) =>
     utm_source: "dictatekeyboard.com", utm_medium: medium, utm_campaign: "site",
   }))}`;
 
-/** `{{> header}}` pulls in partials/header.html, `{{play hero}}` is a tagged Play link, `{{price}}` a value from facts.json. */
+/** An icon from icons/ as inline SVG, so that it takes the colour and the size of the text beside it. */
+const icon = (name) =>
+  readFileSync(resolve(root, `icons/${name}.svg`), "utf8").trim()
+    .replace(/<title>.*?<\/title>/, "")
+    .replace(/<svg[^>]*?viewBox="([^"]+)"[^>]*>/, '<svg class="i" viewBox="$1" fill="currentColor" aria-hidden="true">');
+
+/**
+ * `{{> header}}` pulls in partials/header.html, `{{icon mic}}` an icon, `{{play hero}}` is a tagged Play link and
+ * `{{price}}` a value from facts.json.
+ */
 const template = {
   name: "template",
   transformIndexHtml: {
@@ -23,6 +32,7 @@ const template = {
       const facts = JSON.parse(readFileSync(resolve(root, "facts.json"), "utf8"));
       return html
         .replace(/\{\{> ([\w-]+)\}\}/g, (_, name) => readFileSync(resolve(root, `partials/${name}.html`), "utf8"))
+        .replace(/\{\{icon ([\w-]+)\}\}/g, (_, name) => icon(name))
         .replace(/\{\{play ([\w-]+)\}\}/g, (_, medium) => playLink(medium))
         .replace(/\{\{(\w+)\}\}/g, (_, key) => {
           if (!(key in facts)) throw new Error(`facts.json has no "${key}"`);

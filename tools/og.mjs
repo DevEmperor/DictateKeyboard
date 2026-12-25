@@ -3,7 +3,7 @@
 import { chromium } from "@playwright/test";
 import { createServer } from "vite";
 
-const server = await createServer({ server: { port: 4190 }, logLevel: "error" });
+const server = await createServer({ server: { port: 4190, strictPort: true }, logLevel: "error" });
 await server.listen();
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 const shoot = async (width, height, path) => {

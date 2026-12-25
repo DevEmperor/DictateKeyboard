@@ -6,5 +6,8 @@
   "ratings": "761",
   "stars": "373",
   "typedSeconds": "32",
-  "spokenSeconds": "11"
+  "spokenSeconds": "11",
+  "installs": "5,000+",
+  "groqHour": "0.04",
+  "openaiHour": "0.18"
 }

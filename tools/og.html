@@ -3,18 +3,19 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../src/style.css">
 <style>
-  html { font-size: 19px; }
-  body { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; width: 100vw; height: 100vh; min-height: 0; padding: 0 0 0 56px; background: var(--sky); overflow: hidden; }
-  h1 { font-size: 72px; }
-  p { margin-top: 26px; font-size: 27px; font-weight: 500; display: flex; align-items: center; gap: 14px; }
-  .race { grid-template-columns: 300px 300px; gap: 18px; padding-right: 48px; }
-  .race figcaption { font-size: 27px; }
+  html { font-size: 18px; }
+  body { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; width: 100vw; height: 100vh; min-height: 0; padding: 0 44px 0 60px; background: linear-gradient(#5accf6, #3fbbea); overflow: hidden; isolation: isolate; }
+  .scene { position: absolute; z-index: -1; inset: 250px 0 0; width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 45%); }
+  h1 { font-size: 74px; }
+  p { margin-top: 28px; font-size: 27px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
+  .race { grid-template-columns: 292px 292px; gap: 18px; margin: 0; }
 </style>
+<img class="scene" src="../public/media/hero-1920.webp" alt="">
 <div>
   <h1>Type it in 32 seconds, or say it in 11.</h1>
   <p><img src="../public/media/icon.png" width="52" height="52" alt="">Dictate Keyboard for Android</p>
 </div>
 <div class="race">
-  <figure><figcaption>Typed <span>12 s</span></figcaption><video src="../public/media/race-typed.mp4" muted></video></figure>
-  <figure><figcaption>Spoken <span>11 s</span></figcaption><video src="../public/media/race-spoken.mp4" muted></video></figure>
+  <figure class="lane"><figcaption>Typed <span class="clock">12 s</span></figcaption><video src="../public/media/race-typed.mp4" muted></video></figure>
+  <figure class="lane sent"><figcaption>Spoken <span class="clock">11 s</span></figcaption><video src="../public/media/race-spoken.mp4" muted></video></figure>
 </div>

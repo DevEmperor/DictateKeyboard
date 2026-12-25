@@ -1,10 +1,18 @@
 <header class="top">
-      <div class="wrap">
-        <a class="brand" href="/"><img src="/media/icon.png" alt="" width="36" height="36">Dictate Keyboard</a>
+      <div class="bar">
+        <a class="brand" href="/"><img src="/media/icon.png" alt="" width="36" height="36"><span>Dictate Keyboard</span></a>
         <nav aria-label="Main">
-          <a class="wide" href="https://github.com/DevEmperor/DictateKeyboard/wiki">Guide</a>
-          <a class="wide" href="https://github.com/DevEmperor/DictateKeyboard">GitHub</a>
-          <a class="button" href="{{play header}}">Get the app</a>
+          <ul class="menu" id="menu" popover>
+            <li><a href="/#features">{{icon features}}Features</a></li>
+            <li><a href="/#keyboard">{{icon keyboard}}Keyboard</a></li>
+            <li><a href="/#listening">{{icon speech}}Speech engines</a></li>
+            <li><a href="/#reviews">{{icon reviews}}Reviews</a></li>
+            <li><a href="/#questions">{{icon help}}Questions</a></li>
+            <li class="apart"><a href="https://github.com/DevEmperor/DictateKeyboard/wiki">{{icon book}}Guide</a></li>
+            <li><a href="https://github.com/DevEmperor/DictateKeyboard" aria-label="GitHub, {{stars}} stars">{{icon github}}<span class="label">GitHub</span><span class="count">{{icon star}}{{stars}}</span></a></li>
+          </ul>
         </nav>
+        <a class="key get" href="{{play header}}">{{icon googleplay}}Get the app</a>
+        <button class="burger" type="button" popovertarget="menu" aria-label="Menu">{{icon menu}}{{icon close}}</button>
       </div>
     </header>
