@@ -4,3 +4,4 @@ output/
 playwright-report/
 test-results/
 *.exe
+.wrangler/
