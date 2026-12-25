@@ -12,7 +12,9 @@
   figure[id].card::after { background: radial-gradient(900px circle at 80% 8%, var(--glow, rgb(255 255 255 / 0.55)), transparent 70%); }
   figure[id] h2 { position: absolute; inset: 330px 50px auto; font-size: 104px; line-height: 1.03; letter-spacing: -0.03em; text-wrap: balance; }
   figure[id] .big { position: absolute; left: 50%; top: 66px; width: 260px; margin: 0 0 0 -130px; filter: drop-shadow(0 26px 24px rgb(20 20 30 / 0.24)); }
-  figure[id] .phone { --r: 60px; --p: 17px; --phone: 640px; position: absolute; left: 220px; top: 590px; margin: 0; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.14), 0 60px 100px rgb(20 20 30 / 0.36); }
+  figure[id] .phone { --r: 52px; --p: 17px; --phone: 640px; position: absolute; left: 220px; top: 590px; margin: 0; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.14); }
+  /* Wide shadows as filters: as box shadows they come out in faint bands, one for every tile Chrome draws. */
+  figure[id] .phone, #banner_08 .watch { filter: drop-shadow(0 56px 50px rgb(20 20 40 / 0.36)); will-change: filter; }
   .pop { position: absolute; box-shadow: 0 34px 60px rgb(20 20 40 / 0.34); }
   .bubble.pop { display: block; padding: 34px 40px; border-radius: 46px 46px 46px 12px; font-size: 38px; line-height: 1.32; font-weight: 500; text-align: left; }
   .bubble.out { border-radius: 46px 46px 12px; background: linear-gradient(#5accf6, var(--sky)); }
@@ -34,7 +36,7 @@
   #banner_04 .layer:last-child { height: auto; }
 
   /* What matters on these two screens is at the top, so the phone is larger and runs out of the picture. */
-  figure[id]:is(#banner_05, #banner_06) .phone { --r: 80px; --p: 21px; --phone: 940px; left: 70px; }
+  figure[id]:is(#banner_05, #banner_06) .phone { --r: 72px; --p: 21px; --phone: 940px; left: 70px; }
   figure[id]#banner_06 .phone { mask-image: linear-gradient(#000 680px, transparent 900px); }
 
   #banner_06 .models { position: absolute; left: 60px; bottom: 84px; width: 960px; border-radius: 44px; background: #3d4452; box-shadow: 0 40px 80px rgb(0 0 0 / 0.55); font-size: 36px; text-align: left; }
@@ -53,7 +55,7 @@
   #banner_07 .board .key .i { width: 52px; height: 52px; }
   #banner_07 .strip { font-size: 34px; }
 
-  #banner_08 .watch { position: absolute; border-radius: 50%; border: 26px solid #17161b; background: #000; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.3), 0 60px 100px rgb(30 20 60 / 0.4); }
+  #banner_08 .watch { position: absolute; border-radius: 50%; border: 26px solid #17161b; background: #000; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.3); }
 
   figure[id="presentation_graphic"] { width: 1024px; height: 500px; text-align: left; background: #4cc6f0; }
   #presentation_graphic .scene { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
