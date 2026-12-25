@@ -89,9 +89,6 @@ private/
 # glide dictionary build artifacts
 tools/glide-dict/dist/
 
-# Demo recording for the README/store listings — kept locally, too large to version
-/img/dictate_demo.mp4
-
 # Dictate Cloud (cloud/) — the credit server. Its source is written to be published; its
 # configuration is not. wrangler.jsonc holds the private address the alerts go to, the database id
 # and every one of the watchdog's thresholds. The file sits here as a symlink to
