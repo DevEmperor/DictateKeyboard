@@ -158,8 +158,8 @@ input:focus-visible + .key { outline: 3px solid var(--focus, var(--ink)); outlin
 .proof a { display: flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.9rem; border-radius: 2rem; border: 1px solid rgb(255 255 255 / 0.5); background: rgb(255 255 255 / 0.34); font-size: 1.0625rem; text-decoration: none; transition: background-color 0.18s; }
 .proof a:hover { background: rgb(255 255 255 / 0.72); }
 .stars { display: inline-flex; color: var(--ink); --rest: rgb(38 37 45 / 0.28); }
-/* The rating is four and a half, so the last star is half full. */
-.stars .i:last-child { background: linear-gradient(90deg, currentColor 50%, var(--rest) 50%); mask: url("../icons/star.svg") center / contain no-repeat; }
+/* The last star is as full as the rating says: 4.7 fills 70 % of it. A test compares it with facts.json. */
+.stars .i:last-child { background: linear-gradient(90deg, currentColor 70%, var(--rest) 70%); mask: url("../icons/star.svg") center / contain no-repeat; }
 .stars .i:last-child > * { display: none; }
 .proof .stars .i { width: 1.1em; height: 1.1em; margin-right: -0.02em; }
 
@@ -205,7 +205,7 @@ input:focus-visible + .key { outline: 3px solid var(--focus, var(--ink)); outlin
 .after { font-size: 1rem; margin-top: 0.3rem; }
 .styles { width: 100%; padding: 0.6rem; border-radius: 1.3rem; background: #fffefb; }
 .styles video { width: 100%; }
-.models { width: 100%; border-radius: 1.2rem; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.12); font-size: 1.0625rem; }
+.models { width: 100%; overflow: hidden; border-radius: 1.2rem; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.12); font-size: 1.0625rem; }
 .models li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: baseline; padding: 0.5rem 1rem; transition: background-color 0.15s; }
 .models li + li { border-top: 1px solid rgb(255 255 255 / 0.1); }
 .models li:hover { background: rgb(48 183 230 / 0.2); }
