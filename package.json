@@ -11,7 +11,8 @@
     "facts": "node tools/facts.mjs",
     "qa": "playwright test",
     "og": "node tools/og.mjs",
-    "readme": "node tools/readme.mjs"
+    "readme": "node tools/readme.mjs",
+    "store": "node tools/store.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",

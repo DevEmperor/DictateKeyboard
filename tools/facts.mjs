@@ -1,7 +1,7 @@
 // Reads price, rating, installs and stars from Google Play and GitHub and writes them to facts.json.
 // `npm run facts`, then look at the diff: the page states these numbers as facts.
 // Google Play shows a different rating in every country, but one number of ratings for all of them. The page states the
-// German one and says so.
+// German one, which is what Jannis sees in his own store.
 // groqHour and openaiHour, the list prices behind the cost slider, are kept by hand.
 import { readFileSync, writeFileSync } from "node:fs";
 

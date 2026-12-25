@@ -24,7 +24,7 @@ test("the first screen says what it is, what it costs, how it is rated and where
   await expect(page.locator(".hero .badge")).toBeInViewport({ ratio: 1 });
   await expect(page.locator(".hero .buy p")).toContainText(`${facts.priceUS} once, no subscription`);
   await expect(page.locator(".proof")).toBeInViewport({ ratio: 1 });
-  for (const fact of [`${facts.rating} on Google Play in Germany`, facts.installs, facts.stars]) await expect(page.locator(".proof")).toContainText(fact);
+  for (const fact of [`${facts.rating} on Google Play`, facts.installs, facts.stars]) await expect(page.locator(".proof")).toContainText(fact);
 });
 
 test("every Play link is tagged with the place it sits in", async ({ page }) => {

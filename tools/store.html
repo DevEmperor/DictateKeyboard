@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- The graphics of the Google Play listing. `npm run store -- <folder> <screens>` renders every figure into a file of
+     its own. They are built from the site's own parts, which the script below takes out of index.html; the phone screens
+     come at full size from the folder with the screens (see store.mjs). -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../src/style.css">
+<style>
+  html { font-size: 32px; background: none; }
+  body { display: grid; gap: 40px; width: 1080px; background: none; }
+  figure[id] { position: relative; isolation: isolate; width: 1080px; height: 1920px; margin: 0; overflow: hidden; color: var(--on, var(--ink)); background: var(--bg); text-align: center; }
+  figure[id].card { top: 0; display: block; min-height: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  figure[id].card::after { background: radial-gradient(900px circle at 80% 8%, var(--glow, rgb(255 255 255 / 0.55)), transparent 70%); }
+  figure[id] h2 { position: absolute; inset: 330px 50px auto; font-size: 104px; line-height: 1.03; letter-spacing: -0.03em; text-wrap: balance; }
+  figure[id] .big { position: absolute; left: 50%; top: 66px; width: 260px; margin: 0 0 0 -130px; filter: drop-shadow(0 26px 24px rgb(20 20 30 / 0.24)); }
+  figure[id] .phone { --r: 60px; --p: 17px; --phone: 640px; position: absolute; left: 220px; top: 590px; margin: 0; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.14), 0 60px 100px rgb(20 20 30 / 0.36); }
+  .pop { position: absolute; box-shadow: 0 34px 60px rgb(20 20 40 / 0.34); }
+  .bubble.pop { display: block; padding: 34px 40px; border-radius: 46px 46px 46px 12px; font-size: 38px; line-height: 1.32; font-weight: 500; text-align: left; }
+  .bubble.out { border-radius: 46px 46px 12px; background: linear-gradient(#5accf6, var(--sky)); }
+
+  #banner_01 { background: linear-gradient(#5accf6, #3fbbea); }
+  #banner_01 .scene { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 1500px; object-fit: cover; object-position: 50% 62%; mask-image: linear-gradient(transparent, #000 36%); }
+  #banner_01 h2 { top: 96px; inset-inline: 40px; font-size: 126px; }
+  #banner_01 .race { position: absolute; left: 40px; top: 580px; grid-template-columns: 485px 485px; gap: 30px; margin: 0; }
+  #banner_01 .lane { --r: 52px; --p: 17px; }
+  #banner_01 .lane figcaption { font-size: 46px; padding: 12px 16px 16px; }
+  #banner_01 .track { height: 14px; margin: 0 14px 20px; }
+
+  /* The recording pill of the floating button, cut out of the screen and shown larger on top of itself. */
+  #banner_03 .pill { left: 478px; top: 1096px; width: 572px; height: 170px; border-radius: 85px; background-size: 1457px; background-position: -828px -1310px; box-shadow: 0 36px 60px rgb(120 30 20 / 0.42); }
+
+  #banner_04 { background: var(--mist) url("../src/keys.svg") 50% 0 / 300px; }
+  #banner_04 h2 { top: 96px; font-size: 116px; }
+  #banner_04 .layer { position: absolute; left: 40px; width: 1000px; height: 626px; border-radius: 40px; box-shadow: 0 -8px 50px rgb(20 20 40 / 0.36); object-fit: cover; }
+  #banner_04 .layer:last-child { height: auto; }
+
+  /* What matters on these two screens is at the top, so the phone is larger and runs out of the picture. */
+  figure[id]:is(#banner_05, #banner_06) .phone { --r: 80px; --p: 21px; --phone: 940px; left: 70px; }
+  figure[id]#banner_06 .phone { mask-image: linear-gradient(#000 680px, transparent 900px); }
+
+  #banner_06 .models { position: absolute; left: 60px; bottom: 84px; width: 960px; border-radius: 44px; background: #3d4452; box-shadow: 0 40px 80px rgb(0 0 0 / 0.55); font-size: 36px; text-align: left; }
+  #banner_06 .models li { padding: 25px 40px; grid-template-columns: 280px 1fr auto; column-gap: 20px; }
+
+  #banner_07 { background: linear-gradient(#fff, #dcebf3); }
+  #banner_07 h2 { top: 110px; font-size: 120px; }
+  #banner_07 .routes { position: absolute; left: 50px; top: 432px; width: 980px; margin: 0; grid-template-columns: 1fr 1fr; gap: 22px; }
+  #banner_07 .route { padding: 18px 20px 26px; border-radius: 46px; background: #fff; box-shadow: 0 0 0 2px var(--line), 0 20px 44px rgb(38 37 45 / 0.09); border: 0; }
+  #banner_07 .route .cap { width: 190px; margin: 0; }
+  #banner_07 .route b { font-size: 46px; }
+  #banner_07 .route span { font-size: 32px; }
+  #banner_07 .board { position: absolute; left: 40px; top: 1246px; width: 1000px; border-radius: 56px; padding: 26px 28px 44px; gap: 24px; }
+  #banner_07 .board .row { gap: 15px; }
+  #banner_07 .board .key { opacity: 1 !important; --face: #fff !important; font-size: 20px; padding: 20px 2px 16px; gap: 8px; border-radius: 22px; box-shadow: inset 0 2px 0 #fff, 0 9px 0 var(--edge); }
+  #banner_07 .board .key .i { width: 52px; height: 52px; }
+  #banner_07 .strip { font-size: 34px; }
+
+  #banner_08 .watch { position: absolute; border-radius: 50%; border: 26px solid #17161b; background: #000; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.3), 0 60px 100px rgb(30 20 60 / 0.4); }
+
+  figure[id="presentation_graphic"] { width: 1024px; height: 500px; text-align: left; background: #4cc6f0; }
+  #presentation_graphic .scene { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #presentation_graphic::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #5accf6 26%, rgb(90 204 246 / 0) 62%); }
+  #presentation_graphic p { position: absolute; left: 48px; top: 48px; display: flex; align-items: center; gap: 14px; margin: 0; font-size: 31px; font-weight: 700; letter-spacing: -0.01em; }
+  figure[id]#presentation_graphic h2 { inset: 132px auto auto 46px; font-size: 80px; line-height: 0.98; text-wrap: initial; }
+</style>
+
+<figure id="banner_01"><img class="scene" src="@hero_h.png" alt=""><h2>Type it in 32 seconds, or say it in 11.</h2></figure>
+
+<figure id="banner_02" class="card c-slate">
+  <img class="big" src="../public/media/k-wand.webp" alt=""><h2>Say it angry,<br>send it polite.</h2>
+  <div class="phone"><img src="@reword.png" alt=""></div>
+  <p class="bubble pop" style="left: 40px; top: 836px; width: 860px">Hey, this is the third time the invoice is wrong. Honestly, this is getting ridiculous. Just fix the address and send it again by Friday, please.</p>
+  <p class="bubble out pop" style="right: 40px; top: 1106px; width: 860px">Hi, I noticed the invoice has an incorrect address again. Could you please update it and resend the corrected version by Friday? Thank you for your help.</p>
+</figure>
+
+<figure id="banner_03" class="card c-coral">
+  <img class="big" src="../public/media/k-mic.webp" alt=""><h2>Happy with your keyboard? Keep it.</h2>
+  <div class="phone"><img src="@floating.png" alt=""></div>
+  <div class="pill pop" data-screen="floating.png"></div>
+</figure>
+
+<figure id="banner_04"><h2>A whole keyboard for everything else</h2></figure>
+
+<figure id="banner_05" class="card c-green">
+  <img class="big" src="../public/media/k-ear.webp" alt=""><h2>Read voice messages instead.</h2>
+  <div class="phone"><img src="@voicenote.png" alt=""></div>
+</figure>
+
+<figure id="banner_06" class="card c-ink">
+  <img class="big" src="../public/media/k-plane.webp" alt=""><h2>It works on the plane, too.</h2>
+  <div class="phone"><img src="@offline.png" alt=""></div>
+</figure>
+
+<figure id="banner_07"><h2>Who does the listening?</h2></figure>
+
+<figure id="banner_08" class="card c-violet">
+  <img class="big" src="../public/media/k-watch.webp" alt=""><h2>On your wrist<br>as well.</h2>
+  <img class="watch" src="@wear_03.png" alt="" style="width: 480px; left: 44px; top: 1366px">
+  <img class="watch" src="@wear_02.png" alt="" style="width: 480px; right: 44px; top: 1366px">
+  <img class="watch" src="@wear_01.png" alt="" style="width: 720px; left: 180px; top: 650px">
+</figure>
+
+<!-- Play lays the play button of the video over the middle of this one, so nothing stands there. -->
+<figure id="presentation_graphic"><img class="scene" src="@feature.png" alt=""><p><img src="../public/media/icon.png" width="54" height="54" alt="">Dictate Keyboard</p><h2>Type it in<br>32 seconds,<br>or say it<br>in 11.</h2></figure>
+
+<script type="module">
+  const screens = `/@fs${new URLSearchParams(location.search).get("screens")}/`;
+  document.querySelectorAll('img[src^="@"]').forEach((image) => { image.src = screens + image.getAttribute("src").slice(1); });
+  const site = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html");
+  const take = (selector, target) => document.querySelector(target).append(document.adoptNode(site.querySelector(selector)));
+  site.querySelector(".race .note").remove();
+  site.querySelector(".strip span").textContent = "19 services to pick from";
+  site.querySelector(".board .wide").remove();
+  site.querySelectorAll(".routes input").forEach((input) => input.remove());
+  take(".race", "#banner_01");
+  take(".models", "#banner_06");
+  take(".routes", "#banner_07");
+  take(".board", "#banner_07");
+  // Keyboards on top of each other, like cards: every look shows its upper rows, the last one all of it.
+  ["purple", "contrast", "orange", "deep", null].forEach((look, i) => {
+    const image = new Image(); image.src = look ? `../public/media/theme-${look}.webp` : `${screens}glide-keys.png`; image.className = "layer"; image.style.top = `${440 + i * 190}px`;
+    document.querySelector("#banner_04").append(image);
+  });
+  document.querySelectorAll("[data-screen]").forEach((part) => { part.style.backgroundImage = `url(${screens}${part.dataset.screen})`; });
+  document.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
+  document.querySelectorAll("video").forEach((video) => { video.autoplay = false; video.muted = true; video.preload = "auto"; video.pause(); });
+  // The race when the spoken message has just been sent.
+  document.querySelectorAll("#banner_01 .lane").forEach((lane, i) => {
+    lane.querySelector(".clock").textContent = i ? "11 s" : "12 s";
+    lane.querySelector(".track i").style.transform = `scaleX(${(i ? 11 : 12) / 31.7})`;
+    if (i) lane.classList.add("sent");
+  });
+  document.body.dataset.ready = "";
+</script>
