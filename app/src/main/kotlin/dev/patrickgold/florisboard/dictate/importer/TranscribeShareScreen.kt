@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -85,6 +86,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import android.widget.Toast
@@ -578,17 +580,23 @@ private fun Footer(
     onRevert: () -> Unit,
 ) {
     val copy = @Composable { modifier: Modifier ->
-        Button(onClick = onCopy, modifier = modifier) {
+        // A third of a phone's width is less than "Kopieren" or "Копировать" need inside the usual padding, and the
+        // last letters then went into a second line. The word gets the room first and shrinks only if that is not enough.
+        Button(onClick = onCopy, modifier = modifier, contentPadding = PaddingValues(horizontal = 10.dp)) {
             Icon(
                 imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
             )
-            Spacer(Modifier.size(8.dp))
+            Spacer(Modifier.size(6.dp))
             // The label never changes. A word that grows to "Copied!" and shrinks back resizes the
             // button under the finger that just pressed it, and the row shifts with it; the tick is
             // the same confirmation without moving anything.
-            Text(stringRes(R.string.dictate__import_copy))
+            Text(
+                text = stringRes(R.string.dictate__import_copy),
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
+            )
         }
     }
     @Composable
