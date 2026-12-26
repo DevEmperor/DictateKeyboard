@@ -131,4 +131,21 @@ class GlidePointSpacingTest {
         val points = trace(board, "entschuldigung")
         assertEquals("entschuldigung", glide.swipe(points).firstOrNull(), "swiping with ${points.size} samples")
     }
+
+    /**
+     * The length a word should have is kept per word, and a rotation moves the very same keys: a word swiped in
+     * portrait has to be measured again in landscape, or its old length rules it out before it is compared.
+     */
+    @Test
+    fun `a word swiped before is measured again when the keys have moved`() {
+        val board = board()
+        val glide = StatisticalGlideTypingClassifier(FixedVocabulary(german))
+        glide.setLayout(board.keys, board.subtype)
+        for (keyWidth in listOf(KEY_WIDTH, 2.2f * KEY_WIDTH, KEY_WIDTH)) {
+            board.layOut(keyWidth)
+            for (word in listOf("entschuldigung", "wahrscheinlich", "bestellung")) {
+                assertEquals(word, glide.swipe(trace(board, word)).firstOrNull(), "swiping $word on keys $keyWidth px wide")
+            }
+        }
+    }
 }
