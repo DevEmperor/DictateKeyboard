@@ -1506,8 +1506,8 @@ object DictateController {
      * typed into the field, the realtime session, the segments already transcribed and a continued
      * recording's carried audio stay, what the old microphone caught stays in the file, and the counter
      * does not restart. The choice is kept in `useBluetoothMic`, the existing setting, so it applies to the
-     * keyboard and to system voice input too. Returns whether a swap began; the outcome comes through
-     * [micSwitched] and [micRoute].
+     * keyboard and to system voice input too; a headset that did not answer is not kept. Returns whether a
+     * swap began; the outcome comes through [micSwitched] and [micRoute].
      *
      * It is the handover of #411 started by the user, in the same order: the route is cleared, given
      * [ROUTE_SETTLE_MS] to settle when it was Bluetooth, set up again, and the recorder swapped. It runs as
@@ -1529,6 +1529,7 @@ object DictateController {
         }
         val appContext = context.applicationContext
         val from = _micRoute.value
+        val toBluetooth = !from.bluetoothActive
         // A reopen still waiting out its settle time is moot: this swap opens the microphone anyway.
         routeReopenJob?.cancel()
         swapGeneration++
@@ -1545,12 +1546,14 @@ object DictateController {
                     delay(ROUTE_SETTLE_MS)
                     if (!stillThisRecording()) return@launch
                 }
-                prefs.dictate.useBluetoothMic.set(!from.bluetoothActive)
+                // Leaving the headset always works, so it is kept at once. Moving to it is kept below, when it
+                // worked: a headset that does not answer would otherwise hold up every dictation after this one.
+                if (!toBluetooth) prefs.dictate.useBluetoothMic.set(false)
                 if (!stillThisRecording()) return@launch
                 // The wait for the SCO link (API 26-30) is a suspension point: a cancel arriving in it is
                 // the end of this job, not a failed route.
                 val source = try {
-                    setupBluetoothIfEnabled(appContext)
+                    setupBluetoothIfEnabled(appContext, wanted = toBluetooth)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -1578,6 +1581,7 @@ object DictateController {
                     btRouter = null
                 }
                 _micRoute.value = route
+                if (route.bluetoothActive) prefs.dictate.useBluetoothMic.set(true)
                 Log.i(
                     LATENCY_LOG_TAG,
                     "phase=micSwitch from=${MicSwitch.logSource(from)} to=${MicSwitch.logTarget(route)} " +
@@ -5891,8 +5895,8 @@ object DictateController {
      * changes nothing the preprocessing looks at. Not [handleCaptureRouteLost]: the route has not been
      * lost, so this keeps the route (no Bluetooth decision again), does not count against
      * [MAX_ROUTE_SWAPS] — a headset that connects a few times must not use up the budget for real
-     * failures — and takes the source the recording is on, whichever the user picked: what other makers'
-     * preprocessing does is unknown, and the price is a fraction of a second of gap on a rare event.
+     * failures — and takes the source the recording is on, whichever the user picked. Only on phones of the
+     * maker it was seen on, see [RouteReopen.isAffectedMaker].
      *
      * The settle time is what makes it work: the probe is opened after the device is announced, and a
      * recorder opened before it closes would be suppressed the same way. Events in a burst are one
@@ -5931,6 +5935,7 @@ object DictateController {
 
     /** Whether the conditions for a reopen hold now; asked when the event arrives and again when the wait is over. */
     private fun bluetoothInputReopenWanted(): Boolean = RouteReopen.shouldReopen(
+        affectedMaker = RouteReopen.isAffectedMaker(Build.MANUFACTURER),
         recording = _state.value is UiState.Recording,
         hasRecorder = recorder != null,
         bluetoothActive = _micRoute.value.bluetoothActive,

@@ -34,15 +34,10 @@ import dev.patrickgold.jetpref.datastore.model.PreferenceData
 enum class BubbleSideButton(
     @StringRes val labelRes: Int,
     @DrawableRes val iconRes: Int,
-    @param:StringRes val captionRes: Int? = null,
 ) {
     CANCEL(R.string.dictate__action_cancel, R.drawable.ic_dictate_overlay_close),
     PAUSE(R.string.dictate__action_pause, R.drawable.ic_dictate_overlay_pause),
-    MIC_SWITCH(
-        R.string.dictate__action_mic_switch,
-        R.drawable.ic_dictate_overlay_headset_mic,
-        R.string.dictate__action_mic_switch_caption,
-    ),
+    MIC_SWITCH(R.string.dictate__action_mic_switch, R.drawable.ic_dictate_overlay_headset_mic),
     UNDO(R.string.quick_action__undo, R.drawable.ic_dictate_overlay_undo);
 
     /** Whether this button is wanted beside the bubble. */

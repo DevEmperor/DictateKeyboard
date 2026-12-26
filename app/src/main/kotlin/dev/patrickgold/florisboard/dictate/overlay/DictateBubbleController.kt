@@ -58,6 +58,7 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.ViewCompat
 import androidx.core.widget.TextViewCompat
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisAppActivity
@@ -917,9 +918,18 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         MicSwitch.Source.PHONE -> R.drawable.ic_dictate_overlay_smartphone
     }
 
+    /** The microphone in use, for a screen reader: the glyph says it to everyone else. */
+    private fun micSwitchState(): String = context.getString(
+        when (MicSwitch.sourceOf(DictateController.micRoute.value)) {
+            MicSwitch.Source.BLUETOOTH -> R.string.dictate__mic_switch_bluetooth
+            MicSwitch.Source.PHONE -> R.string.dictate__mic_switch_phone
+        },
+    )
+
     private fun showMicSwitch() {
         val icon = micSwitchIcon ?: createMicSwitchView().also { micSwitchIcon = it }
         icon.setImageResource(micSwitchIconRes())
+        micSwitchView?.let { ViewCompat.setStateDescription(it, micSwitchState()) }
         if (micSwitchAdded) return
         val v = micSwitchView ?: return
         val lp = micSwitchParams ?: createCancelParams().also { micSwitchParams = it }
@@ -962,8 +972,10 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         micSwitchView = sideButtonHost(icon, size).apply {
             contentDescription = context.getString(R.string.dictate__action_mic_switch)
             setOnClickListener {
-                if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
-                DictateController.swapMicUnderRecording(context)
+                // Buzzes only for a tap that was taken: one during a swap that is still under way is refused.
+                if (DictateController.swapMicUnderRecording(context) && floatingButtonTapBuzzes(context, prefs)) {
+                    vibrateTap()
+                }
             }
         }
         return icon

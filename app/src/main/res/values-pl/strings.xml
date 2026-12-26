@@ -1540,7 +1540,6 @@
     <string name="dictate__bluetooth_mic_title">Mikrofon Bluetooth</string>
     <string name="dictate__bluetooth_mic_summary">Nagrywaj przez podłączony zestaw słuchawkowy Bluetooth, gdy jest dostępny</string>
     <string name="dictate__action_mic_switch">Przełącznik mikrofonu</string>
-    <string name="dictate__action_mic_switch_caption">Gdy podłączony jest mikrofon Bluetooth</string>
     <string name="dictate__mic_switch_phone">Mikrofon telefonu</string>
     <string name="dictate__mic_switch_bluetooth">Mikrofon Bluetooth</string>
     <string name="dictate__mic_switch_bluetooth_unavailable">Mikrofon Bluetooth niedostępny</string>
