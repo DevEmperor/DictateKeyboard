@@ -1,18 +1,21 @@
 <header class="top">
       <div class="bar">
-        <a class="brand" href="/"><img src="/media/icon.png" alt="" width="36" height="36"><span>Dictate Keyboard</span></a>
-        <nav aria-label="Main">
+        <a class="brand" href="{{home}}"><img src="/media/icon.png" alt="" width="36" height="36"><span>Dictate Keyboard</span></a>
+        <nav aria-label="[[Main]]">
           <ul class="menu" id="menu" popover>
-            <li><a href="/#features">{{icon features}}Features</a></li>
-            <li><a href="/#keyboard">{{icon keyboard}}Keyboard</a></li>
-            <li><a href="/#listening">{{icon speech}}Speech engines</a></li>
-            <li><a href="/#reviews">{{icon reviews}}Reviews</a></li>
-            <li><a href="/#questions">{{icon help}}Questions</a></li>
-            <li class="apart"><a href="https://github.com/DevEmperor/DictateKeyboard/wiki">{{icon book}}Guide</a></li>
-            <li><a href="https://github.com/DevEmperor/DictateKeyboard" aria-label="GitHub, {{stars}} stars">{{icon github}}<span class="label">GitHub</span><span class="count">{{icon star}}{{stars}}</span></a></li>
+            <li><a href="{{home}}#features">{{icon features}}[[Features]]</a></li>
+            <li><a href="{{home}}#keyboard">{{icon keyboard}}[[Keyboard]]</a></li>
+            <li><a href="{{home}}#listening">{{icon speech}}[[Speech engines]]</a></li>
+            <li><a href="{{home}}#reviews">{{icon reviews}}[[Reviews]]</a></li>
+            <li><a href="{{home}}#questions">{{icon help}}[[Questions]]</a></li>
+            <li class="tongue"><a href="#languages">{{icon globe}}{{languageName}}</a></li>
+            <li class="apart"><a href="https://github.com/DevEmperor/DictateKeyboard/wiki">{{icon book}}[[Guide]]</a></li>
+            <li><a href="https://github.com/DevEmperor/DictateKeyboard" aria-label="[[GitHub, {{stars}} stars]]">{{icon github}}<span class="label">GitHub</span><span class="count">{{icon star}}{{stars}}</span></a></li>
           </ul>
         </nav>
-        <a class="key get" href="{{play header}}">{{icon googleplay}}Get the app</a>
-        <button class="burger" type="button" popovertarget="menu" aria-label="Menu">{{icon menu}}{{icon close}}</button>
+        <a class="key get" href="{{play header}}">{{icon googleplay}}[[Get the app]]</a>
+        <button class="tongue" type="button" popovertarget="picker" aria-label="[[Language]]: {{languageName}}">{{icon globe}}{{languageCode}}</button>
+        <ul class="pick" id="picker" popover>{{languages}}</ul>
+        <button class="burger" type="button" popovertarget="menu" aria-label="[[Menu]]">{{icon menu}}{{icon close}}</button>
       </div>
     </header>

@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { languages, localize } from "../languages.js";
 
 const facts = JSON.parse(readFileSync(new URL("../facts.json", import.meta.url), "utf8"));
+const [typedSeconds, spokenSeconds] = facts.race.en.map((until) => Math.round(until - 0.6));
 const policy = readFileSync(new URL("../public/_headers", import.meta.url), "utf8").match(/Content-Security-Policy: (.*)/)[1];
 const plays = test.extend({});
 plays.skip(!process.env.CHROME, "needs a browser with H.264, see playwright.config.js");
@@ -20,9 +22,9 @@ const centre = (locator) => locator.evaluate((element) => element.scrollIntoView
 test("the first screen says what it is, what it costs, how it is rated and where to get it", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText(`Type it in ${facts.typedSeconds} seconds, or say it in ${facts.spokenSeconds}.`);
+  await expect(page.locator("h1")).toHaveText(`Type it in ${typedSeconds} seconds, or say it in ${spokenSeconds}.`);
   await expect(page.locator(".hero .badge")).toBeInViewport({ ratio: 1 });
-  await expect(page.locator(".hero .buy p")).toContainText(`${facts.priceUS} once, no subscription`);
+  await expect(page.locator(".hero .buy p")).toContainText(`$${facts.prices.US[0]} once, no subscription`);
   await expect(page.locator(".proof")).toBeInViewport({ ratio: 1 });
   for (const fact of [`${facts.rating} on Google Play`, facts.installs, facts.stars]) await expect(page.locator(".proof")).toContainText(fact);
 });
@@ -47,20 +49,105 @@ test("nothing on the page breaks the security policy it is served with", async (
   await expect(page.locator(".strip")).toContainText("OpenAI");
 });
 
+async function fits(page, where) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), where).toBeLessThanOrEqual(0);
+  // Asked until it is so: after a change of the width the menu takes a moment to fold.
+  await expect.poll(() => page.locator(".top").evaluate((top) => {
+    const boxes = [...top.querySelectorAll(".brand, .menu a, .get, button.tongue, .burger")].map((element) => element.getBoundingClientRect()).filter((box) => box.width);
+    return boxes.slice(1).filter((box, i) => box.left < boxes[i].right).length;
+  }), where).toBe(0);
+}
+
 for (const [name, width, height] of [["small phone", 320, 640], ["phone", 390, 844], ["tablet", 820, 1180], ["small laptop", 1152, 720], ["laptop", 1280, 720], ["wide screen", 1920, 1080]]) {
   test(`nothing sticks out sideways on a ${name}, and the header fits`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     for (const path of ["/", "/imprint", "/privacy"]) {
       await page.goto(path);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
-      const overlaps = await page.locator(".top").evaluate((top) => {
-        const boxes = [...top.querySelectorAll(".brand, .menu a, .get, .burger")].map((element) => element.getBoundingClientRect()).filter((box) => box.width);
-        return boxes.slice(1).filter((box, i) => box.left < boxes[i].right).length;
-      });
-      expect(overlaps).toBe(0);
+      await fits(page, path);
     }
   });
 }
+
+for (const code of Object.keys(languages).filter((code) => code !== "en")) {
+  test(`the page in ${code} is complete, says what it is in, and fits every screen`, async ({ page }) => {
+    await page.goto(`/${code}/`);
+    await expect(page.locator("html")).toHaveAttribute("lang", languages[code].tag);
+    await expect(page.locator("body")).not.toContainText(/\[\[|\]\]|\{\{|\}\}/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://dictatekeyboard.com/${code}/`);
+    await expect(page.locator('link[rel="alternate"]')).toHaveCount(Object.keys(languages).length + 1);
+    await page.evaluate(() => document.fonts.ready);
+    // Around 1280 and 1376 pixels the header gains its links and their icons.
+    for (const width of [320, 390, 560, 820, 1152, 1279, 1280, 1375, 1376, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      await fits(page, `${code} at ${width}`);
+    }
+    for (const src of await page.locator("main img, main video").evaluateAll((all) => all.map((media) => media.getAttribute("src")))) {
+      expect((await page.request.get(src)).headers()["content-type"], src).toMatch(/^(image|video)\//);
+    }
+    for (const path of ["privacy", "imprint"]) {
+      await page.goto(`/${code}/${path}`);
+      await expect(page.locator("html")).toHaveAttribute("lang", languages[code].tag);
+      await expect(page.locator("h1")).toBeVisible();
+    }
+  });
+}
+
+test("visitors get the page in the first language of their browser that exists", async ({ browser }) => {
+  for (const [locale, path] of [["de-AT", "/de/"], ["pt-PT", "/pt/"], ["ja", "/ja/"], ["en-GB", "/"], ["nl-NL", "/"]]) {
+    const page = await browser.newPage({ locale });
+    await page.goto("/?utm_source=x#reviews");
+    await page.waitForURL((url) => url.pathname === path);
+    expect(new URL(page.url()).search + new URL(page.url()).hash, locale).toBe("?utm_source=x#reviews");
+    await page.close();
+  }
+  // Only the start page does so: whoever follows a link to another one gets that one.
+  const page = await browser.newPage({ locale: "de" });
+  await page.goto("/privacy");
+  await page.waitForLoadState();
+  expect(new URL(page.url()).pathname).toBe("/privacy");
+  await page.close();
+});
+
+test("a language that was picked is kept, English too", async ({ browser }) => {
+  const page = await browser.newPage({ locale: "de", viewport: { width: 1280, height: 800 } });
+  await page.goto("/");
+  await page.waitForURL("**/de/");
+  await page.getByRole("button", { name: "Sprache: Deutsch" }).click();
+  await page.locator("#picker").getByRole("link", { name: "English" }).click();
+  await page.waitForURL((url) => url.pathname === "/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.goto("about:blank");
+  await page.goto("/");
+  await page.waitForLoadState();
+  expect(new URL(page.url()).pathname).toBe("/");
+  await page.close();
+});
+
+test("a phone finds the languages through the menu", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.locator(".menu .tongue a").click();
+  await expect(page.locator("#languages")).toBeInViewport();
+  await expect(page.locator("#languages ul")).toHaveCSS("background-image", "none"); // once took the look of the section .languages
+  await page.locator("#languages").getByRole("link", { name: "Polski" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pl");
+});
+
+test("the seconds in the headline agree with their number in Polish and Russian", async ({ page }) => {
+  // Both inflect the word after the number, and the number changes whenever the race is recorded again.
+  const words = { pl: { one: "sekundę", few: "sekundy", many: "sekund" }, ru: { one: "секунду", few: "секунды", many: "секунд" } };
+  for (const [code, forms] of Object.entries(words)) {
+    const seconds = Math.round((facts.race[code] ?? facts.race.en)[0] - 0.6);
+    await page.goto(`/${code}/`);
+    expect((await page.locator("h1").innerText()).replace(/\s+/g, " ")).toContain(`${seconds} ${forms[new Intl.PluralRules(code).select(seconds)]} `);
+  }
+});
+
+test("a missing translation stops the build", () => {
+  expect(() => localize("[[A text nobody has translated]]", "de", "/")).toThrow("lacks 1 texts");
+  expect(localize("[[Spoken|a note]] {{seconds spokenSeconds}}", "en", "/")).toBe(`Spoken ${spokenSeconds} s`);
+});
 
 test("a card of the deck only sticks where it can be seen as a whole", async ({ page }) => {
   await page.goto("/");
@@ -171,7 +258,7 @@ test("imprint and privacy are pages of their own", async ({ page }) => {
 test("the page works without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/");
-  await expect(page.locator(".clock").first()).toHaveText(`${facts.typedSeconds} s`);
+  await expect(page.locator(".clock").first()).toHaveText(`${typedSeconds} s`);
   await page.locator('label[for="f-emoji"]').click();
   await expect(page.locator('li:has(#f-emoji) .phone')).toHaveCSS("opacity", "1");
   await page.locator(".routes label", { hasText: "Your phone" }).click();
@@ -183,14 +270,14 @@ plays("both recordings run in step and the clocks stop when the message is sent"
   const times = () => page.locator(".race video").evaluateAll((all) => all.map((video) => video.currentTime));
   await expect.poll(async () => (await times())[0], { timeout: 10_000 }).toBeGreaterThan(1);
   await page.locator(".race video").evaluateAll((all) => all.forEach((video) => { video.currentTime = 13; }));
-  await expect(page.locator(".clock").nth(1)).toHaveText(`${facts.spokenSeconds} s`);
+  await expect(page.locator(".clock").nth(1)).toHaveText(`${spokenSeconds} s`);
   await expect(page.locator(".clock").nth(0)).toHaveText("13 s");
   await expect(page.locator(".lane").nth(1)).toHaveClass(/sent/);
   await expect(page.locator(".lane").nth(0)).not.toHaveClass(/sent/);
   const [typed, spoken] = await times();
   expect(Math.abs(typed - spoken)).toBeLessThan(0.25);
   await page.locator(".race video").evaluateAll((all) => all.forEach((video) => { video.currentTime = 34; }));
-  await expect(page.locator(".clock").nth(0)).toHaveText(`${facts.typedSeconds} s`);
+  await expect(page.locator(".clock").nth(0)).toHaveText(`${typedSeconds} s`);
   await page.getByRole("button", { name: "Pause" }).click();
   await expect.poll(() => page.locator(".race video").evaluateAll((all) => all.every((video) => video.paused))).toBe(true);
 });
@@ -217,5 +304,5 @@ plays("with reduced motion nothing moves by itself", async ({ browser }) => {
   await centre(page.locator(".card").first());
   await page.waitForTimeout(400);
   expect(await page.locator("video").evaluateAll((all) => all.every((video) => video.paused))).toBe(true);
-  await expect(page.locator(".clock").first()).toHaveText(`${facts.typedSeconds} s`);
+  await expect(page.locator(".clock").first()).toHaveText(`${typedSeconds} s`);
 });

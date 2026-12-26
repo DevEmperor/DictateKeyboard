@@ -4,6 +4,22 @@
   font-weight: 400 700;
   font-display: swap;
 }
+/* The letters of Polish and Turkish, and Golos Text for Russian, which Familjen Grotesk doesn't have. Hindi, Japanese
+   and Korean use the font of the device: one that covers them would weigh megabytes. */
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("./familjen-grotesk-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "Golos Text";
+  src: url("./golos-text-cyrillic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
 
 /* The colours are the app icon's: the sky key, the slate plate, the charcoal keyboard. The red is the app's own
    recording pill, the yellow belongs to the stars. Everything that can be pressed is a key: it has an edge below,
@@ -26,7 +42,7 @@
 * { margin: 0; }
 
 html {
-  font: 400 1.125rem/1.5 "Familjen Grotesk", system-ui, sans-serif;
+  font: 400 1.125rem/1.5 "Familjen Grotesk", "Golos Text", system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
   -webkit-text-size-adjust: 100%;
@@ -44,6 +60,10 @@ h1 { font-size: clamp(2.75rem, 5.4vw, 5rem); letter-spacing: -0.035em; line-heig
 h2 { font-size: clamp(2.25rem, 4.7vw, 3.875rem); }
 h3 { font-size: clamp(1.75rem, 2.9vw, 2.5rem); }
 p { text-wrap: pretty; }
+/* These scripts are taller and stand on their own: tight lines would touch, and tight letters would run into each other. */
+:is(h1, h2, h3):lang(hi, ja, ko) { letter-spacing: 0; line-height: 1.22; }
+:lang(ko) { word-break: keep-all; }
+:lang(ja) { word-break: auto-phrase; line-break: strict; }
 ul { list-style: none; padding: 0; }
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -103,23 +123,39 @@ input:focus-visible + .key { outline: 3px solid var(--focus, var(--ink)); outlin
 .menu a { display: flex; align-items: center; gap: 0.5rem; border-radius: 0.8rem; text-decoration: none; font-weight: 500; white-space: nowrap; }
 .menu .count { display: inline-flex; align-items: center; gap: 0.2rem; font-weight: 700; }
 .menu .count .i { width: 0.95em; height: 0.95em; color: #dd9a00; }
+/* Languages: a key with a globe that opens the list. Small phones find it in the menu, which leads to the footer. */
+button.tongue { display: flex; align-items: center; gap: 0.35rem; height: 2.75rem; padding: 0 0.7rem; border: 0; border-radius: 0.8rem; background: none; font-weight: 500; cursor: pointer; }
+button.tongue:is(:hover, .top:has(#picker:popover-open) *) { background: rgb(38 37 45 / 0.09); }
+.pick a { display: block; border-radius: 0.8rem; text-decoration: none; }
+#picker {
+  position: fixed; inset: 5.1rem max(0.75rem, (100vw - 76rem) / 2) auto auto; width: 19rem; margin: 0; padding: 0.55rem; border: 1px solid rgb(255 255 255 / 0.7); border-radius: 1.35rem;
+  background: var(--paper); color: inherit; box-shadow: 0 1.5rem 3.5rem rgb(38 37 45 / 0.28);
+  transform-origin: 80% 0; opacity: 0; scale: 0.9; translate: 0 -0.5rem;
+  transition: opacity 0.18s, scale 0.22s var(--ease), translate 0.22s var(--ease), display 0.22s allow-discrete, overlay 0.22s allow-discrete;
+}
+#picker:popover-open { display: grid; grid-template-columns: 1fr 1fr; opacity: 1; scale: 1; translate: none; }
+@starting-style { #picker:popover-open { opacity: 0; scale: 0.9; translate: 0 -0.5rem; } }
+#picker a { padding: 0.55rem 0.8rem; font-size: 1.0625rem; font-weight: 500; }
+#picker a:hover { background: rgb(38 37 45 / 0.08); }
+#picker [aria-current] { background: var(--sky); }
 .burger { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 0.8rem; background: none; cursor: pointer; }
 .burger .i { grid-area: 1 / 1; width: 1.6rem; height: 1.6rem; transition: opacity 0.2s, filter 0.2s, scale 0.2s; }
 .burger .i + .i, .top:has(.menu:popover-open) .burger .i { opacity: 0; filter: blur(4px); scale: 0.6; }
 .top:has(.menu:popover-open) .burger .i + .i { opacity: 1; filter: none; scale: 1; }
 
-@media (min-width: 72rem) {
+@media (min-width: 80rem) {
   .menu { position: relative; inset: auto; display: flex; align-items: center; gap: 0.1rem; width: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
   .menu a { position: relative; padding: 0.5rem clamp(0.5rem, 3.6vw - 2.1rem, 0.8rem); }
   .menu li:not(.apart, .apart ~ li) .i { display: none; }
   .menu .label { display: none; }
   .apart { margin-left: auto; }
+  .menu .tongue { display: none; }
   .menu::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--width, 0); transform: translateX(var(--left, 0)); border-radius: 0.8rem; background: rgb(38 37 45 / 0.09); opacity: 0; pointer-events: none; transition: transform 0.32s var(--ease), width 0.32s var(--ease), opacity 0.2s; }
   .menu.lit::before { opacity: 1; }
   .menu:not(.js *) a:hover { background: rgb(38 37 45 / 0.09); }
   .burger { display: none; }
 }
-@media (max-width: 71.99rem) {
+@media (max-width: 79.99rem) {
   .get { margin-left: auto; }
   .top nav { flex: none; }
   .menu {
@@ -136,10 +172,14 @@ input:focus-visible + .key { outline: 3px solid var(--focus, var(--ink)); outlin
   .menu .count { margin-left: auto; }
   .menu .apart { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--line); }
 }
+@media (min-width: 34rem) and (max-width: 79.99rem) { .menu .tongue { display: none; } }
+@media (min-width: 80rem) and (max-width: 85.99rem) { .menu .apart > a > .i { display: none; } }
+@media (max-width: 33.99rem) { button.tongue { display: none; } }
 @media (max-width: 28rem) { .bar { gap: 0.4rem; padding-left: 0.7rem; } .get { font-size: 1rem; padding-inline: 0.75rem; } .bar .brand img { width: 32px; height: 32px; } .brand { font-size: 1rem; line-height: 1; gap: 0.5rem; } .brand span { width: min-content; white-space: normal; } }
 
 @media (max-width: 24rem) { .get .i, .cost dt .i { display: none; } }
 @media (max-width: 22rem) { html { font-size: 1rem; } }
+@media (max-width: 27rem) { .bottom nav:not(.all):lang(ja) { font-size: 0.875rem; gap: 1rem 0.5rem; } }
 
 /* Hero: the two phones stand on a keyboard. */
 .hero { position: relative; isolation: isolate; margin-top: -4.5rem; padding-block: 7.5rem clamp(5.5rem, 8vw, 7.5rem); background: linear-gradient(#5accf6, #45c0ee 45%, #3aafdc); overflow: clip; }
@@ -149,7 +189,7 @@ input:focus-visible + .key { outline: 3px solid var(--focus, var(--ink)); outlin
 .pitch h1 { max-width: 12.2em; }
 .pitch .lead { max-width: 40rem; font-weight: 500; text-wrap: balance; }
 .buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.4rem; margin-top: 0.5rem; }
-.buy p { font-weight: 700; font-size: 1.1875rem; line-height: 1.25; text-align: left; }
+.buy p { font-weight: 700; font-size: 1.1875rem; line-height: 1.25; text-align: left; text-wrap: balance; }
 .badge { display: block; width: 13.5rem; flex: none; border-radius: 0.75rem; transition: translate 0.18s var(--ease), box-shadow 0.18s var(--ease); box-shadow: 0 0.25rem 0 #000, 0 0.6rem 1.2rem rgb(38 37 45 / 0.3); }
 .badge:hover { translate: 0 -0.15rem; box-shadow: 0 0.4rem 0 #000, 0 1rem 1.6rem rgb(38 37 45 / 0.35); }
 .badge:active { translate: 0 0.18rem; box-shadow: 0 0.07rem 0 #000, 0 0.2rem 0.4rem rgb(38 37 45 / 0.35); }
@@ -180,7 +220,7 @@ input:focus-visible + .key { outline: 3px solid var(--focus, var(--ink)); outlin
 
 /* What it does with your voice: a deck of cards, each new one lands on the last. */
 .features { position: relative; margin-top: -2.5rem; padding-top: clamp(4rem, 8vw, 7rem); border-radius: 2.5rem 2.5rem 0 0; background: var(--paper); }
-.deck { display: grid; gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.deck { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
 .card { position: relative; isolation: isolate; display: grid; gap: 2rem; padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: clamp(1.75rem, 3vw, 2.75rem); overflow: clip; color: var(--on, var(--ink)); background: var(--bg); box-shadow: 0 -1rem 1rem -1rem rgb(38 37 45 / 0.28); }
 .card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(34rem circle at var(--x, 78%) var(--y, 12%), var(--glow, rgb(255 255 255 / 0.55)), transparent 70%); }
 .c-slate { --bg: linear-gradient(160deg, #5f6782, #454b61); --on: #fff; --glow: rgb(150 170 220 / 0.3); --focus: #fff; }
@@ -420,11 +460,14 @@ input[type="range"]::-moz-range-thumb { width: 2.5rem; height: 2.1rem; border: 0
 .bottom { --focus: var(--sky); background: #1b1a21; color: #fff; padding-block: 3rem; font-size: 1.0625rem; }
 .bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 4rem; }
 .about { display: grid; gap: 0.75rem; max-width: 24rem; }
-.bottom nav { display: grid; grid-template-columns: repeat(3, auto); gap: 1rem clamp(1.75rem, 4vw, 3.5rem); }
-.bottom nav ul { display: grid; gap: 0.6rem; align-content: start; }
+.bottom nav:not(.all) { display: grid; grid-template-columns: repeat(3, auto); gap: 1rem clamp(1.75rem, 4vw, 3.5rem); }
+.bottom nav:not(.all) ul { display: grid; gap: 0.6rem; align-content: start; }
 .bottom nav a { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
 .bottom nav a:hover { text-decoration: underline; }
 .bottom nav .i { color: #9aa3bb; }
+.bottom .all { width: 100%; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.16); scroll-margin-top: 6rem; }
+.bottom .all ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
+.bottom .all [aria-current] { font-weight: 700; text-decoration: underline; }
 
 /* Imprint, privacy, 404 */
 .text { max-width: 44rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
@@ -445,7 +488,7 @@ input[type="range"]::-moz-range-thumb { width: 2.5rem; height: 2.1rem; border: 0
   .routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .trust ul { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
   .trust li { max-width: 24rem; margin-inline: auto; }
-  .bottom nav { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bottom nav:not(.all) { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
   :root { --phone: 14rem; }

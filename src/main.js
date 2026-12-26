@@ -23,7 +23,7 @@ const play = (video) => video.play().catch(() => {}); // refused autoplay leaves
   menu.addEventListener("click", (event) => event.target.closest("a") && menu.matches(":popover-open") && menu.hidePopover());
 
   const links = new Map();
-  for (const link of $$("a[href^='/#']", menu)) {
+  for (const link of $$("a[href*='#']", menu)) {
     const section = document.getElementById(link.hash.slice(1));
     if (section) links.set(section, link);
   }
@@ -58,7 +58,7 @@ if ($(".race")) {
   const show = () => {
     for (const [i, { lane, clock, bar, from, to }] of lanes.entries()) {
       const seconds = Math.min(Math.max(videos[i].currentTime, from), to) - from;
-      const text = `${Math.round(seconds)} s`;
+      const text = race.dataset.seconds.replace("{n}", Math.round(seconds));
       if (clock.textContent !== text) clock.textContent = text;
       bar.style.transform = `scaleX(${seconds / longest})`;
       lane.classList.toggle("sent", videos[i].currentTime >= to);
@@ -73,7 +73,7 @@ if ($(".race")) {
   const apply = () => {
     const run = wanted && visible;
     videos.forEach((video) => (run ? play(video) : video.pause()));
-    button.textContent = wanted ? "Pause" : "Play";
+    button.textContent = wanted ? button.dataset.pause : button.dataset.play;
   };
 
   lead.addEventListener("playing", () => requestAnimationFrame(tick));
@@ -158,7 +158,7 @@ if ($(".shelf")) {
 /* The provider keyboard says what the key under the pointer can do, in the strip above the keys. */
 if ($(".board")) {
   const strip = $(".strip span");
-  if (matchMedia("(hover: none)").matches) strip.textContent = "Tap a key";
+  if (matchMedia("(hover: none)").matches) strip.textContent = strip.dataset.tap;
   const rest = strip.textContent;
   const tell = (event) => {
     const key = event.target.closest(".key");
@@ -174,16 +174,25 @@ if ($(".board")) {
 /* What the listening costs in a month */
 if ($("#minutes")) {
   const slider = $("#minutes");
-  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const { lang } = document.documentElement;
+  const money = new Intl.NumberFormat(lang, { style: "currency", currency: "USD" });
+  const span = (count, unit) => (count ? new Intl.NumberFormat(lang, { style: "unit", unit, unitDisplay: "long" }).format(count) : "");
+  const time = $(".cost output");
   const update = () => {
     const minutes = +slider.value;
     const hours = (minutes * 30) / 60;
-    $(".cost output").textContent = minutes < 60 ? `${minutes} minutes a day` : minutes === 60 ? "1 hour a day" : `${minutes / 60} hours a day`.replace(".5 ", "½ ");
-    if (minutes > 60 && minutes % 30) $(".cost output").textContent = `1 h ${minutes - 60} min a day`;
+    time.textContent = time.dataset.day.replace("{time}", `${span(Math.floor(minutes / 60), "hour")} ${span(minutes % 60, "minute")}`.trim());
     $("#c-groq").textContent = money.format(hours * slider.dataset.groq);
     $("#c-openai").textContent = money.format(hours * slider.dataset.openai);
     slider.style.setProperty("--at", `${((minutes - slider.min) / (slider.max - slider.min)) * 100}%`);
   };
   slider.addEventListener("input", update);
   update();
+}
+
+/* A language picked by hand counts for the next visit (public/language.js). */
+for (const link of $$(".pick a")) {
+  link.addEventListener("click", () => {
+    try { localStorage.setItem("language", link.pathname.match(/^\/([a-z]{2})\//)?.[1] ?? "en"); } catch { /* storage is blocked */ }
+  });
 }

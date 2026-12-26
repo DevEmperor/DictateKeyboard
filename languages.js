@@ -1,0 +1,99 @@
+// The languages of the site, and what turns a page into one of them.
+//
+// The pages are written in English with every text marked: [[Get the app]], or [[Google Play|a note for the translator]].
+// languages/<code>.json holds the translations under the English text. A text that is missing there stops the build, so
+// that whoever changes the English one is reminded of all the others. `npm run strings` lists what is missing or unused.
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const root = import.meta.dirname;
+const site = "https://dictatekeyboard.com";
+
+/** `tag` goes into the page and formats its numbers, `country` is the one whose Google Play price is shown.
+ *  Russian shows the American one, because Google Play sells nothing in Russia. */
+export const languages = {
+  en: { name: "English", tag: "en", country: "US" },
+  de: { name: "Deutsch", tag: "de", country: "DE" },
+  es: { name: "Español", tag: "es", country: "ES" },
+  fr: { name: "Français", tag: "fr", country: "FR", megabyte: "Mo" },
+  it: { name: "Italiano", tag: "it", country: "IT" },
+  pt: { name: "Português", tag: "pt-BR", country: "BR" },
+  pl: { name: "Polski", tag: "pl", country: "PL" },
+  tr: { name: "Türkçe", tag: "tr", country: "TR" },
+  ru: { name: "Русский", tag: "ru", country: "US", megabyte: "МБ" },
+  id: { name: "Indonesia", tag: "id", country: "ID" },
+  hi: { name: "हिन्दी", tag: "hi", country: "IN" },
+  ja: { name: "日本語", tag: "ja", country: "JP" },
+  ko: { name: "한국어", tag: "ko", country: "KR" },
+};
+
+/** Languages that only the graphics of the Google Play listing know: another language with some texts of its own. */
+export const variants = { "pt-PT": "pt" };
+
+const json = (path) => (existsSync(resolve(root, path)) ? JSON.parse(readFileSync(resolve(root, path), "utf8")) : {});
+
+/** Every marked text of a page: [the text as it is marked, the English one]. */
+export const marked = (html) => [...html.matchAll(/\[\[(.+?)\]\]/gs)].map(([, key]) => [key, key.split("|")[0]]);
+
+/** The address of a page ("/", "/privacy") in a language. */
+const address = (code, page) => `${code === "en" ? "" : `/${code}`}${page}`;
+
+export function localize(html, code, page, { draft = false } = {}) {
+  const base = variants[code] ?? code;
+  const { name, tag, country, megabyte = "MB" } = languages[base];
+  const facts = json("facts.json");
+  const strings = { ...json(`languages/${base}.json`), ...(base === code ? {} : json(`languages/store/${code}.json`)) };
+  // When the two messages of the race are sent, in seconds of its clips; without clips of its own a language shows the English ones.
+  const raceStart = 0.6;
+  const [typedUntil, spokenUntil] = facts.race[base] ?? facts.race.en;
+  const missing = [];
+  const translate = (key) => {
+    if (code === "en") return key.split("|")[0];
+    if (!(key in strings)) missing.push(key);
+    return strings[key] ?? key.split("|")[0];
+  };
+  const money = ([amount, currency]) =>
+    new Intl.NumberFormat(tag, { style: "currency", currency, minimumFractionDigits: amount % 1 ? 2 : 0 }).format(amount);
+  const values = {
+    ...facts,
+    raceStart, typedUntil, spokenUntil,
+    typedSeconds: Math.round(typedUntil - raceStart),
+    spokenSeconds: Math.round(spokenUntil - raceStart),
+    lang: tag,
+    home: address(code, "/"),
+    url: site + address(code, page),
+    price: money(facts.prices[country]),
+    priceUS: money(facts.prices.US),
+    priceDE: money(facts.prices.DE),
+    rating: new Intl.NumberFormat(tag, { minimumFractionDigits: 1 }).format(facts.rating),
+    installs: `${new Intl.NumberFormat(tag).format(parseInt(facts.installs.replace(/\D/g, ""), 10))}+`,
+    tryLang: code === "en" ? "es" : "en",
+    languageName: name,
+    languageCode: code.toUpperCase(),
+    languages: Object.entries(languages).map(([other, { name: label, tag: lang }]) =>
+      `<li><a href="${address(other, page)}" lang="${lang}" hreflang="${lang}"${other === code ? ' aria-current="true"' : ""}>${label}</a></li>`).join(""),
+  };
+  const alternates = [
+    `<link rel="canonical" href="${values.url}">`,
+    ...Object.entries(languages).map(([other, { tag: lang }]) => `<link rel="alternate" hreflang="${lang}" href="${site}${address(other, page)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${site}${page}">`,
+  ].join("\n    ");
+
+  const result = html
+    .replace("<!-- alternates -->", alternates)
+    .replace(/\{\{if translated\}\}(.*?)\{\{end\}\}/gs, code === "en" ? "" : "$1")
+    .replace(/\[\[(.+?)\]\]/gs, (_, key) => translate(key))
+    .replace(/\{\{seconds (\w+)\}\}/g, (_, key) => translate("{n} s").replace("{n}", values[key] ?? key))
+    .replace(/\{\{megabytes (\d+)\}\}/g, (_, n) => `${n} ${megabyte}`)
+    .replace(/\{\{minutes (\d+)\}\}/g, (_, n) => translate("{time} a day")
+      .replace("{time}", new Intl.NumberFormat(tag, { style: "unit", unit: "minute", unitDisplay: "long" }).format(n)))
+    .replace(/\{\{usd ([\d.]+)\}\}/g, (_, amount) => money([+amount, "USD"]))
+    .replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (!(key in values)) throw new Error(`facts.json has no "${key}"`);
+      return values[key];
+    })
+    // A picture or a clip that exists in the language of the page takes the place of the English one.
+    .replace(/\/media\/([\w./-]+)/g, (path, file) => (existsSync(resolve(root, `public/media/${base}/${file}`)) ? `/media/${base}/${file}` : path));
+  if (missing.length && !draft) throw new Error(`languages/${code}.json lacks ${missing.length} texts, the first one: ${missing[0]}`);
+  return result;
+}

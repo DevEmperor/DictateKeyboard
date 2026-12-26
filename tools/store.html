@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="{{lang}}">
 <!-- The graphics of the Google Play listing. `npm run store -- <folder> <screens>` renders every figure into a file of
      its own. They are built from the site's own parts, which the script below takes out of index.html; the phone screens
      come at full size from the folder with the screens (see store.mjs). -->
@@ -24,11 +25,13 @@
   #banner_01 h2 { top: 96px; inset-inline: 40px; font-size: 126px; }
   #banner_01 .race { position: absolute; left: 40px; top: 580px; grid-template-columns: 485px 485px; gap: 30px; margin: 0; }
   #banner_01 .lane { --r: 52px; --p: 17px; }
-  #banner_01 .lane figcaption { font-size: 46px; padding: 12px 16px 16px; }
+  #banner_01 .lane figcaption { font-size: 46px; padding: 12px 16px 16px; white-space: nowrap; }
   #banner_01 .track { height: 14px; margin: 0 14px 20px; }
 
   /* The recording pill of the floating button, cut out of the screen and shown larger on top of itself. */
   #banner_03 .pill { left: 478px; top: 1096px; width: 572px; height: 170px; border-radius: 85px; background-size: 1457px; background-position: -828px -1310px; box-shadow: 0 36px 60px rgb(120 30 20 / 0.42); }
+  /* The English screen comes from a real phone, the others from the emulator, where the button sits higher. */
+  body:not(:lang(en)) #banner_03 .pill { top: 1007px; width: 574px; background-size: 1569px; background-position: -939px -1171px; }
 
   #banner_04 { background: var(--mist) url("../src/keys.svg") 50% 0 / 300px; }
   #banner_04 h2 { top: 96px; font-size: 116px; }
@@ -61,55 +64,56 @@
   #presentation_graphic .scene { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #presentation_graphic::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #5accf6 26%, rgb(90 204 246 / 0) 62%); }
   #presentation_graphic p { position: absolute; left: 48px; top: 48px; display: flex; align-items: center; gap: 14px; margin: 0; font-size: 31px; font-weight: 700; letter-spacing: -0.01em; }
-  figure[id]#presentation_graphic h2 { inset: 132px auto auto 46px; font-size: 80px; line-height: 0.98; text-wrap: initial; }
+  :lang(ja) #presentation_graphic h2 { font-size: 70px !important; }
+  figure[id]#presentation_graphic h2 { inset: 132px auto auto 46px; width: 460px; font-size: 80px; line-height: 0.98; text-wrap: balance; }
 </style>
 
-<figure id="banner_01"><img class="scene" src="@hero_h.png" alt=""><h2>Type it in 32 seconds, or say it in 11.</h2></figure>
+<figure id="banner_01"><img class="scene" src="@hero_h.png" alt=""><h2>[[Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.]]</h2></figure>
 
 <figure id="banner_02" class="card c-slate">
-  <img class="big" src="../public/media/k-wand.webp" alt=""><h2>Say it angry,<br>send it polite.</h2>
+  <img class="big" src="../public/media/k-wand.webp" alt=""><h2>[[Say it angry, send it polite.]]</h2>
   <div class="phone"><img src="@reword.png" alt=""></div>
-  <p class="bubble pop" style="left: 40px; top: 836px; width: 860px">Hey, this is the third time the invoice is wrong. Honestly, this is getting ridiculous. Just fix the address and send it again by Friday, please.</p>
-  <p class="bubble out pop" style="right: 40px; top: 1106px; width: 860px">Hi, I noticed the invoice has an incorrect address again. Could you please update it and resend the corrected version by Friday? Thank you for your help.</p>
+  <p class="bubble pop" style="left: 40px; top: 836px; width: 860px">[[Hey, this is the third time the invoice is wrong. Honestly, this is getting ridiculous. Just fix the address and send it again by Friday, please.]]</p>
+  <p class="bubble out pop" style="right: 40px; top: 1106px; width: 860px">[[Hi, I noticed the invoice has an incorrect address again. Could you please update it and resend the corrected version by Friday? Thank you for your help.]]</p>
 </figure>
 
 <figure id="banner_03" class="card c-coral">
-  <img class="big" src="../public/media/k-mic.webp" alt=""><h2>Happy with your keyboard? Keep it.</h2>
+  <img class="big" src="../public/media/k-mic.webp" alt=""><h2>[[Happy with your keyboard? Keep it.]]</h2>
   <div class="phone"><img src="@floating.png" alt=""></div>
   <div class="pill pop" data-screen="floating.png"></div>
 </figure>
 
-<figure id="banner_04"><h2>A whole keyboard for everything else</h2></figure>
+<figure id="banner_04"><h2>[[A whole keyboard for everything else]]</h2></figure>
 
 <figure id="banner_05" class="card c-green">
-  <img class="big" src="../public/media/k-ear.webp" alt=""><h2>Read voice messages instead.</h2>
+  <img class="big" src="../public/media/k-ear.webp" alt=""><h2>[[Read voice messages instead.]]</h2>
   <div class="phone"><img src="@voicenote.png" alt=""></div>
 </figure>
 
 <figure id="banner_06" class="card c-ink">
-  <img class="big" src="../public/media/k-plane.webp" alt=""><h2>It works on the plane, too.</h2>
+  <img class="big" src="../public/media/k-plane.webp" alt=""><h2>[[It works on the plane, too.]]</h2>
   <div class="phone"><img src="@offline.png" alt=""></div>
 </figure>
 
-<figure id="banner_07"><h2>Who does the listening?</h2></figure>
+<figure id="banner_07" data-services="[[19 services to pick from]]"><h2>[[Who does the listening?]]</h2></figure>
 
 <figure id="banner_08" class="card c-violet">
-  <img class="big" src="../public/media/k-watch.webp" alt=""><h2>On your wrist<br>as well.</h2>
+  <img class="big" src="../public/media/k-watch.webp" alt=""><h2>[[On your wrist as well.]]</h2>
   <img class="watch" src="@wear_03.png" alt="" style="width: 480px; left: 44px; top: 1366px">
   <img class="watch" src="@wear_02.png" alt="" style="width: 480px; right: 44px; top: 1366px">
   <img class="watch" src="@wear_01.png" alt="" style="width: 720px; left: 180px; top: 650px">
 </figure>
 
 <!-- Play lays the play button of the video over the middle of this one, so nothing stands there. -->
-<figure id="presentation_graphic"><img class="scene" src="@feature.png" alt=""><p><img src="../public/media/icon.png" width="54" height="54" alt="">Dictate Keyboard</p><h2>Type it in<br>32 seconds,<br>or say it<br>in 11.</h2></figure>
+<figure id="presentation_graphic"><img class="scene" src="@feature.png" alt=""><p><img src="../public/media/icon.png" width="54" height="54" alt="">Dictate Keyboard</p><h2>[[Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.]]</h2></figure>
 
 <script type="module">
   const screens = `/@fs${new URLSearchParams(location.search).get("screens")}/`;
   document.querySelectorAll('img[src^="@"]').forEach((image) => { image.src = screens + image.getAttribute("src").slice(1); });
-  const site = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html");
+  const site = new DOMParser().parseFromString(await (await fetch(`${location.pathname.split("/tools/")[0]}/index.html`)).text(), "text/html");
   const take = (selector, target) => document.querySelector(target).append(document.adoptNode(site.querySelector(selector)));
   site.querySelector(".race .note").remove();
-  site.querySelector(".strip span").textContent = "19 services to pick from";
+  site.querySelector(".strip span").textContent = document.querySelector("[data-services]").dataset.services;
   site.querySelector(".board .wide").remove();
   site.querySelectorAll(".routes input").forEach((input) => input.remove());
   take(".race", "#banner_01");
@@ -117,17 +121,48 @@
   take(".routes", "#banner_07");
   take(".board", "#banner_07");
   // Keyboards on top of each other, like cards: every look shows its upper rows, the last one all of it.
+  const front = new Image(); front.src = `${screens}glide-keys.png`; await front.decode();
+  const apart = Math.min(190, (1850 - 440 - 1000 * front.height / front.width) / 4);   // Japanese has a row more
   ["purple", "contrast", "orange", "deep", null].forEach((look, i) => {
-    const image = new Image(); image.src = look ? `../public/media/theme-${look}.webp` : `${screens}glide-keys.png`; image.className = "layer"; image.style.top = `${440 + i * 190}px`;
+    const image = new Image(); image.src = look ? `../public/media/theme-${look}.webp` : `${screens}glide-keys.png`; image.className = "layer"; image.style.top = `${440 + i * apart}px`;
     document.querySelector("#banner_04").append(image);
   });
   document.querySelectorAll("[data-screen]").forEach((part) => { part.style.backgroundImage = `url(${screens}${part.dataset.screen})`; });
   document.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
   document.querySelectorAll("video").forEach((video) => { video.autoplay = false; video.muted = true; video.preload = "auto"; video.pause(); });
+  // Other languages need more room than English: a headline shrinks until it ends above what follows (`end`, in pixels of
+  // its picture), and what stands below a longer text moves down.
+  await document.fonts.ready;
+  const fit = (figure, end, right = Infinity) => {
+    const title = document.querySelector(`#${figure} h2`);
+    const box = document.getElementById(figure).getBoundingClientRect();
+    const words = document.createRange();
+    words.selectNodeContents(title);
+    const free = () => { const text = words.getBoundingClientRect(); return text.bottom - box.top <= end && text.right - box.left <= right && title.scrollWidth <= title.clientWidth; };
+    for (let size = parseFloat(getComputedStyle(title).fontSize); size > 40 && !free(); size -= 2) title.style.fontSize = `${size}px`;
+  };
+  const below = (upper, lower, gap) => {
+    const [above, under] = [document.querySelector(upper), document.querySelector(lower)];
+    if (above.offsetTop + above.offsetHeight + gap > under.offsetTop) under.style.top = `${above.offsetTop + above.offsetHeight + gap}px`;
+  };
+  // A number stays on the line of its seconds.
+  document.querySelectorAll("#banner_01 h2, #presentation_graphic h2").forEach((title) => { title.textContent = title.textContent.replace(/(\d+) (?=\S)/g, "$1\u00a0"); });
+  fit("banner_01", 530);
+  const captions = [...document.querySelectorAll("#banner_01 .lane figcaption")];
+  const line = Math.min(...captions.map((caption) => caption.clientWidth / caption.scrollWidth));   // both in the same size
+  if (line < 1) captions.forEach((caption) => { caption.style.fontSize = `${Math.floor(46 * line) - 1}px`; });
+  for (const card of ["banner_02", "banner_03", "banner_05", "banner_06", "banner_08"]) fit(card, 562);
+  fit("banner_04", 390);
+  fit("banner_07", 385);
+  fit("presentation_graphic", 470, 530);
+  below("#banner_02 .bubble:not(.out)", "#banner_02 .out", 2);
+  below("#banner_07 .routes", "#banner_07 .board", 40);
   // The race when the spoken message has just been sent.
   document.querySelectorAll("#banner_01 .lane").forEach((lane, i) => {
-    lane.querySelector(".clock").textContent = i ? "11 s" : "12 s";
-    lane.querySelector(".track i").style.transform = `scaleX(${(i ? 11 : 12) / 31.7})`;
+    const clock = lane.querySelector(".clock");
+    const [seconds] = i ? clock.textContent.match(/\d+/) : [12];
+    clock.textContent = clock.textContent.replace(/\d+/, seconds);
+    lane.querySelector(".track i").style.transform = `scaleX(${seconds / 31.7})`;
     if (i) lane.classList.add("sent");
   });
   document.body.dataset.ready = "";

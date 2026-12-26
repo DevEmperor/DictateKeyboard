@@ -12,7 +12,8 @@
     "qa": "playwright test",
     "og": "node tools/og.mjs",
     "readme": "node tools/readme.mjs",
-    "store": "node tools/store.mjs"
+    "store": "node tools/store.mjs",
+    "strings": "node tools/strings.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",

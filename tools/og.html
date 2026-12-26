@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="{{lang}}">
 <!-- The picture shown when the site is linked, and GitHub's social preview. `npm run og` renders it. -->
 <meta charset="utf-8">
 <link rel="stylesheet" href="../src/style.css">
@@ -10,12 +11,12 @@
   p { margin-top: 28px; font-size: 27px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
   .race { grid-template-columns: 292px 292px; gap: 18px; margin: 0; }
 </style>
-<img class="scene" src="../public/media/hero-1920.webp" alt="">
+<img class="scene" src="/media/hero-1920.webp" alt="">
 <div>
-  <h1>Type it in 32 seconds, or say it in 11.</h1>
-  <p><img src="../public/media/icon.png" width="52" height="52" alt="">Dictate Keyboard for Android</p>
+  <h1>[[Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.]]</h1>
+  <p><img src="/media/icon.png" width="52" height="52" alt="">[[Dictate Keyboard for Android]]</p>
 </div>
 <div class="race">
-  <figure class="lane"><figcaption>Typed <span class="clock">12 s</span></figcaption><video src="../public/media/race-typed.mp4" muted></video></figure>
-  <figure class="lane sent"><figcaption>Spoken <span class="clock">11 s</span></figcaption><video src="../public/media/race-spoken.mp4" muted></video></figure>
+  <figure class="lane"><figcaption>[[Typed]] <span class="clock">{{seconds 12}}</span></figcaption><video src="/media/race-typed.mp4" muted></video></figure>
+  <figure class="lane sent"><figcaption>[[Spoken]] <span class="clock">{{seconds spokenSeconds}}</span></figcaption><video src="/media/race-spoken.mp4" muted></video></figure>
 </div>

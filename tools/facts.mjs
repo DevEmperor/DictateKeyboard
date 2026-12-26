@@ -4,6 +4,7 @@
 // German one, which is what Jannis sees in his own store.
 // groqHour and openaiHour, the list prices behind the cost slider, are kept by hand.
 import { readFileSync, writeFileSync } from "node:fs";
+import { languages } from "../languages.js";
 
 const file = new URL("../facts.json", import.meta.url);
 const facts = JSON.parse(readFileSync(file, "utf8"));
@@ -13,27 +14,28 @@ const listing = async (country) => {
   const data = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
   const { price, priceCurrency } = data.offers[0];
   return {
-    price: new Intl.NumberFormat("en", { style: "currency", currency: priceCurrency }).format(price),
-    rating: Number(data.aggregateRating.ratingValue),
-    ratings: data.aggregateRating.ratingCount,
+    price: [Number(price), priceCurrency],
+    rating: Number(data.aggregateRating?.ratingValue),
+    ratings: data.aggregateRating?.ratingCount,
     installs: html.match(/\b\d[\d,]*\+(?="|<)/g)?.find((text) => text.includes(",")),
   };
 };
 
-const [us, de, repo] = await Promise.all([
-  listing("US"),
-  listing("DE"),
+const countries = Object.values(languages).map(({ country }) => country);
+const [listings, repo] = await Promise.all([
+  Promise.all(countries.map(async (country) => [country, await listing(country)])).then(Object.fromEntries),
   fetch("https://api.github.com/repos/DevEmperor/DictateKeyboard").then((response) => response.json()),
 ]);
+const { US: us, DE: de } = listings;
 const next = {
   ...facts,
   checked: new Date().toISOString().slice(0, 10),
-  priceUS: us.price,
-  priceDE: de.price,
   rating: de.rating.toFixed(1),
   ratings: String(us.ratings),
   installs: us.installs ?? facts.installs,
   stars: String(repo.stargazers_count),
+  prices: Object.fromEntries(countries.map((country) => [country, listings[country].price])),
 };
-writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
-for (const key of Object.keys(next)) if (next[key] !== facts[key]) console.log(`${key}: ${facts[key]} → ${next[key]}`);
+const written = (value) => JSON.stringify(value, null, 2).replace(/\[\s+([\d.]+),\s+("\w+")\s+\]/g, "[$1, $2]");
+writeFileSync(file, `${written(next)}\n`);
+for (const key of Object.keys(next)) if (written(next[key]) !== written(facts[key])) console.log(`${key}: ${written(facts[key])} → ${written(next[key])}`);

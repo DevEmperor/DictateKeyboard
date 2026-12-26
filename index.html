@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
   <head>
     {{> meta}}
-    <title>Dictate Keyboard: voice typing for Android</title>
-    <meta name="description" content="An Android keyboard that writes down what you say, in any app. Works offline, with your own API key or with prepaid minutes. {{priceUS}} once, no subscription, open source.">
-    <link rel="canonical" href="https://dictatekeyboard.com/">
+    <title>[[Dictate Keyboard: voice typing for Android]]</title>
+    <meta name="description" content="[[An Android keyboard that writes down what you say, in any app. Works offline, with your own API key or with prepaid minutes. {{price}} once, no subscription, open source.]]">
+    <!-- alternates -->
+    <script src="/language.js"></script>
     <meta property="og:site_name" content="Dictate Keyboard">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dictatekeyboard.com/">
-    <meta property="og:title" content="Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.">
-    <meta property="og:description" content="An Android keyboard that writes down what you say, in any app. Bought once, no subscription.">
+    <meta property="og:url" content="{{url}}">
+    <meta property="og:title" content="[[Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.]]">
+    <meta property="og:description" content="[[An Android keyboard that writes down what you say, in any app. Bought once, no subscription.]]">
     <meta property="og:image" content="https://dictatekeyboard.com/media/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Two phones with the same message. The typed one is half finished, the spoken one is already sent.">
+    <meta property="og:image:alt" content="[[Two phones with the same message. The typed one is half finished, the spoken one is already sent.]]">
     <meta name="twitter:card" content="summary_large_image">
     <script type="module" src="/src/main.js"></script>
     <script type="application/ld+json">
@@ -23,17 +24,17 @@
         "name": "Dictate Keyboard",
         "operatingSystem": "Android 8.0+",
         "applicationCategory": "UtilitiesApplication",
-        "url": "https://dictatekeyboard.com/",
+        "url": "{{url}}",
         "downloadUrl": "https://play.google.com/store/apps/details?id=net.devemperor.dictate",
         "image": "https://dictatekeyboard.com/media/og.png",
-        "description": "An Android keyboard that writes down what you say, in any app.",
+        "description": "[[An Android keyboard that writes down what you say, in any app.]]",
         "author": { "@type": "Person", "name": "Jannis Zahn", "url": "https://github.com/DevEmperor" },
         "license": "https://www.apache.org/licenses/LICENSE-2.0"
       }
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">[[Skip to content]]</a>
     {{> header}}
     <main id="main">
       <section class="hero">
@@ -45,120 +46,120 @@
         </picture>
         <div class="wrap">
           <div class="pitch">
-            <h1>Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.</h1>
-            <p class="lead">Dictate Keyboard writes down what you say, in any Android app. It even puts the commas in.</p>
+            <h1>[[Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.]]</h1>
+            <p class="lead">[[Dictate Keyboard writes down what you say, in any Android app. It even puts the commas in.]]</p>
             <div class="buy">
-              <a class="badge" href="{{play hero}}"><img src="/media/google-play.webp" alt="Get it on Google Play" width="564" height="168"></a>
-              <p>{{priceUS}} once,<br> no subscription</p>
+              <a class="badge" href="{{play hero}}"><img src="/media/google-play.webp" alt="[[Get it on Google Play]]" width="564" height="168"></a>
+              <p>[[{{price}} once,<br> no subscription]]</p>
             </div>
             <ul class="proof">
-              <li><a href="#reviews"><span class="stars" aria-hidden="true">{{icon star}}{{icon star}}{{icon star}}{{icon star}}{{icon star}}</span><b>{{rating}}</b> on Google Play</a></li>
-              <li><a href="{{play proof}}">{{icon download}}<b>{{installs}}</b> installs</a></li>
-              <li><a href="https://github.com/DevEmperor/DictateKeyboard">{{icon github}}<b>{{stars}}</b> stars on GitHub</a></li>
+              <li><a href="#reviews"><span class="stars" aria-hidden="true">{{icon star}}{{icon star}}{{icon star}}{{icon star}}{{icon star}}</span>[[<b>{{rating}}</b> on Google Play]]</a></li>
+              <li><a href="{{play proof}}">{{icon download}}[[<b>{{installs}}</b> installs]]</a></li>
+              <li><a href="https://github.com/DevEmperor/DictateKeyboard">{{icon github}}[[<b>{{stars}}</b> stars on GitHub]]</a></li>
             </ul>
           </div>
-          <div class="race" role="group" aria-label="The same message, typed and spoken">
+          <div class="race" role="group" data-seconds="[[{n} s]]" aria-label="[[The same message, typed and spoken]]">
             <figure class="lane">
-              <figcaption>{{icon keyboard}}Typed <span class="clock" data-from="0.6" data-to="32.3">{{typedSeconds}} s</span></figcaption>
+              <figcaption>{{icon keyboard}}[[Typed]] <span class="clock" data-from="{{raceStart}}" data-to="{{typedUntil}}">{{seconds typedSeconds}}</span></figcaption>
               <div class="track"><i></i></div>
-              <video src="/media/race-typed.mp4" poster="/media/race-typed.webp" width="720" height="916" autoplay muted loop playsinline aria-label="Screen recording: a reply is typed letter by letter and sent after {{typedSeconds}} seconds."></video>
+              <video src="/media/race-typed.mp4" poster="/media/race-typed.webp" width="720" height="916" autoplay muted loop playsinline aria-label="[[Screen recording: a reply is typed letter by letter and sent after {{typedSeconds}} seconds.]]"></video>
             </figure>
             <figure class="lane">
-              <figcaption>{{icon mic}}Spoken <span class="clock" data-from="0.6" data-to="11.4">{{spokenSeconds}} s</span></figcaption>
+              <figcaption>{{icon mic}}[[Spoken]] <span class="clock" data-from="{{raceStart}}" data-to="{{spokenUntil}}">{{seconds spokenSeconds}}</span></figcaption>
               <div class="track"><i></i></div>
-              <video src="/media/race-spoken.mp4" poster="/media/race-spoken.webp" width="720" height="916" autoplay muted loop playsinline aria-label="Screen recording: the same reply is dictated, appears while it is being spoken and is sent after {{spokenSeconds}} seconds. The answer arrives while the other phone is still typing."></video>
+              <video src="/media/race-spoken.mp4" poster="/media/race-spoken.webp" width="720" height="916" autoplay muted loop playsinline aria-label="[[Screen recording: the same reply is dictated, appears while it is being spoken and is sent after {{spokenSeconds}} seconds. The answer arrives while the other phone is still typing.]]"></video>
             </figure>
-            <p class="note">Two real screen recordings. The typing runs at 36 words a minute, the average of <a href="https://userinterfaces.aalto.fi/typing37k/resources/Mobile_typing_study.pdf">37,370 people in a study</a>. <button class="motion" type="button" hidden>Pause</button></p>
+            <p class="note">[[Two real screen recordings. The typing runs at 36 words a minute, the average of <a href="https://userinterfaces.aalto.fi/typing37k/resources/Mobile_typing_study.pdf">37,370 people in a study</a>.]] <button class="motion" type="button" data-pause="[[Pause]]" data-play="[[Play]]" hidden>[[Pause]]</button></p>
           </div>
         </div>
       </section>
 
       <section class="features" id="features" tabindex="-1" aria-labelledby="h-features">
         <div class="wrap">
-          <h2 id="h-features" class="center">What it does with your voice</h2>
+          <h2 id="h-features" class="center">[[What it does with your voice]]</h2>
           <div class="deck">
             <article class="card c-slate">
               <div class="copy">
                 <img class="cap" src="/media/k-wand.webp" alt="" width="112" height="112" loading="lazy">
-                <h3>Say it angry, send it polite.</h3>
-                <p>Dictate your first version just the way it comes out. One tap on a prompt makes it friendlier, shorter, a list or another language. Try it on this one:</p>
+                <h3>[[Say it angry, send it polite.]]</h3>
+                <p>[[Dictate your first version just the way it comes out. One tap on a prompt makes it friendlier, shorter, a list or another language. Try it on this one:]]</p>
                 <fieldset class="try">
-              <legend class="sr">Try a prompt on a dictated message</legend>
+              <legend class="sr">[[Try a prompt on a dictated message]]</legend>
               <div class="bubble">
-                <p class="t-said">Hey, um, so I can't make it on Friday after all. My sister's car broke down and I have to pick her up from the airport. So can we maybe do Monday instead, like around ten? And sorry for the short notice.</p>
-                <p class="t-filler">Hey, I can't make it on Friday after all. My sister's car broke down and I have to pick her up from the airport. Can we maybe do Monday instead, around ten? And sorry for the short notice.</p>
-                <p class="t-formal">I am unable to make it on Friday after all. My sister’s car has broken down, and I need to pick her up from the airport. Would it be possible to meet on Monday instead, at around ten? I apologize for the short notice.</p>
-                <p class="t-bullets">- I can't make it on Friday after all because my sister's car broke down, and I have to pick her up from the airport.<br>- Could we do Monday instead, around ten?<br>- Sorry for the short notice.</p>
-                <p class="t-spanish" lang="es">Oye, eh, al final no voy a poder el viernes. Se le averió el coche a mi hermana y tengo que ir a recogerla al aeropuerto. ¿Te parece si lo dejamos para el lunes, sobre las diez? Y perdona por avisar con tan poca antelación.</p>
+                <p class="t-said">[[Hey, um, so I can't make it on Friday after all. My sister's car broke down and I have to pick her up from the airport. So can we maybe do Monday instead, like around ten? And sorry for the short notice.]]</p>
+                <p class="t-filler">[[Hey, I can't make it on Friday after all. My sister's car broke down and I have to pick her up from the airport. Can we maybe do Monday instead, around ten? And sorry for the short notice.]]</p>
+                <p class="t-formal">[[I am unable to make it on Friday after all. My sister’s car has broken down, and I need to pick her up from the airport. Would it be possible to meet on Monday instead, at around ten? I apologize for the short notice.]]</p>
+                <p class="t-bullets">[[- I can't make it on Friday after all because my sister's car broke down, and I have to pick her up from the airport.<br>- Could we do Monday instead, around ten?<br>- Sorry for the short notice.]]</p>
+                <p class="t-spanish" lang="{{tryLang}}">[[Oye, eh, al final no voy a poder el viernes. Se le averió el coche a mi hermana y tengo que ir a recogerla al aeropuerto. ¿Te parece si lo dejamos para el lunes, sobre las diez? Y perdona por avisar con tan poca antelación.]]</p>
               </div>
               <div class="prompts">
-                <label><input type="radio" name="try" value="said" checked><span class="key">As spoken</span></label>
-                <label><input type="radio" name="try" value="filler"><span class="key">Remove Filler Words</span></label>
-                <label><input type="radio" name="try" value="formal"><span class="key">Make Formal</span></label>
-                <label><input type="radio" name="try" value="bullets"><span class="key">To Bullet Points</span></label>
-                <label><input type="radio" name="try" value="spanish"><span class="key">Translate to Spanish</span></label>
+                <label><input type="radio" name="try" value="said" checked><span class="key">[[As spoken]]</span></label>
+                <label><input type="radio" name="try" value="filler"><span class="key">[[Remove Filler Words]]</span></label>
+                <label><input type="radio" name="try" value="formal"><span class="key">[[Make Formal]]</span></label>
+                <label><input type="radio" name="try" value="bullets"><span class="key">[[To Bullet Points]]</span></label>
+                <label><input type="radio" name="try" value="spanish"><span class="key">[[Translate to Spanish]]</span></label>
               </div>
             </fieldset>
-                <p class="after">These are real answers. Write prompts of your own, or pick one from the <a href="https://github.com/DevEmperor/DictateKeyboard/wiki/Rewording-and-prompts">community library</a>.</p>
+                <p class="after">[[These are real answers. Write prompts of your own, or pick one from the <a href="https://github.com/DevEmperor/DictateKeyboard/wiki/Rewording-and-prompts">community library</a>.]]</p>
               </div>
-              <figure class="phone"><video src="/media/reword.mp4" poster="/media/reword.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: an annoyed complaint about an invoice is dictated, then a tap on Make Diplomatic turns it into a friendly request."></video></figure>
+              <figure class="phone"><video src="/media/reword.mp4" poster="/media/reword.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="[[Screen recording: an annoyed complaint about an invoice is dictated, then a tap on Make Diplomatic turns it into a friendly request.]]"></video></figure>
             </article>
             <article class="card c-sky">
               <div class="copy">
                 <img class="cap" src="/media/k-wave.webp" alt="" width="112" height="112" loading="lazy">
-                <h3>See the words while you say them.</h3>
-                <p>With live text you can watch your sentence grow, and stop as soon as it says what you mean. Seven speech services can do it, and so can small models on the phone.</p>
-                <p>Prefer to finish first? Record for as long as you like, pause in between, and the text arrives in one piece.</p>
-                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/Realtime-and-live-preview">{{icon book}}More about live text</a>
+                <h3>[[See the words while you say them.]]</h3>
+                <p>[[With live text you can watch your sentence grow, and stop as soon as it says what you mean. Seven speech services can do it, and so can small models on the phone.]]</p>
+                <p>[[Prefer to finish first? Record for as long as you like, pause in between, and the text arrives in one piece.]]</p>
+                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/Realtime-and-live-preview">{{icon book}}[[More about live text]]</a>
               </div>
-              <figure class="phone"><video src="/media/live.mp4" poster="/media/live.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: an idea for a garden party is dictated into a note, and every word appears while it is being spoken."></video></figure>
+              <figure class="phone"><video src="/media/live.mp4" poster="/media/live.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="[[Screen recording: an idea for a garden party is dictated into a note, and every word appears while it is being spoken.]]"></video></figure>
             </article>
             <article class="card c-green">
               <div class="copy">
                 <img class="cap" src="/media/k-ear.webp" alt="" width="112" height="112" loading="lazy">
-                <h3>Read voice messages instead of sitting through them.</h3>
-                <p>Share a voice message from WhatsApp, Telegram or any other app with Dictate, and read what it says. Long recordings and videos work the same way.</p>
-                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/Transcribe-files">{{icon book}}More about sharing recordings</a>
+                <h3>[[Read voice messages instead of sitting through them.]]</h3>
+                <p>[[Share a voice message from WhatsApp, Telegram or any other app with Dictate, and read what it says. Long recordings and videos work the same way.]]</p>
+                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/Transcribe-files">{{icon book}}[[More about sharing recordings]]</a>
               </div>
-              <figure class="phone"><video src="/media/voicenote.mp4" poster="/media/voicenote.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: a voice message of 29 seconds is shared with Dictate and appears as text a few seconds later."></video></figure>
+              <figure class="phone"><video src="/media/voicenote.mp4" poster="/media/voicenote.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="[[Screen recording: a voice message of 29 seconds is shared with Dictate and appears as text a few seconds later.]]"></video></figure>
             </article>
             <article class="card c-coral">
               <div class="copy">
                 <img class="cap" src="/media/k-mic.webp" alt="" width="112" height="112" loading="lazy">
-                <h3>Happy with your keyboard? Keep it.</h3>
-                <p>Dictate can also float above Gboard, SwiftKey or any other keyboard as a small round button. Tap it, talk, and the text lands in the field you were in. It comes in six styles:</p>
-                <figure class="styles"><video src="/media/styles.mp4" poster="/media/styles.webp" width="1116" height="412" preload="none" muted loop playsinline aria-label="Screen recording: six looks of the floating button while it records, from a plain pill to a cloud."></video></figure>
-                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/Floating-button">{{icon book}}More about the floating button</a>
+                <h3>[[Happy with your keyboard? Keep it.]]</h3>
+                <p>[[Dictate can also float above Gboard, SwiftKey or any other keyboard as a small round button. Tap it, talk, and the text lands in the field you were in. It comes in six styles:]]</p>
+                <figure class="styles"><video src="/media/styles.mp4" poster="/media/styles.webp" width="1116" height="412" preload="none" muted loop playsinline aria-label="[[Screen recording: six looks of the floating button while it records, from a plain pill to a cloud.]]"></video></figure>
+                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/Floating-button">{{icon book}}[[More about the floating button]]</a>
               </div>
-              <figure class="phone"><video src="/media/floating.mp4" poster="/media/floating.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: with Gboard open, a tap on the floating button records a search that then appears in the search field."></video></figure>
+              <figure class="phone"><video src="/media/floating.mp4" poster="/media/floating.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="[[Screen recording: with Gboard open, a tap on the floating button records a search that then appears in the search field.]]"></video></figure>
             </article>
             <article class="card c-ink">
               <div class="copy">
                 <img class="cap" src="/media/k-plane.webp" alt="" width="112" height="112" loading="lazy">
-                <h3>It works on the plane, too.</h3>
-                <p>Download a speech model once and your phone does the listening by itself. No account, no internet, no cost per minute, and your voice never leaves the phone. This recording is from a Galaxy A55, an ordinary mid-range phone.</p>
+                <h3>[[It works on the plane, too.]]</h3>
+                <p>[[Download a speech model once and your phone does the listening by itself. No account, no internet, no cost per minute, and your voice never leaves the phone. This recording is from a Galaxy A55, an ordinary mid-range phone.]]</p>
                 <ul class="models">
-                  <li><b>Parakeet Ultra</b><span>25 languages</span><span>671 MB</span></li>
-                  <li><b>Canary Flash</b><span>English, German, French, Spanish</span><span>208 MB</span></li>
-                  <li><b>SenseVoice</b><span>Chinese, Japanese, Korean</span><span>240 MB</span></li>
-                  <li><b>Dolphin</b><span>Arabic, Hindi and 38 others</span><span>105 MB</span></li>
-                  <li><b>Whisper</b><span>99 languages</span><span>from 104 MB</span></li>
+                  <li><b>Parakeet Ultra</b><span>[[25 languages]]</span><span>{{megabytes 671}}</span></li>
+                  <li><b>Canary Flash</b><span>[[English, German, French, Spanish]]</span><span>{{megabytes 208}}</span></li>
+                  <li><b>SenseVoice</b><span>[[Chinese, Japanese, Korean]]</span><span>{{megabytes 240}}</span></li>
+                  <li><b>Dolphin</b><span>[[Arabic, Hindi and 38 others]]</span><span>{{megabytes 105}}</span></li>
+                  <li><b>Whisper</b><span>[[99 languages]]</span><span>[[from 104 MB]]</span></li>
                 </ul>
-                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/On-device-transcription">{{icon book}}All offline models</a>
+                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/On-device-transcription">{{icon book}}[[All offline models]]</a>
               </div>
-              <figure class="phone"><video src="/media/offline.mp4" poster="/media/offline.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="Screen recording: a sentence is dictated with the on-device engine and appears in a note about a second after speaking."></video></figure>
+              <figure class="phone"><video src="/media/offline.mp4" poster="/media/offline.webp" width="640" height="1386" preload="none" muted loop playsinline aria-label="[[Screen recording: a sentence is dictated with the on-device engine and appears in a note about a second after speaking.]]"></video></figure>
             </article>
             <article class="card c-violet">
               <div class="copy">
                 <img class="cap" src="/media/k-watch.webp" alt="" width="112" height="112" loading="lazy">
-                <h3>On your wrist as well.</h3>
-                <p>The Wear OS app is part of the purchase. It dictates through your phone, or on its own when the phone stayed at home.</p>
-                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/Wear-OS">{{icon book}}More about the watch app</a>
+                <h3>[[On your wrist as well.]]</h3>
+                <p>[[The Wear OS app is part of the purchase. It dictates through your phone, or on its own when the phone stayed at home.]]</p>
+                <a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki/Wear-OS">{{icon book}}[[More about the watch app]]</a>
               </div>
               <div class="watches">
-                <img src="/media/watch-emoji.webp" alt="Emoji on a round watch" width="360" height="360" loading="lazy">
-                <img src="/media/watch-dictate.webp" alt="Dictate recording on a round watch, with a waveform and a stop button" width="360" height="360" loading="lazy">
-                <img src="/media/watch-numbers.webp" alt="A number pad on a round watch" width="360" height="360" loading="lazy">
+                <img src="/media/watch-emoji.webp" alt="[[Emoji on a round watch]]" width="360" height="360" loading="lazy">
+                <img src="/media/watch-dictate.webp" alt="[[Dictate recording on a round watch, with a waveform and a stop button]]" width="360" height="360" loading="lazy">
+                <img src="/media/watch-numbers.webp" alt="[[A number pad on a round watch]]" width="360" height="360" loading="lazy">
               </div>
             </article>
           </div>
@@ -167,176 +168,176 @@
 
       <section class="explorer" id="keyboard" tabindex="-1" aria-labelledby="h-keyboard">
         <div class="wrap">
-          <h2 id="h-keyboard" class="center">A whole keyboard for everything else</h2>
-          <p class="lead center">You can’t talk everywhere. For all the other moments there is a complete keyboard around the microphone.</p>
+          <h2 id="h-keyboard" class="center">[[A whole keyboard for everything else]]</h2>
+          <p class="lead center">[[You can’t talk everywhere. For all the other moments there is a complete keyboard around the microphone.]]</p>
           <ul class="tour">
             <li>
               <input type="radio" name="feature" id="f-glide" value="glide" checked>
-              <label for="f-glide">{{icon swipe}}<b>Glide typing</b><span>Swipe from letter to letter and watch the word appear.</span></label>
-              <figure class="phone"><img src="/media/f/glide.webp" alt="A finger glides across the keys, and the keyboard suggests “stadium”" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-glide">{{icon swipe}}<b>[[Glide typing]]</b><span>[[Swipe from letter to letter and watch the word appear.]]</span></label>
+              <figure class="phone"><img src="/media/f/glide.webp" alt="[[A finger glides across the keys, and the keyboard suggests “stadium”]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-autocorrect" value="autocorrect">
-              <label for="f-autocorrect">{{icon spell}}<b>Autocorrect</b><span>Puts slips right and learns the words only you use.</span></label>
-              <figure class="phone"><img src="/media/f/autocorrect.webp" alt="“Tommorow” has been typed, “Tomorrow” is offered above the keys" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-autocorrect">{{icon spell}}<b>[[Autocorrect]]</b><span>[[Puts slips right and learns the words only you use.]]</span></label>
+              <figure class="phone"><img src="/media/f/autocorrect.webp" alt="[[“Tommorow” has been typed, “Tomorrow” is offered above the keys]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-clipboard" value="clipboard">
-              <label for="f-clipboard">{{icon clipboard}}<b>Clipboard history</b><span>Everything you copied today, one tap away. Pin what you need often.</span></label>
-              <figure class="phone"><img src="/media/f/clipboard.webp" alt="The clipboard panel with five copied entries, among them a booking reference and an address" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-clipboard">{{icon clipboard}}<b>[[Clipboard history]]</b><span>[[Everything you copied today, one tap away. Pin what you need often.]]</span></label>
+              <figure class="phone"><img src="/media/f/clipboard.webp" alt="[[The clipboard panel with five copied entries, among them a booking reference and an address]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-emoji" value="emoji">
-              <label for="f-emoji">{{icon mood}}<b>Emoji, GIFs and stickers</b><span>With search, and with your own pictures as stickers.</span></label>
-              <figure class="phone"><img src="/media/f/emoji.webp" alt="The emoji panel with its categories and search field" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-emoji">{{icon mood}}<b>[[Emoji, GIFs and stickers]]</b><span>[[With search, and with your own pictures as stickers.]]</span></label>
+              <figure class="phone"><img src="/media/f/emoji.webp" alt="[[The emoji panel with its categories and search field]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-translate" value="translate">
-              <label for="f-translate">{{icon translate}}<b>Translate while you type</b><span>You write English, your friend reads German. It runs on the phone.</span></label>
-              <figure class="phone"><img src="/media/f/translate.webp" alt="“See you on Saturday” is typed, “Bis zum Samstag” appears in the message field" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-translate">{{icon translate}}<b>[[Translate while you type]]</b><span>[[You write English, your friend reads German. It runs on the phone.]]</span></label>
+              <figure class="phone"><img src="/media/f/translate.webp" alt="[[“See you on Saturday” is typed, “Bis zum Samstag” appears in the message field]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-history" value="history">
-              <label for="f-history">{{icon history}}<b>Dictation history</b><span>What you said last week is still there, ready to be used again.</span></label>
-              <figure class="phone"><img src="/media/f/history.webp" alt="A list of earlier dictations, each with an insert button" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-history">{{icon history}}<b>[[Dictation history]]</b><span>[[What you said last week is still there, ready to be used again.]]</span></label>
+              <figure class="phone"><img src="/media/f/history.webp" alt="[[A list of earlier dictations, each with an insert button]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-editing" value="editing">
-              <label for="f-editing">{{icon edit}}<b>Text editing</b><span>Arrows, select, cut and paste, for when the cursor won’t go where you want it.</span></label>
-              <figure class="phone"><img src="/media/f/editing.webp" alt="The editing panel with arrow keys and buttons for select, cut, copy and paste" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-editing">{{icon edit}}<b>[[Text editing]]</b><span>[[Arrows, select, cut and paste, for when the cursor won’t go where you want it.]]</span></label>
+              <figure class="phone"><img src="/media/f/editing.webp" alt="[[The editing panel with arrow keys and buttons for select, cut, copy and paste]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-numpad" value="numpad">
-              <label for="f-numpad">{{icon calculator}}<b>Number pad that calculates</b><span>Type a sum and tap the answer.</span></label>
-              <figure class="phone"><img src="/media/f/numpad.webp" alt="The number pad after typing 86.40/4=, with the result 21.6 above it" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-numpad">{{icon calculator}}<b>[[Number pad that calculates]]</b><span>[[Type a sum and tap the answer.]]</span></label>
+              <figure class="phone"><img src="/media/f/numpad.webp" alt="[[The number pad after typing 86.40/4=, with the result 21.6 above it]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-onehanded" value="onehanded">
-              <label for="f-onehanded">{{icon hand}}<b>One-handed mode</b><span>The keyboard moves over to your thumb, left or right.</span></label>
-              <figure class="phone"><img src="/media/f/onehanded.webp" alt="The keyboard pushed to the right edge of the screen" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-onehanded">{{icon hand}}<b>[[One-handed mode]]</b><span>[[The keyboard moves over to your thumb, left or right.]]</span></label>
+              <figure class="phone"><img src="/media/f/onehanded.webp" alt="[[The keyboard pushed to the right edge of the screen]]" width="720" height="1560" loading="lazy"></figure>
             </li>
             <li>
               <input type="radio" name="feature" id="f-floating" value="floating">
-              <label for="f-floating">{{icon float}}<b>Floating and split</b><span>Drag it anywhere, resize it, or split it in landscape.</span></label>
-              <figure class="phone"><img src="/media/f/floating.webp" alt="A small keyboard floating above a note" width="720" height="1560" loading="lazy"></figure>
+              <label for="f-floating">{{icon float}}<b>[[Floating and split]]</b><span>[[Drag it anywhere, resize it, or split it in landscape.]]</span></label>
+              <figure class="phone"><img src="/media/f/floating.webp" alt="[[A small keyboard floating above a note]]" width="720" height="1560" loading="lazy"></figure>
             </li>
           </ul>
-          <ul class="small" aria-label="Also in the keyboard">
-            <li class="key">{{icon symbols}}Your own symbols</li>
-            <li class="key">{{icon snippet}}Text snippets</li>
-            <li class="key">{{icon camera}}Scan text from a photo</li>
-            <li class="key">{{icon incognito}}Incognito</li>
-            <li class="key">{{icon undo}}Undo and redo</li>
-            <li class="key">{{icon digits}}Number row</li>
-            <li class="key">{{icon words}}Custom words</li>
-            <li class="key">{{icon replace}}Word replacements</li>
-            <li class="key">{{icon contacts}}Knows your contacts’ names</li>
-            <li class="key">{{icon globe}}Multilingual typing</li>
-            <li class="key">{{icon sound}}Key sounds</li>
-            <li class="key">{{icon gesture}}Swipe gestures</li>
-            <li class="key">{{icon backup}}Encrypted backups</li>
-            <li class="key">{{icon stats}}Statistics</li>
+          <ul class="small" aria-label="[[Also in the keyboard]]">
+            <li class="key">{{icon symbols}}[[Your own symbols]]</li>
+            <li class="key">{{icon snippet}}[[Text snippets]]</li>
+            <li class="key">{{icon camera}}[[Scan text from a photo]]</li>
+            <li class="key">{{icon incognito}}[[Incognito]]</li>
+            <li class="key">{{icon undo}}[[Undo and redo]]</li>
+            <li class="key">{{icon digits}}[[Number row]]</li>
+            <li class="key">{{icon words}}[[Custom words]]</li>
+            <li class="key">{{icon replace}}[[Word replacements]]</li>
+            <li class="key">{{icon contacts}}[[Knows your contacts’ names]]</li>
+            <li class="key">{{icon globe}}[[Multilingual typing]]</li>
+            <li class="key">{{icon sound}}[[Key sounds]]</li>
+            <li class="key">{{icon gesture}}[[Swipe gestures]]</li>
+            <li class="key">{{icon backup}}[[Encrypted backups]]</li>
+            <li class="key">{{icon stats}}[[Statistics]]</li>
           </ul>
-          <p class="center"><a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki">{{icon book}}The guide explains every one of them</a></p>
+          <p class="center"><a class="more" href="https://github.com/DevEmperor/DictateKeyboard/wiki">{{icon book}}[[The guide explains every one of them]]</a></p>
         </div>
       </section>
 
       <section class="look" aria-labelledby="h-look">
         <div class="wrap">
-          <h2 id="h-look" class="center">It looks the way you want it to</h2>
-          <p class="lead center">Nine of the possible looks. In the theme editor you can change every colour, or put a picture of your own behind the keys.</p>
+          <h2 id="h-look" class="center">[[It looks the way you want it to]]</h2>
+          <p class="lead center">[[Nine of the possible looks. In the theme editor you can change every colour, or put a picture of your own behind the keys.]]</p>
           <fieldset class="shelf">
-            <legend class="sr">Keyboard theme</legend>
-            <label class="t-day"><input type="radio" name="theme" value="day"><span class="slice"><img src="/media/theme-day.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">Day</span></label>
-            <label class="t-night"><input type="radio" name="theme" value="night"><span class="slice"><img src="/media/theme-night.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">Night</span></label>
-            <label class="t-deep"><input type="radio" name="theme" value="deep" checked><span class="slice"><img src="/media/theme-deep.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">Deep</span></label>
-            <label class="t-sand"><input type="radio" name="theme" value="sand"><span class="slice"><img src="/media/theme-sand.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">Sand</span></label>
-            <label class="t-contrast"><input type="radio" name="theme" value="contrast"><span class="slice"><img src="/media/theme-contrast.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">High contrast</span></label>
-            <label class="t-eink"><input type="radio" name="theme" value="eink"><span class="slice"><img src="/media/theme-eink.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">E-ink</span></label>
-            <label class="t-orange"><input type="radio" name="theme" value="orange"><span class="slice"><img src="/media/theme-orange.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">Orange</span></label>
-            <label class="t-purple"><input type="radio" name="theme" value="purple"><span class="slice"><img src="/media/theme-purple.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">Purple</span></label>
-            <label class="t-green"><input type="radio" name="theme" value="green"><span class="slice"><img src="/media/theme-green.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">Green</span></label>
+            <legend class="sr">[[Keyboard theme]]</legend>
+            <label class="t-day"><input type="radio" name="theme" value="day"><span class="slice"><img src="/media/theme-day.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[Day]]</span></label>
+            <label class="t-night"><input type="radio" name="theme" value="night"><span class="slice"><img src="/media/theme-night.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[Night]]</span></label>
+            <label class="t-deep"><input type="radio" name="theme" value="deep" checked><span class="slice"><img src="/media/theme-deep.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[Deep]]</span></label>
+            <label class="t-sand"><input type="radio" name="theme" value="sand"><span class="slice"><img src="/media/theme-sand.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[Sand]]</span></label>
+            <label class="t-contrast"><input type="radio" name="theme" value="contrast"><span class="slice"><img src="/media/theme-contrast.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[High contrast]]</span></label>
+            <label class="t-eink"><input type="radio" name="theme" value="eink"><span class="slice"><img src="/media/theme-eink.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[E-ink]]</span></label>
+            <label class="t-orange"><input type="radio" name="theme" value="orange"><span class="slice"><img src="/media/theme-orange.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[Orange]]</span></label>
+            <label class="t-purple"><input type="radio" name="theme" value="purple"><span class="slice"><img src="/media/theme-purple.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[Purple]]</span></label>
+            <label class="t-green"><input type="radio" name="theme" value="green"><span class="slice"><img src="/media/theme-green.webp" alt="" width="1080" height="676" loading="lazy"></span><span class="name">[[Green]]</span></label>
           </fieldset>
         </div>
       </section>
 
       <section class="listening" id="listening" tabindex="-1" aria-labelledby="h-listening">
         <div class="wrap">
-          <h2 id="h-listening" class="center">Who does the listening?</h2>
-          <p class="lead center">Turning speech into text is hard work for a computer. You choose which computer, and you can change your mind at any time.</p>
+          <h2 id="h-listening" class="center">[[Who does the listening?]]</h2>
+          <p class="lead center">[[Turning speech into text is hard work for a computer. You choose which computer, and you can change your mind at any time.]]</p>
           <fieldset class="routes">
-            <legend class="sr">Four ways to turn speech into text</legend>
-            <label><input type="radio" name="route" value="phone"><span class="route"><img class="cap" src="/media/k-phone.webp" alt="" width="112" height="112" loading="lazy"><b>Your phone</b><span>Free and offline</span></span></label>
-            <label><input type="radio" name="route" value="service" checked><span class="route"><img class="cap" src="/media/k-key.webp" alt="" width="112" height="112" loading="lazy"><b>A service you pick</b><span>With your own API key</span></span></label>
-            <label><input type="radio" name="route" value="server"><span class="route"><img class="cap" src="/media/k-server.webp" alt="" width="112" height="112" loading="lazy"><b>Your own server</b><span>At home or in the office</span></span></label>
-            <label><input type="radio" name="route" value="cloud"><span class="route"><img class="cap" src="/media/k-cloud.webp" alt="" width="112" height="112" loading="lazy"><b>Dictate Cloud</b><span>No key, no setup</span></span></label>
+            <legend class="sr">[[Four ways to turn speech into text]]</legend>
+            <label><input type="radio" name="route" value="phone"><span class="route"><img class="cap" src="/media/k-phone.webp" alt="" width="112" height="112" loading="lazy"><b>[[Your phone]]</b><span>[[Free and offline]]</span></span></label>
+            <label><input type="radio" name="route" value="service" checked><span class="route"><img class="cap" src="/media/k-key.webp" alt="" width="112" height="112" loading="lazy"><b>[[A service you pick]]</b><span>[[With your own API key]]</span></span></label>
+            <label><input type="radio" name="route" value="server"><span class="route"><img class="cap" src="/media/k-server.webp" alt="" width="112" height="112" loading="lazy"><b>[[Your own server]]</b><span>[[At home or in the office]]</span></span></label>
+            <label><input type="radio" name="route" value="cloud"><span class="route"><img class="cap" src="/media/k-cloud.webp" alt="" width="112" height="112" loading="lazy"><b>Dictate Cloud</b><span>[[No key, no setup]]</span></span></label>
           </fieldset>
           <div class="desk">
             <div class="board">
-              <p class="strip" aria-hidden="true">{{icon mic}}<span>Point at a key</span></p>
+              <p class="strip" aria-hidden="true">{{icon mic}}<span data-tap="[[Tap a key]]">[[Point at a key]]</span></p>
                 <ul class="row">
-                  <li class="key" data-does="Dictation and rewording, with live text">{{icon p-openai}}<span>OpenAI</span></li>
-                  <li class="key" data-does="Dictation and rewording, with live text">{{icon p-gemini}}<span>Gemini</span></li>
-                  <li class="key" data-does="Dictation and rewording">{{icon p-groq}}<span>Groq</span></li>
-                  <li class="key" data-does="Dictation and rewording, with live text">{{icon p-xai}}<span>xAI</span></li>
-                  <li class="key" data-does="Dictation and rewording">{{icon p-mistral}}<span>Mistral</span></li>
-                  <li class="key" data-does="Rewording">{{icon p-anthropic}}<span>Claude</span></li>
-                  <li class="key" data-does="Rewording">{{icon p-deepseek}}<span>DeepSeek</span></li>
+                  <li class="key" data-does="[[Dictation and rewording, with live text]]">{{icon p-openai}}<span>OpenAI</span></li>
+                  <li class="key" data-does="[[Dictation and rewording, with live text]]">{{icon p-gemini}}<span>Gemini</span></li>
+                  <li class="key" data-does="[[Dictation and rewording]]">{{icon p-groq}}<span>Groq</span></li>
+                  <li class="key" data-does="[[Dictation and rewording, with live text]]">{{icon p-xai}}<span>xAI</span></li>
+                  <li class="key" data-does="[[Dictation and rewording]]">{{icon p-mistral}}<span>Mistral</span></li>
+                  <li class="key" data-does="[[Rewording]]">{{icon p-anthropic}}<span>Claude</span></li>
+                  <li class="key" data-does="[[Rewording]]">{{icon p-deepseek}}<span>DeepSeek</span></li>
                 </ul>
                 <ul class="row">
-                  <li class="key" data-does="Dictation, with live text">{{icon p-deepgram}}<span>Deepgram</span></li>
-                  <li class="key" data-does="Dictation, with live text">{{icon p-assemblyai}}<span>AssemblyAI</span></li>
-                  <li class="key" data-does="Dictation, with live text">{{icon p-elevenlabs}}<span>ElevenLabs</span></li>
-                  <li class="key" data-does="Dictation, with live text">{{icon p-soniox}}<span>Soniox</span></li>
-                  <li class="key" data-does="Dictation">{{icon p-azure}}<span>Azure</span></li>
-                  <li class="key" data-does="Dictation and rewording">{{icon p-openrouter}}<span>OpenRouter</span></li>
+                  <li class="key" data-does="[[Dictation, with live text]]">{{icon p-deepgram}}<span>Deepgram</span></li>
+                  <li class="key" data-does="[[Dictation, with live text]]">{{icon p-assemblyai}}<span>AssemblyAI</span></li>
+                  <li class="key" data-does="[[Dictation, with live text]]">{{icon p-elevenlabs}}<span>ElevenLabs</span></li>
+                  <li class="key" data-does="[[Dictation, with live text]]">{{icon p-soniox}}<span>Soniox</span></li>
+                  <li class="key" data-does="[[Dictation]]">{{icon p-azure}}<span>Azure</span></li>
+                  <li class="key" data-does="[[Dictation and rewording]]">{{icon p-openrouter}}<span>OpenRouter</span></li>
                 </ul>
                 <ul class="row">
-                  <li class="key" data-does="Rewording">{{icon p-together}}<span>Together AI</span></li>
-                  <li class="key" data-does="Rewording">{{icon p-deepinfra}}<span>DeepInfra</span></li>
-                  <li class="key" data-does="Dictation and rewording">{{icon p-siliconflow}}<span>SiliconFlow</span></li>
-                  <li class="key" data-does="Dictation and rewording">{{icon p-scaleway}}<span>Scaleway</span></li>
-                  <li class="key" data-does="Dictation and rewording">{{icon p-ovhcloud}}<span>OVHcloud</span></li>
-                  <li class="key" data-does="Rewording">{{icon p-ollama}}<span>Ollama</span></li>
+                  <li class="key" data-does="[[Rewording]]">{{icon p-together}}<span>Together AI</span></li>
+                  <li class="key" data-does="[[Rewording]]">{{icon p-deepinfra}}<span>DeepInfra</span></li>
+                  <li class="key" data-does="[[Dictation and rewording]]">{{icon p-siliconflow}}<span>SiliconFlow</span></li>
+                  <li class="key" data-does="[[Dictation and rewording]]">{{icon p-scaleway}}<span>Scaleway</span></li>
+                  <li class="key" data-does="[[Dictation and rewording]]">{{icon p-ovhcloud}}<span>OVHcloud</span></li>
+                  <li class="key" data-does="[[Rewording]]">{{icon p-ollama}}<span>Ollama</span></li>
                 </ul>
                 <ul class="row wide">
-                  <li class="key k-phone" data-does="Speech models that run on the phone itself">{{icon phone}}<span>Offline</span></li>
-                  <li class="key k-server" data-does="Any server that speaks the OpenAI API">{{icon server}}<span>Your own server</span></li>
-                  <li class="key k-cloud" data-does="Prepaid minutes, no key needed">{{icon cloud}}<span>Cloud</span></li>
+                  <li class="key k-phone" data-does="[[Speech models that run on the phone itself]]">{{icon phone}}<span>[[Offline]]</span></li>
+                  <li class="key k-server" data-does="[[Any server that speaks the OpenAI API]]">{{icon server}}<span>[[Your own server]]</span></li>
+                  <li class="key k-cloud" data-does="[[Prepaid minutes, no key needed]]">{{icon cloud}}<span>[[Cloud]]</span></li>
                 </ul>
             </div>
             <div class="answers">
               <div class="a-phone">
-                <h3>The voice stays in your pocket</h3>
-                <p>You download a model once, and from then on the phone does all the work. It works without a connection, and there is nobody to pay.</p>
-                <p>On a mid-range phone like the Galaxy A55 the text is there about a second after you stop talking. For older phones there are smaller models.</p>
+                <h3>[[The voice stays in your pocket]]</h3>
+                <p>[[You download a model once, and from then on the phone does all the work. It works without a connection, and there is nobody to pay.]]</p>
+                <p>[[On a mid-range phone like the Galaxy A55 the text is there about a second after you stop talking. For older phones there are smaller models.]]</p>
               </div>
               <div class="a-service">
-                <h3>Straight to the service, nowhere else</h3>
-                <p>You sign up with one of these 19 services, copy a key into Dictate and pay them directly for what you use. Some even have a free allowance.</p>
-                <p>Your voice goes to that service without passing any server of mine. If one is down, Dictate can switch to another.</p>
+                <h3>[[Straight to the service, nowhere else]]</h3>
+                <p>[[You sign up with one of these 19 services, copy a key into Dictate and pay them directly for what you use. Some even have a free allowance.]]</p>
+                <p>[[Your voice goes to that service without passing any server of mine. If one is down, Dictate can switch to another.]]</p>
               </div>
               <div class="a-server">
-                <h3>Your machine, your rules</h3>
-                <p>Enter the address of any server that speaks the OpenAI API, for example a Whisper server or Ollama on the computer under your desk. If it is asleep, Dictate wakes it up while you are still talking.</p>
-                <p>It works for the dictation, for the rewording, or for both.</p>
+                <h3>[[Your machine, your rules]]</h3>
+                <p>[[Enter the address of any server that speaks the OpenAI API, for example a Whisper server or Ollama on the computer under your desk. If it is asleep, Dictate wakes it up while you are still talking.]]</p>
+                <p>[[It works for the dictation, for the rewording, or for both.]]</p>
               </div>
               <div class="a-cloud">
-                <h3>For everyone who doesn’t want to deal with keys</h3>
-                <p>You buy a pack of minutes on Google Play and start talking. Packs hold between 150 and 2,200 minutes, and nothing renews by itself.</p>
-                <p>Your words pass through my server, which keeps neither the recording nor the text. Its source code is public as well.</p>
+                <h3>[[For everyone who doesn’t want to deal with keys]]</h3>
+                <p>[[You buy a pack of minutes on Google Play and start talking. Packs hold between 150 and 2,200 minutes, and nothing renews by itself.]]</p>
+                <p>[[Your words pass through my server, which keeps neither the recording nor the text. Its source code is public as well.]]</p>
               </div>
             </div>
           </div>
           <div class="cost">
-            <label for="minutes">How long do you talk to your phone? <output for="minutes">20 minutes a day</output></label>
+            <label for="minutes">[[How long do you talk to your phone?]] <output for="minutes" data-day="[[{time} a day]]">{{minutes 20}}</output></label>
             <input id="minutes" type="range" min="5" max="120" step="5" value="20" data-groq="{{groqHour}}" data-openai="{{openaiHour}}">
             <dl>
-              <div><dt>{{icon phone}}Offline</dt><dd>$0</dd></div>
-              <div><dt>{{icon p-groq}}Groq</dt><dd id="c-groq">$0.40</dd></div>
-              <div><dt>{{icon p-openai}}OpenAI</dt><dd id="c-openai">$1.80</dd></div>
+              <div><dt>{{icon phone}}[[Offline]]</dt><dd>{{usd 0}}</dd></div>
+              <div><dt>{{icon p-groq}}Groq</dt><dd id="c-groq">{{usd 0.40}}</dd></div>
+              <div><dt>{{icon p-openai}}OpenAI</dt><dd id="c-openai">{{usd 1.80}}</dd></div>
             </dl>
-            <p>What the speech recognition would cost in a month of 30 days, at list prices from December 2026 (Whisper Large v3 Turbo and GPT-4o mini Transcribe).</p>
+            <p>[[What the speech recognition would cost in a month of 30 days, at list prices from December 2026 (Whisper Large v3 Turbo and GPT-4o mini Transcribe).]]</p>
           </div>
         </div>
       </section>
@@ -344,10 +345,10 @@
       <section class="languages" aria-labelledby="h-languages">
         <div class="wrap">
           <div class="copy">
-            <h2 id="h-languages">Speak about a hundred languages, type in yours</h2>
-            <p>Dictate recognises which language you are speaking, or you tell it. The keyboard comes with the right keys for each, from AZERTY to Hangul, and doesn’t take words from your other languages for mistakes.</p>
+            <h2 id="h-languages">[[Speak about a hundred languages, type in yours]]</h2>
+            <p>[[Dictate recognises which language you are speaking, or you tell it. The keyboard comes with the right keys for each, from AZERTY to Hangul, and doesn’t take words from your other languages for mistakes.]]</p>
             <fieldset class="tongues">
-              <legend class="sr">Keyboard language</legend>
+              <legend class="sr">[[Keyboard language]]</legend>
               <label><input type="radio" name="language" value="en"><span class="key" lang="en">English</span></label>
               <label><input type="radio" name="language" value="de"><span class="key" lang="de">Deutsch</span></label>
               <label><input type="radio" name="language" value="fr"><span class="key" lang="fr">Français</span></label>
@@ -359,14 +360,14 @@
             </fieldset>
           </div>
           <div class="kb">
-              <img class="l-en" src="/media/kb-en.webp" alt="The keyboard in English" width="1080" height="676" loading="lazy">
-              <img class="l-de" src="/media/kb-de.webp" alt="The keyboard in German" width="1080" height="676" loading="lazy">
-              <img class="l-fr" src="/media/kb-fr.webp" alt="The keyboard in French" width="1080" height="676" loading="lazy">
-              <img class="l-el" src="/media/kb-el.webp" alt="The keyboard in Greek" width="1080" height="676" loading="lazy">
-              <img class="l-uk" src="/media/kb-uk.webp" alt="The keyboard in Ukrainian" width="1080" height="676" loading="lazy">
-              <img class="l-hi" src="/media/kb-hi.webp" alt="The keyboard in Hindi" width="1080" height="676" loading="lazy">
-              <img class="l-ar" src="/media/kb-ar.webp" alt="The keyboard in Arabic" width="1080" height="676" loading="lazy">
-              <img class="l-ko" src="/media/kb-ko.webp" alt="The keyboard in Korean" width="1080" height="676" loading="lazy">
+              <img class="l-en" src="/media/kb-en.webp" alt="[[The keyboard in English]]" width="1080" height="676" loading="lazy">
+              <img class="l-de" src="/media/kb-de.webp" alt="[[The keyboard in German]]" width="1080" height="676" loading="lazy">
+              <img class="l-fr" src="/media/kb-fr.webp" alt="[[The keyboard in French]]" width="1080" height="676" loading="lazy">
+              <img class="l-el" src="/media/kb-el.webp" alt="[[The keyboard in Greek]]" width="1080" height="676" loading="lazy">
+              <img class="l-uk" src="/media/kb-uk.webp" alt="[[The keyboard in Ukrainian]]" width="1080" height="676" loading="lazy">
+              <img class="l-hi" src="/media/kb-hi.webp" alt="[[The keyboard in Hindi]]" width="1080" height="676" loading="lazy">
+              <img class="l-ar" src="/media/kb-ar.webp" alt="[[The keyboard in Arabic]]" width="1080" height="676" loading="lazy">
+              <img class="l-ko" src="/media/kb-ko.webp" alt="[[The keyboard in Korean]]" width="1080" height="676" loading="lazy">
           </div>
         </div>
       </section>
@@ -374,62 +375,62 @@
       <section class="reviews" id="reviews" tabindex="-1" aria-labelledby="h-reviews">
         <div class="wrap">
           <div class="score">
-            <h2 id="h-reviews"><span class="sr">Rated </span><span class="number">{{rating}}</span><span class="sr"> out of 5 stars</span></h2>
+            <h2 id="h-reviews"><span class="sr">[[Rated {{rating}} out of 5 stars]]</span><span class="number" aria-hidden="true">{{rating}}</span></h2>
             <span class="stars" aria-hidden="true">{{icon star}}{{icon star}}{{icon star}}{{icon star}}{{icon star}}</span>
-            <p>on Google Play</p>
+            <p>[[on Google Play]]</p>
             <ul>
-              <li><a class="key" href="{{play reviews}}">{{icon download}}<b>{{installs}}</b>installs</a></li>
-              <li><a class="key" href="https://github.com/DevEmperor/DictateKeyboard">{{icon github}}<b>{{stars}}</b>stars on GitHub</a></li>
+              <li><a class="key" href="{{play reviews}}">{{icon download}}[[<b>{{installs}}</b>installs]]</a></li>
+              <li><a class="key" href="https://github.com/DevEmperor/DictateKeyboard">{{icon github}}[[<b>{{stars}}</b>stars on GitHub]]</a></li>
             </ul>
           </div>
           <div class="wall">
-            <blockquote class="big"><p>“I’m an author, and I’m writing my current novel with this app.”</p><footer>{{icon googleplay}}Google Play, translated from German</footer></blockquote>
-            <blockquote><p>“This just types out what I said without changing it. It works almost flawlessly.”</p><footer>{{icon googleplay}}Google Play, October 2026</footer></blockquote>
-            <blockquote><p>“It did 13 hours of transcription for me so far. I like to use the floating button and it has a big selection of models to choose from.”</p><footer>{{icon googleplay}}Google Play</footer></blockquote>
-            <blockquote><p>“I hardly ever buy apps, I can count them on one hand. But this one is worth every cent.”</p><footer>{{icon googleplay}}Google Play, translated from German</footer></blockquote>
-            <blockquote><p>“I’m currently typing this review using my own transcription model running on my home server. Works absolutely perfectly.”</p><footer>{{icon googleplay}}Google Play</footer></blockquote>
-            <blockquote><p>“By far the best voice to text option out there.”</p><footer>{{icon googleplay}}Google Play, August 2026</footer></blockquote>
-            <blockquote><p>“I never rate anything, but I’m pretty excited about this keyboard.”</p><footer>{{icon googleplay}}Google Play</footer></blockquote>
-            <blockquote><p>“Every update brings improvements you didn’t even know you needed.”</p><footer>{{icon googleplay}}Google Play, translated from German</footer></blockquote>
-            <blockquote><p>“Incredibly capable and worth every penny.”</p><footer>{{icon googleplay}}Google Play, October 2026</footer></blockquote>
+            <blockquote class="big"><p>[[“I’m an author, and I’m writing my current novel with this app.”]]</p><footer>{{icon googleplay}}[[Google Play, translated from German]]</footer></blockquote>
+            <blockquote><p>[[“This just types out what I said without changing it. It works almost flawlessly.”]]</p><footer>{{icon googleplay}}[[Google Play, October 2026|the review is in English]]</footer></blockquote>
+            <blockquote><p>[[“It did 13 hours of transcription for me so far. I like to use the floating button and it has a big selection of models to choose from.”]]</p><footer>{{icon googleplay}}[[Google Play|the review is in English]]</footer></blockquote>
+            <blockquote><p>[[“I hardly ever buy apps, I can count them on one hand. But this one is worth every cent.”]]</p><footer>{{icon googleplay}}[[Google Play, translated from German]]</footer></blockquote>
+            <blockquote><p>[[“I’m currently typing this review using my own transcription model running on my home server. Works absolutely perfectly.”]]</p><footer>{{icon googleplay}}[[Google Play|the review is in English]]</footer></blockquote>
+            <blockquote><p>[[“By far the best voice to text option out there.”]]</p><footer>{{icon googleplay}}[[Google Play, August 2026|the review is in English]]</footer></blockquote>
+            <blockquote><p>[[“I never rate anything, but I’m pretty excited about this keyboard.”]]</p><footer>{{icon googleplay}}[[Google Play|the review is in English]]</footer></blockquote>
+            <blockquote><p>[[“Every update brings improvements you didn’t even know you needed.”]]</p><footer>{{icon googleplay}}[[Google Play, translated from German]]</footer></blockquote>
+            <blockquote><p>[[“Incredibly capable and worth every penny.”]]</p><footer>{{icon googleplay}}[[Google Play, October 2026|the review is in English]]</footer></blockquote>
           </div>
         </div>
       </section>
 
       <section class="trust" aria-labelledby="h-trust">
         <div class="wrap">
-          <h2 id="h-trust" class="center">A keyboard sees everything. So look inside.</h2>
+          <h2 id="h-trust" class="center">[[A keyboard sees everything. So look inside.]]</h2>
           <ul>
-            <li><img class="cap" src="/media/k-code.webp" alt="" width="160" height="160" loading="lazy"><h3>The code is public</h3><p>The app and the server behind Dictate Cloud are <a href="https://github.com/DevEmperor/DictateKeyboard">open source</a>. Anyone can check what they do, or build the app themselves.</p></li>
-            <li><img class="cap" src="/media/k-lock.webp" alt="" width="160" height="160" loading="lazy"><h3>Your typing stays here</h3><p>Typing, suggestions and translation happen on the phone. Your voice goes only to the listener you picked, and a text only leaves when you run a prompt on it.</p></li>
-            <li><img class="cap" src="/media/k-heart.webp" alt="" width="160" height="160" loading="lazy"><h3>You are the customer</h3><p>No ads, no tracking and no subscription. One person makes this app, and it is paid for by the people who buy it.</p></li>
+            <li><img class="cap" src="/media/k-code.webp" alt="" width="160" height="160" loading="lazy"><h3>[[The code is public]]</h3><p>[[The app and the server behind Dictate Cloud are <a href="https://github.com/DevEmperor/DictateKeyboard">open source</a>. Anyone can check what they do, or build the app themselves.]]</p></li>
+            <li><img class="cap" src="/media/k-lock.webp" alt="" width="160" height="160" loading="lazy"><h3>[[Your typing stays here]]</h3><p>[[Typing, suggestions and translation happen on the phone. Your voice goes only to the listener you picked, and a text only leaves when you run a prompt on it.]]</p></li>
+            <li><img class="cap" src="/media/k-heart.webp" alt="" width="160" height="160" loading="lazy"><h3>[[You are the customer]]</h3><p>[[No ads, no tracking and no subscription. One person makes this app, and it is paid for by the people who buy it.]]</p></li>
           </ul>
         </div>
       </section>
 
       <section class="faq" id="questions" tabindex="-1" aria-labelledby="h-faq">
         <div class="wrap">
-          <h2 id="h-faq" class="center">Before you buy</h2>
+          <h2 id="h-faq" class="center">[[Before you buy]]</h2>
           <div class="list">
             <details>
-              <summary>Do I need an API key?</summary>
-              <p>No. Dictate asks during setup how you want to use it. An offline model and Dictate Cloud both work without one. A key of your own is worth it if you dictate a lot, because it is the cheapest way to use the best services.</p>
+              <summary>[[Do I need an API key?]]</summary>
+              <p>[[No. Dictate asks during setup how you want to use it. An offline model and Dictate Cloud both work without one. A key of your own is worth it if you dictate a lot, because it is the cheapest way to use the best services.]]</p>
             </details>
             <details>
-              <summary>Which languages does it understand?</summary>
-              <p>About a hundred, depending on the service you choose, and it can recognise by itself which one you are speaking. The offline models each cover fewer: one knows 25 European languages, others are made for Asian languages, Arabic or Russian.</p>
+              <summary>[[Which languages does it understand?]]</summary>
+              <p>[[About a hundred, depending on the service you choose, and it can recognise by itself which one you are speaking. The offline models each cover fewer: one knows 25 European languages, others are made for Asian languages, Arabic or Russian.]]</p>
             </details>
             <details>
-              <summary>Will it run on my phone?</summary>
-              <p>It runs on Android 8 and newer. Offline dictation is quicker on a recent phone, and there are small models for older ones. There is no version for the iPhone.</p>
+              <summary>[[Will it run on my phone?]]</summary>
+              <p>[[It runs on Android 8 and newer. Offline dictation is quicker on a recent phone, and there are small models for older ones. There is no version for the iPhone.]]</p>
             </details>
             <details>
-              <summary>Can it see everything I type?</summary>
-              <p>Every keyboard can, so it matters what happens with it. What you type stays on your phone. Your voice goes only to the listener you picked, and text is sent out only when you use a prompt on it. There are no ads and no tracking.</p>
+              <summary>[[Can it see everything I type?]]</summary>
+              <p>[[Every keyboard can, so it matters what happens with it. What you type stays on your phone. Your voice goes only to the listener you picked, and text is sent out only when you use a prompt on it. There are no ads and no tracking.]]</p>
             </details>
             <details>
-              <summary>Is there a free version?</summary>
-              <p>Not on Google Play, but the source code is free and you can build the app yourself. If you buy it and it isn’t for you, you can <a href="https://support.google.com/googleplay/answer/2479637">ask Google Play for a refund</a> within 48 hours.</p>
+              <summary>[[Is there a free version?]]</summary>
+              <p>[[Not on Google Play, but the source code is free and you can build the app yourself. If you buy it and it isn’t for you, you can <a href="https://support.google.com/googleplay/answer/2479637">ask Google Play for a refund</a> within 48 hours.]]</p>
             </details>
           </div>
         </div>
@@ -437,13 +438,13 @@
 
       <section class="last">
         <div class="wrap">
-          <h2>Buy it once, keep it</h2>
-          <p class="lead">{{priceUS}} in the US, {{priceDE}} in Germany, your local price everywhere else. All updates are included.</p>
+          <h2>[[Buy it once, keep it]]</h2>
+          <p class="lead">[[{{priceUS}} in the US, {{priceDE}} in Germany, your local price everywhere else. All updates are included.]]</p>
           <div class="ways">
-            <a class="badge" href="{{play footer}}"><img src="/media/google-play.webp" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+            <a class="badge" href="{{play footer}}"><img src="/media/google-play.webp" alt="[[Get it on Google Play]]" width="564" height="168" loading="lazy"></a>
             <figure class="qr">
-              <img src="/media/qr.svg" alt="QR code for the Google Play page" width="196" height="196" loading="lazy">
-              <figcaption>On a computer? Point your phone here.</figcaption>
+              <img src="/media/qr.svg" alt="[[QR code for the Google Play page]]" width="196" height="196" loading="lazy">
+              <figcaption>[[On a computer? Point your phone here.]]</figcaption>
             </figure>
           </div>
         </div>
