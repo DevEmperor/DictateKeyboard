@@ -164,13 +164,15 @@ class PopupMappingsTest {
     }
 
     @Test
-    fun `the ukrainian soft sign offers the ascii apostrophe first`() {
-        // Issue #506: `ʼ` (U+02BC) used to come first, and nothing folded it to `'` before lookup. It is
-        // folded now, but the character people expect is still the one that should sit under the finger.
-        val softSign = mapping("uk")["ь"]!!.jsonObject
-        val relevant = softSign["relevant"]!!.jsonArray
-        assertEquals("'", relevant[0].jsonObject["label"]?.jsonPrimitive?.content)
-        assertEquals("ʼ", relevant[1].jsonObject["label"]?.jsonPrimitive?.content)
+    fun `the ukrainian soft sign keeps the ascii apostrophe under the finger`() {
+        // Issue #506. The second place, not the first: `ь` sits in the right half of the keyboard, where a popup
+        // without a `main` key opens to the left and preselects its second entry. Seen on the emulator with the
+        // symbol hints off; with them on the hint is preselected and the two apostrophes stand on either side.
+        for (name in listOf("uk", "uk-cyr-ext")) {
+            val relevant = mapping(name)["ь"]!!.jsonObject["relevant"]!!.jsonArray
+            assertEquals("ʼ", relevant[0].jsonObject["label"]?.jsonPrimitive?.content, name)
+            assertEquals("'", relevant[1].jsonObject["label"]?.jsonPrimitive?.content, name)
+        }
     }
 
     @Test

@@ -80,6 +80,30 @@ object WordRun {
     /** The three apostrophe spellings the Ukrainian/Belarusian layouts can produce. */
     private fun isApostrophe(char: Char): Boolean = char == '\'' || char == '’' || char == 'ʼ'
 
+    /**
+     * Whether a word list may judge the spelling of [word] in [lang], as far as its apostrophes go
+     * (issue #506). Always, outside APOSTROPHE_LANGS and for a word without one. Otherwise not in two cases:
+     *
+     *  - The word stops at the apostrophe. That is `м'` on its way to `м'ясо`, or the closing quote of
+     *    `'добрий день'` — nothing can tell which — and the nearest dictionary word is always the same one
+     *    without it, so a correction would take the user's quote away.
+     *  - The list has no apostrophe word at all ([listHasApostrophes]). The published `uk.json` is one: its
+     *    corpus split every word there, so `м'ясо` and `п'ять` are unknown to it and look like typos.
+     */
+    fun mayBeJudged(word: String, lang: String?, listHasApostrophes: Boolean): Boolean =
+        lang !in APOSTROPHE_LANGS || word.none { isApostrophe(it) } ||
+            (listHasApostrophes && !isApostrophe(word.last()))
+
+    /**
+     * [dictWord] with the apostrophe [typed] is being written with, in the languages where the three are one
+     * letter: whoever types `’` must not get `'` back from a suggestion. The lists store `'`.
+     */
+    fun withApostropheOf(typed: String, dictWord: String, lang: String?): String {
+        if (lang !in APOSTROPHE_LANGS) return dictWord
+        val own = typed.firstOrNull { isApostrophe(it) } ?: return dictWord
+        return dictWord.replace('\'', own)
+    }
+
     /** The shortest thing that can pass for a domain suffix: `.de`, `.co`. */
     private const val MIN_TLD_LENGTH = 2
 
@@ -96,7 +120,8 @@ object WordRun {
      */
     fun continuesRun(run: String, char: Char, lang: String? = null): Boolean = when {
         run.isEmpty() -> false
-        lang in APOSTROPHE_LANGS && isApostrophe(char) -> run.last().isLetter()
+        // Asked separately because `ʼ` is a letter to Unicode, and one apostrophe does not follow another.
+        lang in APOSTROPHE_LANGS && isApostrophe(char) -> run.last().isLetter() && !isApostrophe(run.last())
         char.isLetterOrDigit() -> true
         // The trigger. One per address — a second `@` is somebody's typo or a different construction.
         char == '@' -> !run.contains('@') && run.any { it.isLetterOrDigit() }
@@ -209,6 +234,13 @@ object WordRun {
      * `jannis@example.com.` — the address plus the full stop that had nothing to do with it. Trailing
      * separators come off before anything is stored; the ones that are part of the address (a dot
      * inside the domain, a trailing digit) are not at the end.
+     *
+     * In the languages of APOSTROPHE_LANGS the closing quote of `'добрий день'` stays on the word the same
+     * way, and comes off the same way ([lang], issue #506).
      */
-    fun trimTrailingPunctuation(word: String): String = word.trimEnd('.', ',', ';', ':', '!', '?', '-')
+    fun trimTrailingPunctuation(word: String, lang: String? = null): String = word.trimEnd {
+        it in SENTENCE_PUNCTUATION || (lang in APOSTROPHE_LANGS && isApostrophe(it))
+    }
+
+    private const val SENTENCE_PUNCTUATION = ".,;:!?-"
 }

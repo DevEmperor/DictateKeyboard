@@ -108,6 +108,13 @@ object DictFold {
         lang in ARABIC_SCRIPT || lang in ACCENT_FOLDED || lang in APOSTROPHE_FOLDED
 
     /**
+     * Whether a word of [lang] that the dictionary knows only by its key is a spelling to restore: `hote` for
+     * hôte, ان for أن. Not where only the apostrophe folds — `м’ясо` and `м'ясо` are the same word written
+     * with another key, and swapping one for the other on Space would correct nothing (issue #506).
+     */
+    fun restoresSpellings(lang: String): Boolean = lang in ARABIC_SCRIPT || lang in ACCENT_FOLDED
+
+    /**
      * The dictionary key for [word] in [lang]. Both the stored words and the typed word go through this,
      * so the two always meet.
      */

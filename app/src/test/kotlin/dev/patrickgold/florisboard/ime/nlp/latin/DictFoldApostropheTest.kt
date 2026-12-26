@@ -49,6 +49,15 @@ class DictFoldApostropheTest {
         assertTrue(DictFold.hasNonTrivialFold("fr"))
     }
 
+    /** Another apostrophe is not a misspelling, so nothing is restored on Space. */
+    @Test
+    fun `only letters are restored, never the apostrophe`() {
+        assertFalse(DictFold.restoresSpellings("uk"))
+        assertFalse(DictFold.restoresSpellings("be"))
+        for (lang in listOf("fr", "pl", "af", "ar")) assertTrue(DictFold.restoresSpellings(lang), lang)
+        assertFalse(DictFold.restoresSpellings("en"))
+    }
+
     @Test
     fun `the apostrophe languages are folded indexes as well as keys`() {
         assertTrue(DictFold.hasNonTrivialFold("uk"))

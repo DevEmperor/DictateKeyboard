@@ -695,6 +695,12 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
          */
         val knowsCase: Boolean by lazy { listKnowsCase(canonical.values) }
 
+        /** Whether this list holds any word with an apostrophe in it ([WordRun.mayBeJudged], issue #506). */
+        val hasApostrophes: Boolean by lazy { freq.keys.any { '\'' in it } }
+
+        /** Whether this list may call [word] misspelled, as far as its apostrophes go ([WordRun.mayBeJudged]). */
+        fun mayJudge(word: String): Boolean = WordRun.mayBeJudged(word, lang, hasApostrophes)
+
         /**
          * How to show [key] when a context table says the corpus wrote it [written] there (issue #451):
          * the dictionary's own form of that spelling, so a noun keeps its capital; the corpus spelling
@@ -1413,6 +1419,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             accentlessSpellingOf(trimmed, subtype)?.let { return SpellingResult.typo(it.toTypedArray()) }
             return SpellingResult.validWord()
         }
+        if (!index.mayJudge(trimmed)) return SpellingResult.validWord()
         // Unknown word → typo, offering the closest dictionary words as corrections (may be empty).
         // Re-rank by the previous word (Tier 2 bigram context) when available.
         val prevWord = precedingWords.lastOrNull()
@@ -1499,7 +1506,10 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         if (word.isEmpty()) return nextWordPredictions(subtype, content, maxCandidateCount)
 
         fun cased(dictWord: String): String =
-            casedLikeTyped(word, dictWord) { it.uppercase(subtype.primaryLocale) }
+            casedLikeTyped(
+                typed = word,
+                dictWord = WordRun.withApostropheOf(word, dictWord, normalizeLang(subtype.primaryLocale.language)),
+            ) { it.uppercase(subtype.primaryLocale) }
 
         // Dedup by lowercase key, preserving order: German umlaut/ß restoration first (so it leads the
         // strip), then the user's personal dictionary, then the main dictionary ranked by frequency.
@@ -1577,7 +1587,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         // Length 2 rather than the 3 the German and apostrophe blocks use: Arabic's most-written words are
         // two letters (من، في، ما), and فى → في is exactly the fix being asked for. It suits French as
         // well — ca → ça is worth having, while ou and a are real words and never reach here.
-        if (DictFold.hasNonTrivialFold(index.lang) && word.length >= 2) {
+        if (DictFold.restoresSpellings(index.lang) && word.length >= 2) {
             val key = index.fold(word)
             val forms = index.formsOf(key)
             // What the previous word says about the accents (issue #451), for the languages where that
@@ -1796,7 +1806,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         // Whether this word is a candidate for a spelling fix at all. One value rather than the same
         // conditions written twice, because the block that corrects and the slots reserved *for* correcting
         // have to agree — the digit rule (issue #309) was easy to add to one of them and forget in the other.
-        val mayCorrect = !isKnown && word.length >= 3 && isDictionaryJudgeable(word)
+        val mayCorrect = !isKnown && word.length >= 3 && isDictionaryJudgeable(word) && index.mayJudge(word)
         // Reserve a few slots for edit-distance corrections so a typo's fix isn't crowded out by prefix
         // completions of that typo (issue #212). Only when we'd actually correct.
         val completionCap = if (mayCorrect) {
@@ -2213,7 +2223,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         val enabled = prefs.wordLearningIsOn
         // A sentence that ends on an address hands over `jannis@example.com.` — the dot stays inside the
         // run while it is being typed (issue #318) and has nothing to do with the address afterwards.
-        val trimmed = WordRun.trimTrailingPunctuation(word.trim())
+        // Likewise the closing quote behind a Ukrainian word (#506).
+        val trimmed = WordRun.trimTrailingPunctuation(word.trim(), normalizeLang(subtype.primaryLocale.language))
         // Cheap refusals first — the common case by far is a word the dictionary already knows, and this
         // runs at every word boundary.
         if (!enabled || origin != WordOrigin.TYPED || isPrivateSession) return LearnOutcome.NOTHING
@@ -2249,7 +2260,9 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         val slip = if (trustedByUser || ourPromotedWord || WordRun.isAddressLike(trimmed)) {
             false
         } else {
-            val reading = tapPoints?.let { beamReadingOf(trimmed, subtype, index, it) }
+            // One point per character, so what was trimmed off the word comes off the taps as well.
+            val points = tapPoints?.let { if (it.size > trimmed.length * 2) it.copyOf(trimmed.length * 2) else it }
+            val reading = points?.let { beamReadingOf(trimmed, subtype, index, it) }
             WordLearningGate.looksLikeASlip(
                 typedWord = trimmed,
                 hadTapEvidence = tapPoints != null,
@@ -2312,8 +2325,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         if (!prefs.wordLearningIsOn) return
         val lang = dictLangFor(subtype) ?: return
         val index = lowerIndexFor(subtype)
-        val prev = index.fold(previousWord.trim())
-        val next = word.trim()
+        val prev = index.fold(WordRun.trimTrailingPunctuation(previousWord.trim(), lang))
+        val next = WordRun.trimTrailingPunctuation(word.trim(), lang)
         if (prev.isEmpty() || next.isEmpty()) return
         LearnedWordsStore.noteBigram(appContext, prev, next, lang)
     }

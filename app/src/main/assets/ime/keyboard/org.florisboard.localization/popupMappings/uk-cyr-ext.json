@@ -29,8 +29,8 @@
     },
     "ь": {
       "relevant": [
-        { "$": "auto_text_key", "code":  39, "label": "'" },
         { "$": "auto_text_key", "code":  700, "label": "ʼ" },
+        { "$": "auto_text_key", "code":  39, "label": "'" },
         { "$": "auto_text_key", "code":  1098, "label": "ъ" }
       ]
     },
