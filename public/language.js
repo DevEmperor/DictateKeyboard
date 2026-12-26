@@ -5,6 +5,13 @@
   const known = [...document.querySelectorAll('link[rel="alternate"]')].map((link) => new URL(link.href).pathname.split("/")[1] || "en");
   let picked;
   try { picked = localStorage.getItem("language"); } catch { /* storage is blocked, the browser's languages decide */ }
-  const wanted = [picked, ...navigator.languages].map((tag) => tag?.slice(0, 2).toLowerCase()).find((code) => known.includes(code));
+  // Spanish outside Spain, French in Canada and Portuguese outside Brazil have pages of their own.
+  const page = (tag = "") => {
+    const code = tag.toLowerCase();
+    if (/^es-(?!es)/.test(code)) return "es-419";
+    if (/^pt-(?!br)/.test(code)) return "pt-pt";
+    return code === "fr-ca" ? code : code.slice(0, 2);
+  };
+  const wanted = [picked ?? "", ...navigator.languages].map(page).find((code) => known.includes(code));
   if (wanted && wanted !== "en") location.replace(`/${wanted}/${location.search}${location.hash}`);
 })();

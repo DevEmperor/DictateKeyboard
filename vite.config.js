@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
-import { languages, localize, variants } from "./languages.js";
+import { address, languages, localize, read } from "./languages.js";
 
 const root = import.meta.dirname;
 const PLAY = "https://play.google.com/store/apps/details?id=net.devemperor.dictate";
@@ -43,8 +43,7 @@ const translated = {
   enforce: "post",
   configureServer(server) {
     server.middlewares.use((request, _, next) => {
-      const [, code, rest] = request.url.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)(\/.*)$/) ?? [];
-      if (code in languages || code in variants) request.url = rest;
+      request.url = read(request.url).page;
       next();
     });
   },
@@ -52,8 +51,7 @@ const translated = {
     order: "post",
     handler(html, { server, path, originalUrl = "/" }) {
       if (!server) return html;
-      const code = originalUrl.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\//)?.[1];
-      return localize(html, code in languages || code in variants ? code : "en", visible(path), { draft: true });
+      return localize(html, read(originalUrl).code, visible(path), { draft: true });
     },
   },
   generateBundle: {
@@ -64,11 +62,11 @@ const translated = {
         for (const code of Object.keys(languages)) {
           const source = localize(html, code, visible(asset.fileName));
           if (code === "en") asset.source = source;
-          else this.emitFile({ type: "asset", fileName: `${code}/${asset.fileName}`, source });
+          else this.emitFile({ type: "asset", fileName: `${address(code, "/").slice(1)}${asset.fileName}`, source });
         }
       }
       const changed = JSON.parse(readFileSync(resolve(root, "facts.json"), "utf8")).checked;
-      const places = ["/", "/privacy", "/imprint"].flatMap((page) => Object.keys(languages).map((code) => `${code === "en" ? "" : `/${code}`}${page}`));
+      const places = ["/", "/privacy", "/imprint"].flatMap((page) => Object.keys(languages).map((code) => address(code, page)));
       this.emitFile({
         type: "asset", fileName: "sitemap.xml",
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${

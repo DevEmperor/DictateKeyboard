@@ -10,14 +10,18 @@ const root = import.meta.dirname;
 const site = "https://dictatekeyboard.com";
 
 /** `tag` goes into the page and formats its numbers, `country` is the one whose Google Play price is shown.
- *  Russian shows the American one, because Google Play sells nothing in Russia. */
+ *  Russian shows the American one, because Google Play sells nothing in Russia.
+ *  `base`: the same language as spoken elsewhere. Its file holds only the texts that differ, and its clips are those of the base. */
 export const languages = {
   en: { name: "English", tag: "en", country: "US" },
   de: { name: "Deutsch", tag: "de", country: "DE" },
-  es: { name: "Español", tag: "es", country: "ES" },
-  fr: { name: "Français", tag: "fr", country: "FR", megabyte: "Mo" },
+  es: { name: "Español (España)", tag: "es", country: "ES" },
+  "es-419": { name: "Español (Latinoamérica)", tag: "es-419", country: "MX", base: "es" },
+  fr: { name: "Français (France)", tag: "fr", country: "FR", megabyte: "Mo" },
+  "fr-CA": { name: "Français (Canada)", tag: "fr-CA", country: "CA", megabyte: "Mo", base: "fr" },
   it: { name: "Italiano", tag: "it", country: "IT" },
-  pt: { name: "Português", tag: "pt-BR", country: "BR" },
+  pt: { name: "Português (Brasil)", tag: "pt-BR", country: "BR" },
+  "pt-PT": { name: "Português (Portugal)", tag: "pt-PT", country: "PT", base: "pt" },
   pl: { name: "Polski", tag: "pl", country: "PL" },
   tr: { name: "Türkçe", tag: "tr", country: "TR" },
   ru: { name: "Русский", tag: "ru", country: "US", megabyte: "МБ" },
@@ -27,22 +31,25 @@ export const languages = {
   ko: { name: "한국어", tag: "ko", country: "KR" },
 };
 
-/** Languages that only the graphics of the Google Play listing know: another language with some texts of its own. */
-export const variants = { "pt-PT": "pt" };
-
 const json = (path) => (existsSync(resolve(root, path)) ? JSON.parse(readFileSync(resolve(root, path), "utf8")) : {});
 
 /** Every marked text of a page: [the text as it is marked, the English one]. */
 export const marked = (html) => [...html.matchAll(/\[\[(.+?)\]\]/gs)].map(([, key]) => [key, key.split("|")[0]]);
 
-/** The address of a page ("/", "/privacy") in a language. */
-const address = (code, page) => `${code === "en" ? "" : `/${code}`}${page}`;
+/** The address of a page ("/", "/privacy") in a language: "/", "/de/", "/pt-pt/privacy". */
+export const address = (code, page) => `${code === "en" ? "" : `/${code.toLowerCase()}`}${page}`;
+
+/** The language an address is in, and the address without it. */
+export const read = (url) => {
+  const [, folder, rest] = url.match(/^\/([a-z]{2}(?:-[a-z0-9]+)?)(\/.*)$/) ?? [];
+  const code = Object.keys(languages).find((code) => code.toLowerCase() === folder);
+  return code ? { code, page: rest } : { code: "en", page: url };
+};
 
 export function localize(html, code, page, { draft = false } = {}) {
-  const base = variants[code] ?? code;
-  const { name, tag, country, megabyte = "MB" } = languages[base];
+  const { name, tag, country, megabyte = "MB", base = code } = languages[code];
   const facts = json("facts.json");
-  const strings = { ...json(`languages/${base}.json`), ...(base === code ? {} : json(`languages/store/${code}.json`)) };
+  const strings = { ...json(`languages/${base}.json`), ...json(`languages/${code}.json`) };
   // When the two messages of the race are sent, in seconds of its clips; without clips of its own a language shows the English ones.
   const raceStart = 0.6;
   const [typedUntil, spokenUntil] = facts.race[base] ?? facts.race.en;
@@ -69,7 +76,7 @@ export function localize(html, code, page, { draft = false } = {}) {
     installs: `${new Intl.NumberFormat(tag).format(parseInt(facts.installs.replace(/\D/g, ""), 10))}+`,
     tryLang: code === "en" ? "es" : "en",
     languageName: name,
-    languageCode: code.toUpperCase(),
+    languageCode: base.toUpperCase(),
     languages: Object.entries(languages).map(([other, { name: label, tag: lang }]) =>
       `<li><a href="${address(other, page)}" lang="${lang}" hreflang="${lang}"${other === code ? ' aria-current="true"' : ""}>${label}</a></li>`).join(""),
   };
@@ -93,7 +100,10 @@ export function localize(html, code, page, { draft = false } = {}) {
       return values[key];
     })
     // A picture or a clip that exists in the language of the page takes the place of the English one.
-    .replace(/\/media\/([\w./-]+)/g, (path, file) => (existsSync(resolve(root, `public/media/${base}/${file}`)) ? `/media/${base}/${file}` : path));
+    .replace(/\/media\/([\w./-]+)/g, (path, file) => {
+      const own = [code, base].find((folder) => existsSync(resolve(root, `public/media/${folder}/${file}`)));
+      return own ? `/media/${own}/${file}` : path;
+    });
   if (missing.length && !draft) throw new Error(`languages/${code}.json lacks ${missing.length} texts, the first one: ${missing[0]}`);
   return result;
 }

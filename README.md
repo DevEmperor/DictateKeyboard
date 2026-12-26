@@ -47,6 +47,10 @@ the one of the same name in `public/media/`.
 The start page sends visitors to the first language of their browser that exists (`public/language.js`). Whoever picks
 a language in the header or the footer keeps it.
 
+Spanish, French and Portuguese exist twice, for Spain and Latin America, France and Canada, Brazil and Portugal, as in the
+Google Play listing. The second one is a line with a `base` in `languages.js`; its file holds only the texts that differ,
+and whatever is missing there comes from the base. A changed English text therefore needs a look at these files, too.
+
 A new language needs a line in `languages.js`, its file (`npm run strings -- --list` prints the English texts) and the
 price of its country (`npm run facts`).
 

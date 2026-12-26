@@ -36,6 +36,6 @@ const next = {
   stars: String(repo.stargazers_count),
   prices: Object.fromEntries(countries.map((country) => [country, listings[country].price])),
 };
-const written = (value) => JSON.stringify(value, null, 2).replace(/\[\s+([\d.]+),\s+("\w+")\s+\]/g, "[$1, $2]");
+const written = (value) => JSON.stringify(value, null, 2).replace(/\[\s+([\d.]+),\s+("\w+"|[\d.]+)\s+\]/g, "[$1, $2]");
 writeFileSync(file, `${written(next)}\n`);
 for (const key of Object.keys(next)) if (written(next[key]) !== written(facts[key])) console.log(`${key}: ${written(facts[key])} → ${written(next[key])}`);

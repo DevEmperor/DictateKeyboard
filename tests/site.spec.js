@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { languages, localize } from "../languages.js";
+import { address, languages, localize } from "../languages.js";
 
 const facts = JSON.parse(readFileSync(new URL("../facts.json", import.meta.url), "utf8"));
 const [typedSeconds, spokenSeconds] = facts.race.en.map((until) => Math.round(until - 0.6));
@@ -70,10 +70,10 @@ for (const [name, width, height] of [["small phone", 320, 640], ["phone", 390, 8
 
 for (const code of Object.keys(languages).filter((code) => code !== "en")) {
   test(`the page in ${code} is complete, says what it is in, and fits every screen`, async ({ page }) => {
-    await page.goto(`/${code}/`);
+    await page.goto(address(code, "/"));
     await expect(page.locator("html")).toHaveAttribute("lang", languages[code].tag);
     await expect(page.locator("body")).not.toContainText(/\[\[|\]\]|\{\{|\}\}/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://dictatekeyboard.com/${code}/`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://dictatekeyboard.com${address(code, "/")}`);
     await expect(page.locator('link[rel="alternate"]')).toHaveCount(Object.keys(languages).length + 1);
     await page.evaluate(() => document.fonts.ready);
     // Around 1280 and 1376 pixels the header gains its links and their icons.
@@ -85,7 +85,7 @@ for (const code of Object.keys(languages).filter((code) => code !== "en")) {
       expect((await page.request.get(src)).headers()["content-type"], src).toMatch(/^(image|video)\//);
     }
     for (const path of ["privacy", "imprint"]) {
-      await page.goto(`/${code}/${path}`);
+      await page.goto(address(code, `/${path}`));
       await expect(page.locator("html")).toHaveAttribute("lang", languages[code].tag);
       await expect(page.locator("h1")).toBeVisible();
     }
@@ -93,7 +93,7 @@ for (const code of Object.keys(languages).filter((code) => code !== "en")) {
 }
 
 test("visitors get the page in the first language of their browser that exists", async ({ browser }) => {
-  for (const [locale, path] of [["de-AT", "/de/"], ["pt-PT", "/pt/"], ["ja", "/ja/"], ["en-GB", "/"], ["nl-NL", "/"]]) {
+  for (const [locale, path] of [["de-AT", "/de/"], ["pt-PT", "/pt-pt/"], ["pt-BR", "/pt/"], ["pt", "/pt/"], ["es-ES", "/es/"], ["es-MX", "/es-419/"], ["fr-CA", "/fr-ca/"], ["fr-CH", "/fr/"], ["ja", "/ja/"], ["en-GB", "/"], ["nl-NL", "/"]]) {
     const page = await browser.newPage({ locale });
     await page.goto("/?utm_source=x#reviews");
     await page.waitForURL((url) => url.pathname === path);
@@ -139,7 +139,7 @@ test("the seconds in the headline agree with their number in Polish and Russian"
   const words = { pl: { one: "sekundę", few: "sekundy", many: "sekund" }, ru: { one: "секунду", few: "секунды", many: "секунд" } };
   for (const [code, forms] of Object.entries(words)) {
     const seconds = Math.round((facts.race[code] ?? facts.race.en)[0] - 0.6);
-    await page.goto(`/${code}/`);
+    await page.goto(address(code, "/"));
     expect((await page.locator("h1").innerText()).replace(/\s+/g, " ")).toContain(`${seconds} ${forms[new Intl.PluralRules(code).select(seconds)]} `);
   }
 });

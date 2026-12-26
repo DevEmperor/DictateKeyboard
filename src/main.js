@@ -193,6 +193,6 @@ if ($("#minutes")) {
 /* A language picked by hand counts for the next visit (public/language.js). */
 for (const link of $$(".pick a")) {
   link.addEventListener("click", () => {
-    try { localStorage.setItem("language", link.pathname.match(/^\/([a-z]{2})\//)?.[1] ?? "en"); } catch { /* storage is blocked */ }
+    try { localStorage.setItem("language", link.pathname.match(/^\/([a-z]{2}(?:-[a-z0-9]+)?)\//)?.[1] ?? "en"); } catch { /* storage is blocked */ }
   });
 }

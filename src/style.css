@@ -128,7 +128,7 @@ button.tongue { display: flex; align-items: center; gap: 0.35rem; height: 2.75re
 button.tongue:is(:hover, .top:has(#picker:popover-open) *) { background: rgb(38 37 45 / 0.09); }
 .pick a { display: block; border-radius: 0.8rem; text-decoration: none; }
 #picker {
-  position: fixed; inset: 5.1rem max(0.75rem, (100vw - 76rem) / 2) auto auto; width: 19rem; margin: 0; padding: 0.55rem; border: 1px solid rgb(255 255 255 / 0.7); border-radius: 1.35rem;
+  position: fixed; inset: 5.1rem max(0.75rem, (100vw - 76rem) / 2) auto auto; width: max-content; max-width: calc(100vw - 1.5rem); margin: 0; padding: 0.55rem; border: 1px solid rgb(255 255 255 / 0.7); border-radius: 1.35rem;
   background: var(--paper); color: inherit; box-shadow: 0 1.5rem 3.5rem rgb(38 37 45 / 0.28);
   transform-origin: 80% 0; opacity: 0; scale: 0.9; translate: 0 -0.5rem;
   transition: opacity 0.18s, scale 0.22s var(--ease), translate 0.22s var(--ease), display 0.22s allow-discrete, overlay 0.22s allow-discrete;

@@ -9,15 +9,15 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer } from "vite";
-import { languages, variants } from "../languages.js";
+import { address, languages } from "../languages.js";
 
 const [folder, screens, locale = "en-US", only] = process.argv.slice(2);
 if (!screens) throw new Error("npm run store -- <folder> <folder with the phone screens> [locale] [figure]");
-const code = locale in variants ? locale : locale.split("-")[0];
-if (!(code in languages) && !(code in variants)) throw new Error(`no language for ${locale}`);
+const code = locale in languages ? locale : locale.split("-")[0];
+if (!(code in languages)) throw new Error(`no language for ${locale}`);
 mkdirSync(folder, { recursive: true });
 const merged = mkdtempSync(join(tmpdir(), "screens-"));
-for (const part of ["", variants[code] ?? code, code]) {
+for (const part of ["", languages[code].base ?? code, code]) {
   if (existsSync(join(screens, part))) cpSync(join(screens, part), merged, { recursive: true, filter: (path) => path === join(screens, part) || /\.png$/.test(path) });
 }
 // Several languages can be rendered side by side, each with a server of its own.
@@ -27,7 +27,7 @@ const { port } = server.httpServer.address();
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 // Drawn at twice the size and scaled down, so that small type in the phone screens stays clean.
 const page = await browser.newPage({ viewport: { width: 1300, height: 1000 }, deviceScaleFactor: 2 });
-await page.goto(`http://localhost:${port}${code === "en" ? "" : `/${code}`}/tools/store.html?screens=${encodeURIComponent(merged)}`);
+await page.goto(`http://localhost:${port}${address(code, "/tools/store.html")}?screens=${encodeURIComponent(merged)}`);
 await page.waitForSelector("body[data-ready]");
 await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((image) => image.decode()),
   ...[...document.querySelectorAll("video")].map((video) => new Promise((done) => { video.onseeked = done; video.currentTime = 12.2; }))]));

@@ -11,16 +11,16 @@ if (process.argv.includes("--list")) {
   console.log(JSON.stringify(Object.fromEntries(texts), null, 1));
   process.exit();
 }
-// A price may be the local one, everything else has to come back exactly.
-const parts = (text) => [...text.matchAll(/<[^>]+>|\{+\w[^}]*\}+/g)].map(([part]) => part.replace(/price(US|DE)/, "price")).sort().join(" ");
+// A price may be the local one and lines may break elsewhere, everything else has to come back exactly.
+const parts = (text) => [...text.matchAll(/<(?!br>)[^>]+>|\{+\w[^}]*\}+/g)].map(([part]) => part.replace(/price(US|DE)/, "price")).sort().join(" ");
 let problems = 0;
 const say = (...words) => { problems += 1; console.log(...words); };
-for (const code of Object.keys(languages).filter((code) => code !== "en")) {
+for (const [code, { base }] of Object.entries(languages).filter(([code]) => code !== "en")) {
   const path = `languages/${code}.json`;
   if (!existsSync(new URL(`../${path}`, import.meta.url))) { say(code, "has no file"); continue; }
   const strings = JSON.parse(read(path));
   for (const [key, english] of texts) {
-    if (!(key in strings)) say(code, "lacks", key);
+    if (!(key in strings)) { if (!base) say(code, "lacks", key); }
     else if (parts(english) !== parts(strings[key])) say(code, "differs in links or placeholders:", strings[key]);
     else if (!english.includes("<") && strings[key].includes('"')) say(code, "has a straight quote, which ends an attribute:", strings[key]);
   }
