@@ -16,6 +16,9 @@
 
 package dev.patrickgold.florisboard.ime.window
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import dev.patrickgold.florisboard.ime.keyboard.SplitLayoutMinWindowWidth
 import dev.patrickgold.florisboard.lib.devtools.flogError
 import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import kotlinx.serialization.Serializable
@@ -75,6 +78,24 @@ data class ImeWindowConfig(
         return when (fixedMode) {
             ImeWindowMode.Fixed.NORMAL -> copy(subtypeProps = subtypeProps.plus(subtypeId to props))
             else -> copy(fixedProps = fixedProps.plus(fixedMode to props))
+        }
+    }
+
+    /**
+     * This config as a window [width] wide can show it: a split keyboard is put back together where the split
+     * is not offered (issue #362, [SplitLayoutMinWindowWidth]).
+     *
+     * A foldable's two screens used to share one config, so whoever split the keyboard on the inner screen has
+     * the split saved for the narrow one as well. It would stay there for good, because the action that takes
+     * it back is greyed out at that width. Only what is shown changes, not what is saved. A width of 0 is a
+     * window not measured yet and decides nothing.
+     */
+    fun shownIn(width: Dp): ImeWindowConfig {
+        return when {
+            fixedMode == ImeWindowMode.Fixed.THUMBS && width > 0.dp && width < SplitLayoutMinWindowWidth -> {
+                copy(fixedMode = ImeWindowMode.Fixed.NORMAL)
+            }
+            else -> this
         }
     }
 

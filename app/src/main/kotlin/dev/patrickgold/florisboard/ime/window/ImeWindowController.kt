@@ -18,11 +18,13 @@ package dev.patrickgold.florisboard.ime.window
 
 import android.content.res.Configuration
 import android.inputmethodservice.InputMethodService
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.width
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
+import dev.patrickgold.florisboard.ime.keyboard.SplitLayoutMinWindowWidth
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -109,7 +111,7 @@ class ImeWindowController(
             prefs.keyboard.windowConfig.asFlow(),
         ) { rootInsets, windowConfigByType ->
             val typeGuess = rootInsets.formFactor.typeGuess
-            windowConfigByType[typeGuess] ?: ImeWindowConfig.Default
+            (windowConfigByType[typeGuess] ?: ImeWindowConfig.Default).shownIn(rootInsets.boundsDp.width)
         }.collectIn(scope) { windowConfig ->
             activeWindowConfig.value = windowConfig
         }
@@ -339,6 +341,10 @@ class ImeWindowController(
          * and floating are three answers to the same question and only one of them can be on.
          */
         fun toggleSplitLayout() {
+            // Not where it would not be shown anyway (see [ImeWindowConfig.shownIn]): it would only be saved for
+            // later. The quick action is greyed out there, but a gesture can carry the same key code.
+            val rootWidth = activeRootInsets.value.boundsDp.width
+            if (rootWidth > 0.dp && rootWidth < SplitLayoutMinWindowWidth) return
             updateWindowConfig { config ->
                 when (config.mode) {
                     ImeWindowMode.FIXED -> {
