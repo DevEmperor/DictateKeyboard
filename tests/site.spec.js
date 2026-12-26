@@ -74,7 +74,6 @@ for (const code of Object.keys(languages).filter((code) => code !== "en")) {
     await expect(page.locator("html")).toHaveAttribute("lang", languages[code].tag);
     await expect(page.locator("body")).not.toContainText(/\[\[|\]\]|\{\{|\}\}/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://dictatekeyboard.com${address(code, "/")}`);
-    await expect(page.locator('link[rel="alternate"]')).toHaveCount(Object.keys(languages).length + 1);
     await page.evaluate(() => document.fonts.ready);
     // Around 1280 and 1376 pixels the header gains its links and their icons.
     for (const width of [320, 390, 560, 820, 1152, 1279, 1280, 1375, 1376, 1920]) {
@@ -91,6 +90,29 @@ for (const code of Object.keys(languages).filter((code) => code !== "en")) {
     }
   });
 }
+
+test("search engines are told what each page is, in which language and for whom", async ({ request }) => {
+  const seen = new Set();
+  for (const code of Object.keys(languages)) {
+    for (const path of ["/", "/privacy", "/imprint"]) {
+      const html = await (await request.get(address(code, path))).text();
+      const [title, description] = [/<title>(.+?)<\/title>/, /<meta name="description" content="(.+?)">/].map((pattern) => html.match(pattern)[1]);
+      // Google cuts longer ones off.
+      expect(title.length, title).toBeLessThanOrEqual(62);
+      expect(description.length, description).toBeLessThanOrEqual(165);
+      seen.add(`${code} ${title}`).add(`${code} ${description}`);
+      const audiences = [...html.matchAll(/hreflang="([^"]+)" href="https:\/\/dictatekeyboard\.com([^"]*)">/g)];
+      expect(new Set(audiences.map(([, audience]) => audience)).size).toBe(audiences.length);
+      for (const [, audience] of audiences) expect(audience).toMatch(/^([a-z]{2}(-[A-Z]{2})?|x-default)$/);
+      expect(audiences.some(([, , target]) => target === address(code, path)), `${code} names itself`).toBe(true);
+      if (path !== "/") continue;
+      const { "@graph": [site, app] } = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
+      expect(site.url).toBe("https://dictatekeyboard.com/");
+      expect([app.offers.price, app.offers.priceCurrency]).toEqual(facts.prices[languages[code].country]);
+    }
+  }
+  expect(seen.size).toBe(Object.keys(languages).length * 6);
+});
 
 test("visitors get the page in the first language of their browser that exists", async ({ browser }) => {
   for (const [locale, path] of [["de-AT", "/de/"], ["pt-PT", "/pt-pt/"], ["pt-BR", "/pt/"], ["pt", "/pt/"], ["es-ES", "/es/"], ["es-MX", "/es-419/"], ["fr-CA", "/fr-ca/"], ["fr-CH", "/fr/"], ["ja", "/ja/"], ["en-GB", "/"], ["nl-NL", "/"]]) {
@@ -112,7 +134,7 @@ test("a language that was picked is kept, English too", async ({ browser }) => {
   const page = await browser.newPage({ locale: "de", viewport: { width: 1280, height: 800 } });
   await page.goto("/");
   await page.waitForURL("**/de/");
-  await page.getByRole("button", { name: "Sprache: Deutsch" }).click();
+  await page.getByRole("button", { name: "DE, Sprache: Deutsch" }).click();
   await page.locator("#picker").getByRole("link", { name: "English" }).click();
   await page.waitForURL((url) => url.pathname === "/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

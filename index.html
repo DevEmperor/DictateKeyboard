@@ -2,8 +2,8 @@
 <html lang="{{lang}}">
   <head>
     {{> meta}}
-    <title>[[Dictate Keyboard: voice typing for Android]]</title>
-    <meta name="description" content="[[An Android keyboard that writes down what you say, in any app. Works offline, with your own API key or with prepaid minutes. {{price}} once, no subscription, open source.]]">
+    <title>[[Dictate Keyboard: voice typing keyboard for Android]]</title>
+    <meta name="description" content="[[Speak, and this Android keyboard writes it down. Speech to text in any app, offline or online. {{price}} once, no subscription, open source.]]">
     <!-- alternates -->
     <script src="/language.js"></script>
     <meta property="og:site_name" content="Dictate Keyboard">
@@ -20,16 +20,28 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Dictate Keyboard",
-        "operatingSystem": "Android 8.0+",
-        "applicationCategory": "UtilitiesApplication",
-        "url": "{{url}}",
-        "downloadUrl": "https://play.google.com/store/apps/details?id=net.devemperor.dictate",
-        "image": "https://dictatekeyboard.com/media/og.png",
-        "description": "[[An Android keyboard that writes down what you say, in any app.]]",
-        "author": { "@type": "Person", "name": "Jannis Zahn", "url": "https://github.com/DevEmperor" },
-        "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Dictate Keyboard",
+            "alternateName": "dictatekeyboard.com",
+            "url": "https://dictatekeyboard.com/"
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "Dictate Keyboard",
+            "operatingSystem": "Android 8.0+",
+            "applicationCategory": "UtilitiesApplication",
+            "url": "{{url}}",
+            "downloadUrl": "https://play.google.com/store/apps/details?id=net.devemperor.dictate",
+            "sameAs": ["https://play.google.com/store/apps/details?id=net.devemperor.dictate", "https://github.com/DevEmperor/DictateKeyboard"],
+            "image": "https://dictatekeyboard.com/media/og.png",
+            "description": "[[An Android keyboard that writes down what you say, in any app.]]",
+            "offers": { "@type": "Offer", "price": {{amount}}, "priceCurrency": "{{currency}}" },
+            "author": { "@type": "Person", "name": "Jannis Zahn", "url": "https://github.com/DevEmperor" },
+            "license": "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        ]
       }
     </script>
   </head>
@@ -47,7 +59,7 @@
         <div class="wrap">
           <div class="pitch">
             <h1>[[Type it in {{typedSeconds}} seconds, or say it in {{spokenSeconds}}.]]</h1>
-            <p class="lead">[[Dictate Keyboard writes down what you say, in any Android app. It even puts the commas in.]]</p>
+            <p class="lead">[[Dictate Keyboard is a voice keyboard for Android. It writes down what you say, in any app, and even puts the commas in.]]</p>
             <div class="buy">
               <a class="badge" href="{{play hero}}"><img src="/media/google-play.webp" alt="[[Get it on Google Play]]" width="564" height="168"></a>
               <p>[[{{price}} once,<br> no subscription]]</p>
@@ -137,7 +149,7 @@
               <div class="copy">
                 <img class="cap" src="/media/k-plane.webp" alt="" width="112" height="112" loading="lazy">
                 <h3>[[It works on the plane, too.]]</h3>
-                <p>[[Download a speech model once and your phone does the listening by itself. No account, no internet, no cost per minute, and your voice never leaves the phone. This recording is from a Galaxy A55, an ordinary mid-range phone.]]</p>
+                <p>[[Download a speech model once and your phone does the speech to text by itself. No account, no internet, no cost per minute, and your voice never leaves the phone. This recording is from a Galaxy A55, an ordinary mid-range phone.]]</p>
                 <ul class="models">
                   <li><b>Parakeet Ultra</b><span>[[25 languages]]</span><span>{{megabytes 671}}</span></li>
                   <li><b>Canary Flash</b><span>[[English, German, French, Spanish]]</span><span>{{megabytes 208}}</span></li>
@@ -417,6 +429,10 @@
               <p>[[No. Dictate asks during setup how you want to use it. An offline model and Dictate Cloud both work without one. A key of your own is worth it if you dictate a lot, because it is the cheapest way to use the best services.]]</p>
             </details>
             <details>
+              <summary>[[Does voice typing work offline?]]</summary>
+              <p>[[Yes. With one of the offline models your phone turns speech into text by itself, even in airplane mode. Typing, suggestions and translation work without internet too. Only the online services, Dictate Cloud and prompts need a connection.]]</p>
+            </details>
+            <details>
               <summary>[[Which languages does it understand?]]</summary>
               <p>[[About a hundred, depending on the service you choose, and it can recognise by itself which one you are speaking. The offline models each cover fewer: one knows 25 European languages, others are made for Asian languages, Arabic or Russian.]]</p>
             </details>
@@ -431,6 +447,10 @@
             <details>
               <summary>[[Is there a free version?]]</summary>
               <p>[[Not on Google Play, but the source code is free and you can build the app yourself. If you buy it and it isn’t for you, you can <a href="https://support.google.com/googleplay/answer/2479637">ask Google Play for a refund</a> within 48 hours.]]</p>
+            </details>
+            <details>
+              <summary>[[Can I download an APK?]]</summary>
+              <p>[[There is no official APK. Dictate Keyboard is sold only on Google Play, and files on other sites, “mod” versions included, do not come from its developer. A keyboard sees everything you type, so only install one you can trust. If you want to build the app yourself, the source code is on <a href="https://github.com/DevEmperor/DictateKeyboard">GitHub</a>.]]</p>
             </details>
           </div>
         </div>

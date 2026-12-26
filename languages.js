@@ -11,17 +11,20 @@ const site = "https://dictatekeyboard.com";
 
 /** `tag` goes into the page and formats its numbers, `country` is the one whose Google Play price is shown.
  *  Russian shows the American one, because Google Play sells nothing in Russia.
+ *  `search`: what search engines are told the page is for (hreflang), where that is not just the tag. Google knows languages
+ *  and countries but no regions like 419, so Latin America is a list of its countries; `pt` alone means everyone else.
  *  `base`: the same language as spoken elsewhere. Its file holds only the texts that differ, and its clips are those of the base. */
 export const languages = {
   en: { name: "English", tag: "en", country: "US" },
   de: { name: "Deutsch", tag: "de", country: "DE" },
   es: { name: "Español (España)", tag: "es", country: "ES" },
-  "es-419": { name: "Español (Latinoamérica)", tag: "es-419", country: "MX", base: "es" },
+  "es-419": { name: "Español (Latinoamérica)", tag: "es-419", country: "MX", base: "es",
+    search: ["MX", "US", "AR", "CO", "PE", "VE", "CL", "EC", "GT", "CU", "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PA", "UY", "PR"].map((place) => `es-${place}`) },
   fr: { name: "Français (France)", tag: "fr", country: "FR", megabyte: "Mo" },
   "fr-CA": { name: "Français (Canada)", tag: "fr-CA", country: "CA", megabyte: "Mo", base: "fr" },
   it: { name: "Italiano", tag: "it", country: "IT" },
-  pt: { name: "Português (Brasil)", tag: "pt-BR", country: "BR" },
-  "pt-PT": { name: "Português (Portugal)", tag: "pt-PT", country: "PT", base: "pt" },
+  pt: { name: "Português (Brasil)", tag: "pt-BR", country: "BR", search: ["pt-BR", "pt"] },
+  "pt-PT": { name: "Português (Portugal)", tag: "pt-PT", country: "PT", base: "pt", search: ["pt-PT", "pt-AO", "pt-MZ"] },
   pl: { name: "Polski", tag: "pl", country: "PL" },
   tr: { name: "Türkçe", tag: "tr", country: "TR" },
   ru: { name: "Русский", tag: "ru", country: "US", megabyte: "МБ" },
@@ -72,6 +75,8 @@ export function localize(html, code, page, { draft = false } = {}) {
     price: money(facts.prices[country]),
     priceUS: money(facts.prices.US),
     priceDE: money(facts.prices.DE),
+    amount: facts.prices[country][0],
+    currency: facts.prices[country][1],
     rating: new Intl.NumberFormat(tag, { minimumFractionDigits: 1 }).format(facts.rating),
     installs: `${new Intl.NumberFormat(tag).format(parseInt(facts.installs.replace(/\D/g, ""), 10))}+`,
     tryLang: code === "en" ? "es" : "en",
@@ -82,7 +87,8 @@ export function localize(html, code, page, { draft = false } = {}) {
   };
   const alternates = [
     `<link rel="canonical" href="${values.url}">`,
-    ...Object.entries(languages).map(([other, { tag: lang }]) => `<link rel="alternate" hreflang="${lang}" href="${site}${address(other, page)}">`),
+    ...Object.entries(languages).flatMap(([other, { tag: lang, search = [lang] }]) =>
+      search.map((audience) => `<link rel="alternate" hreflang="${audience}" href="${site}${address(other, page)}">`)),
     `<link rel="alternate" hreflang="x-default" href="${site}${page}">`,
   ].join("\n    ");
 

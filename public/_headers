@@ -10,3 +10,10 @@
 
 /media/*
   Cache-Control: public, max-age=604800
+
+# The same site under Cloudflare's own address. Search engines should only know dictatekeyboard.com.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
