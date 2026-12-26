@@ -2535,8 +2535,15 @@ object DictateController {
                 // "This sentence has capitalization and punctuation."). If the result is just that prompt
                 // echoed, treat it as no speech and drop it instead of dumping the prompt into the field.
                 // Skipped for the chat-audio path, whose prompt is an instruction, not a Whisper style hint.
-                if (!chatAudio && DictatePromptDefaults.looksLikeStylePromptEcho(result.text, transcriptionStyleBasePrompt(prefs))) {
-                    outcome = "promptEcho"
+                //
+                // An empty transcript is the same answer without the echo, and used to end as a success: the
+                // floating button showed its tick, nothing was written, and the history had no trace of it
+                // (#448). Not when the user took over the live preview: then the words are in the field.
+                val nothingHeard = result.text.isBlank() && handedOver.isEmpty()
+                if (nothingHeard ||
+                    !chatAudio && DictatePromptDefaults.looksLikeStylePromptEcho(result.text, transcriptionStyleBasePrompt(prefs))
+                ) {
+                    outcome = if (nothingHeard) "noSpeech" else "promptEcho"
                     // Nothing was said, so nothing failed: take the placeholder (#358) back out rather
                     // than leaving a red row offering to re-transcribe silence.
                     pendingHistoryId?.let { DictateHistoryStore.deleteById(appContext, it) }
@@ -3703,7 +3710,16 @@ object DictateController {
                 return
             }
             mergedWav?.delete()
-            _state.value = UiState.Idle
+            // Every segment came back empty, which is not a success either (#448).
+            _state.value = if (handedOver.isEmpty()) {
+                UiState.Error(
+                    message = appContext.getString(R.string.dictate__no_speech_detected),
+                    action = ErrorAction.NONE,
+                    neutral = true,
+                )
+            } else {
+                UiState.Idle
+            }
             return
         }
         // Text with a gap in it ends on a notice instead of the plain end, and its entry keeps the recording so
