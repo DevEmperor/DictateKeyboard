@@ -120,8 +120,23 @@ class StatisticalGlideTypingClassifier internal constructor(
                 gesture.addPoint(position.x, position.y)
             }
         } else {
+            updateDistanceThreshold()
             gesture.addPoint(position.x, position.y)
         }
+    }
+
+    /**
+     * Sets the point spacing to a quarter key width, read again whenever a gesture starts, not only in [setLayout]
+     * (issue #458). [setLayout] runs while the keyboard is composed, before its keys are laid out, so every width it
+     * sees is 0, and later it returns early for the same keys even after they were resized. A spacing of 0 keeps every
+     * touch sample, and a long or slow swipe then fills [Gesture]'s fixed capacity and loses its end — the classifier
+     * looks for the last letter where the kept points stop, mid-word. While no key has a width yet, the spacing stays
+     * as it was.
+     */
+    private fun updateDistanceThreshold() {
+        val width = keys.firstOrNull { it.visibleBounds.width > 0f }?.visibleBounds?.width ?: return
+        val spacing = (width / 4).toInt()
+        distanceThresholdSquared = spacing * spacing
     }
 
     override fun setLayout(keyViews: List<TextKey>, subtype: Subtype) {
@@ -138,8 +153,7 @@ class StatisticalGlideTypingClassifier internal constructor(
         keys.addAll(keyViews)
         keyMap = GlideKeyMap(keyViews, subtype.primaryLocale.base)
         layoutSubtype = subtype
-        distanceThresholdSquared = (keyViews.first().visibleBounds.width / 4).toInt()
-        distanceThresholdSquared *= distanceThresholdSquared
+        updateDistanceThreshold()
 
         if (
             (wordDataSubtype == layoutSubtype)
