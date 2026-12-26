@@ -55,4 +55,60 @@ class StylePromptEchoTest : FunSpec({
         DictatePromptDefaults.looksLikeStylePromptEcho(en, "") shouldBe false
         DictatePromptDefaults.looksLikeStylePromptEcho("   ", en) shouldBe false
     }
+
+    // --- Custom rewording prompts (issue #259) -------------------------------------------------
+
+    val instruction = "Rewrite this text in a formal tone and keep every fact."
+
+    test("a full custom-prompt echo is detected") {
+        DictatePromptDefaults.looksLikeInstructionEcho(instruction, instruction) shouldBe true
+        DictatePromptDefaults.looksLikeInstructionEcho(
+            "$instruction\n\nThe meeting moved to Friday.",
+            instruction,
+        ) shouldBe true
+        // Case and punctuation do not hide it.
+        DictatePromptDefaults.looksLikeInstructionEcho(
+            "REWRITE THIS TEXT IN A FORMAL TONE AND KEEP EVERY FACT! The meeting moved to Friday.",
+            instruction,
+        ) shouldBe true
+    }
+
+    test("a truncated custom-prompt echo is detected") {
+        // The model reproduced most of the instruction and then continued with the text.
+        DictatePromptDefaults.looksLikeInstructionEcho(
+            "Rewrite this text in a formal tone and keep every The meeting moved to Friday.",
+            instruction,
+        ) shouldBe true
+    }
+
+    test("a short instruction is only an echo when it is the whole result") {
+        // Too short to be distinctive when followed by genuine text; dropping that text would be worse
+        // than letting a rare short echo through.
+        DictatePromptDefaults.looksLikeInstructionEcho("Be concise. Friday works for me.", "Be concise.") shouldBe false
+        DictatePromptDefaults.looksLikeInstructionEcho("Be concise.", "Be concise.") shouldBe true
+    }
+
+    test("a genuine custom-prompt result is preserved") {
+        DictatePromptDefaults.looksLikeInstructionEcho(
+            "The meeting has been moved to Friday, and every decision remains unchanged.",
+            instruction,
+        ) shouldBe false
+        // Shares several words with the instruction, but is not the instruction.
+        DictatePromptDefaults.looksLikeInstructionEcho(
+            "Please keep every fact and write in a formal tone.",
+            instruction,
+        ) shouldBe false
+        // Ordinary text that happens to start with a short instruction-like phrase.
+        DictatePromptDefaults.looksLikeInstructionEcho(
+            "Formal tone is what the client asked for.",
+            "Formal tone",
+        ) shouldBe false
+    }
+
+    test("empty / blank custom-prompt inputs are never echoes") {
+        DictatePromptDefaults.looksLikeInstructionEcho("", instruction) shouldBe false
+        DictatePromptDefaults.looksLikeInstructionEcho(instruction, "") shouldBe false
+        DictatePromptDefaults.looksLikeInstructionEcho(instruction, null) shouldBe false
+        DictatePromptDefaults.looksLikeInstructionEcho("   ", instruction) shouldBe false
+    }
 })

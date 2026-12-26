@@ -219,6 +219,46 @@ object DictatePromptDefaults {
         return long.contains(short) && short.length >= long.length * 6 / 10
     }
 
+    /**
+     * Whether [result] echoes the [instruction] that produced it (issue #259).
+     *
+     * #124 guarded the built-in auto-formatting prompt; the same failure happens with a user-created
+     * prompt, where the model returns its input — the whole instruction followed by the transcript —
+     * instead of applying it. That result is not a rewording, and committing it puts the prompt in the
+     * user's field (and, in a chat box, in a sent message).
+     *
+     * The comparison uses the same normalization as [looksLikeStylePromptEcho], so case and punctuation
+     * do not hide an echo. It is deliberately narrower than "shares some words":
+     *  - an exact normalized match is always an echo;
+     *  - otherwise the instruction has to be at least [MIN_ECHO_CHARS] characters before it can count,
+     *    so a genuine rewrite that happens to contain a short instruction is not dropped;
+     *  - the whole instruction at the start followed by text, or anywhere in the result, is an echo;
+     *  - a truncated echo is only accepted when at least 80% of the instruction is reproduced at the
+     *    start, which is far beyond ordinary word overlap.
+     */
+    fun looksLikeInstructionEcho(result: String, instruction: String?): Boolean {
+        val p = normalizeForEcho(instruction.orEmpty())
+        val t = normalizeForEcho(result)
+        if (p.isEmpty() || t.isEmpty()) return false
+        if (t == p) return true
+        if (p.length >= MIN_ECHO_CHARS && t.startsWith("$p ")) return true
+        if (p.length >= MIN_ECHO_CHARS && t.contains(p)) return true
+        if (p.length >= MIN_ECHO_CHARS) {
+            val prefix = commonPrefixLength(t, p)
+            return prefix >= MIN_ECHO_CHARS && prefix >= p.length * 8 / 10
+        }
+        return false
+    }
+
+    /** Shortest instruction that can be recognised away from the start of a result without false positives. */
+    private const val MIN_ECHO_CHARS = 20
+
+    private fun commonPrefixLength(a: String, b: String): Int {
+        var i = 0
+        while (i < a.length && i < b.length && a[i] == b[i]) i++
+        return i
+    }
+
     /** Lowercased, letters/digits/space only, whitespace collapsed — for robust echo comparison. */
     private fun normalizeForEcho(s: String): String =
         s.lowercase(Locale.ROOT)
