@@ -17,6 +17,8 @@ import android.content.IntentFilter
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.Build
+import android.util.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeout
@@ -94,7 +96,14 @@ class BluetoothMicRouter(context: Context) {
         val device = am.availableCommunicationDevices.firstOrNull {
             it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
         } ?: return false
+        // Deliberately without MODE_IN_COMMUNICATION, although the platform then opens the headset's voice link
+        // only once our recorder runs: until the link is up it feeds that recorder from the phone's own
+        // microphone, and no word is lost. Taking the mode first and waiting for the link was tried for #448
+        // and measured on an A55: a second of nothing after the tap, or a word gone at the handover from the
+        // phone's microphone. A headset that stays silent is answered where that is noticed, in
+        // DictateController.handleCaptureRouteLost.
         val ok = runCatching { am.setCommunicationDevice(device) }.getOrDefault(false)
+        Log.i("DictateLatency", "phase=btRoute mode=${am.mode} accepted=$ok")
         // The device the platform handed us first is the one capture is routed to, so it is the one named
         // when two Bluetooth devices are connected (a headset and a car).
         if (ok) activeDeviceName = device.productName?.toString()
@@ -131,8 +140,11 @@ class BluetoothMicRouter(context: Context) {
                     am.startBluetoothSco()
                 }
             }
-        } catch (_: TimeoutCancellationException) {
+        } catch (e: CancellationException) {
+            // Timed out, or the recording was given up while waiting: the request must not stay behind, since
+            // [deactivate] only takes back one that succeeded.
             runCatching { am.stopBluetoothSco() }
+            if (e !is TimeoutCancellationException) throw e
             false
         }
     }

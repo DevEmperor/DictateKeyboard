@@ -829,6 +829,9 @@ object DictateController {
     // not going to be fixed by a fourth attempt, and repeating it would cut the recording to pieces.
     private const val MAX_ROUTE_SWAPS = 3
 
+    /** The reason of a lost route whose device is gone, as opposed to one that has fallen silent. */
+    private const val ROUTE_LOST_REMOVED = "deviceRemoved"
+
     /**
      * 20 Hz is responsive for a voice indicator while avoiding a display-rate UI loop. Internal because
      * the waveform (#371) draws one bar per sample and has to scroll at exactly this rate; a copy of the
@@ -5649,11 +5652,14 @@ object DictateController {
         am.requestAudioFocus(request)
     }
 
-    private suspend fun setupBluetoothIfEnabled(context: Context): Int {
+    private suspend fun setupBluetoothIfEnabled(
+        context: Context,
+        wanted: Boolean = prefs.dictate.useBluetoothMic.get(),
+    ): Int {
         // Non-Bluetooth path uses the user's chosen audio source (issue #62); Bluetooth SCO always needs
         // VOICE_COMMUNICATION. If BT is requested but can't be activated, fall back to the chosen source.
         val localSource = prefs.dictate.audioInputSource.get().resolve(context)
-        if (!prefs.dictate.useBluetoothMic.get()) {
+        if (!wanted) {
             _micRoute.value = MicRoute(wantsBluetooth = false, bluetoothActive = false, deviceName = null)
             logAudioRoute("off", localSource)
             return localSource
@@ -5716,9 +5722,9 @@ object DictateController {
                             // routed to a Bluetooth headset via `setCommunicationDevice`, it kept reporting
                             // a built-in device (id 14) — and switching the headset off removed the SCO
                             // input under its own id (3714), which the id comparison therefore missed. So a
-                            // Bluetooth input going away counts whenever *we* asked for Bluetooth,
-                            // whatever the platform believes the route to be.
-                            (device.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO && btRouter != null)
+                            // Bluetooth input going away counts whenever *we* are on Bluetooth, whatever the
+                            // platform believes the route to be.
+                            (device.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO && _micRoute.value.bluetoothActive)
                         )
                 }
                 // Logged whether or not it matched: a headset that is switched off mid-dictation did not
@@ -5732,7 +5738,7 @@ object DictateController {
                             removedDevices.filter { it.isSource }.joinToString(",") { "${it.type}#${it.id}" },
                     )
                 }
-                if (ours) onCaptureRouteLost(appContext, "deviceRemoved")
+                if (ours) onCaptureRouteLost(appContext, ROUTE_LOST_REMOVED)
             }
         }
         runCatching { am.registerAudioDeviceCallback(watch, Handler(Looper.getMainLooper())) }
@@ -5812,9 +5818,25 @@ object DictateController {
             // Re-run the routing decision from scratch rather than assuming what is left: with the
             // Bluetooth headset gone this hands back the user's own local source, which is exactly the
             // route the dictation should continue on.
+            //
+            // A headset that is still there but delivers nothing is not asked again: closing and reopening its
+            // link is what an intercom announces as "call ended", and it put the dictation back at the start
+            // of the very wait that had just failed, up to MAX_ROUTE_SWAPS times (#448). The phone's own
+            // microphone takes over for the rest of this dictation. It cannot bridge the wait instead: both
+            // microphones share one hardware input, so opening it takes the headset's away (A55).
             btRouter?.deactivate()
             btRouter = null
-            val source = runCatching { setupBluetoothIfEnabled(appContext) }.getOrNull()
+            val source = try {
+                if (reason == ROUTE_LOST_REMOVED) {
+                    setupBluetoothIfEnabled(appContext)
+                } else {
+                    setupBluetoothIfEnabled(appContext, wanted = false)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
             val continued = source != null && activeRecorder.swapSource(source)
             if (continued) routeSwaps++
             // A handover is invisible by design — a short gap and the dictation goes on — which also makes
