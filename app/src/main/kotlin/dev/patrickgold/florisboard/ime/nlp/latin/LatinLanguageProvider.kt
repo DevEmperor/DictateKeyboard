@@ -36,6 +36,7 @@ import dev.patrickgold.florisboard.ime.nlp.WordOrigin
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import dev.patrickgold.florisboard.lib.devtools.flogInfo
+import dev.patrickgold.florisboard.lib.uppercase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -1497,13 +1498,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         // Nothing being composed: offer likely continuations of the previous word instead (issue #245).
         if (word.isEmpty()) return nextWordPredictions(subtype, content, maxCandidateCount)
 
-        val wantCapitalized = word.first().isUpperCase()
         fun cased(dictWord: String): String =
-            if (wantCapitalized && dictWord.firstOrNull()?.isLowerCase() == true) {
-                dictWord.replaceFirstChar { it.uppercaseChar() }
-            } else {
-                dictWord
-            }
+            casedLikeTyped(word, dictWord) { it.uppercase(subtype.primaryLocale) }
 
         // Dedup by lowercase key, preserving order: German umlaut/ß restoration first (so it leads the
         // strip), then the user's personal dictionary, then the main dictionary ranked by frequency.
@@ -1734,7 +1730,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             forms.forEach { (key, entry) ->
                 val (freq, canonical) = entry
                 // English "I" contractions are stored lowercase in the dictionary; show them capitalised.
-                val display = if (canonical.startsWith("i'")) "I" + canonical.substring(1) else cased(canonical)
+                val display = cased(if (canonical.startsWith("i'")) "I" + canonical.substring(1) else canonical)
                 out.putIfAbsent(
                     display.lowercase(),
                     WordSuggestionCandidate(
