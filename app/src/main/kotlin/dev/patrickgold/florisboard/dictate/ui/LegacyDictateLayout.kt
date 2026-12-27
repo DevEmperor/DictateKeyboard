@@ -949,7 +949,9 @@ private fun LegacyEnterKey(
                     }
                     showPopup = false
                     chars.getOrNull(selectedIndex)?.let { ch ->
-                        ic()?.commitText(ch, 1)
+                        // Through the input pipeline like every other key here. A raw commitText replaces
+                        // the composing region, which is the word at the cursor: the mark took its place.
+                        keyboardManager.tapKey(ch.codePointAt(0))
                         feedback.keyPress()
                     }
                 }
