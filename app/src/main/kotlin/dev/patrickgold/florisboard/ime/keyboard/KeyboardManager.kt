@@ -61,6 +61,7 @@ import dev.patrickgold.florisboard.ime.nlp.PunctuationRule
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.WordOrigin
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
+import dev.patrickgold.florisboard.ime.nlp.casedByShift
 import dev.patrickgold.florisboard.ime.nlp.latin.DictFold
 import dev.patrickgold.florisboard.ime.nlp.latin.TouchTrace
 import dev.patrickgold.florisboard.ime.nlp.latin.WordLearningGate
@@ -81,7 +82,6 @@ import dev.patrickgold.florisboard.lib.devtools.LogTopic
 import dev.patrickgold.florisboard.lib.devtools.flogError
 import dev.patrickgold.florisboard.lib.ext.ExtensionComponentName
 import dev.patrickgold.florisboard.lib.lowercase
-import dev.patrickgold.florisboard.lib.titlecase
 import dev.patrickgold.florisboard.lib.uppercase
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
 import dev.patrickgold.florisboard.nlpManager
@@ -806,8 +806,10 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         // would also contradict the rule one screen up, where a word that *was* auto-corrected is
         // deliberately not offered for learning — the same event must not walk in through the other door.
         if (byUser && candidate is WordSuggestionCandidate) {
+            // In the provider's spelling, not the one Shift gave it for this once: capitals that belong to
+            // the sentence would otherwise become the spelling of the word.
             if (candidate.isLearned) {
-                nlpManager.learnPickedWord(candidate.text.toString())
+                nlpManager.learnPickedWord(candidate.spelling.toString())
             }
             // …and the *pair* it forms with the word in front of it (issue #334, his §3.3), for any word
             // taken from the strip rather than only for the user's own vocabulary: a pair is a statement
@@ -816,7 +818,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             // Read here, before the commit, because afterwards the composing region is gone and the text
             // before the cursor ends in the word we just wrote. Same rule the provider uses for its own
             // context, kept deliberately narrow: letters and an apostrophe, nothing else.
-            val picked = candidate.text.toString()
+            val picked = candidate.spelling.toString()
             val content = editorInstance.activeContent
             val before = content.textBeforeSelection.removeSuffix(content.composingText).trimEnd()
             val previous = before.takeLastWhile { DictFold.isWordChar(it) || it == '\'' }
@@ -887,17 +889,8 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
      *    if [caps]     is true, abc -> Abc
      *    otherwise            , abc -> abc
      */
-    fun fixCase(word: String): String {
-        return when(activeState.inputShiftState) {
-            InputShiftState.CAPS_LOCK -> {
-                word.uppercase(subtypeManager.activeSubtype.primaryLocale)
-            }
-            InputShiftState.SHIFTED_MANUAL, InputShiftState.SHIFTED_AUTOMATIC -> {
-                word.titlecase(subtypeManager.activeSubtype.primaryLocale)
-            }
-            else -> word
-        }
-    }
+    fun fixCase(word: String): String =
+        casedByShift(word, activeState.inputShiftState, subtypeManager.activeSubtype.primaryLocale)
 
     /**
      * Handles [KeyCode] arrow and move events, behaves differently depending on text selection.

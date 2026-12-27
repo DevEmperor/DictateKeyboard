@@ -1914,6 +1914,9 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                         confidence = rank / 255.0,
                         sourceProvider = this,
                         isLearned = true,
+                        // Shown with the capital of a sentence start, still stored without it: forgetting
+                        // looks the word up by its stored spelling, and a tap must not rewrite that.
+                        spelling = stored,
                     ),
                 )
             }

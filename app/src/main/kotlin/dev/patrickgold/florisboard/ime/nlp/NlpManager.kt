@@ -639,7 +639,8 @@ class NlpManager(context: Context) {
      * showed nothing learned, and there would be no obvious way to get rid of it.
      */
     fun forgetLearnedWord(subtype: Subtype, candidate: SuggestionCandidate) {
-        val word = candidate.text.toString().trim()
+        // The stored spelling: the store finds a word by exactly that, never by the case it is shown in.
+        val word = candidate.spelling.toString().trim()
         if (word.isEmpty()) return
         scope.launch {
             val provider = getSuggestionProvider(subtype) as? LearningProvider ?: return@launch

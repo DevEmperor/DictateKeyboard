@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +59,7 @@ import dev.patrickgold.florisboard.ime.nlp.ClipboardSuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.EmojiSuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.NlpManager
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
+import dev.patrickgold.florisboard.ime.nlp.casedByShift
 import dev.patrickgold.florisboard.ime.nlp.math.MathSuggestionCandidate
 import kotlinx.coroutines.launch
 import org.florisboard.lib.android.showShortToast
@@ -120,7 +122,7 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
     val displayMode by prefs.suggestion.displayMode.collectAsState()
     // Off by default — the strip belongs to the suggestions, and this only borrows it (issue #335).
     val showSelectionCounter = rememberSelectionCounterVisible()
-    val candidates by nlpManager.activeCandidatesFlow.collectAsState()
+    val offered by nlpManager.activeCandidatesFlow.collectAsState()
     // Read once per composition instead of a synchronous pref get() per candidate on every keystroke
     // (the candidates row recomposes on each character — issue: typing jank).
     val longPressDelay by prefs.keyboard.longPressDelay.collectAsState()
@@ -135,6 +137,14 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
             View.LAYOUT_DIRECTION_RTL -> LayoutDirection.Rtl
             else -> LayoutDirection.Ltr
         }
+    }
+
+    // The words follow the Shift key, and a tap below commits exactly the word that is drawn. Derived, so
+    // that only a change of Shift itself redraws the row and not every other bit of the keyboard state.
+    val keyboardState = keyboardManager.activeState.collectAsState()
+    val shift by remember { derivedStateOf { keyboardState.value.inputShiftState } }
+    val candidates = remember(offered, shift, activeSubtype.primaryLocale) {
+        offered.casedByShift(shift, activeSubtype.primaryLocale)
     }
 
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
@@ -254,7 +264,7 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
                                 scope.launch {
                                     context.showShortToast(
                                         R.string.suggestion__forgot_word,
-                                        "word" to candidateItem.text.toString(),
+                                        "word" to candidateItem.spelling.toString(),
                                     )
                                 }
                                 true

@@ -46,6 +46,13 @@ interface SuggestionCandidate {
     val text: CharSequence
 
     /**
+     * [text] as the provider spelled it, before the Shift key changed its case for the strip (see
+     * [casedByShift]). This is what the vocabulary learns: a word taken in capitals once is still the word.
+     */
+    val spelling: CharSequence
+        get() = text
+
+    /**
      * Optional secondary text of a candidate item, can be used to provide additional context, e.g. for translation
      * or transliteration. Regardless of this property's value it will never be committed to the target editor.
      *
@@ -136,6 +143,7 @@ data class WordSuggestionCandidate(
     override val isEligibleForUserRemoval: Boolean = true,
     override val sourceProvider: SuggestionProvider? = null,
     override val isLearned: Boolean = false,
+    override val spelling: CharSequence = text,
 ) : SuggestionCandidate {
     override val icon: ImageVector? = null
 }
