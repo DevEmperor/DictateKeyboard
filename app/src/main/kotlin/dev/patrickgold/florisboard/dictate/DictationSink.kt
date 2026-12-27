@@ -122,6 +122,12 @@ interface DictationSink {
      * preview text of their own in a field answer true.
      */
     fun holdsPreview(prevText: String): Boolean = true
+
+    /**
+     * Whether the field can carry a live preview at all: one that never shows its text, like a terminal's,
+     * cannot (issue #525). The dictation then waits for [commitDictationFinal].
+     */
+    fun canShowPreview(): Boolean = true
 }
 
 /**
@@ -263,6 +269,8 @@ class ImeDictationSink(context: Context) : DictationSink {
             PreviewSurface.AppFresh -> true
         }
     }
+
+    override fun canShowPreview(): Boolean = field() != null || editorInstance.activeFieldShowsItsText()
 
     /**
      * The app's field read back from the editor: the whole preview has to be there, character for

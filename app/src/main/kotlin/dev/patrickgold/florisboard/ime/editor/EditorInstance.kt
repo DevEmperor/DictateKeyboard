@@ -255,6 +255,18 @@ internal fun wholeFieldText(content: EditorContent): String? {
 internal suspend fun awaitWholeField(contents: Flow<EditorContent>, timeoutMs: Long): String? =
     withTimeoutOrNull(timeoutMs) { contents.mapNotNull { wholeFieldText(it) }.first() }
 
+/**
+ * Whether a field shows the text that is written into it (issue #525), so that a live preview can be revised
+ * there and checked for edits by the user.
+ *
+ * A terminal does not. It hands a commit on to a program and keeps nothing, so it always reads as empty, and
+ * a delete is a row of key presses that may arrive after the text meant to replace what they delete (Termux).
+ * It says so itself by being a raw editor, or by giving no [signs] of a text: nothing around the cursor,
+ * nothing selected, and no answer to a request for its content, which an ordinary field gives even when empty.
+ */
+internal fun showsItsText(isRaw: Boolean, vararg signs: () -> CharSequence?): Boolean =
+    !isRaw && signs.any { !it().isNullOrEmpty() }
+
 class EditorInstance(context: Context) : AbstractEditorInstance(context) {
     companion object {
         private const val SPACE = " "
@@ -594,11 +606,25 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
      * [activeContent] is no answer for a caller that has just written through [replaceTextBeforeCursor]:
      * that write leaves the content to catch up on the next selection update, and until then it still
      * reads as before. The editor answers in order, after every edit sent ahead of the question. It is
-     * also not limited to the 256 characters the content keeps.
+     * also not limited to the 256 characters the content keeps. A raw editor has no text of its own: empty.
      */
     fun textBeforeCursorFromEditor(n: Int): String? {
-        if (n < 1 || activeInfo.isRawInputEditor) return null
-        return currentInputConnection()?.getTextBeforeCursor(n, 0)?.toString()
+        val ic = currentInputConnection() ?: return null
+        if (n < 1) return null
+        return if (activeInfo.isRawInputEditor) "" else ic.getTextBeforeCursor(n, 0)?.toString()
+    }
+
+    /** Whether the active field shows what is written into it, see [showsItsText]. True without a connection. */
+    fun activeFieldShowsItsText(): Boolean {
+        val ic = currentInputConnection() ?: return true
+        return showsItsText(
+            isRaw = activeInfo.isRawInputEditor,
+            { ic.getTextBeforeCursor(1, 0) },
+            { ic.getTextAfterCursor(1, 0) },
+            { ic.getSelectedText(0) },
+            // Not its text but the answer itself: an empty field gives one, a terminal gives none.
+            { if (ic.getExtractedText(ExtractedTextRequest(), 0) != null) "field" else null },
+        )
     }
 
     /**

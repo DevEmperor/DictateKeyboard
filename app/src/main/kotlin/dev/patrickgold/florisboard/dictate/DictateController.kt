@@ -377,6 +377,17 @@ object DictateController {
      */
     private var realtimeHandedOver = ""
 
+    /** Whether the field has shown the live preview it holds now at least once since its first word (#525). */
+    private var previewSeen = false
+
+    /**
+     * What the live preview wrote into a field that never showed it (issue #525), or null. Such a field
+     * looks exactly as if the user had deleted the text, on every update again: each word was handed over and
+     * the next one started afresh, without a space and with a capital (`Okay.JetztMacheIchEs`). From here on
+     * the words wait for the stop. The seam needs the text because the field cannot tell what stands in it.
+     */
+    private var previewUnseen: String? = null
+
     /**
      * How the dictation currently in the field meets the text in front of it — the separator, a space or
      * nothing (issue #443), and the case of its first letter (#476); see [seamFor]. Decided once, at the
@@ -1671,6 +1682,7 @@ object DictateController {
         _interimText.value = ""
         realtimeContext?.let { ctx -> runCatching { sink(ctx).clearDictationPreview(realtimeShown.toString()) } }
         realtimeShown.setLength(0)
+        previewUnseen = null
         realtimeTranscript.setLength(0)
         realtimeContext = null
         unregisterScreenOffReceiver()
@@ -2961,6 +2973,7 @@ object DictateController {
         rememberLastDictation(appContext, dictated)
         lastDictationLead = lead
         lastDictationTrail = trail
+        previewUnseen = null
         // For the next dictation to put the stop back (#468), and only where it can: the field ends in this
         // one, and not in a mark of its own, which a mapping may have written. Not inside a sentence that
         // goes on behind the cursor (#476), where no stop belongs.
@@ -3076,6 +3089,8 @@ object DictateController {
      */
     private fun openRealtimeSession(appContext: Context): ((ByteArray, Int) -> Unit)? {
         realtimeHidden = false
+        previewSeen = false
+        previewUnseen = null
         // System voice input (#67) always records in plain batch mode — the RecognitionService callback
         // returns one final result, so there's no realtime streaming/composing to wire up here.
         if (outputTarget == OutputTarget.RECOGNITION_SERVICE) return null
@@ -3176,18 +3191,7 @@ object DictateController {
             // it (#421). Waiting loses nothing: the next update brings the whole transcript again. A
             // selection from before the first word is the opposite — dictating over it is the point.
             if (realtimeShown.isNotEmpty() && outSink.selectedText().isNotEmpty()) return
-            handOverIfEdited(outSink)
-            val own = TranscriptHandover.continuation(realtimeHandedOver, full)
-            // The seam — separator, first letter, end — is settled before the first word goes in (#443,
-            // #476) and then travels with the preview, so the finalize replaces like with like, and a
-            // provider revising its first word cannot make the capital come and go.
-            if (realtimeShown.isEmpty()) dictationSeam = seamFor(appContext, own)
-            val body = dictationSeam.body(own)
-            val shown = if (own.isEmpty()) "" else dictationSeam.lead + body + dictationSeam.trail(body)
-            runCatching { outSink.setDictationPreview(shown, realtimeShown.toString()) }
-            realtimeShown.setLength(0)
-            realtimeShown.append(shown)
-            realtimeShownTranscript = full
+            writePreview(appContext, outSink, full)
         }
         // Read once for the whole session rather than per piece, so a subtype switch mid-dictation cannot
         // leave one transcript joined by two different conventions.
@@ -3469,6 +3473,8 @@ object DictateController {
         // hidden-preview mode belongs to realtime alone, and the two are mutually exclusive (see
         // [isSegmentedMode]).
         realtimeHidden = false
+        previewSeen = false
+        previewUnseen = null
         // Reuse the realtime shown-text context so the existing cancel/interrupt cleanup clears the preview.
         realtimeContext = appContext
         realtimeCancelled = false
@@ -3688,20 +3694,9 @@ object DictateController {
                         _interimText.value = realtimeTranscript.toString()
                         continue
                     }
-                    val outSink = sink(appContext)
                     // Segments never revise each other, so edited ones simply stay the user's, and the
                     // preview starts afresh at the cursor with this one (#421).
-                    handOverIfEdited(outSink)
-                    val own = TranscriptHandover.continuation(realtimeHandedOver, realtimeTranscript.toString())
-                    val prev = realtimeShown.toString()
-                    // The first segment is the one that meets the field's own text (#443, #476).
-                    if (prev.isEmpty()) dictationSeam = seamFor(appContext, own)
-                    val body = dictationSeam.body(own)
-                    val full = dictationSeam.lead + body + dictationSeam.trail(body)
-                    runCatching { outSink.setDictationPreview(full, prev) }
-                    realtimeShown.setLength(0)
-                    realtimeShown.append(full)
-                    realtimeShownTranscript = realtimeTranscript.toString()
+                    writePreview(appContext, sink(appContext), realtimeTranscript.toString())
                 }
             }
             segmentInFlightCount--
@@ -4028,6 +4023,35 @@ object DictateController {
     }
 
     /**
+     * Shows [transcript], everything a running dictation has produced so far, as the live preview: the words
+     * of a stream (#128) and the segments of a long-form dictation (#170). What the user has taken over stays
+     * as it is ([handOverIfEdited]).
+     *
+     * Nothing where the field does not show its text (#525): the preview is a series of corrections to what
+     * stands in the field, and in a terminal they come out as garbage. The words wait for the stop there and
+     * go in as one piece, as they do over the floating button.
+     */
+    private suspend fun writePreview(appContext: Context, outSink: DictationSink, transcript: String) {
+        handOverIfEdited(outSink)
+        if (previewUnseen != null || (realtimeShown.isEmpty() && !outSink.canShowPreview())) return
+        val own = TranscriptHandover.continuation(realtimeHandedOver, transcript)
+        // The seam — separator, first letter, end — is settled before the first word goes in (#443, #476) and
+        // then travels with the preview, so the finalize replaces like with like, and a provider revising its
+        // first word cannot make the capital come and go.
+        val starts = realtimeShown.isEmpty()
+        if (starts) dictationSeam = seamFor(appContext, own)
+        val body = dictationSeam.body(own)
+        val shown = if (own.isEmpty()) "" else dictationSeam.lead + body + dictationSeam.trail(body)
+        runCatching { outSink.setDictationPreview(shown, realtimeShown.toString()) }
+        realtimeShown.setLength(0)
+        realtimeShown.append(shown)
+        realtimeShownTranscript = transcript
+        // Asked at once and not with the next update: a long-form segment stands for many seconds, and one the
+        // user has corrected by then would pass for one the field never showed.
+        if (starts && shown.isNotEmpty()) previewSeen = runCatching { outSink.holdsPreview(shown) }.getOrDefault(true)
+    }
+
+    /**
      * Gives the live preview to the user if they have edited it (issue #421), and says whether it did.
      *
      * [realtimeShown] is what the dictation believes sits in front of the cursor, and every write is a
@@ -4038,10 +4062,17 @@ object DictateController {
      *
      * Cutting off the provider's revisions at that point is the price, and the right one: a revision of
      * text the user has already corrected by hand could only undo the correction.
+     *
+     * A field that has never shown the preview since its first word was not edited: it does not show its text
+     * at all ([previewUnseen]).
      */
     private fun handOverIfEdited(sink: DictationSink): Boolean {
         if (realtimeShown.isEmpty()) return false
-        if (runCatching { sink.holdsPreview(realtimeShown.toString()) }.getOrDefault(true)) return false
+        if (runCatching { sink.holdsPreview(realtimeShown.toString()) }.getOrDefault(true)) {
+            previewSeen = true
+            return false
+        }
+        if (!previewSeen) previewUnseen = realtimeShown.toString()
         realtimeHandedOver = realtimeShownTranscript
         realtimeShown.setLength(0)
         return true
@@ -4095,7 +4126,8 @@ object DictateController {
         val before = if (outputTarget == OutputTarget.OVERLAY) {
             withContext(Dispatchers.IO) { sink.textBeforeCursor(length) }
         } else {
-            sink.textBeforeCursor(length)
+            // The start of this very dictation, where the field took it without showing it (#525).
+            sink.textBeforeCursor(length).let { shown -> if (shown.isNullOrEmpty()) previewUnseen ?: shown else shown }
         }
         val after = if (outputTarget == OutputTarget.OVERLAY) {
             withContext(Dispatchers.IO) { sink.textAfterCursor(SEAM_CASE_CONTEXT) }
@@ -4487,6 +4519,7 @@ object DictateController {
         _interimText.value = ""
         realtimeContext?.let { ctx -> runCatching { sink(ctx).clearDictationPreview(realtimeShown.toString()) } }
         realtimeShown.setLength(0)
+        previewUnseen = null
         realtimeTranscript.setLength(0)
         realtimeContext = null
         unregisterScreenOffReceiver()
