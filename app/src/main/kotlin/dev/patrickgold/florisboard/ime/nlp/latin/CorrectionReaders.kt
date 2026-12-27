@@ -66,6 +66,9 @@ internal object CorrectionReaders {
      * cannot come out of it, so those still come from [EditDistance.edits1] and are scored with a flat
      * penalty. Both are then ranked on one scale: linear log-frequency prior, minus the excess tap
      * distance, plus the bigram context bonus.
+     *
+     * [apostrophes] adds the words typed one letter short because their apostrophe was left out. They are
+     * same-length readings like any other, provided [prefixIndex] was built with them ([prefixIndexOf]).
      */
     fun byTouch(
         points: FloatArray,
@@ -77,6 +80,7 @@ internal object CorrectionReaders {
         layout: KeyProximityInfo.Layout,
         maxCount: Int,
         contextScore: (cand: String) -> Double,
+        apostrophes: ApostropheForms = ApostropheForms.EMPTY,
     ): TouchReading? {
         val beam = TouchBeamDecoder.decode(
             points = points,
@@ -92,19 +96,47 @@ internal object CorrectionReaders {
         // to swap in silently) from a candidate a whole key away (offer it, but don't act on it).
         val costs = HashMap<String, Float>(beam.size)
         for (candidate in beam) {
-            val f = freq[candidate.word] ?: continue
-            scored[candidate.word] = TouchScoring.score(f, candidate.cost, contextScore(candidate.word))
-            costs[candidate.word] = candidate.cost
+            forEachReading(candidate.word, freq, apostrophes) { word, f ->
+                scored[word] = TouchScoring.score(f, candidate.cost, contextScore(word))
+                costs[word] = candidate.cost
+            }
         }
         // Length-changing slips (a letter dropped or typed twice) are invisible to the beam.
         for (edit in EditDistance.edits1(folded, alphabet)) {
             if (edit.length == folded.length) continue
-            val f = freq[edit] ?: continue
-            scored.putIfAbsent(edit, TouchScoring.lmPrior(f) + TOUCH_LENGTH_PENALTY + contextScore(edit))
+            forEachReading(edit, freq, apostrophes) { word, f ->
+                scored.putIfAbsent(word, TouchScoring.lmPrior(f) + TOUCH_LENGTH_PENALTY + contextScore(word))
+            }
         }
         if (scored.isEmpty()) return null
         val ranked = scored.entries.sortedByDescending { it.value }.take(maxCount)
         return TouchReading(words = ranked.map { it.key }, topCost = costs[ranked.first().key])
+    }
+
+    /**
+     * Calls [action] with every word that is typed as [typedForm] and the frequency to rank it by: the
+     * dictionary word spelled exactly so, and the ones that only lack their apostrophe
+     * ([ApostropheForms]) — those a little lower than they are, see [ApostropheForms.MARGIN].
+     */
+    private inline fun forEachReading(
+        typedForm: String,
+        freq: Map<String, Int>,
+        apostrophes: ApostropheForms,
+        action: (word: String, freq: Int) -> Unit,
+    ) {
+        freq[typedForm]?.let { action(typedForm, it) }
+        for (form in apostrophes.of(typedForm)) action(form.key, form.freq - ApostropheForms.MARGIN)
+    }
+
+    /**
+     * The sorted word list the readers search: the fold keys of [freq], and beside them the typed forms of
+     * the [apostrophes] words. A typed form that is no word of its own carries the frequency 0, so nothing
+     * offers it as a completion.
+     */
+    fun prefixIndexOf(freq: Map<String, Int>, apostrophes: ApostropheForms): TouchBeamDecoder.PrefixIndex {
+        val words = (if (apostrophes.isEmpty) freq.keys else freq.keys + apostrophes.typedForms).toTypedArray()
+        words.sort()
+        return TouchBeamDecoder.PrefixIndex(words, IntArray(words.size) { freq[words[it]] ?: 0 })
     }
 
     /** How many of a prefix reading's most frequent words are considered as completions of it. */
@@ -250,7 +282,7 @@ internal object CorrectionReaders {
         val freqs = index.freqs
         into.fill(-1)
         for (i in lo until hi) {
-            if (words[i].length <= longerThan) continue
+            if (words[i].length <= longerThan || freqs[i] <= 0) continue
             var slot = -1
             for (k in into.indices) {
                 if (into[k] < 0 || freqs[i] > freqs[into[k]]) {
@@ -288,15 +320,16 @@ internal object CorrectionReaders {
         sqDistance: (Char, Char) -> Float?,
         contextScore: (cand: String) -> Double,
         allowDistance2: Boolean,
+        apostrophes: ApostropheForms = ApostropheForms.EMPTY,
     ): StringReading {
-        val near = byEditDistance(folded, freq, alphabet, prefixIndex, MAX_CORRECTIONS, false, sqDistance, contextScore)
+        fun read(allowDistance2: Boolean) = byEditDistance(
+            folded, freq, alphabet, prefixIndex, MAX_CORRECTIONS, allowDistance2, sqDistance, contextScore, apostrophes,
+        )
+        val near = read(allowDistance2 = false)
         if (near.isNotEmpty() || !allowDistance2 || folded.length > MAX_DISTANCE2_LEN) {
             return StringReading(near, near.isEmpty())
         }
-        return StringReading(
-            words = byEditDistance(folded, freq, alphabet, prefixIndex, MAX_CORRECTIONS, true, sqDistance, contextScore),
-            distance1Empty = true,
-        )
+        return StringReading(words = read(allowDistance2 = true), distance1Empty = true)
     }
 
     /**
@@ -306,6 +339,9 @@ internal object CorrectionReaders {
      *
      * [sqDistance] is the squared distance between two keys in key-width², or null when the geometry does
      * not know one of them — which reduces the ranking to frequency alone.
+     *
+     * A word with an apostrophe is compared by what is typed for it ([apostrophes]), so leaving the
+     * apostrophe out costs neither an edit nor a penalty.
      */
     fun byEditDistance(
         folded: String,
@@ -316,17 +352,24 @@ internal object CorrectionReaders {
         allowDistance2: Boolean,
         sqDistance: (Char, Char) -> Float?,
         contextScore: (cand: String) -> Double = { 0.0 },
+        apostrophes: ApostropheForms = ApostropheForms.EMPTY,
     ): List<String> {
-        var known: Set<String> = EditDistance.edits1(folded, alphabet).filterTo(HashSet()) { freq.containsKey(it) }
-        if (known.isEmpty() && allowDistance2 && prefixIndex != null) {
-            known = distance2(folded, alphabet, prefixIndex)
-        }
         // Noisy-channel ranking (Tier 1): combine the unigram prior with a keyboard-proximity likelihood,
         // so a fat-finger substitution of an adjacent key beats a merely more frequent but far-away word,
         // instead of ranking purely by frequency. Ties go alphabetically, so the order never depends on
         // how the candidates happened to be generated.
-        val score = known.associateWith { channelScore(folded, it, freq[it] ?: 0, sqDistance, contextScore) }
-        return known.sortedWith(compareByDescending<String> { score.getValue(it) }.thenBy { it }).take(maxCount)
+        val score = HashMap<String, Double>()
+        fun rate(typedForm: String) = forEachReading(typedForm, freq, apostrophes) { word, f ->
+            val s = channelScore(folded, typedForm, f, sqDistance) + contextScore(word)
+            if (s > (score[word] ?: Double.NEGATIVE_INFINITY)) score[word] = s
+        }
+        EditDistance.edits1(folded, alphabet).forEach { rate(it) }
+        if (score.isEmpty() && allowDistance2 && prefixIndex != null) {
+            distance2(folded, alphabet, prefixIndex).forEach { rate(it) }
+        }
+        return score.entries
+            .sortedWith(compareByDescending<Map.Entry<String, Double>> { it.value }.thenBy { it.key })
+            .take(maxCount).map { it.key }
     }
 
     /**
@@ -435,16 +478,11 @@ internal object CorrectionReaders {
 
     /**
      * Noisy-channel score for ranking a correction candidate: log unigram prior + log likelihood that
-     * [typed] is a mis-tap of [cand] given the keyboard geometry (Tier 1) + a context bonus for how often
-     * [cand] follows the previous word (Tier 2 bigram). Higher is better.
+     * [typed] is a mis-tap of [cand] given the keyboard geometry (Tier 1). The caller adds a context bonus
+     * for how often the word follows the previous one (Tier 2 bigram). Higher is better.
      */
-    private fun channelScore(
-        typed: String,
-        cand: String,
-        freq: Int,
-        sqDistance: (Char, Char) -> Float?,
-        contextScore: (String) -> Double,
-    ): Double = ln((freq + 1).toDouble()) + spatialLogLikelihood(typed, cand, sqDistance) + contextScore(cand)
+    private fun channelScore(typed: String, cand: String, freq: Int, sqDistance: (Char, Char) -> Float?): Double =
+        ln((freq + 1).toDouble()) + spatialLogLikelihood(typed, cand, sqDistance)
 
     /**
      * log P(typed | cand): near-key substitutions cost little, far ones a lot (Gaussian over key distance);

@@ -118,6 +118,22 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             }
         }
 
+        /**
+         * The [attested] French elisions ([ElisionEvidence]) whose second half the word list knows, with the
+         * spelling to show and the frequency of that second half.
+         */
+        internal fun frenchElisionForms(
+            attested: Set<String>,
+            freq: Map<String, Int>,
+            canonical: Map<String, String>,
+        ): List<ApostropheForms.Extra> = attested.mapNotNull { key ->
+            val at = key.indexOf('\'')
+            if (at <= 0 || key.substring(0, at) !in FRENCH_ELISION_PREFIXES) return@mapNotNull null
+            val suffix = key.substring(at + 1)
+            val shown = canonical[suffix] ?: return@mapNotNull null
+            ApostropheForms.Extra(key, key.substring(0, at + 1) + shown, freq[suffix] ?: 0)
+        }
+
         // Bigram context model (Tier 2): weight on ln(bigram-count+1) added to a candidate that commonly
         // follows the previous word, so context ("of the" over "of teh") re-ranks the correction.
         private const val CONTEXT_WEIGHT = 0.3
@@ -748,14 +764,33 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
     private suspend fun prefixIndexFor(subtype: Subtype): TouchBeamDecoder.PrefixIndex? {
         val lang = dictLangFor(subtype) ?: return null
         val index = lowerIndexFor(subtype)
+        val apostrophes = apostropheFormsFor(subtype)
         return prefixIndexByLang.withLock { cache ->
-            cache[lang] ?: run {
-                val words = index.freq.keys.toTypedArray().apply { sort() }
-                // Each word's frequency beside it, so completions can rank a range without a lookup per entry.
-                TouchBeamDecoder.PrefixIndex(words, IntArray(words.size) { index.freq.getValue(words[it]) })
-            }.also { cache[lang] = it }
+            cache.getOrPut(lang) { CorrectionReaders.prefixIndexOf(index.freq, apostrophes) }
         }
     }
+
+    private val apostropheFormsByLang = guardedByLock { mutableMapOf<String, ApostropheForms>() }
+
+    /**
+     * [subtype]'s words with an apostrophe, by what is typed for them. Read from the word list — and for
+     * French from the corpus, whose elisions the word list does not hold: the attested ones ([elisionsFor]),
+     * ranked by the word behind the apostrophe like the restoration in [suggest] ranks them.
+     */
+    private suspend fun apostropheFormsFor(subtype: Subtype): ApostropheForms {
+        val lang = dictLangFor(subtype) ?: return ApostropheForms.EMPTY
+        val index = lowerIndexFor(subtype)
+        val elisions = elisionsFor(subtype)
+        return apostropheFormsByLang.withLock { cache ->
+            cache.getOrPut(lang) {
+                ApostropheForms.build(index.freq, frenchElisionForms(elisions.keys, index.freq, index.canonical))
+            }
+        }
+    }
+
+    /** How to show the dictionary word or elision behind a fold key a correction reader found. */
+    private fun shownFor(key: String, index: LowerIndex, apostrophes: ApostropheForms): String =
+        index.canonical[key] ?: apostrophes.shown(key) ?: key
 
     private fun startDictionaryWatcher() {
         // When a dictionary finishes downloading, drop the resolved-language cache so the active subtype
@@ -776,6 +811,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 lowerIndexByLang.withLock { it.clear() }
                 bigramsByLang.withLock { it.clear() }
                 trigramsByLang.withLock { it.clear() }
+                apostropheFormsByLang.withLock { it.clear() }
                 prefixIndexByLang.withLock { it.clear() }
             }
         }
@@ -965,6 +1001,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         word: String,
         index: LowerIndex,
         prefixIndex: TouchBeamDecoder.PrefixIndex?,
+        apostrophes: ApostropheForms,
         maxCount: Int,
         allowDistance2: Boolean,
         contextScore: (cand: String) -> Double = { 0.0 },
@@ -977,7 +1014,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         allowDistance2 = allowDistance2,
         sqDistance = KeyProximityInfo::normSqDistance,
         contextScore = contextScore,
-    ).map { index.canonical[it] ?: it }
+        apostrophes = apostrophes,
+    ).map { shownFor(it, index, apostrophes) }
 
     // --- Next-word prediction (issue #245) ----------------------------------------------------------
 
@@ -1098,6 +1136,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         val points = TouchTrace.pointsFor(word) ?: return null
         val layout = KeyProximityInfo.snapshot() ?: return null
         val prefixIndex = prefixIndexFor(subtype) ?: return null
+        val apostrophes = apostropheFormsFor(subtype)
         val reading = CorrectionReaders.byTouch(
             points = points,
             typed = word,
@@ -1108,9 +1147,10 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             layout = layout,
             maxCount = maxCount,
             contextScore = contextScore,
+            apostrophes = apostrophes,
         ) ?: return null
         return CorrectionReaders.TouchReading(
-            words = reading.words.map { index.canonical[it] ?: it },
+            words = reading.words.map { shownFor(it, index, apostrophes) },
             topCost = reading.topCost,
         )
     }
@@ -1427,8 +1467,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             ?.let { index.fold(it) }?.takeIf { it.isNotEmpty() }
         val bigrams = if (prevWord != null) bigramsFor(subtype) else NgramIndex.EMPTY
         val suggestions = correctionsFor(
-            trimmed, index, prefixIndexFor(subtype), maxSuggestionCount, allowDistance2 = true,
-            bigramContextScore(prevWord, bigrams),
+            trimmed, index, prefixIndexFor(subtype), apostropheFormsFor(subtype), maxSuggestionCount,
+            allowDistance2 = true, bigramContextScore(prevWord, bigrams),
         )
         return SpellingResult.typo(suggestions.toTypedArray())
     }
@@ -2072,6 +2112,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             // `growl`, and `hello` — one letter away — never reached the strip. It gets one slot of its own
             // but never the first, so what Space may take is decided exactly as before; distance 2 still
             // runs only where the beam had nothing, because beside a beam it costs much and finds nothing.
+            // Words with an apostrophe are typed without it, and both readers look for them that way.
+            val apostrophes = apostropheFormsFor(subtype)
             val stringReading = CorrectionReaders.byString(
                 folded = index.fold(word),
                 freq = index.freq,
@@ -2080,11 +2122,12 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 sqDistance = KeyProximityInfo::normSqDistance,
                 contextScore = ctx,
                 allowDistance2 = touchCorrections == null,
+                apostrophes = apostrophes,
             )
             val distance1Empty = stringReading.distance1Empty
             val corrections = CorrectionReaders.merge(
                 touch = touchCorrections?.words.orEmpty(),
-                text = stringReading.words.map { index.canonical[it] ?: it },
+                text = stringReading.words.map { shownFor(it, index, apostrophes) },
                 maxCount = CORRECTION_MAX,
             )
             // And the longer words a half-typed word with a slip in it was probably on its way to (issue
@@ -2203,8 +2246,9 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         val beam = TouchBeamDecoder.decode(points, word, prefixIndex, layout, CorrectionReaders.BEAM_CANDIDATES)
         var best: TouchBeamDecoder.Candidate? = null
         var bestScore = Double.NEGATIVE_INFINITY
+        val apostrophes = apostropheFormsFor(subtype)
         for (candidate in beam) {
-            val freq = index.freq[candidate.word] ?: continue
+            val freq = index.freq[candidate.word] ?: apostrophes.of(candidate.word).firstOrNull()?.freq ?: continue
             val score = TouchScoring.score(freq, candidate.cost, 0.0)
             if (score > bestScore) {
                 bestScore = score
