@@ -571,7 +571,7 @@ private fun RowScope.TranscribingContent(state: DictateController.UiState.Transc
             tint = accent.takeIf { model in resident },
         )
     }
-    // The same idea for a fallback provider (#455): the active one could not be reached, and this one took
+    // The same idea for a fallback provider (#455): the active one could not do it, and this one took
     // the dictation. Only the detour sign, like the phone above: a provider's name does not fit beside the
     // status and the clock on a narrow phone, and which provider it is stands in the settings and in the
     // history. A screen reader is told the name, since it has no settings row in view to look it up from.

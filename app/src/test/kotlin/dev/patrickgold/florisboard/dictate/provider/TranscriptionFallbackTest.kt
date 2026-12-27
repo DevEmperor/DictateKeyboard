@@ -10,6 +10,7 @@
 
 package dev.patrickgold.florisboard.dictate.provider
 
+import java.io.IOException
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 import kotlin.test.Test
@@ -52,17 +53,38 @@ class TranscriptionFallbackTest {
     }
 
     @Test
-    fun anotherProviderTakesOverOnlyFromAServerThatWasNeverReached() {
+    fun anotherProviderTakesOverFromAServerThatWasNeverReached() {
         assertTrue(TranscriptionFallback.takesOver("openai", refused))
-        // Reached, and then slow or failing: that provider has the audio.
+    }
+
+    @Test
+    fun anotherProviderLeavesARequestAloneThatMayStillBeAnswered() {
+        // Reached, and then slow or cut off: that provider has the audio.
         assertFalse(TranscriptionFallback.takesOver("openai", readTimeout))
-        assertFalse(TranscriptionFallback.takesOver("openai", badGateway))
+        assertFalse(TranscriptionFallback.takesOver("openai", DictateApiException.fromIo(IOException("Connection reset"))))
+    }
+
+    @Test
+    fun eitherKindTakesOverFromAProviderThatAnswersWithAnError() {
+        // #524: Groq's limit of a hundred requests a day, a revoked key, no credit, a server that is down.
+        val answers = listOf(
+            DictateApiException.fromHttp(429, "Rate limit reached for model `whisper-large-v3`", "rate_limit_exceeded"),
+            DictateApiException.fromHttp(401, "Invalid API Key", "invalid_api_key"),
+            DictateApiException.fromHttp(403, "Forbidden"),
+            DictateApiException.fromHttp(402, "Payment required"),
+            DictateApiException.fromHttp(413, "Request Entity Too Large"),
+            DictateApiException.fromHttp(500, "Internal server error"),
+            badGateway,
+        )
+        for (answer in answers) {
+            assertTrue(TranscriptionFallback.takesOver(local, answer), "local, ${answer.httpStatus}")
+            assertTrue(TranscriptionFallback.takesOver("openai", answer), "openai, ${answer.httpStatus}")
+        }
     }
 
     @Test
     fun theOnDeviceEngineTakesOverOnAnyLostConnectionAsBefore() {
         assertTrue(TranscriptionFallback.takesOver(local, refused))
         assertTrue(TranscriptionFallback.takesOver(local, readTimeout))
-        assertFalse(TranscriptionFallback.takesOver(local, badGateway))
     }
 }

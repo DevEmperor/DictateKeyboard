@@ -1797,7 +1797,8 @@
     </plurals>
     <string name="dictate__fallback_title">Yedek</string>
     <string name="dictate__fallback_off">Kapalı</string>
-    <string name="dictate__fallback_hint">Yazıya dökme sağlayıcısına ulaşılamadığında dikteyi devralır.</string>
+    <string name="dictate__fallback_hint">Yazıya dökme sağlayıcısına ulaşılamadığında veya sağlayıcı reddettiğinde dikteyi devralır.</string>
+    <string name="dictate__fallback_notice">{provider}: {problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · Yedek: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Kaydedilen yeniden ifade istemleri</string>
     <string name="dictate__floating_button_undo_failed">Geri alınamadı — metin değişmiş olabilir.</string>

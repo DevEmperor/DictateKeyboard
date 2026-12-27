@@ -1813,7 +1813,8 @@
     </plurals>
     <string name="dictate__fallback_title">Tartalék</string>
     <string name="dictate__fallback_off">Ki</string>
-    <string name="dictate__fallback_hint">Átveszi a diktálást, ha az átírási szolgáltató nem érhető el.</string>
+    <string name="dictate__fallback_hint">Átveszi a diktálást, ha az átírási szolgáltató nem érhető el vagy elutasítja.</string>
+    <string name="dictate__fallback_notice">{provider}: {problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · Tartalék: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Mentett átfogalmazási utasítások</string>
     <string name="dictate__floating_button_undo_failed">A visszavonás nem sikerült — a szöveg időközben megváltozhatott.</string>

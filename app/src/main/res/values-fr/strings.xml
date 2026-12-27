@@ -1693,7 +1693,8 @@
     </plurals>
     <string name="dictate__fallback_title">Repli</string>
     <string name="dictate__fallback_off">Désactivé</string>
-    <string name="dictate__fallback_hint">Prend le relais d’une dictée quand le fournisseur de transcription est injoignable.</string>
+    <string name="dictate__fallback_hint">Prend le relais d’une dictée quand le fournisseur de transcription est injoignable ou la refuse.</string>
+    <string name="dictate__fallback_notice">{provider} : {problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · Repli : {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Prompts de reformulation enregistrés</string>
     <string name="dictate__floating_button_undo_failed">Annulation impossible — le texte a peut-être changé.</string>

@@ -81,17 +81,17 @@ data class ProviderConfig(
      */
     val curatedModels: List<String> = emptyList(),
     /**
-     * Another provider is waiting to take over if this one cannot be reached (#455): give up on a server
-     * that does not answer the connection after a short [UNREACHABLE_CONNECT_TIMEOUT_SECONDS], and do not
-     * retry a connection that could not be made at all ([DictateApiException.isConnectFailure]).
+     * A fallback is waiting to take over if this provider cannot do it (#455): give up on a server that does
+     * not answer the connection after a short [UNREACHABLE_CONNECT_TIMEOUT_SECONDS], do not retry a
+     * connection that could not be made at all ([DictateApiException.isConnectFailure]), and send a request
+     * the provider answered with an error only once more ([MAX_RETRIES_BEFORE_FALLBACK]).
      *
      * Without this the hand-over came too late to be of use. A home server seen from mobile data is a
      * private address nothing routes to, so each attempt runs the full connect timeout, and three retries
      * three seconds apart made every dictation away from home wait up to forty seconds before the other
-     * provider was even asked. Everything after a connection was made keeps its retries: there the
-     * provider has the audio, and the answer is still worth waiting for.
+     * provider was even asked. A connection that broke after it was made keeps its retries.
      */
-    val handOverUnreachable: Boolean = false,
+    val fallbackWaiting: Boolean = false,
 ) {
     /** Base URL guaranteed to end with a single trailing slash. */
     val normalizedBaseUrl: String
@@ -102,12 +102,20 @@ data class ProviderConfig(
         const val DEFAULT_TIMEOUT_SECONDS = 120L
 
         /**
-         * The connect timeout while another provider is waiting ([handOverUnreachable]). A server on the
+         * The connect timeout while another provider is waiting ([fallbackWaiting]). A server on the
          * same network answers in milliseconds and a cloud provider on a usable mobile link in well under a
          * second; four seconds still allows two lost connection attempts (TCP resends after one second,
          * then after two more) before the dictation moves on.
          */
         const val UNREACHABLE_CONNECT_TIMEOUT_SECONDS = 4L
+
+        /**
+         * How often a request the provider answered with a 5xx is sent again while a fallback waits. One
+         * retry, three seconds later, gets past the single bad answer of a busy gateway. The usual three
+         * would add nine seconds of silence to every dictation while the provider is down, although
+         * somebody else is ready to do it.
+         */
+        const val MAX_RETRIES_BEFORE_FALLBACK = 1
     }
 }
 

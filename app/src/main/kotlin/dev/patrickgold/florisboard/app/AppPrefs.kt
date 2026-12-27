@@ -320,7 +320,8 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         // The provider that takes over a dictation the active transcription provider cannot handle, as a
         // provider account id; empty is off. The on-device engine (issue #104, id "local") takes over when
         // the device is offline or the request times out; any other set-up provider (issue #455) only when
-        // the active one cannot be reached at all. See TranscriptionFallback. Replaces the boolean
+        // the active one cannot be reached at all. Either takes over from a provider that answers with an
+        // error (issue #524). See TranscriptionFallback. Replaces the boolean
         // `dictate__local_fallback_enabled`, which migrate() carries over as "local".
         val transcriptionFallbackId = string(
             key = "dictate__transcription_fallback",

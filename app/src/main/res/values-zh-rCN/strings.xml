@@ -1806,7 +1806,8 @@
     </plurals>
     <string name="dictate__fallback_title">回退</string>
     <string name="dictate__fallback_off">关闭</string>
-    <string name="dictate__fallback_hint">无法连接转录服务商时，由它接管本次听写。</string>
+    <string name="dictate__fallback_hint">无法连接转录服务商或其拒绝请求时，由它接管本次听写。</string>
+    <string name="dictate__fallback_notice">{provider}：{problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · 回退：{fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">已保存的改写提示词</string>
     <string name="dictate__floating_button_undo_failed">无法撤销——文本可能已更改。</string>

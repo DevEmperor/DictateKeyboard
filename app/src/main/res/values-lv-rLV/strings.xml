@@ -1764,7 +1764,8 @@
     </plurals>
     <string name="dictate__fallback_title">Rezerve</string>
     <string name="dictate__fallback_off">Izslēgts</string>
-    <string name="dictate__fallback_hint">Pārņem diktēšanu, ja transkripcijas pakalpojumu sniedzējs nav sasniedzams.</string>
+    <string name="dictate__fallback_hint">Pārņem diktēšanu, ja transkripcijas pakalpojumu sniedzējs nav sasniedzams vai to noraida.</string>
+    <string name="dictate__fallback_notice">{provider}: {problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · Rezerve: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Saglabātie pārformulēšanas norādījumi</string>
     <string name="dictate__floating_button_undo_failed">Neizdevās atsaukt — teksts, iespējams, ir mainījies.</string>

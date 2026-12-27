@@ -1690,7 +1690,8 @@
     </plurals>
     <string name="dictate__fallback_title">الاحتياطي</string>
     <string name="dictate__fallback_off">إيقاف</string>
-    <string name="dictate__fallback_hint">يتولى الإملاء عندما يتعذّر الوصول إلى مزوّد التفريغ النصي.</string>
+    <string name="dictate__fallback_hint">يتولى الإملاء عندما يتعذّر الوصول إلى مزوّد التفريغ النصي أو عندما يرفضه.</string>
+    <string name="dictate__fallback_notice">{provider}: {problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · الاحتياطي: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">مطالبات إعادة الصياغة المحفوظة</string>
     <string name="dictate__floating_button_undo_failed">تعذّر التراجع — ربما تغيّر النص.</string>

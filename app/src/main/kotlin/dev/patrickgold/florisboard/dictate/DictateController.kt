@@ -208,8 +208,8 @@ object DictateController {
             val localModel: String? = null,
             val startedAtMs: Long,
             /**
-             * The fallback provider this dictation was handed to because the active one could not be
-             * reached (#455), by name; null while the active provider is the one transcribing.
+             * The fallback provider this dictation was handed to because the active one could not do it
+             * (#455), by name; null while the active provider is the one transcribing.
              */
             val via: String? = null,
         ) : UiState {
@@ -448,6 +448,7 @@ object DictateController {
     // from the configured one. A connection that drops halfway through a long dictation leaves both set.
     private var segmentFallbackEngine: HistoryEngine? = null
     private var segmentAnsweredAsConfigured = false
+    @Volatile private var segmentRefusedBy: RefusedProvider? = null  // whom a fallback stepped in for, and why (#524)
     private val _segmentFlushCount = MutableStateFlow(0)
     /** Monotonic count of segment cuts — the recording bar flashes the Next button on each change (#170). */
     val segmentFlushCount: StateFlow<Int> = _segmentFlushCount.asStateFlow()
@@ -1354,6 +1355,8 @@ object DictateController {
         // True when the local engine did the work (#354). Only a timeout reads differently for it:
         // "Request timed out" is a sentence about a server, and nothing was requested from one.
         onDevice: Boolean = false,
+        // The provider the failing one had stepped in for. The details then hold both answers, by name.
+        refusedBy: RefusedProvider? = null,
     ): UiState.Error {
         // Dictate Cloud running out of credit is checked first, and before the resend branches: it is
         // classified as QUOTA_EXCEEDED like every other provider's rate limit, but unlike those it is
@@ -1377,9 +1380,16 @@ object DictateController {
         // goes into the detail popup, where there is room and where the raw provider text for a network
         // failure ("timeout") is next to useless on its own.
         val hint = suggestOnDevice && !outOfCredit
-        val retired = retiredModelError(context, e, stage)
+        // Asks about the active provider's model, which is not the one that failed once a fallback ran.
+        val retired = if (refusedBy == null) retiredModelError(context, e, stage) else null
+        val own = e.message?.takeIf { it.isNotBlank() }
         val detail = listOfNotNull(
-            e.message?.takeIf { it.isNotBlank() },
+            refusedBy?.let {
+                val answer = it.error.message?.takeIf { text -> text.isNotBlank() }
+                    ?: context.getString(errorMessageRes(it.error.kind, stage))
+                "${providerName(it.account)}: $answer"
+            },
+            own?.let { if (refusedBy != null) "${context.getString(R.string.dictate__fallback_title)}: $it" else it },
             retired?.second,
             defaultModelNote(context, stage, e.message),
         ).joinToString("\n\n").takeIf { it.isNotBlank() }
@@ -2204,9 +2214,11 @@ object DictateController {
         // A realtime dictation falling back to batch: what the user took over of its preview (#421).
         handedOver: String = "",
         // The fallback provider this dictation was handed to because the active one could not be reached
-        // (#455). It runs exactly as if it were the active provider, with its own model, key and formats,
-        // and is never handed on again.
+        // (#455) or refused it (#524). It runs exactly as if it were the active provider, with its own model,
+        // key and formats, and is never handed on again.
         fallbackAccount: ProviderAccount? = null,
+        // The provider [fallbackAccount] takes over from, and what it said.
+        refusedBy: RefusedProvider? = null,
     ) {
         logLatency(latencyTrace, "transcribeEntered")
         val account = fallbackAccount ?: if (forceLocal) localTranscriptionAccount() else transcriptionAccount()
@@ -2298,6 +2310,8 @@ object DictateController {
             // The on-device model that offline fallback ran, for the history to name instead of the
             // provider that failed (#457). Null while the configured engine is the one answering.
             var fallbackModel: String? = null
+            // The provider a fallback has stepped in for, and why, for the notice and the error details.
+            var steppedInFor: RefusedProvider? = refusedBy
             // The file actually uploaded. Normally the original recording; the silence trimmer (#232) may
             // swap in a shorter copy, while history/retention/cleanup keep referencing the original audioFile.
             var uploadFile = audioFile
@@ -2491,7 +2505,7 @@ object DictateController {
                     ).transcribe(request)
                 } else {
                     try {
-                        OpenAiCompatibleClient.from(
+                        val client = OpenAiCompatibleClient.from(
                             preset, apiKey,
                             baseUrlOverride = baseUrlOverrideFor(account),
                             proxy = prefs.dictate.dictateProxyConfig(),
@@ -2500,34 +2514,25 @@ object DictateController {
                             trustUserCerts = account.trustUserCerts,
                             clientCertAlias = account.clientCertAlias,
                             timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
-                            handOverUnreachable = fallbackId != null,
-                        ).transcribe(
-                            request,
-                            onRetry = { attempt -> setTranscribing(attempt, via = via) },
+                            fallbackWaiting = fallbackId != null,
                         )
+                        val onRetry = { attempt: Int -> setTranscribing(attempt, via = via) }
+                        try {
+                            client.transcribe(request, onRetry = onRetry)
+                        } catch (e: DictateApiException) {
+                            // A provider that will not take the m4a gets the WAV instead (#281). Three of the
+                            // supported providers were added after recording became WAV and have never been
+                            // sent anything else, so this costs one wasted request rather than a broken
+                            // provider — and only ever runs for one that actually rejected the format.
+                            val wav = packedFrom?.takeIf { e.kind == DictateApiException.Kind.FORMAT_NOT_SUPPORTED }
+                                ?: throw e
+                            client.transcribe(request.copy(audioFile = wav), onRetry = onRetry)
+                        }
                     } catch (e: DictateApiException) {
-                        // A provider that will not take the m4a gets the WAV instead (#281). Three of the
-                        // supported providers were added after recording became WAV and have never been
-                        // sent anything else, so this costs one wasted request rather than a broken
-                        // provider — and only ever runs for one that actually rejected the format.
-                        if (packedFrom != null && e.kind == DictateApiException.Kind.FORMAT_NOT_SUPPORTED) {
-                            OpenAiCompatibleClient.from(
-                                preset, apiKey,
-                                baseUrlOverride = baseUrlOverrideFor(account),
-                                proxy = prefs.dictate.dictateProxyConfig(),
-                                useChatAudio = chatAudio,
-                                trustUserCerts = account.trustUserCerts,
-                                clientCertAlias = account.clientCertAlias,
-                                timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
-                                handOverUnreachable = fallbackId != null,
-                            ).transcribe(
-                                request.copy(audioFile = packedFrom!!),
-                                onRetry = { attempt -> setTranscribing(attempt, via = via) },
-                            )
-                        } else {
-                        // Another provider takes over a server that could not be reached at all (#455). It
-                        // gets the recording as it was, not this provider's packed or sped-up copy, and runs
-                        // through this same path from the top, so its own model, formats and limits apply.
+                        // Another provider takes over from one that could not be reached (#455) or that refused
+                        // (#524). It gets the recording as it was, not this provider's packed or sped-up copy,
+                        // and runs through this same path from the top, so its own model, formats and limits
+                        // apply.
                         if (fallbackId != null && fallbackId != ProviderRegistry.LOCAL.id &&
                             TranscriptionFallback.takesOver(fallbackId, e)
                         ) {
@@ -2536,7 +2541,8 @@ object DictateController {
                             }
                         }
                         // Offline fallback (#104): the cloud call failed because we're offline (after its
-                        // retries) — transcribe on-device with the downloaded model instead of erroring.
+                        // retries), or was refused — transcribe on-device with the downloaded model instead
+                        // of erroring.
                         val fallback = (if (fallbackId == ProviderRegistry.LOCAL.id) localFallbackProvider(appContext, e) else null)
                             ?: throw e
                         LocalTranscriptionProvider.setIdleUnloadMillis(
@@ -2550,12 +2556,13 @@ object DictateController {
                         // would be advice to do the thing that just ran out of time (#354).
                         ranOnDevice = true
                         fallbackModel = fallback.model
+                        steppedInFor = RefusedProvider(account, e)
+                        Log.i(LATENCY_LOG_TAG, "phase=fallback to=local kind=${e.kind} http=${e.httpStatus}")
                         // The language as a field of its own: a single-call request carries it in its
                         // instruction, which the engine on the phone does not read.
                         fallback.provider.transcribe(
                             request.copy(audioFile = localFallbackFile ?: uploadFile, language = pinnedLanguage),
                         )
-                        }
                     }
                 }
                 logLatency(latencyTrace, "providerCompleted", providerStartedNanos)
@@ -2606,6 +2613,7 @@ object DictateController {
                     capture = capture,
                     latencyTrace = latencyTrace,
                     handedOver = handedOver,
+                    endNotice = steppedInFor?.let { fallbackNotice(appContext, it) },
                 )
                 logLatency(latencyTrace, "finalizeCompleted", finalizeStartedNanos)
                 outcome = "success"
@@ -2618,7 +2626,7 @@ object DictateController {
                 outcome = "cancelled"
                 throw c
             } catch (h: FallbackHandOver) {
-                // The active provider could not be reached and another one takes this dictation (#455). Not
+                // The active provider could not do it and another one takes this dictation (#455). Not
                 // an error and not the end of the dictation: the same wait goes on (the bar keeps its clock),
                 // the history row this attempt opened is continued rather than left behind as a failure, and
                 // a live prompt still applies. The new attempt waits for this one to finish its cleanup,
@@ -2626,7 +2634,7 @@ object DictateController {
                 outcome = OUTCOME_HANDED_OVER
                 Log.i(
                     LATENCY_LOG_TAG,
-                    "phase=fallback to=${presetFor(h.account).id} kind=${h.error.kind} " +
+                    "phase=fallback to=${presetFor(h.account).id} kind=${h.error.kind} http=${h.error.httpStatus} " +
                         "cause=${h.error.cause?.javaClass?.simpleName}",
                 )
                 livePromptArmed = live
@@ -2635,7 +2643,7 @@ object DictateController {
                     appContext, h.audio, recordedSeconds, gate = false,
                     isReplay = isReplay, source = source, replayHistoryId = replayHistoryId,
                     adoptHistoryId = pendingHistoryId, latencyTrace = latencyTrace, handedOver = handedOver,
-                    fallbackAccount = h.account,
+                    fallbackAccount = h.account, refusedBy = RefusedProvider(account, h.error),
                 )
             } catch (e: DictateApiException) {
                 outcome = "apiError"
@@ -2668,6 +2676,8 @@ object DictateController {
                     suggestOnDevice = !ranOnDevice && shouldSuggestOnDevice(appContext, e.kind, preset),
                     stage = stage,
                     onDevice = ranOnDevice,
+                    // Only while transcribing: a rewording that failed afterwards is a story of its own.
+                    refusedBy = steppedInFor?.takeIf { stage == Stage.TRANSCRIPTION },
                 )
             } catch (t: Throwable) {
                 outcome = "unexpectedError"
@@ -3473,6 +3483,7 @@ object DictateController {
         segmentStopped = false
         segmentFallbackEngine = null
         segmentAnsweredAsConfigured = false
+        segmentRefusedBy = null
         segmentIncomplete = false
         segmentAbandoned = false
         segmentFailureKind = null
@@ -3717,6 +3728,7 @@ object DictateController {
         val audioFiles = segmentAudioFiles.toSortedMap().values.filter { it.exists() && it.length() > 0L }
         val fallbackEngine = segmentFallbackEngine
         val partlyAsConfigured = segmentAnsweredAsConfigured
+        val refusedBy = segmentRefusedBy
         resetSegmentedState()
         // A gap keeps the whole recording, retention or not: the text that came through is in the field, and
         // the recording is the only way to the part that did not. A name of its own, because the resend chip
@@ -3766,7 +3778,9 @@ object DictateController {
                 // A stop is the user's own decision and reads like the single-shot stop; a failure does not.
                 neutral = abandoned,
             )
-        } else null
+        } else {
+            refusedBy?.let { fallbackNotice(appContext, it) }
+        }
         val capture = HistoryCapture(
             audioFile = mergedWav, // the merged segment audio, or null when retention is off and nothing is missing
             engine = fallbackEngine?.let { configured.fellBackTo(it, partly = partlyAsConfigured) } ?: configured,
@@ -3832,7 +3846,7 @@ object DictateController {
      * the dedicated STT endpoint (never the multimodal chat path, which would format), with the offline
      * on-device fallback. Returns null on failure (the segment is dropped, keeping the sequence contiguous).
      *
-     * [fallbackAccount] is the provider a segment goes to when the active one could not be reached (#455):
+     * [fallbackAccount] is the provider a segment goes to when the active one could not do it (#455):
      * each segment asks the active provider first, so a server that comes back mid-dictation is used again.
      */
     private suspend fun transcribeSegmentRaw(
@@ -3903,7 +3917,7 @@ object DictateController {
             } else {
                 if (apiKey.isBlank() && requiresKey(account)) return null
                 try {
-                    OpenAiCompatibleClient.from(
+                    val client = OpenAiCompatibleClient.from(
                         preset, apiKey,
                         baseUrlOverride = baseUrlOverrideFor(account),
                         proxy = prefs.dictate.dictateProxyConfig(),
@@ -3911,39 +3925,38 @@ object DictateController {
                         trustUserCerts = account.trustUserCerts,
                         clientCertAlias = account.clientCertAlias,
                         timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
-                        handOverUnreachable = fallbackId != null,
-                    ).transcribe(request)
-                } catch (e: DictateApiException) {
-                    // A provider that will not take the m4a gets the WAV instead (#281); everything else
-                    // falls through to the fallback as before.
-                    if (packed != null && e.kind == DictateApiException.Kind.FORMAT_NOT_SUPPORTED) {
-                        OpenAiCompatibleClient.from(
-                            preset, apiKey,
-                            baseUrlOverride = baseUrlOverrideFor(account),
-                            proxy = prefs.dictate.dictateProxyConfig(),
-                            useChatAudio = false,
-                            trustUserCerts = account.trustUserCerts,
-                            clientCertAlias = account.clientCertAlias,
-                            timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
-                            handOverUnreachable = fallbackId != null,
-                        ).transcribe(request.copy(audioFile = toUpload))
-                    } else {
-                        // Another provider takes a segment the active one could not even be reached for (#455),
-                        // from the segment as recorded, with its own model and formats.
-                        if (fallbackId != null && fallbackId != ProviderRegistry.LOCAL.id &&
-                            TranscriptionFallback.takesOver(fallbackId, e)
-                        ) {
-                            val other = prefs.dictate.providerAccounts.get().getOrEmpty(fallbackId)
-                            Log.i(LATENCY_LOG_TAG, "phase=fallback segment to=${presetFor(other).id} kind=${e.kind}")
-                            return transcribeSegmentRaw(appContext, wav, continuity, fallbackAccount = other)
-                                ?.let { SegmentText(it.text, historyEngineOf(appContext, other)) }
-                        }
-                        val fallback = (if (fallbackId == ProviderRegistry.LOCAL.id) localFallbackProvider(appContext, e) else null)
-                            ?: throw e
-                        fallbackEngine = onDeviceHistoryEngine(fallback.model)
-                        // On-device gets the segment as recorded, never the sped-up copy (#272).
-                        fallback.provider.transcribe(if (spedUp != null) request.copy(audioFile = wav) else request)
+                        fallbackWaiting = fallbackId != null,
+                    )
+                    try {
+                        client.transcribe(request)
+                    } catch (e: DictateApiException) {
+                        // A provider that will not take the m4a gets the WAV instead (#281); everything else
+                        // falls through to the fallback, and so does a refusal of the WAV.
+                        if (packed == null || e.kind != DictateApiException.Kind.FORMAT_NOT_SUPPORTED) throw e
+                        client.transcribe(request.copy(audioFile = toUpload))
                     }
+                } catch (e: DictateApiException) {
+                    // Another provider takes a segment the active one could not be reached for (#455) or
+                    // refused (#524), from the segment as recorded, with its own model and formats.
+                    if (fallbackId != null && fallbackId != ProviderRegistry.LOCAL.id &&
+                        TranscriptionFallback.takesOver(fallbackId, e)
+                    ) {
+                        val other = prefs.dictate.providerAccounts.get().getOrEmpty(fallbackId)
+                        Log.i(
+                            LATENCY_LOG_TAG,
+                            "phase=fallback segment to=${presetFor(other).id} kind=${e.kind} http=${e.httpStatus}",
+                        )
+                        segmentRefusedBy = RefusedProvider(account, e)
+                        return transcribeSegmentRaw(appContext, wav, continuity, fallbackAccount = other)
+                            ?.let { SegmentText(it.text, historyEngineOf(appContext, other)) }
+                    }
+                    val fallback = (if (fallbackId == ProviderRegistry.LOCAL.id) localFallbackProvider(appContext, e) else null)
+                        ?: throw e
+                    Log.i(LATENCY_LOG_TAG, "phase=fallback segment to=local kind=${e.kind} http=${e.httpStatus}")
+                    fallbackEngine = onDeviceHistoryEngine(fallback.model)
+                    segmentRefusedBy = RefusedProvider(account, e)
+                    // On-device gets the segment as recorded, never the sped-up (#272) or packed copy.
+                    fallback.provider.transcribe(request.copy(audioFile = wav))
                 }
             }
             SegmentText(result.text, fallbackEngine)
@@ -6084,7 +6097,7 @@ object DictateController {
 
     /**
      * A dictation on its way to the fallback provider (#455): thrown out of the provider call once the active
-     * provider proved unreachable, so the request's own `finally` still cleans up, and caught where the
+     * provider could not do it, so the request's own `finally` still cleans up, and caught where the
      * request ends to hand [audio] — a copy, since that cleanup deletes the recording — to [account].
      */
     private class FallbackHandOver(
@@ -6092,6 +6105,37 @@ object DictateController {
         val audio: File,
         val error: DictateApiException,
     ) : Exception(error.message, error)
+
+    /** A provider a fallback stepped in for, and the answer it gave (#524). */
+    private class RefusedProvider(val account: ProviderAccount, val error: DictateApiException)
+
+    private fun providerName(account: ProviderAccount): String =
+        ProviderListing.displayNameOf(account.providerId, prefs.dictate.providerAccounts.get())
+
+    /**
+     * What to say after a dictation the fallback did, when the provider it stepped in for needs the user (#524): a
+     * rejected key, no credit, a model that is gone. Without it the fallback would hide a broken account for
+     * good, and somebody whose key expired would only wonder why dictation got slower or less accurate. Null
+     * for everything that passes by itself, where the detour icon says enough.
+     *
+     * The dictation is safe in the field, so it is a notice like the one for a failed rewording: themed, no
+     * button, gone after a moment. Not for system voice input, which has no Smartbar to show it on.
+     */
+    private fun fallbackNotice(context: Context, refused: RefusedProvider): UiState.Error? {
+        if (!refused.error.needsUserAction || outputTarget == OutputTarget.RECOGNITION_SERVICE) return null
+        val error = apiError(refused.error, context, canResend = false)
+        val name = providerName(refused.account)
+        return UiState.Error(
+            // "OpenAI switched off gpt-5" already says whose problem it is.
+            message = if (error.message.contains(name)) error.message else {
+                context.getString(R.string.dictate__fallback_notice)
+                    .curlyFormat("provider" to name, "problem" to error.message)
+            },
+            kind = error.kind,
+            detail = error.detail,
+            neutral = true,
+        )
+    }
 
     /**
      * A copy of [audioFile] for the fallback provider to send, keeping its extension (#322: an imported voice
@@ -6110,7 +6154,7 @@ object DictateController {
 
     /**
      * The on-device provider to retry [error] on as an offline fallback (#104), or null when it doesn't
-     * apply: the failure isn't a connectivity one, or no local model is downloaded. Whether the on-device
+     * apply: the failure isn't one it takes over from, or no local model is downloaded. Whether the on-device
      * engine is the fallback at all is the caller's to know ([fallbackIdFor]).
      */
     private fun localFallbackProvider(

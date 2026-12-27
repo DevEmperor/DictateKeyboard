@@ -1788,7 +1788,8 @@
     </plurals>
     <string name="dictate__fallback_title">Fallback</string>
     <string name="dictate__fallback_off">Aus</string>
-    <string name="dictate__fallback_hint">Übernimmt ein Diktat, wenn der Transkriptionsanbieter nicht erreichbar ist.</string>
+    <string name="dictate__fallback_hint">Übernimmt ein Diktat, wenn der Transkriptionsanbieter nicht erreichbar ist oder es ablehnt.</string>
+    <string name="dictate__fallback_notice">{provider}: {problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · Fallback: {fallback}</string>
     <string name="dictate__floating_button_undo_failed">Rückgängig machen fehlgeschlagen — der Text wurde möglicherweise geändert.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Jedes Diktat in die Zwischenablage kopieren</string>

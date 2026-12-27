@@ -1668,7 +1668,8 @@
     </plurals>
     <string name="dictate__fallback_title">Резерв</string>
     <string name="dictate__fallback_off">Вимкнено</string>
-    <string name="dictate__fallback_hint">Перебирає диктування, коли постачальник транскрибування недоступний.</string>
+    <string name="dictate__fallback_hint">Перебирає диктування, коли постачальник транскрибування недоступний або відхиляє його.</string>
+    <string name="dictate__fallback_notice">{provider}: {problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · Резерв: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Збережені підказки для переформулювання</string>
     <string name="dictate__floating_button_undo_failed">Не вдалося скасувати — текст міг змінитися.</string>

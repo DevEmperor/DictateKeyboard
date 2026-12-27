@@ -40,14 +40,19 @@ object TranscriptionFallback {
     /**
      * Whether [error] from the active provider hands the dictation to [fallbackId].
      *
-     * The two kinds of fallback answer different questions. The on-device engine costs nothing and needs no
-     * connection, so it takes over whenever the request failed for want of one — offline from the start,
-     * dropped halfway, or timed out — as it always has. Another provider only takes over when the active
-     * one could not be reached at all ([DictateApiException.isConnectFailure]): one that was reached has
-     * the audio, and sending it elsewhere then would pay for the dictation twice and throw away an answer
-     * that may still be coming, the "switch after N seconds" that #391 declined.
+     * Either kind takes over from a provider that answered with a refusal ([DictateApiException.isRefusal]): a
+     * used-up limit, a rejected key, a server error. That request is over, so nothing is paid for twice and no
+     * answer is thrown away. It used to end in an error, whatever the fallback was: with a limit of a hundred
+     * requests a day, the phone's own model sat there unused while every dictation after the hundredth failed
+     * (#524).
+     *
+     * They differ where nobody knows what became of the request, a connection lost halfway or a timeout. The
+     * on-device engine costs nothing, so it takes over then too, as it always has. Another provider only does
+     * when the active one could not be reached at all ([DictateApiException.isConnectFailure]): one that was
+     * reached has the audio, and sending it elsewhere would pay for the dictation twice and throw away an
+     * answer that may still be coming, the "switch after N seconds" that #391 declined.
      */
-    fun takesOver(fallbackId: String, error: DictateApiException): Boolean =
+    fun takesOver(fallbackId: String, error: DictateApiException): Boolean = error.isRefusal ||
         if (fallbackId == ProviderRegistry.LOCAL.id) {
             error.kind == DictateApiException.Kind.NETWORK || error.kind == DictateApiException.Kind.TIMEOUT
         } else {

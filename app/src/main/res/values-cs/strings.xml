@@ -1839,7 +1839,8 @@
     </plurals>
     <string name="dictate__fallback_title">Záloha</string>
     <string name="dictate__fallback_off">Vypnuto</string>
-    <string name="dictate__fallback_hint">Převezme diktát, když poskytovatel přepisu není dostupný.</string>
+    <string name="dictate__fallback_hint">Převezme diktát, když poskytovatel přepisu není dostupný nebo ho odmítne.</string>
+    <string name="dictate__fallback_notice">{provider}: {problem}</string>
     <string name="dictate__providers_transcription_with_fallback">{provider} · Záloha: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Uložené prompty pro přeformulování</string>
     <string name="dictate__floating_button_undo_failed">Nelze vrátit zpět — text se možná změnil.</string>
