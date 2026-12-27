@@ -815,6 +815,9 @@ object DictateController {
     private const val RESCUED_AUDIO_NAME = "dictate_rescued.wav"
     /** The recording handed to the fallback provider (#455), with the original's extension appended. */
     private const val FALLBACK_AUDIO_BASENAME = "dictate_fallback"
+
+    /** How a [transcribe] ended that passed its dictation on to the fallback provider: not at all, yet. */
+    private const val OUTCOME_HANDED_OVER = "fallback"
     // Realtime (#128, #372, #447): how often the wait after finish() reads the session's backlog and the
     // time of the last text. The rules themselves are RealtimeTailWatch's; the session's own close wakes
     // the wait at once, so this only sets how promptly silence and a drained queue are noticed.
@@ -2436,13 +2439,13 @@ object DictateController {
                         logLatency(latencyTrace, "audioConverted")
                     }
                 }
+                // Null for "detect" so the provider auto-detects; otherwise the chosen code.
+                val pinnedLanguage = prefs.dictate.activeInputLanguage.get().takeIf { it != DictateLanguages.DETECT }
                 val request = TranscriptionRequest(
                     audioFile = uploadFile,
                     model = model,
-                    // Null for "detect" so the provider auto-detects; otherwise the chosen code. For the
-                    // chat-audio path the language goes into the instruction (readable name) instead.
-                    language = if (chatAudio) null else prefs.dictate.activeInputLanguage.get()
-                        .takeIf { it != DictateLanguages.DETECT },
+                    // For the chat-audio path the language goes into the instruction (readable name) instead.
+                    language = if (chatAudio) null else pinnedLanguage,
                     // Auto-detect on a model that hints a list of languages: name the user's own instead
                     // of detecting from the whole world (#99). Everything else ignores this.
                     expectedLanguages = if (chatAudio) emptyList() else expectedLanguages(),
@@ -2527,8 +2530,10 @@ object DictateController {
                         // would be advice to do the thing that just ran out of time (#354).
                         ranOnDevice = true
                         fallbackModel = fallback.model
+                        // The language as a field of its own: a single-call request carries it in its
+                        // instruction, which the engine on the phone does not read.
                         fallback.provider.transcribe(
-                            localFallbackFile?.let { request.copy(audioFile = it) } ?: request,
+                            request.copy(audioFile = localFallbackFile ?: uploadFile, language = pinnedLanguage),
                         )
                         }
                     }
@@ -2576,7 +2581,8 @@ object DictateController {
                     result.text,
                     recordedSeconds,
                     live,
-                    alreadyFormatted = chatAudio,
+                    // The single call formats while it transcribes; the engine on the phone only transcribes.
+                    alreadyFormatted = chatAudio && fallbackModel == null,
                     capture = capture,
                     latencyTrace = latencyTrace,
                     handedOver = handedOver,
@@ -2597,7 +2603,7 @@ object DictateController {
                 // the history row this attempt opened is continued rather than left behind as a failure, and
                 // a live prompt still applies. The new attempt waits for this one to finish its cleanup,
                 // which deletes scratch files whose names the new one is about to use.
-                outcome = "fallback"
+                outcome = OUTCOME_HANDED_OVER
                 Log.i(
                     LATENCY_LOG_TAG,
                     "phase=fallback to=${presetFor(h.account).id} kind=${h.error.kind} " +
@@ -2689,7 +2695,9 @@ object DictateController {
                 // System voice input (#67): hand the terminal outcome back to the RecognitionService so it
                 // delivers results / an error to the calling app. One hook covers every path (success,
                 // no-speech, prompt-echo, API/unexpected error) since `outcome` is set before each return.
-                if (outputTarget == OutputTarget.RECOGNITION_SERVICE) {
+                // Except a hand-over: that is not the end, and reporting it as one told the calling app
+                // "client error" and closed the session the fallback was still working for.
+                if (outputTarget == OutputTarget.RECOGNITION_SERVICE && outcome != OUTCOME_HANDED_OVER) {
                     dev.patrickgold.florisboard.dictate.recognition.RecognitionBridge.completeOutcome(outcome)
                 }
                 logLatency(latencyTrace, "terminal:$outcome")
@@ -6068,10 +6076,15 @@ object DictateController {
     /**
      * A copy of [audioFile] for the fallback provider to send, keeping its extension (#322: an imported voice
      * note is Ogg, not WAV), or null if it could not be made — then the original error stands.
+     *
+     * Resending a dictation the fallback failed on hands in the copy itself, kept by the resend chip, so there
+     * are two names to alternate between. With one, that resend had no fallback any more.
      */
     private fun fallbackCopyOf(context: Context, audioFile: File): File? {
-        val copy = File(context.cacheDir, "$FALLBACK_AUDIO_BASENAME.${audioFile.extension.ifEmpty { "wav" }}")
-        if (copy == audioFile) return null
+        val extension = audioFile.extension.ifEmpty { "wav" }
+        val copy = listOf(FALLBACK_AUDIO_BASENAME, "${FALLBACK_AUDIO_BASENAME}_again")
+            .map { File(context.cacheDir, "$it.$extension") }
+            .first { it != audioFile }
         return runCatching { audioFile.copyTo(copy, overwrite = true) }.getOrNull()
     }
 
