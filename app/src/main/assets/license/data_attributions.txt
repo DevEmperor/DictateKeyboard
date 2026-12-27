@@ -10,8 +10,10 @@ listed here runs on your device; none of them send audio or text anywhere.
 1. Word-frequency dictionaries (glide typing, autocorrect, spell check)
 -----------------------------------------------------------------------
 Files: ime/dict/<lang>.json  (bundled English; other languages downloaded on demand)
+       ime/dict/fr_elisions.txt  (bundled; French words with an apostrophe)
 
-Derived from the OPUS OpenSubtitles frequency lists.
+Derived from the OPUS OpenSubtitles frequency lists; fr_elisions.txt from counting the
+French text of OpenSubtitles v1.
   - OPUS — the open parallel corpus: https://opus.nlpl.eu
   - Please cite: P. Lison & J. Tiedemann (2016), "OpenSubtitles2016: Extracting
     Large Parallel Corpora from Movie and TV Subtitles", LREC 2016.

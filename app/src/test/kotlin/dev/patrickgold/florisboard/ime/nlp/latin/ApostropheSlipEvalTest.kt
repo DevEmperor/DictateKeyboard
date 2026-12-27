@@ -228,9 +228,16 @@ class ApostropheSlipEvalTest {
                 canonical[k] = word
             }
         }
-        val attested = ElisionEvidence.parse(table.readText()) { fold(it) }.keys
+        val attested = ElisionEvidence.parse(table.readText()) { fold(it) }
+            .withSpoken(repoFile("app/src/main/assets/ime/dict/fr_elisions.txt")!!.readText())
         val forms = ApostropheForms.build(freq, LatinLanguageProvider.frenchElisionForms(attested, freq, canonical))
         println("French: ${forms.typedForms.size} typed forms")
+        // A slip on a common word next to a common elision still means the word (#536).
+        val reader = Reader(freq, forms)
+        for ((typed, meant) in listOf("tew" to "tes", "tzs" to "t'as", "tinqyiete" to "t'inquiete")) {
+            val words = reader.read(typed, EvalKeyboard.tapsFor(typed)).words
+            println("%-10s %s".format(typed, words.joinToString(" · ") { if (it == meant) "[$it]" else it }))
+        }
         val unknown = EvalKeyboard.readDict("de.json").keys
             .filter { EvalKeyboard.typeable(it) && it !in freq }.sorted().filterIndexed { i, _ -> i % 4 == 0 }
         check(measure("French", freq, forms, unknown))

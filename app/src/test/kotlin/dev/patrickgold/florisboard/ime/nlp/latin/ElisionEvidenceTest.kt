@@ -85,11 +85,12 @@ class ElisionEvidenceTest {
     }
 
     @Test
-    fun `an unseen spelling counts as one sighting, not as none`() {
-        val sparse = ElisionEvidence.parse("l'or est\t${ElisionEvidence.DOMINANCE - 1}\n") { fr(it) }
-        assertFalse(ElisionEvidence.mayReplace(sparse, key("lor"), key("l'or")))
-        val enough = ElisionEvidence.parse("l'or est\t${ElisionEvidence.DOMINANCE}\n") { fr(it) }
-        assertTrue(ElisionEvidence.mayReplace(enough, key("lor"), key("l'or")))
+    fun `a spelling nobody wrote is no obstacle, one that was written once in a while is`() {
+        // 12 is the rarest pair the shipped table holds.
+        val rare = ElisionEvidence.parse("l'or est\t12\n") { fr(it) }
+        assertTrue(ElisionEvidence.mayReplace(rare, key("lor"), key("l'or")))
+        val sometimes = ElisionEvidence.parse("l'or est\t${ElisionEvidence.DOMINANCE - 1}\nlor est\t1\n") { fr(it) }
+        assertFalse(ElisionEvidence.mayReplace(sometimes, key("lor"), key("l'or")))
     }
 
     @Test
@@ -112,9 +113,27 @@ class ElisionEvidenceTest {
 
     @Test
     fun `the half behind the apostrophe is counted with and without a first half`() {
-        assertEquals(1000, news.wholes["aide"])
-        assertEquals(900, news.wholes["il"])
-        assertEquals(setOf("aide", "il", "etais"), news.wholes.keys)
+        assertEquals(0.5, news.shares["l'aide"])
+        assertEquals(1.0, news.shares["qu'il"])
+        assertEquals(setOf("l'aide", "qu'il", "j'etais"), news.shares.keys)
+    }
+
+    @Test
+    fun `the subtitles fill in what the news does not print`() {
+        val both = news.withSpoken("t'es\t3559\t3010\t10298\nt'inquiete\t362\t0\t594\nnot a row\nx'y\t1\t2\n")
+        assertEquals(news.keys + setOf("t'es", "tes", "t'inquiete", "tinquiete"), both.keys)
+        assertEquals(news["l'aide"], both["l'aide"])
+        assertTrue(ElisionEvidence.isAttested(both, key("t'inquiète")))
+        assertTrue(ElisionEvidence.mayReplace(both, key("tinquiete"), key("t'inquiète")))
+        // Offered beside tes, never instead of it.
+        assertFalse(ElisionEvidence.mayReplace(both, key("tes"), key("t'es")))
+    }
+
+    @Test
+    fun `an elision is as common as its share of its second half`() {
+        assertEquals(210.0 - 8, ElisionEvidence.frequency(news, key("l'aide"), 210)!!, 0.1)
+        assertEquals(200.0, ElisionEvidence.frequency(news, key("qu'il"), 200)!!, 0.0)
+        assertEquals(null, ElisionEvidence.frequency(news, key("m'aide"), 210))
     }
 
     @Test
@@ -146,22 +165,28 @@ class ElisionEvidenceTest {
 
     @Test
     fun `a typed word stands for itself and for the spelling that only lacks accents`() {
-        fun listed(word: String, vararg forms: String, start: Boolean = false) =
-            LatinLanguageProvider.listedSpellings(word, forms.toList(), start)
-        assertEquals(listOf("larme"), listed("larme", "larme"))
-        assertEquals(listOf("larme"), listed("Larme", "larme", start = true))
-        assertEquals(listOf("délire"), listed("delire", "délire", "déliré").take(1))
+        // The list's word is so common here that it keeps its place wherever it is what was typed.
+        fun gives(word: String, vararg forms: String, start: Boolean = false) = LatinLanguageProvider
+            .elisionOutweighs(news, key("l'aide"), 210, word, forms.map { it to 200 }, start)
+        assertFalse(gives("larme", "larme"))
+        assertFalse(gives("Larme", "larme", start = true))
+        assertFalse(gives("delire", "délire", "déliré"))
         // The accent of jétais can only be the one of j'étais; the list's jetais has none.
-        assertEquals(emptyList(), listed("jétais", "jetais"))
+        assertTrue(gives("jétais", "jetais"))
+        assertTrue(gives("tinquiete"), "no word of the list at all")
     }
 
     @Test
-    fun `a name is only meant where somebody wrote it as one`() {
-        fun listed(word: String, start: Boolean) =
-            LatinLanguageProvider.listedSpellings(word, listOf("Jaime"), start)
-        assertEquals(emptyList(), listed("jaime", start = false))
-        assertEquals(emptyList(), listed("Jaime", start = true))
-        assertEquals(listOf("Jaime"), listed("Jaime", start = false))
+    fun `a name has less of a claim where nobody wrote it as one`() {
+        // l'aide stands at 202 here, so a name at 165 is 25 times rarer, like Jaime beside j'aime.
+        fun gives(word: String, freq: Int, start: Boolean) = LatinLanguageProvider
+            .elisionOutweighs(news, key("l'aide"), 210, word, listOf("Jaime" to freq), start)
+        assertTrue(gives("jaime", 165, start = false))
+        assertTrue(gives("Jaime", 165, start = true))
+        assertFalse(gives("Jaime", 165, start = false))
+        // Dali beside d'Ali: too close to call, however it was written.
+        for (start in listOf(true, false)) assertFalse(gives("dali", 185, start))
+        assertFalse(gives("Dali", 185, start = true))
     }
 
     // --- the splits the rule is asked about ------------------------------------------------------

@@ -8,6 +8,9 @@ themselves (they are consulted only at build time to decide casing and to filter
 ## Frequencies
 - **OPUS — OpenSubtitles** frequency lists (<https://opus.nlpl.eu>). J. Tiedemann, *Parallel Data, Tools
   and Interfaces in OPUS* (LREC 2012). Freely available for use.
+  `ime/dict/fr_elisions.txt` (French elisions the news does not print, issue #536) is counted by
+  `spoken_elisions.py` from the monolingual French text of OpenSubtitles v1, because the frequency lists are
+  split at the apostrophe. Only counts are shipped.
 - **Leipzig Corpora Collection** (<https://wortschatz-leipzig.de>), the `*-words.txt` word counts inside the
   downloadable packages, **CC BY** — © Universität Leipzig / Sächsische Akademie der Wissenschaften / InfAI;
   Goldhahn, Eckart & Quasthoff, *Building Large Monolingual Dictionaries at the Leipzig Corpora Collection*

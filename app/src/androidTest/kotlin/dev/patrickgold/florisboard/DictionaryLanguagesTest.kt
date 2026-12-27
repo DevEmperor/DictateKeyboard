@@ -321,12 +321,17 @@ class DictionaryLanguagesTest {
         // test→t'+est, savoir→s'+avoir, Meaux→m'+eaux — and none is a thing French writes. They must not
         // be committed, and must not reach the strip at all: a nonsense suggestion in the first cell is
         // the everyday cost this feature could have had.
-        for (word in listOf("non", "mon", "son", "ton", "test", "savoir", "centre", "thé", "Meaux", "lhéros")) {
+        for (word in listOf("non", "mon", "son", "ton", "test", "savoir", "centre", "thé", "Meaux")) {
             val suggestions = suggestionsFor(fr, word)
             val apostrophes = apostropheFormsIn(suggestions)
             Log.i(TAG, "fr  $word -> $suggestions")
             assertTrue("$word must not be offered an apostrophe form, got $apostrophes", apostrophes.isEmpty())
         }
+        // h aspiré. One letter away is l'héro, which people do say (#536): it is short for l'héroïne.
+        val suggestions = suggestionsFor(fr, "lhéros")
+        Log.i(TAG, "fr  lhéros -> $suggestions")
+        assertTrue("got $suggestions", suggestions.none { it.replace('’', '\'').equals("l'héros", ignoreCase = true) })
+        assertEquals("héros comes first", "héros", suggestions[1])
     }
 
     @Test
@@ -367,12 +372,36 @@ class DictionaryLanguagesTest {
     }
 
     @Test
+    fun frenchKnowsTheElisionsPeopleSay() {
+        ensureContext("fr")
+        val fr = subtypeFor("fr", "azerty")
+        // Not in the news corpus, because nobody is addressed as "tu" there: from ime/dict/fr_elisions.txt (#536).
+        val cases = mapOf(
+            "tinquiete" to "t'inquiète", "jirai" to "j'irai", "tetais" to "t'étais", "mappelle" to "m'appelle",
+            "ten" to "t'en", "mas" to "m'as",
+        )
+        for ((typed, expected) in cases) {
+            val committed = autoCommitted(fr, typed)?.replace('’', '\'')
+            Log.i(TAG, "fr  $typed -> auto-commit ${committed ?: "(none)"}")
+            assertEquals("$typed must restore its apostrophe", expected, committed)
+        }
+        // Words of their own: offered beside them, never instead.
+        for ((word, elision) in mapOf("tas" to "t'as", "tes" to "t'es")) {
+            val suggestions = suggestionsFor(fr, word)
+            Log.i(TAG, "fr  $word -> $suggestions  auto-commit ${autoCommitted(fr, word) ?: "(none)"}")
+            assertEquals("$word must lead its own strip", word, suggestions.firstOrNull())
+            assertEquals("$elision comes next", elision, suggestions[1].replace('’', '\''))
+            assertTrue("$word must not be replaced", autoCommitted(fr, word).let { it == null || it == word })
+        }
+    }
+
+    @Test
     fun frenchCountsAnElisionAsCorrectlySpelled() {
         ensureContext("fr")
         val fr = subtypeFor("fr", "azerty")
         // The other half of the same evidence: what the restoration is willing to commit, the spell
         // checker has to accept. Only c'est is in the word list, so without the corpus the rest underline.
-        for (word in listOf("c'est", "d'une", "qu'il", "l'homme", "aujourd'hui")) {
+        for (word in listOf("c'est", "d'une", "qu'il", "l'homme", "aujourd'hui", "t'inquiète", "t'as")) {
             val result = runBlocking { provider.spell(fr, word, emptyList(), emptyList(), 4, true, false) }
             Log.i(TAG, "fr  spell($word) -> valid=${result.isValidWord}")
             assertTrue("$word must not be flagged as a typo", result.isValidWord)
