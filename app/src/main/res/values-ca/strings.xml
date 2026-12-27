@@ -1235,6 +1235,9 @@
     <string name="dictate__error_unknown">Error desconegut durant la transcripció.</string>
     <string name="dictate__error_rewording_failed">Ha fallat la reformulació.</string>
     <string name="dictate__error_prompt_field_unreadable">No s’ha pogut llegir tot el text – selecciona’l primer</string>
+    <string name="dictate__error_prompt_without_text">No s’ha enviat cap text amb el prompt</string>
+    <string name="dictate__error_prompt_without_text_detail">Només s’ha enviat el prompt, i el model no ha respost res. Si el prompt ha d’actuar sobre el teu text, activa «%1$s» a la seva configuració.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">Amb la instrucció en directe, el que dius és la instrucció, no el text. Selecciona primer el text sobre el qual ha d’actuar, o fes servir el botó del micròfon per dictar.</string>
     <string name="dictate__error_rewording_default_model">%1$s és el model predeterminat integrat de %2$s, no pas un que hàgiu triat. Trieu un model de reformulació a Proveïdors d\'IA.</string>
     <string name="dictate__notice_rewording_failed">Ha fallat la reformulació – text brut inserit</string>
     <string name="dictate__error_overlay_insert_clipboard">Aquesta aplicació no ha acceptat el text. És al porta-retalls: manteniu premut el camp i enganxeu-lo.</string>

@@ -21,7 +21,7 @@ import java.net.UnknownHostException
  * Normalised error for all provider calls. The [kind] lets the UI show the right message/action
  * (mirrors the error handling of the original Dictate input method service).
  */
-class DictateApiException(
+open class DictateApiException(
     val kind: Kind,
     message: String? = null,
     cause: Throwable? = null,
@@ -35,6 +35,12 @@ class DictateApiException(
      * that one case has to be told apart from the rest by something more precise than a keyword.
      */
     val code: String? = null,
+    /**
+     * The model ended its answer by itself (`finish_reason` "stop"), and the answer was nothing. No error and
+     * no limit stopped it. This is what gpt-oss does with an instruction that came without a text to apply
+     * it to: seven of eight "translate to English" requests on Groq (2026-12-27).
+     */
+    val isEmptyAnswer: Boolean = false,
 ) : Exception(message, cause) {
 
     enum class Kind {

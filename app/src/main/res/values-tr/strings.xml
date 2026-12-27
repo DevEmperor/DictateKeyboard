@@ -1347,6 +1347,9 @@
     <string name="dictate__error_unknown">Yazıya dökme sırasında bilinmeyen hata.</string>
     <string name="dictate__error_rewording_failed">Yeniden ifade etme başarısız oldu.</string>
     <string name="dictate__error_prompt_field_unreadable">Metnin tamamı okunamadı – önce metni seçin</string>
+    <string name="dictate__error_prompt_without_text">Komutla birlikte metin gönderilmedi</string>
+    <string name="dictate__error_prompt_without_text_detail">Yalnızca komutun kendisi gönderildi ve model hiçbir yanıt vermedi. Komutun metniniz üzerinde çalışması gerekiyorsa ayarlarında “%1$s” seçeneğini açın.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">Canlı komutta söylediğiniz şey metin değil, talimattır. Önce üzerinde çalışacağı metni seçin veya dikte etmek için mikrofon düğmesini kullanın.</string>
     <string name="dictate__error_rewording_default_model">%1$s, %2$s sağlayıcısının yerleşik varsayılan modelidir, senin seçtiğin değil. Yapay zekâ sağlayıcıları bölümünden bir yeniden ifade modeli seç.</string>
     <string name="dictate__notice_rewording_failed">Yeniden ifade etme başarısız – ham metin eklendi</string>
     <string name="dictate__error_overlay_insert_clipboard">Bu uygulama metni kabul etmedi. Metin panoda — alana uzun basıp yapıştırın.</string>

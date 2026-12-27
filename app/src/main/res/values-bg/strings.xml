@@ -1367,6 +1367,9 @@
     <string name="dictate__error_unknown">Неизвестна грешка при транскрибиране.</string>
     <string name="dictate__error_rewording_failed">Преформулирането е неуспешно.</string>
     <string name="dictate__error_prompt_field_unreadable">Целият текст не може да се прочете – първо го маркирайте</string>
+    <string name="dictate__error_prompt_without_text">С подканата не е изпратен текст</string>
+    <string name="dictate__error_prompt_without_text_detail">Изпратена е само самата подкана и моделът не отговори с нищо. Ако подканата трябва да работи върху вашия текст, включете „%1$s“ в настройките ѝ.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">При гласовата инструкция това, което казвате, е инструкцията, а не текстът. Първо маркирайте текста, върху който да работи, или диктувайте с бутона с микрофона.</string>
     <string name="dictate__error_rewording_default_model">%1$s е вградения модел по подразбиране на %2$s, а не избран от вас. Изберете модел за преформулиране в „Доставчици на ИИ“.</string>
     <string name="dictate__notice_rewording_failed">Преформулирането е неуспешно – вмъкнат е необработеният текст</string>
     <string name="dictate__error_overlay_insert_clipboard">Това приложение не прие текста. Той е в клипборда — задръжте полето и поставете.</string>

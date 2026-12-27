@@ -1320,6 +1320,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__error_unknown">Kesalahan tidak diketahui saat transkripsi.</string>
     <string name="dictate__error_rewording_failed">Penyusunan ulang gagal.</string>
     <string name="dictate__error_prompt_field_unreadable">Tidak dapat membaca seluruh teks – pilih teks terlebih dahulu</string>
+    <string name="dictate__error_prompt_without_text">Tidak ada teks yang dikirim bersama perintah</string>
+    <string name="dictate__error_prompt_without_text_detail">Hanya perintahnya yang dikirim, dan model tidak menjawab apa pun. Jika perintah ini seharusnya mengolah teks Anda, aktifkan “%1$s” di pengaturannya.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">Pada perintah suara, yang Anda ucapkan adalah instruksinya, bukan teksnya. Pilih dahulu teks yang harus diolah, atau gunakan tombol mikrofon untuk mendikte.</string>
     <string name="dictate__error_rewording_default_model">%1$s adalah model bawaan default %2$s, bukan yang kamu pilih. Pilih model penyusunan ulang di Penyedia AI.</string>
     <string name="dictate__notice_rewording_failed">Penyusunan ulang gagal – teks mentah dimasukkan</string>
     <string name="dictate__error_overlay_insert_clipboard">Aplikasi ini tidak menerima teksnya. Teks ada di papan klip — tekan lama kolomnya lalu tempel.</string>

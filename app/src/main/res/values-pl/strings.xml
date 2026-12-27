@@ -1382,6 +1382,9 @@
     <string name="dictate__error_unknown">Nieznany błąd podczas transkrypcji.</string>
     <string name="dictate__error_rewording_failed">Przeformułowanie nie powiodło się.</string>
     <string name="dictate__error_prompt_field_unreadable">Nie udało się odczytać całego tekstu – najpierw go zaznacz</string>
+    <string name="dictate__error_prompt_without_text">Z promptem nie wysłano żadnego tekstu</string>
+    <string name="dictate__error_prompt_without_text_detail">Wysłano tylko sam prompt, a model nic nie odpowiedział. Jeśli prompt ma działać na twoim tekście, włącz „%1$s” w jego ustawieniach.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">W poleceniu na żywo to, co mówisz, jest poleceniem, a nie tekstem. Najpierw zaznacz tekst, na którym ma działać, albo dyktuj przyciskiem mikrofonu.</string>
     <string name="dictate__error_rewording_default_model">%1$s to wbudowany domyślny model dostawcy %2$s, a nie wybrany przez Ciebie. Wybierz model przeredagowania w sekcji Dostawcy AI.</string>
     <string name="dictate__notice_rewording_failed">Przeformułowanie nie powiodło się – wstawiono surowy tekst</string>
     <string name="dictate__error_overlay_insert_clipboard">Ta aplikacja nie przyjęła tekstu. Jest w schowku — przytrzymaj pole i wklej.</string>

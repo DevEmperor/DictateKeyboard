@@ -1210,6 +1210,9 @@
     <string name="dictate__error_unknown">Невідома помилка під час транскрибування.</string>
     <string name="dictate__error_rewording_failed">Не вдалося переформулювати.</string>
     <string name="dictate__error_prompt_field_unreadable">Не вдалося прочитати весь текст – спочатку виділіть його</string>
+    <string name="dictate__error_prompt_without_text">З промптом не було надіслано тексту</string>
+    <string name="dictate__error_prompt_without_text_detail">Було надіслано лише сам промпт, і модель нічого не відповіла. Якщо промпт має працювати з вашим текстом, увімкніть «%1$s» у його налаштуваннях.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">У голосовій інструкції те, що ви кажете, — це інструкція, а не текст. Спочатку виділіть текст, з яким вона має працювати, або диктуйте кнопкою мікрофона.</string>
     <string name="dictate__error_rewording_default_model">%1$s — вбудована типова модель для %2$s, а не вибрана вами. Виберіть модель перефразування в розділі «Постачальники ШІ».</string>
     <string name="dictate__notice_rewording_failed">Не вдалося переформулювати – вставлено вихідний текст</string>
     <string name="dictate__error_overlay_insert_clipboard">Цей застосунок не прийняв текст. Він у буфері обміну — утримуйте поле й вставте.</string>

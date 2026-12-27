@@ -1284,6 +1284,9 @@
     <string name="dictate__error_unknown">Unbekannter Fehler bei der Transkription.</string>
     <string name="dictate__error_rewording_failed">Umformulierung fehlgeschlagen.</string>
     <string name="dictate__error_prompt_field_unreadable">Text nicht ganz lesbar – markiere ihn zuerst</string>
+    <string name="dictate__error_prompt_without_text">Mit dem Prompt wurde kein Text gesendet</string>
+    <string name="dictate__error_prompt_without_text_detail">Es wurde nur der Prompt selbst gesendet, und das Modell hat nichts geantwortet. Soll der Prompt mit deinem Text arbeiten, schalte in seinen Einstellungen „%1$s“ ein.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">Beim Live-Prompt ist das, was du sagst, die Anweisung und nicht der Text. Markiere zuerst den Text, mit dem er arbeiten soll, oder diktiere mit der Mikrofontaste.</string>
     <string name="dictate__error_rewording_default_model">%1$s ist das eingebaute Standardmodell von %2$s, nicht deine Wahl. Wähle unter KI-Anbieter ein Modell für die Umformulierung.</string>
     <string name="dictate__notice_rewording_failed">Umformulierung fehlgeschlagen – Rohtext eingefügt</string>
     <string name="dictate__error_overlay_insert_clipboard">Diese App hat den Text nicht angenommen. Er liegt in der Zwischenablage — Feld gedrückt halten und einfügen.</string>

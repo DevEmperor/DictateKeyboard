@@ -1381,6 +1381,9 @@
     <string name="dictate__error_unknown">Neznámá chyba při přepisu.</string>
     <string name="dictate__error_rewording_failed">Přeformulování selhalo.</string>
     <string name="dictate__error_prompt_field_unreadable">Celý text nelze přečíst – nejdřív ho označte</string>
+    <string name="dictate__error_prompt_without_text">S promptem nebyl odeslán žádný text</string>
+    <string name="dictate__error_prompt_without_text_detail">Odeslal se jen samotný prompt a model neodpověděl nic. Pokud má prompt pracovat s vaším textem, zapněte v jeho nastavení „%1$s“.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">U pokynu naživo je to, co řeknete, pokyn, ne text. Nejdřív označte text, se kterým má pracovat, nebo diktujte tlačítkem mikrofonu.</string>
     <string name="dictate__error_rewording_default_model">%1$s je vestavěný výchozí model poskytovatele %2$s, ne ten, který jste vybrali. Vyberte model pro přeformulování v části Poskytovatelé AI.</string>
     <string name="dictate__notice_rewording_failed">Přeformulování selhalo – vložen původní text</string>
     <string name="dictate__error_overlay_insert_clipboard">Tato aplikace text nepřijala. Je ve schránce — podržte pole a vložte ho.</string>

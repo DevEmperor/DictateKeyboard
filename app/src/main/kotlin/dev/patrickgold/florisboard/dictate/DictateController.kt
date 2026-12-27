@@ -1383,7 +1383,10 @@ object DictateController {
         // Asks about the active provider's model, which is not the one that failed once a fallback ran.
         val retired = if (refusedBy == null) retiredModelError(context, e, stage) else null
         val own = e.message?.takeIf { it.isNotBlank() }
+        val withoutText = promptWithoutTextNote(context, e)
         val detail = listOfNotNull(
+            // Ahead of the technical line, which on its own sent people to the reasoning settings.
+            withoutText,
             refusedBy?.let {
                 val answer = it.error.message?.takeIf { text -> text.isNotBlank() }
                     ?: context.getString(errorMessageRes(it.error.kind, stage))
@@ -1397,6 +1400,7 @@ object DictateController {
             message = when {
                 outOfCredit -> context.getString(R.string.dictate__error_out_of_credit)
                 retired != null -> retired.first
+                withoutText != null -> context.getString(R.string.dictate__error_prompt_without_text)
                 hint -> context.getString(R.string.dictate__error_try_on_device)
                 onDevice && e.kind == DictateApiException.Kind.TIMEOUT ->
                     context.getString(R.string.dictate__error_timeout_on_device)
@@ -2803,7 +2807,7 @@ object DictateController {
             // after the stop is what UiState.Rewording is for, and the Smartbar already says it.
             _state.value = UiState.Rewording(appContext.getString(R.string.dictate__status_rewording))
             val selection = sink(appContext).selectedText().takeIf { it.isNotEmpty() }
-            requestReword(spokenCommand ?: text, selection)
+            requestReword(spokenCommand ?: text, selection, live = true)
         } else {
             // Normal dictation: auto-formatting + auto-apply prompts, then the prompts the user queued by
             // tapping the prompt row while recording, in tap order; then commit. [alreadyFormatted] skips
@@ -5296,7 +5300,8 @@ object DictateController {
             message = context.getString(R.string.dictate__notice_rewording_failed),
             kind = (failure as? DictateApiException)?.kind,
             action = ErrorAction.NONE,
-            detail = failure.message?.takeIf { it.isNotBlank() },
+            detail = listOfNotNull(promptWithoutTextNote(context, failure), failure.message)
+                .joinToString("\n\n").takeIf { it.isNotBlank() },
             neutral = true,
         )
         return true
@@ -5497,14 +5502,45 @@ object DictateController {
      * legacy app's order, with the input framed as the user's text
      * ([DictatePromptDefaults.buildRewordingRequest]) — unframed, a dictated question got answered and a
      * dictated request carried out (#469). Returns the trimmed model output.
+     *
+     * [live] says the instruction was spoken. It only matters when the model answers with nothing because it
+     * got no text ([PromptWithoutText]).
      */
     private suspend fun requestReword(
         instruction: String,
         input: String?,
         reasoning: PromptReasoning = PromptReasoning.ACCOUNT,
+        live: Boolean = false,
     ): String {
         val content = DictatePromptDefaults.buildRewordingRequest(instruction, systemPrompt(), input)
-        return DictatePromptDefaults.stripTextTags(requestRewordRaw(content, reasoning))
+        val output = try {
+            requestRewordRaw(content, reasoning)
+        } catch (e: DictateApiException) {
+            throw if (e.isEmptyAnswer && input.isNullOrBlank()) PromptWithoutText(live, e) else e
+        }
+        return DictatePromptDefaults.stripTextTags(output)
+    }
+
+    /**
+     * A prompt went out without a text, and the model answered with nothing. That is the right answer to
+     * "Translate to English" with nothing to translate, and "reasoning only and no text" was the wrong thing to
+     * say about it: the user who reported it had tried two providers, four models and every reasoning setting
+     * (e-mail, 2026-12-27), while the one switch that mattered was the prompt's own.
+     *
+     * Told apart by the answer and not refused beforehand, because a prompt without a text is a normal request:
+     * "write a quote" and most live prompts need none, and the app cannot know which kind an instruction is.
+     */
+    private class PromptWithoutText(val live: Boolean, answer: DictateApiException) :
+        DictateApiException(answer.kind, answer.message, answer, isEmptyAnswer = true)
+
+    /** What to do about a [PromptWithoutText], for the error details; null for every other failure. */
+    private fun promptWithoutTextNote(context: Context, failure: Throwable): String? = when {
+        failure !is PromptWithoutText -> null
+        failure.live -> context.getString(R.string.dictate__error_live_prompt_without_text_detail)
+        else -> context.getString(
+            R.string.dictate__error_prompt_without_text_detail,
+            context.getString(R.string.dictate__prompt_requires_selection_title),
+        )
     }
 
     /**

@@ -141,7 +141,9 @@ class OpenAiCompatibleClient(
                 }
                 // Either way the caller hears about the *first* answer: that is the one that describes
                 // what actually went wrong, while a rejected retry is noise about a field we added.
-                throw DictateApiException(DictateApiException.Kind.UNKNOWN, first.message)
+                throw DictateApiException(
+                    DictateApiException.Kind.UNKNOWN, first.message, isEmptyAnswer = first.endedByItself,
+                )
             }
         }
     }
@@ -163,9 +165,14 @@ class OpenAiCompatibleClient(
         /**
          * [message] is what the user will be told; [thoughtOnly] says the emptiness came from the model
          * thinking its answer away rather than from the provider reporting a failure inside a 200 — the
-         * one distinction that decides whether asking again is worth anything.
+         * one distinction that decides whether asking again is worth anything. [endedByItself] says the model
+         * was finished rather than cut off or refused ([DictateApiException.isEmptyAnswer]).
          */
-        data class Empty(val message: String, val thoughtOnly: Boolean) : Completion
+        data class Empty(
+            val message: String,
+            val thoughtOnly: Boolean,
+            val endedByItself: Boolean = false,
+        ) : Completion
     }
 
     private fun effortKey(model: String, effort: String) =
@@ -237,7 +244,8 @@ class OpenAiCompatibleClient(
                 thoughtOnly -> "The model answered with reasoning only and no text$reason"
                 else -> "Empty response from provider$reason"
             }
-            return Completion.Empty(message, thoughtOnly)
+            val endedByItself = providerMessage == null && choice?.finishReason.equals("stop", ignoreCase = true)
+            return Completion.Empty(message, thoughtOnly, endedByItself)
         }
         val usage = response.usage?.let { TokenUsage(it.promptTokens, it.completionTokens) }
         return Completion.Answer(ChatResult(text, usage))

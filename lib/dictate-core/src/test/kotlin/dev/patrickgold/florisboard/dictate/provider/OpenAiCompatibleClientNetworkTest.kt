@@ -539,8 +539,36 @@ class OpenAiCompatibleClientNetworkTest : FunSpec({
             // The thinking is measured, never repeated: it must not reach the user through the notice
             // either, and above all it must never come back as the rewritten text.
             error.message.orEmpty() shouldNotContain "Let me think"
+            // Cut off, not finished: that says nothing about whether the prompt had a text to work on.
+            error.isEmptyAnswer shouldBe false
             server.requestCount shouldBe 2
         }
+    }
+
+    // What Groq's gpt-oss sent for "Translate to English" without a text (2026-12-27), and the same from a model
+    // that does not think. The app tells the user about the missing text only for this kind of empty answer.
+    test("a model that ends its answer with nothing in it is told apart from one that was cut off") {
+        suspend fun failureFor(vararg bodies: String): DictateApiException = MockWebServer().use { server ->
+            bodies.forEach { server.enqueue(MockResponse().setResponseCode(200).setBody(it)) }
+            val client = OpenAiCompatibleClient(
+                ProviderConfig(baseUrl = server.url("/v1/").toString(), apiKey = "test"),
+            )
+            val error = shouldThrow<DictateApiException> {
+                client.complete(ChatRequest.ofUser("openai/gpt-oss-120b", "Translate to English"))
+            }
+            server.requestCount shouldBe bodies.size
+            error
+        }
+        val thoughtAndStopped =
+            """{"choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"","reasoning":"No text."}}]}"""
+
+        failureFor(thoughtAndStopped, thoughtAndStopped).isEmptyAnswer shouldBe true
+        failureFor("""{"choices":[{"finish_reason":"stop","message":{"content":""}}]}""").isEmptyAnswer shouldBe true
+        // A filter, and an error inside a 200, are somebody stopping the model.
+        failureFor("""{"choices":[{"finish_reason":"content_filter","message":{"content":""}}]}""")
+            .isEmptyAnswer shouldBe false
+        failureFor("""{"choices":[],"error":{"message":"No endpoints found for this model."}}""")
+            .isEmptyAnswer shouldBe false
     }
 
     // The other way an empty 200 arrives. Asking again with less thinking would only pay twice for the

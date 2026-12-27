@@ -1360,6 +1360,9 @@
     <string name="dictate__error_unknown">转录时发生未知错误。</string>
     <string name="dictate__error_rewording_failed">改写失败。</string>
     <string name="dictate__error_prompt_field_unreadable">无法读取全部文本 – 请先选中文本</string>
+    <string name="dictate__error_prompt_without_text">提示词没有附带任何文本</string>
+    <string name="dictate__error_prompt_without_text_detail">只发送了提示词本身，模型没有返回任何内容。如果该提示词应处理你的文本，请在它的设置中开启“%1$s”。</string>
+    <string name="dictate__error_live_prompt_without_text_detail">使用实时指令时，你说的话是指令，而不是文本。请先选中要处理的文本，或使用麦克风按钮进行听写。</string>
     <string name="dictate__error_rewording_default_model">%1$s 是 %2$s 的内置默认模型，并非你选择的模型。请在“AI 提供商”中选择改写模型。</string>
     <string name="dictate__notice_rewording_failed">改写失败 – 已插入原始文本</string>
     <string name="dictate__error_overlay_insert_clipboard">该应用没有接受这段文字。它已复制到剪贴板——长按输入框粘贴即可。</string>

@@ -1151,6 +1151,9 @@
     <string name="dictate__error_unknown">Errore sconosciuto durante la trascrizione.</string>
     <string name="dictate__error_rewording_failed">Riformulazione non riuscita.</string>
     <string name="dictate__error_prompt_field_unreadable">Impossibile leggere tutto il testo – selezionalo prima</string>
+    <string name="dictate__error_prompt_without_text">Nessun testo inviato con il prompt</string>
+    <string name="dictate__error_prompt_without_text_detail">È stato inviato solo il prompt e il modello non ha risposto nulla. Se il prompt deve agire sul tuo testo, attiva «%1$s» nelle sue impostazioni.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">Con l’istruzione dal vivo, quello che dici è l’istruzione, non il testo. Seleziona prima il testo su cui deve agire, oppure usa il pulsante del microfono per dettare.</string>
     <string name="dictate__error_rewording_default_model">%1$s è il modello predefinito integrato di %2$s, non uno scelto da te. Scegli un modello di riformulazione in Provider IA.</string>
     <string name="dictate__notice_rewording_failed">Riformulazione non riuscita – inserito il testo grezzo</string>
     <string name="dictate__error_overlay_insert_clipboard">Questa app non ha accettato il testo. È negli appunti: tieni premuto il campo e incollalo.</string>

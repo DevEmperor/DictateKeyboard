@@ -1243,6 +1243,9 @@
     <string name="dictate__error_unknown">Erreur inconnue lors de la transcription.</string>
     <string name="dictate__error_rewording_failed">Échec de la reformulation.</string>
     <string name="dictate__error_prompt_field_unreadable">Impossible de lire tout le texte – sélectionnez-le d’abord</string>
+    <string name="dictate__error_prompt_without_text">Aucun texte n’a été envoyé avec le prompt</string>
+    <string name="dictate__error_prompt_without_text_detail">Seul le prompt a été envoyé, et le modèle n’a rien répondu. Si le prompt doit agir sur votre texte, activez « %1$s » dans ses paramètres.</string>
+    <string name="dictate__error_live_prompt_without_text_detail">Avec l’instruction en direct, ce que vous dites est l’instruction, pas le texte. Sélectionnez d’abord le texte sur lequel elle doit agir, ou utilisez le bouton du micro pour dicter.</string>
     <string name="dictate__error_rewording_default_model">%1$s est le modèle par défaut intégré de %2$s, pas celui que vous avez choisi. Choisissez un modèle de reformulation dans Fournisseurs d\'IA.</string>
     <string name="dictate__notice_rewording_failed">Échec de la reformulation – texte brut inséré</string>
     <string name="dictate__error_overlay_insert_clipboard">Cette application n\'a pas accepté le texte. Il est dans le presse-papiers : appuyez longuement sur le champ et collez.</string>
