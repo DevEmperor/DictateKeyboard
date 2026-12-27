@@ -23,6 +23,7 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
+import android.view.inputmethod.ExtractedTextRequest
 import androidx.core.content.FileProvider
 import androidx.core.view.inputmethod.InputConnectionCompat
 import androidx.core.view.inputmethod.InputContentInfoCompat
@@ -356,7 +357,7 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
     override fun handleSelectionUpdate(oldSelection: EditorRange, newSelection: EditorRange, composing: EditorRange) {
         autoSpace.setInactiveFromUpdate()
         phantomSpace.setInactiveFromUpdate()
-        if (massSelection.isActive) {
+        if (massSelection.isActive || isReadingParagraphs) {
             super.handleMassSelectionUpdate(newSelection, composing)
         } else {
             super.handleSelectionUpdate(oldSelection, newSelection, composing)
@@ -1019,11 +1020,16 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
      * may have ignored the select-all, and the result would then land at the cursor, the text twice over.
      * The cursor is put back through the connection itself: the cached content may still hold it, and
      * [setSelection] does nothing for a selection it believes is already there.
+     *
+     * A field whose text ends in a line break may be a web page's rich text field, which no select-all
+     * covers to the end; [readParagraphField] has its own way of proving those (issue #528).
      */
     suspend fun selectAllAndRead(): String? {
-        val before = activeContent.selection
+        val field = activeField.read()
+        val before = field?.selection?.takeIf { it.isValid } ?: activeContent.selection
         val startedAt = SystemClock.elapsedRealtime()
-        val whole = if (performClipboardSelectAll()) awaitWholeField(activeContentFlow, WholeFieldReadTimeoutMs) else null
+        val whole = field?.takeIf { it.endsInLineBreak }?.let { selectAllAndReadParagraphs() }
+            ?: if (performClipboardSelectAll()) awaitWholeField(activeContentFlow, WholeFieldReadTimeoutMs) else null
         val ms = SystemClock.elapsedRealtime() - startedAt
         if (whole == null) {
             Log.i("DictateLatency", "phase=wholeFieldRead result=refused ms=$ms")
@@ -1032,6 +1038,51 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
         }
         Log.i("DictateLatency", "phase=wholeFieldRead chars=${whole.length} ms=$ms")
         return whole
+    }
+
+    /**
+     * Whether [readParagraphField] is moving the cursor about. The keyboard then only follows the selection
+     * and marks no word as being composed: the mark can change the very text that is being compared.
+     */
+    private var isReadingParagraphs = false
+
+    private suspend fun selectAllAndReadParagraphs(): String? {
+        isReadingParagraphs = true
+        try {
+            return readParagraphField(activeField)
+        } finally {
+            isReadingParagraphs = false
+            // The content kept no text meanwhile; this reads it for the selection the field has now.
+            handleSelectionUpdate(EditorRange.Unspecified, activeContentFlow.value.selection, EditorRange.Unspecified)
+        }
+    }
+
+    /** The app's field for [readParagraphField], asked and moved through the connection directly. */
+    private val activeField = object : ReadableField {
+        override fun read(): FieldReading? {
+            if (activeInfo.isRawInputEditor) return null
+            val request = ExtractedTextRequest().apply { hintMaxChars = Int.MAX_VALUE }
+            val extracted = currentInputConnection()?.getExtractedText(request, 0) ?: return null
+            val text = extracted.text ?: return null
+            // A text that starts somewhere inside the field is no reading of the field.
+            if (extracted.startOffset != 0) return null
+            return FieldReading(
+                text.toString(),
+                EditorRange.normalized(extracted.selectionStart, extracted.selectionEnd),
+            )
+        }
+
+        override fun finishComposing() {
+            currentInputConnection()?.finishComposingText()
+        }
+
+        override fun moveCursor(position: Int) {
+            currentInputConnection()?.setSelection(position, position)
+        }
+
+        override fun selectAll() {
+            performClipboardSelectAll()
+        }
     }
 
     /**
