@@ -12,6 +12,7 @@ package dev.patrickgold.florisboard.ime.nlp.latin
 
 import dev.patrickgold.florisboard.ime.keyboard.KeyData
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKey
+import kotlin.math.abs
 
 /**
  * Live snapshot of the character keyboard's key geometry, for the autocorrect touch model (issue #242).
@@ -19,7 +20,8 @@ import dev.patrickgold.florisboard.ime.text.keyboard.TextKey
  * typing (the layout normally only feeds the glide classifier, which is off for many users).
  *
  * All coordinates are stored **normalized to key widths**, so everything downstream is resolution- and
- * DPI-independent: a distance of 1.0 means "one key width apart".
+ * DPI-independent: a distance of 1.0 means "one key further". A key's width here includes its share of the
+ * gap between the keys, see [keyPitchOf].
  *
  * Two consumers, deliberately different in what they know:
  *  - [normSqDistance] compares two *keys* and serves the legacy edit-distance ranking, which only ever sees
@@ -104,23 +106,14 @@ object KeyProximityInfo {
     @Volatile
     private var layout: Layout? = null
 
-    // Pixel width of one key in the currently rendered layout, for converting raw touch coordinates.
+    // Pixels from one key to the next in the currently rendered layout, for converting raw touch coordinates.
     @Volatile
     private var keyWidthPx: Float = 0f
 
     /** Update from the currently rendered character keys. Cheap; called on each layout of the letters view. */
     fun update(keys: List<TextKey>) {
         if (keys.isEmpty()) return
-        var width = 0f
-        for (k in keys) {
-            val code = (k.data as? KeyData)?.code ?: continue
-            if (code < 32) continue
-            val w = k.visibleBounds.width
-            if (w > 0f) {
-                width = w
-                break
-            }
-        }
+        val width = keyPitchOf(keys)
         if (width <= 0f) return
         val codes = ArrayList<Int>(keys.size)
         val xs = ArrayList<Float>(keys.size)
@@ -136,6 +129,36 @@ object KeyProximityInfo {
         if (codes.isEmpty()) return
         keyWidthPx = width
         layout = Layout(codes.toIntArray(), xs.toFloatArray(), ys.toFloatArray())
+    }
+
+    /**
+     * How far apart two neighbouring keys are, in pixels: the unit everything here is measured in.
+     *
+     * It was the width of the key one *sees*, which is a tenth less, because the gap between two keys is
+     * part of neither. A neighbour then sat at squared distance 1.24 instead of 1.0, while every threshold
+     * downstream was measured on 1.0. [AutoCommitGate] allows a four-letter word 1.2, so a clean slip in
+     * one was never put right by Space, `knoe` as little as `usnt`, and a wider key spacing (issue #365)
+     * made the corrector more timid still.
+     *
+     * The closest pair of one row, so neither a split keyboard's gap nor a wider key at an edge counts.
+     */
+    private fun keyPitchOf(keys: List<TextKey>): Float {
+        var pitch = Float.MAX_VALUE
+        var visibleWidth = 0f
+        var previous: TextKey? = null
+        for (k in keys) {
+            val code = (k.data as? KeyData)?.code ?: continue
+            if (code < 32 || k.visibleBounds.width <= 0f) continue
+            if (visibleWidth <= 0f) visibleWidth = k.visibleBounds.width
+            val here = k.visibleBounds.center
+            val before = previous?.visibleBounds?.center
+            if (before != null && abs(here.y - before.y) < k.visibleBounds.height / 2f) {
+                val apart = abs(here.x - before.x)
+                if (apart > 0f && apart < pitch) pitch = apart
+            }
+            previous = k
+        }
+        return if (pitch < Float.MAX_VALUE) pitch else visibleWidth
     }
 
     /** True once a layout has been captured and distances can be computed. */
