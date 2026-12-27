@@ -12,6 +12,8 @@ package dev.patrickgold.florisboard.ime.nlp.latin
 
 import java.io.File
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -128,11 +130,48 @@ class FrenchElisionEvalTest {
             return out
         }
 
-        fun replacement(word: String): String? {
+        // Spelling by spelling, as the word list has them, for the words that are listed themselves (#536).
+        val listed = EvalKeyboard.parseDict(dict.readText())
+        val spellings = listed.keys.groupBy { fold(it) }
+        val pairs = NgramIndex.parse(table.readText()) { key(it) }
+
+        // [previous] is the word in front, null at the start of a sentence.
+        fun replacement(word: String, previous: String? = null): String? {
             val candidates = forms(word)
             val only = candidates.keys.singleOrNull() ?: return null
-            return if (ElisionEvidence.mayReplace(corpus, key(word), only)) candidates.getValue(only) else null
+            if (!ElisionEvidence.mayReplace(corpus, key(word), only)) return null
+            val wordFreq = LatinLanguageProvider
+                .listedSpellings(word, spellings[fold(word)].orEmpty(), sentenceStart = previous == null)
+                .maxOfOrNull { listed.getValue(it) }
+            val replaced = wordFreq == null ||
+                ElisionEvidence.outweighsWord(corpus, only, freq[only.substringAfterLast('\'')] ?: 0, wordFreq) ||
+                previous != null && ElisionEvidence.calledFor(
+                    elided = pairs.countOf("${key(previous)} $only"),
+                    bare = pairs.countOf("${key(previous)} ${key(word)}"),
+                )
+            return if (replaced) candidates.getValue(only) else null
         }
+
+        // Every word of the list the news would have rewritten (#536): the ones people mean stay, the ones
+        // that are slips of the subtitles still turn.
+        val rewritten = listed.keys.filter { word ->
+            word.length >= 3 && word.all { it.isLetter() } && replacement(word, previous = null) != null
+        }
+        println()
+        println("words of the list replaced without a word in front: $rewritten")
+        for (word in listOf("larme", "laide", "délire", "laid", "naît", "lus", "lavait", "lavez", "lavent", "dorés")) {
+            assertTrue(word !in rewritten, "$word must stay")
+        }
+        for (word in listOf("sil", "jetais", "javais", "Jaime")) {
+            assertTrue(word in rewritten, "$word must become an elision")
+        }
+        assertEquals("l'aide", replacement("laide", previous = "de")?.replace('’', '\''))
+        assertEquals("s'en", replacement("sen", previous = "il")?.replace('’', '\''))
+        for (previous in listOf("très", "est", "une", "belle", "et")) {
+            assertNull(replacement("laide", previous), "$previous laide")
+        }
+        assertNull(replacement("larme", previous = "une"))
+        assertNull(replacement("Jaime", previous = "avec"), "the name, written as one in a sentence")
 
         var restored = 0L
         var missed = 0L

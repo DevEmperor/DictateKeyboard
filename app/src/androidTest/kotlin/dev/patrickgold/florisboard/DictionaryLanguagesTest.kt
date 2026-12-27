@@ -348,6 +348,25 @@ class DictionaryLanguagesTest {
     }
 
     @Test
+    fun frenchLeavesAWordTheNewsNeverPrintAlone() {
+        ensureContext("fr")
+        val fr = subtypeFor("fr", "azerty")
+        assertDictionaryLive(fr)
+        // Words of the list that the news corpus does not hold (#536): the elision had nothing against it
+        // there and replaced them. Still offered, because `de l'arme` without its apostrophe is typed too.
+        val words = mapOf(
+            "larme" to "l'arme", "laide" to "l'aide", "lavait" to "l'avait", "délire" to "d'élire", "naît" to "n'ait",
+        )
+        for ((word, elision) in words) {
+            val suggestions = suggestionsFor(fr, word)
+            Log.i(TAG, "fr  $word -> $suggestions  auto-commit ${autoCommitted(fr, word) ?: "(none)"}")
+            assertEquals("$word must lead its own strip", word, suggestions.firstOrNull())
+            assertTrue("$elision must still be offered", suggestions.any { it.replace('’', '\'') == elision })
+            assertTrue("$word must not be replaced", autoCommitted(fr, word).let { it == null || it == word })
+        }
+    }
+
+    @Test
     fun frenchCountsAnElisionAsCorrectlySpelled() {
         ensureContext("fr")
         val fr = subtypeFor("fr", "azerty")

@@ -97,6 +97,73 @@ class ElisionEvidenceTest {
         assertFalse(ElisionEvidence.mayReplace(emptyMap(), key("cest"), key("c'est")))
     }
 
+    // --- a typed spelling that is a word itself (#536) -------------------------------------------
+
+    // Half of all `aide` in this corpus stands behind an l', as in the real one; `était` mostly stands alone.
+    private val news = ElisionEvidence.parse(
+        """
+        |l'aide de	300
+        |l’aide aux	200
+        |une aide	500
+        |qu'il était	900
+        |j'étais là	100
+        """.trimMargin(),
+    ) { fr(it) }
+
+    @Test
+    fun `the half behind the apostrophe is counted with and without a first half`() {
+        assertEquals(1000, news.wholes["aide"])
+        assertEquals(900, news.wholes["il"])
+        assertEquals(setOf("aide", "il", "etais"), news.wholes.keys)
+    }
+
+    @Test
+    fun `a word people say stays although the news never print it`() {
+        // laide is nowhere in the table, so the ratio alone lets l'aide replace it: 500 to nothing.
+        assertTrue(ElisionEvidence.mayReplace(news, key("laide"), key("l'aide")))
+        // The subtitles know better: fr.json has aide at 210 and laide at 167.
+        assertFalse(ElisionEvidence.outweighsWord(news, key("l'aide"), halfFreq = 210, wordFreq = 167))
+    }
+
+    @Test
+    fun `a spelling that is itself a slip of the subtitles gives way`() {
+        assertTrue(ElisionEvidence.outweighsWord(news, key("j'étais"), halfFreq = 221, wordFreq = 152))
+    }
+
+    @Test
+    fun `an elision the table does not know outweighs nothing`() {
+        assertFalse(ElisionEvidence.outweighsWord(news, key("m'aide"), halfFreq = 255, wordFreq = 128))
+        assertFalse(ElisionEvidence.outweighsWord(ElisionEvidence.Table.EMPTY, key("l'aide"), 255, 128))
+    }
+
+    @Test
+    fun `the word in front calls for the elision only when the corpus is sure`() {
+        val enough = ElisionEvidence.MIN_AFTER_PREVIOUS.toLong()
+        assertTrue(ElisionEvidence.calledFor(elided = enough, bare = 0))
+        assertFalse(ElisionEvidence.calledFor(elided = enough - 1, bare = 0))
+        assertFalse(ElisionEvidence.calledFor(elided = enough, bare = enough / ElisionEvidence.DOMINANCE + 1))
+    }
+
+    @Test
+    fun `a typed word stands for itself and for the spelling that only lacks accents`() {
+        fun listed(word: String, vararg forms: String, start: Boolean = false) =
+            LatinLanguageProvider.listedSpellings(word, forms.toList(), start)
+        assertEquals(listOf("larme"), listed("larme", "larme"))
+        assertEquals(listOf("larme"), listed("Larme", "larme", start = true))
+        assertEquals(listOf("délire"), listed("delire", "délire", "déliré").take(1))
+        // The accent of jétais can only be the one of j'étais; the list's jetais has none.
+        assertEquals(emptyList(), listed("jétais", "jetais"))
+    }
+
+    @Test
+    fun `a name is only meant where somebody wrote it as one`() {
+        fun listed(word: String, start: Boolean) =
+            LatinLanguageProvider.listedSpellings(word, listOf("Jaime"), start)
+        assertEquals(emptyList(), listed("jaime", start = false))
+        assertEquals(emptyList(), listed("Jaime", start = true))
+        assertEquals(listOf("Jaime"), listed("Jaime", start = false))
+    }
+
     // --- the splits the rule is asked about ------------------------------------------------------
 
     @Test

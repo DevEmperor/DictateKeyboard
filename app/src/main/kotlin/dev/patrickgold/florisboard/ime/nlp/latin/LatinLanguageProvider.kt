@@ -119,6 +119,18 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         }
 
         /**
+         * The spellings among [forms], the dictionary's words with the letters of [word], that [word] can stand
+         * for: itself, or one that lacks only accents (`delire`). Not one that would lose an accent, so `jétais`
+         * is not the `jetais` of the list. And not a name written small (`jaime` is not somebody called Jaime),
+         * nor at a [sentenceStart], where the capital says nothing.
+         */
+        internal fun listedSpellings(word: String, forms: List<String>, sentenceStart: Boolean): List<String> =
+            forms.filter { form ->
+                AccentRestoration.keepsTypedAccents(word, form) &&
+                    (!form.first().isUpperCase() || (word.first().isUpperCase() && !sentenceStart))
+            }
+
+        /**
          * The [attested] French elisions ([ElisionEvidence]) whose second half the word list knows, with the
          * spelling to show and the frequency of that second half.
          */
@@ -516,9 +528,9 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
      * Together rather than in two caches because the file is 2.4 MB and reading it twice to answer two
      * questions about the same sentences would be the only cost either of them has.
      */
-    private class Bigrams(val index: NgramIndex, val elisions: Map<String, Int>) {
+    private class Bigrams(val index: NgramIndex, val elisions: ElisionEvidence.Table) {
         companion object {
-            val EMPTY = Bigrams(NgramIndex.EMPTY, emptyMap())
+            val EMPTY = Bigrams(NgramIndex.EMPTY, ElisionEvidence.Table.EMPTY)
         }
     }
 
@@ -531,10 +543,10 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 Bigrams(
                     index = text?.let { runCatching { NgramIndex.parse(it, fold) }.getOrNull() } ?: NgramIndex.EMPTY,
                     elisions = if (lang != ELISION_LANG || text == null) {
-                        emptyMap()
+                        ElisionEvidence.Table.EMPTY
                     } else {
                         runCatching { ElisionEvidence.parse(text) { key -> DictFold.foldKey(lang, key) } }
-                            .getOrDefault(emptyMap())
+                            .getOrDefault(ElisionEvidence.Table.EMPTY)
                     },
                 ).also { cache[lang] = it }
             }
@@ -554,8 +566,37 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
      * the bigram file is otherwise only read once there is a word of context — no other language should
      * start paying for its 2.4 MB one word earlier than it used to.
      */
-    private suspend fun elisionsFor(subtype: Subtype): Map<String, Int> =
-        if (dictLangFor(subtype) != ELISION_LANG) emptyMap() else bigramDataFor(subtype).elisions
+    private suspend fun elisionsFor(subtype: Subtype): ElisionEvidence.Table =
+        if (dictLangFor(subtype) != ELISION_LANG) ElisionEvidence.Table.EMPTY else bigramDataFor(subtype).elisions
+
+    /**
+     * Whether the French [word] may turn into the elision [elisionKey] on Space ([ElisionEvidence]): the
+     * corpus has to be lopsided enough, and where [word] is itself a word of the list (`larme`, `laide`,
+     * `délire`) it stays unless speech hardly ever means it or the word in front calls for the elision
+     * (issue #536). What the user has made their own spelling always stays.
+     */
+    private suspend fun elisionMayReplace(
+        word: String, elisionKey: String, content: EditorContent, subtype: Subtype, index: LowerIndex,
+    ): Boolean {
+        val table = elisionsFor(subtype)
+        val key = index.fold(word)
+        if (!ElisionEvidence.mayReplace(table, ElisionEvidence.key(key), elisionKey)) return false
+        if (isUsersOwnSpelling(word, subtype)) return false
+        val previous = previousWordOf(content, index)
+        val data = wordDataFor(subtype)
+        val wordFreq = listedSpellings(word, index.formsOf(key), sentenceStart = previous == null)
+            .maxOfOrNull { data[it] ?: 0 } ?: return true
+        val halfFreq = index.freq[elisionKey.substringAfterLast('\'')] ?: 0
+        if (ElisionEvidence.outweighsWord(table, elisionKey, halfFreq, wordFreq)) return true
+        if (previous == null) return false
+        val bigrams = bigramsFor(subtype)
+        // The corpus writes ' and ’ side by side, in either word.
+        fun after(second: String): Long =
+            setOf(previous, previous.replace('\'', '’')).sumOf { first ->
+                setOf(second, second.replace('\'', '’')).sumOf { bigrams.countOf("$first $it") }
+            }
+        return ElisionEvidence.calledFor(elided = after(elisionKey), bare = after(key))
+    }
 
     private suspend fun trigramsFor(subtype: Subtype): NgramIndex {
         val lang = dictLangFor(subtype) ?: return NgramIndex.EMPTY
@@ -1763,8 +1804,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             // ([ElisionEvidence.DOMINANCE]). Every other language stays tap-only, because "ill", "well" and
             // "its" are exactly as common as the contractions they would be rewritten into.
             val autoCommitKey = forms.keys.singleOrNull()?.takeIf {
-                autoCorrectOn && index.lang == ELISION_LANG &&
-                    ElisionEvidence.mayReplace(corpus, ElisionEvidence.key(index.fold(word)), it)
+                autoCorrectOn && index.lang == ELISION_LANG && elisionMayReplace(word, it, content, subtype, index)
             }
             if (rebuilt || autoCommitKey != null) {
                 // Keep the typed spelling tappable and left-most, so an elision can be refused before it is
