@@ -1623,6 +1623,8 @@
     <string name="dictate__languages_follow_keyboard_summary">Меняет и язык диктовки, если он выбран</string>
     <string name="quick_action__dictate_switch_provider">Поставщик транскрибирования</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Сменить поставщика транскрибирования</string>
+    <string name="quick_action__dictate_classic_layout">Классический режим</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Вернуться в классический режим диктовки</string>
     <string name="enum__space_bar_mode__transcription_provider">Поставщик транскрибирования</string>
     <string name="dictate__prompt_selection_none">Нет</string>
     <string name="dictate__prompt_selection_predefined">По умолчанию</string>

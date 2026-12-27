@@ -143,6 +143,7 @@ fun QuickAction.computeDisplayName(evaluator: ComputingEvaluator): String {
             KeyCode.DICTATE_PROMPTS -> R.string.quick_action__dictate_prompts
             KeyCode.DICTATE_REINSERT -> R.string.quick_action__dictate_reinsert
             KeyCode.DICTATE_SWITCH_PROVIDER -> R.string.quick_action__dictate_switch_provider
+            KeyCode.DICTATE_CLASSIC_LAYOUT -> R.string.quick_action__dictate_classic_layout
             KeyCode.LANGUAGE_SWITCH -> R.string.quick_action__language_switch
             KeyCode.SYSTEM_PREV_INPUT_METHOD -> R.string.quick_action__system_prev_input_method
             KeyCode.SYSTEM_INPUT_METHOD_PICKER -> R.string.quick_action__system_input_method_picker
@@ -208,6 +209,7 @@ internal fun tooltipResFor(code: Int, showDragHelpers: Boolean): Int = when (cod
     KeyCode.DICTATE_PROMPTS -> R.string.quick_action__dictate_prompts__tooltip
     KeyCode.DICTATE_REINSERT -> R.string.quick_action__dictate_reinsert__tooltip
     KeyCode.DICTATE_SWITCH_PROVIDER -> R.string.quick_action__dictate_switch_provider__tooltip
+    KeyCode.DICTATE_CLASSIC_LAYOUT -> R.string.quick_action__dictate_classic_layout__tooltip
     KeyCode.LANGUAGE_SWITCH -> R.string.quick_action__language_switch__tooltip
     KeyCode.SYSTEM_PREV_INPUT_METHOD -> R.string.quick_action__system_prev_input_method__tooltip
     KeyCode.SYSTEM_INPUT_METHOD_PICKER -> R.string.quick_action__system_input_method_picker__tooltip

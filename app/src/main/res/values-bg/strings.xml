@@ -1613,6 +1613,8 @@
     <string name="dictate__languages_follow_keyboard_summary">Сменя и диктовката, ако езикът е избран</string>
     <string name="quick_action__dictate_switch_provider">Доставчик на транскрибиране</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Смяна на доставчика на транскрибиране</string>
+    <string name="quick_action__dictate_classic_layout">Класическа подредба</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Назад към класическата подредба за диктовка</string>
     <string name="enum__space_bar_mode__transcription_provider">Доставчик на транскрибиране</string>
     <string name="dictate__prompt_selection_none">Няма</string>
     <string name="dictate__prompt_selection_predefined">По подразбиране</string>

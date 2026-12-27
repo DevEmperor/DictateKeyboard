@@ -1397,6 +1397,8 @@
     <string name="dictate__languages_follow_keyboard_summary">Cambia anche la dettatura, se la lingua è selezionata</string>
     <string name="quick_action__dictate_switch_provider">Fornitore di trascrizione</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Cambia il fornitore di trascrizione</string>
+    <string name="quick_action__dictate_classic_layout">Layout classico</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Torna al layout di dettatura classico</string>
     <string name="enum__space_bar_mode__transcription_provider">Fornitore di trascrizione</string>
     <string name="dictate__prompt_selection_none">Nessuno</string>
     <string name="dictate__prompt_selection_predefined">Predefinito</string>

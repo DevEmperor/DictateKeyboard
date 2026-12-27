@@ -1593,6 +1593,8 @@
     <string name="dictate__languages_follow_keyboard_summary">Dil seçiliyse dikte dili de değişir</string>
     <string name="quick_action__dictate_switch_provider">Yazıya dökme sağlayıcısı</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Yazıya dökme sağlayıcısını değiştir</string>
+    <string name="quick_action__dictate_classic_layout">Klasik düzen</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Klasik dikte düzenine dön</string>
     <string name="enum__space_bar_mode__transcription_provider">Yazıya dökme sağlayıcısı</string>
     <string name="dictate__prompt_selection_none">Yok</string>
     <string name="dictate__prompt_selection_predefined">Varsayılan</string>

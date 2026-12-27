@@ -1609,6 +1609,8 @@
     <string name="dictate__languages_follow_keyboard_summary">A diktálás is vált, ha a nyelv ki van választva</string>
     <string name="quick_action__dictate_switch_provider">Átírási szolgáltató</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Átírási szolgáltató váltása</string>
+    <string name="quick_action__dictate_classic_layout">Klasszikus elrendezés</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Vissza a klasszikus diktálási elrendezéshez</string>
     <string name="enum__space_bar_mode__transcription_provider">Átírási szolgáltató</string>
     <string name="dictate__prompt_selection_none">Nincs</string>
     <string name="dictate__prompt_selection_predefined">Alapértelmezett</string>

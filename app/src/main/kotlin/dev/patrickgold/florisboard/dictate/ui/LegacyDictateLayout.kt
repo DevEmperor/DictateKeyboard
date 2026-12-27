@@ -57,6 +57,7 @@ import androidx.compose.material.icons.filled.Deselect
 import androidx.compose.material.icons.filled.EmojiEmotions
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.KeyboardHide
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Mic
@@ -114,6 +115,7 @@ import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
+import dev.patrickgold.florisboard.dictate.DictateLegacyLayout
 import dev.patrickgold.florisboard.dictate.DictateRecordingAnimation
 import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.editorInstance
@@ -148,6 +150,13 @@ import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
  */
 object LegacyLayoutState {
     val suppressGlide = MutableStateFlow(false)
+
+    /**
+     * Which side of the SWIPE mode is up: the typing keyboard (true) or the dictation layout. Held here
+     * and not in the window, because a swipe is not the only way across any more: the switch key of the
+     * dictation layout and the Smartbar's classic-layout action flip it too.
+     */
+    val showsKeyboard = MutableStateFlow(false)
 
     // True while the current finger-down owns a horizontal swipe that must NOT flip keyboards: space or
     // backspace (their cursor-move / delete gestures, issue #188), or a key whose long-press popup is open
@@ -493,17 +502,9 @@ private fun LegacyActionKey(
         LegacyEditAction.REINSERT -> ThemedIconKey(KeyCode.NOOP, action.icon, label, modifier) {
             DictateController.reinsertLastDictation(context)
         }
-        // A second "switch to last keyboard" button (#206) — the bottom-row one stays; placing this in the
-        // top action row (e.g. the rightmost slot) makes it far easier to reach one-handed. Long-press opens
-        // the system IME picker, exactly like the fixed bottom-row switch key.
-        LegacyEditAction.SWITCH -> ThemedIconKey(
-            code = KeyCode.SYSTEM_PREV_INPUT_METHOD,
-            icon = action.icon,
-            contentDescription = label,
-            modifier = modifier,
-            onLongClick = { keyboardManager.tapKey(KeyCode.SYSTEM_INPUT_METHOD_PICKER) },
-            onClick = { keyboardManager.tapKey(KeyCode.SYSTEM_PREV_INPUT_METHOD) },
-        )
+        // A second switch key (#206) — the bottom-row one stays; placing this in the top action row (e.g. the
+        // rightmost slot) makes it far easier to reach one-handed. The same key, so the two never differ.
+        LegacyEditAction.SWITCH -> LegacySwitchKey(label, modifier, keyboardManager)
         // A backspace in the always-visible action row (#196): unlike the record-row backspace it stays
         // reachable while recording / realtime dictation, which is exactly when it was missing. Reuses the
         // record-row key verbatim, so it has the identical behaviour — tap deletes one character, holding
@@ -842,14 +843,7 @@ private fun LegacyBottomRow(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ThemedIconKey(
-            code = KeyCode.SYSTEM_PREV_INPUT_METHOD,
-            icon = Icons.Default.KeyboardHide,
-            contentDescription = stringRes(R.string.dictate__legacy_switch_keyboard),
-            modifier = sideKey,
-            onLongClick = { keyboardManager.tapKey(KeyCode.SYSTEM_INPUT_METHOD_PICKER) },
-            onClick = { keyboardManager.tapKey(KeyCode.SYSTEM_PREV_INPUT_METHOD) },
-        )
+        LegacySwitchKey(stringRes(R.string.dictate__legacy_switch_keyboard), sideKey, keyboardManager)
 
         LegacySpaceKey(
             keyboardManager = keyboardManager,
@@ -863,6 +857,38 @@ private fun LegacyBottomRow(
             modifier = sideKey,
         )
     }
+}
+
+/**
+ * The key that leaves the dictation layout for a keyboard to type on. In SWIPE mode that keyboard is
+ * Dictate's own, one swipe away, so the tap goes there: it used to leave Dictate altogether, which
+ * nobody expects of a keyboard key next to a layout that is set to "swipe for keyboard". Where the
+ * typing keyboard is switched off, the previous keyboard app stays the only answer. Holding it opens the
+ * system's list of keyboards either way, so another app is never further than that.
+ */
+@Composable
+private fun LegacySwitchKey(
+    label: String,
+    modifier: Modifier,
+    keyboardManager: KeyboardManager,
+) {
+    val prefs by FlorisPreferenceStore
+    val layout by prefs.dictate.legacyLayout.collectAsState()
+    val opensOwnKeyboard = layout == DictateLegacyLayout.SWIPE
+    ThemedIconKey(
+        code = KeyCode.SYSTEM_PREV_INPUT_METHOD,
+        icon = if (opensOwnKeyboard) Icons.Default.Keyboard else Icons.Default.KeyboardHide,
+        contentDescription = label,
+        modifier = modifier,
+        onLongClick = { keyboardManager.tapKey(KeyCode.SYSTEM_INPUT_METHOD_PICKER) },
+        onClick = {
+            if (opensOwnKeyboard) {
+                LegacyLayoutState.showsKeyboard.value = true
+            } else {
+                keyboardManager.tapKey(KeyCode.SYSTEM_PREV_INPUT_METHOD)
+            }
+        },
+    )
 }
 
 /**

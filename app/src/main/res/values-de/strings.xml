@@ -1603,6 +1603,8 @@
     <string name="dictate__languages_follow_keyboard_summary">Wechselt das Diktat mit, wenn die Sprache ausgewählt ist</string>
     <string name="quick_action__dictate_switch_provider">Transkriptionsanbieter</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Transkriptionsanbieter wechseln</string>
+    <string name="quick_action__dictate_classic_layout">Klassisches Layout</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Zurück zum klassischen Diktier-Layout</string>
     <string name="enum__space_bar_mode__transcription_provider">Transkriptionsanbieter</string>
     <string name="dictate__prompt_selection_none">Keine</string>
     <string name="dictate__prompt_selection_predefined">Standard</string>

@@ -132,6 +132,8 @@ object KeyCode {
     // Dictate: opens the transcription provider picker over the keyboard (issue #431). -233 is the first
     // free number after the -211…-230 block, which is full.
     const val DICTATE_SWITCH_PROVIDER =     -233
+    // Dictate: from the typing keyboard back to the classic dictation layout, in the mode that has both.
+    const val DICTATE_CLASSIC_LAYOUT =      -234
 
     const val TOGGLE_SMARTBAR_VISIBILITY =  -241
     const val TOGGLE_ACTIONS_OVERFLOW =     -242

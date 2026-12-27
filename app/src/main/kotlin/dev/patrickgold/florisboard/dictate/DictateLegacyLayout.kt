@@ -19,9 +19,10 @@ package dev.patrickgold.florisboard.dictate
  *    switch to another IME via the switch key.
  *  - [SWIPE]: the legacy dictation UI is the home view, but a horizontal swipe flips to the modern
  *    typing keyboard and back – for users who mainly dictate but occasionally need the full keyboard.
+ *    The switch key goes there as well, and a Smartbar action comes back.
  *
  * Both [LOCKED] and [SWIPE] render [LegacyDictateLayout] in place of the regular typing keyboard (the
- * `ImeUiMode.TEXT` branch in `ImeWindow`); [SWIPE] additionally wires the swipe-to-modern gesture.
+ * `ImeUiMode.TEXT` branch in `ImeWindow`); [SWIPE] additionally wires the ways to the modern keyboard.
  */
 enum class DictateLegacyLayout {
     OFF,

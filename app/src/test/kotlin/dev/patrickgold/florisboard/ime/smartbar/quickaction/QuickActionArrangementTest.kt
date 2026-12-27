@@ -187,6 +187,8 @@ class QuickActionArrangementTest : FunSpec({
             restored.contains(QuickAction.InsertKey(TextKeyData.TRANSLATE)) shouldBe true
             // And the transcription provider picker (issue #431).
             restored.contains(QuickAction.InsertKey(TextKeyData.DICTATE_SWITCH_PROVIDER)) shouldBe true
+            // And the way back to the classic layout.
+            restored.contains(QuickAction.InsertKey(TextKeyData.DICTATE_CLASSIC_LAYOUT)) shouldBe true
         }
 
         test("an action already in the arrangement is not added a second time") {

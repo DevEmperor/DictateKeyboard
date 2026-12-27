@@ -1559,6 +1559,8 @@
     <string name="dictate__languages_follow_keyboard_summary">Maina arī diktēšanas valodu, ja tā ir atlasīta</string>
     <string name="quick_action__dictate_switch_provider">Transkribēšanas pakalpojuma sniedzējs</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Mainīt transkribēšanas pakalpojuma sniedzēju</string>
+    <string name="quick_action__dictate_classic_layout">Klasiskais izkārtojums</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Atgriezties klasiskajā diktēšanas izkārtojumā</string>
     <string name="enum__space_bar_mode__transcription_provider">Transkribēšanas pakalpojuma sniedzējs</string>
     <string name="dictate__prompt_selection_none">Nav</string>
     <string name="dictate__prompt_selection_predefined">Noklusējums</string>

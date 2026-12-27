@@ -1513,6 +1513,8 @@
     <string name="dictate__languages_follow_keyboard_summary">Wisselt ook het dicteren, als de taal is geselecteerd</string>
     <string name="quick_action__dictate_switch_provider">Transcriptieaanbieder</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Wissel van transcriptieaanbieder</string>
+    <string name="quick_action__dictate_classic_layout">Klassieke indeling</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Terug naar de klassieke dicteerindeling</string>
     <string name="enum__space_bar_mode__transcription_provider">Transcriptieaanbieder</string>
     <string name="dictate__prompt_selection_none">Geen</string>
     <string name="dictate__prompt_selection_predefined">Standaard</string>

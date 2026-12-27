@@ -1591,6 +1591,8 @@
     <string name="dictate__languages_follow_keyboard_summary">Muda também o ditado, se o idioma estiver selecionado</string>
     <string name="quick_action__dictate_switch_provider">Fornecedor de transcrição</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Mudar de fornecedor de transcrição</string>
+    <string name="quick_action__dictate_classic_layout">Esquema clássico</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Voltar ao esquema de ditado clássico</string>
     <string name="enum__space_bar_mode__transcription_provider">Fornecedor de transcrição</string>
     <string name="dictate__prompt_selection_none">Nenhum</string>
     <string name="dictate__prompt_selection_predefined">Predefinido</string>

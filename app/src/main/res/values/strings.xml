@@ -240,6 +240,8 @@
     <string name="quick_action__dictate_reinsert__tooltip">Open your dictation history</string>
     <string name="quick_action__dictate_switch_provider" comment="Please mind the limited available space for the quick action strings. Opens a list of the set-up transcription providers to switch between; also the title of that list">Transcription provider</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Switch the transcription provider</string>
+    <string name="quick_action__dictate_classic_layout" comment="Quick action: from the typing keyboard back to the classic dictation layout. Mind the limited space.">Classic layout</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Back to the classic dictation layout</string>
     <string name="quick_action__language_switch" comment="Please mind the limited available space for the quick action strings">Switch language</string>
     <string name="quick_action__language_switch__tooltip">Perform language switch</string>
     <string name="quick_action__system_prev_input_method" comment="Quick action: switch back to the previously used keyboard/IME. Mind the limited space.">Switch keyboard</string>

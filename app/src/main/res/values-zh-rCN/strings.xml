@@ -1603,6 +1603,8 @@
     <string name="dictate__languages_follow_keyboard_summary">若该语言已选中，听写语言也随之切换</string>
     <string name="quick_action__dictate_switch_provider">转录服务商</string>
     <string name="quick_action__dictate_switch_provider__tooltip">切换转录服务商</string>
+    <string name="quick_action__dictate_classic_layout">经典布局</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">返回经典听写布局</string>
     <string name="enum__space_bar_mode__transcription_provider">转录服务商</string>
     <string name="dictate__prompt_selection_none">无</string>
     <string name="dictate__prompt_selection_predefined">默认</string>

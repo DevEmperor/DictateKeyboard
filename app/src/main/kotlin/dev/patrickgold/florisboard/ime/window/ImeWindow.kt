@@ -40,9 +40,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -212,14 +210,15 @@ private fun ImeInnerWindow() {
     val state by keyboardManager.activeState.collectAsState()
     val windowSpec by windowController.activeWindowSpec.collectAsState()
     // Classic keyboard-less dictation layout (issue #125): replaces the typing keyboard in the TEXT
-    // slot when enabled. In SWIPE mode a horizontal swipe flips to the modern keyboard and back.
+    // slot when enabled. In SWIPE mode a horizontal swipe flips to the modern keyboard and back, and so do
+    // the switch key there and the Smartbar action here.
     val legacyLayout by prefs.dictate.legacyLayout.collectAsState()
-    var showModernKeyboard by remember { mutableStateOf(false) }
+    val showsKeyboard by LegacyLayoutState.showsKeyboard.collectAsState()
     // Snap back to the legacy home view whenever the layout leaves the plain typing keyboard (e.g. the
     // emoji/clipboard/dictate panels open), so returning to TEXT lands on the dictation UI again.
     LaunchedEffect(state.imeUiMode, legacyLayout) {
         if (state.imeUiMode != ImeUiMode.TEXT || legacyLayout != DictateLegacyLayout.SWIPE) {
-            showModernKeyboard = false
+            LegacyLayoutState.showsKeyboard.value = false
         }
     }
 
@@ -257,10 +256,10 @@ private fun ImeInnerWindow() {
                     legacyLayout == DictateLegacyLayout.LOCKED ->
                         ProvideActualLayoutDirection { LegacyDictateLayout() }
                     // Swipe mode, on the dictation home: swipe left/right reveals the modern keyboard.
-                    legacyLayout == DictateLegacyLayout.SWIPE && !showModernKeyboard ->
+                    legacyLayout == DictateLegacyLayout.SWIPE && !showsKeyboard ->
                         ProvideActualLayoutDirection {
                             LegacyDictateLayout(
-                                modifier = Modifier.legacySwipeToggle { showModernKeyboard = true },
+                                modifier = Modifier.legacySwipeToggle { LegacyLayoutState.showsKeyboard.value = true },
                             )
                         }
                     // Swipe mode, showing the modern keyboard: a horizontal swipe anywhere returns to the
@@ -271,17 +270,17 @@ private fun ImeInnerWindow() {
                     // Glide typing is suppressed only while this exact branch is composed – a
                     // DisposableEffect flips it back on the way out, so it can never get stuck off on the
                     // normal keyboard.
-                    legacyLayout == DictateLegacyLayout.SWIPE && showModernKeyboard -> {
+                    legacyLayout == DictateLegacyLayout.SWIPE && showsKeyboard -> {
                         DisposableEffect(Unit) {
                             LegacyLayoutState.suppressGlide.value = true
                             onDispose { LegacyLayoutState.suppressGlide.value = false }
                         }
                         Column(
-                            modifier = Modifier.legacySwipeToggle { showModernKeyboard = false },
+                            modifier = Modifier.legacySwipeToggle { LegacyLayoutState.showsKeyboard.value = false },
                         ) {
                             TextInputLayout(
                                 keyboardModifier = Modifier.legacySwipeToggle(intercept = true) {
-                                    showModernKeyboard = false
+                                    LegacyLayoutState.showsKeyboard.value = false
                                 },
                             )
                         }

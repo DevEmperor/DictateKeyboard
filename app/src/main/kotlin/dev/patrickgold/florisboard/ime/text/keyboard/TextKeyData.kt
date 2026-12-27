@@ -144,6 +144,7 @@ data class TextKeyData(
                 DICTATE_PROMPTS,
                 DICTATE_REINSERT,
                 DICTATE_SWITCH_PROVIDER,
+                DICTATE_CLASSIC_LAYOUT,
                 SYSTEM_INPUT_METHOD_PICKER,
                 SYSTEM_PREV_INPUT_METHOD,
                 SYSTEM_NEXT_INPUT_METHOD,
@@ -504,6 +505,12 @@ data class TextKeyData(
             type = KeyType.SYSTEM_GUI,
             code = KeyCode.DICTATE_SWITCH_PROVIDER,
             label = "dictate_switch_provider",
+        )
+        /** Predefined key data for [KeyCode.DICTATE_CLASSIC_LAYOUT] (back to the classic dictation layout) */
+        val DICTATE_CLASSIC_LAYOUT = TextKeyData(
+            type = KeyType.SYSTEM_GUI,
+            code = KeyCode.DICTATE_CLASSIC_LAYOUT,
+            label = "dictate_classic_layout",
         )
 
         /** Predefined key data for [KeyCode.SYSTEM_INPUT_METHOD_PICKER] */

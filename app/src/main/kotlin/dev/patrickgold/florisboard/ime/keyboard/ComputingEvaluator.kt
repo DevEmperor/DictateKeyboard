@@ -63,6 +63,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.filled.SentimentSatisfiedAlt
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SettingsVoice
 import androidx.compose.material.icons.filled.SpaceBar
 import androidx.compose.material.icons.filled.VerticalSplit
 import androidx.compose.material.icons.filled.Stop
@@ -405,6 +406,11 @@ fun ComputingEvaluator.computeImageVector(data: KeyData): ImageVector? {
             // The transcription provider picker (issue #431): a cloud with the swap arrows, the glyph the
             // request itself sketched.
             Icons.Outlined.CloudSync
+        }
+        KeyCode.DICTATE_CLASSIC_LAYOUT -> {
+            // A microphone over a row of keys, which is what that layout is. The plain microphone is the
+            // recording itself.
+            Icons.Default.SettingsVoice
         }
         KeyCode.LANGUAGE_SWITCH -> {
             Icons.Default.Language

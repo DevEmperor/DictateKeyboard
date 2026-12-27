@@ -87,6 +87,10 @@ data class QuickActionArrangement(
                 // filterDictateHidden drops this action from bar and grid alike while that row is up, so
                 // the slot only exists for the users who went back to the PANEL layout.
                 QuickAction.InsertKey(TextKeyData.DICTATE_PROMPTS),
+                // Back to the classic dictation layout. Ahead of everything because it is the counterpart of
+                // that layout's own keyboard key and has to be found without looking for it; it costs nobody
+                // else a slot, since filterDictateHidden drops it unless both layouts are in use.
+                QuickAction.InsertKey(TextKeyData.DICTATE_CLASSIC_LAYOUT),
                 // The transcription history (issue #140). Despite what the key code is called, this has
                 // not re-inserted the last dictation since #140 — it opens the browsable panel: read back,
                 // re-insert, re-transcribe. First of the visible actions, because it is the one surface

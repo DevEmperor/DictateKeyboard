@@ -1481,6 +1481,8 @@
     <string name="dictate__languages_follow_keyboard_summary">També canvia el dictat, si l\'idioma està seleccionat</string>
     <string name="quick_action__dictate_switch_provider">Proveïdor de transcripció</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Canvia el proveïdor de transcripció</string>
+    <string name="quick_action__dictate_classic_layout">Disposició clàssica</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">Torna a la disposició de dictat clàssica</string>
     <string name="enum__space_bar_mode__transcription_provider">Proveïdor de transcripció</string>
     <string name="dictate__prompt_selection_none">Cap</string>
     <string name="dictate__prompt_selection_predefined">Per defecte</string>

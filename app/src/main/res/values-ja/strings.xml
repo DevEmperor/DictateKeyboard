@@ -1543,6 +1543,8 @@
     <string name="dictate__languages_follow_keyboard_summary">選択した言語なら、音声入力も切り替わります</string>
     <string name="quick_action__dictate_switch_provider">文字起こしプロバイダー</string>
     <string name="quick_action__dictate_switch_provider__tooltip">文字起こしプロバイダーを切り替え</string>
+    <string name="quick_action__dictate_classic_layout">クラシックレイアウト</string>
+    <string name="quick_action__dictate_classic_layout__tooltip">クラシック音声入力レイアウトに戻る</string>
     <string name="enum__space_bar_mode__transcription_provider">文字起こしプロバイダー</string>
     <string name="dictate__prompt_selection_none">なし</string>
     <string name="dictate__prompt_selection_predefined">既定</string>

@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.dictate.DictateLegacyLayout
 import dev.patrickgold.florisboard.dictate.DictatePromptsLayout
 import dev.patrickgold.florisboard.ime.smartbar.SmartbarLayout
 import dev.patrickgold.florisboard.ime.text.key.KeyCode
@@ -41,16 +42,23 @@ import org.florisboard.lib.snygg.ui.SnyggRow
 internal val ToggleOverflowPanelAction = QuickAction.InsertKey(TextKeyData.TOGGLE_ACTIONS_OVERFLOW)
 
 /**
- * Hides the redundant Dictate panel-opener ([KeyCode.DICTATE_PROMPTS]) from the available Smartbar
- * actions when the always-on prompt row (ROW layout) is active: that row already shows every prompt, so
- * opening the panel would be redundant. No-op in the PANEL layout.
+ * Hides the Smartbar actions the current settings leave without a purpose:
+ *  - the prompt panel's opener ([KeyCode.DICTATE_PROMPTS]) while the always-on prompt row is up, which
+ *    already shows every prompt;
+ *  - the way back to the classic dictation layout ([KeyCode.DICTATE_CLASSIC_LAYOUT]) unless there are two
+ *    layouts to go between. Hidden and not greyed out: most people never switch that layout on, and a dead
+ *    button would be all they ever saw of it.
  */
-internal fun List<QuickAction>.filterDictateHidden(promptsLayout: DictatePromptsLayout): List<QuickAction> =
-    if (promptsLayout == DictatePromptsLayout.ROW) {
-        filterNot { it.keyData().code == KeyCode.DICTATE_PROMPTS }
-    } else {
-        this
+internal fun List<QuickAction>.filterDictateHidden(
+    promptsLayout: DictatePromptsLayout,
+    legacyLayout: DictateLegacyLayout,
+): List<QuickAction> = filterNot {
+    when (it.keyData().code) {
+        KeyCode.DICTATE_PROMPTS -> promptsLayout == DictatePromptsLayout.ROW
+        KeyCode.DICTATE_CLASSIC_LAYOUT -> legacyLayout != DictateLegacyLayout.SWIPE
+        else -> false
     }
+}
 
 @SuppressLint("UnusedBoxWithConstraintsScope")
 @Composable
@@ -70,8 +78,10 @@ fun QuickActionsRow(
     val sharedActionsExpanded by prefs.smartbar.sharedActionsExpanded.collectAsState()
     val promptsLayout by prefs.dictate.promptsLayout.collectAsState()
 
-    val dynamicActions = remember(smartbarLayout, actionArrangement, promptsLayout) {
-        val dynamic = actionArrangement.dynamicActions.filterDictateHidden(promptsLayout)
+    val legacyLayout by prefs.dictate.legacyLayout.collectAsState()
+
+    val dynamicActions = remember(smartbarLayout, actionArrangement, promptsLayout, legacyLayout) {
+        val dynamic = actionArrangement.dynamicActions.filterDictateHidden(promptsLayout, legacyLayout)
         if (smartbarLayout == SmartbarLayout.ACTIONS_ONLY && actionArrangement.stickyAction != null) {
             buildList {
                 add(actionArrangement.stickyAction!!)

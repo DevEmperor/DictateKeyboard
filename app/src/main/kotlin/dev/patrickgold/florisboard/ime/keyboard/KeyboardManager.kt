@@ -2161,6 +2161,13 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             KeyCode.DICTATE_SWITCH_PROVIDER -> {
                 activeState.isTranscriptionProviderSelectionVisible = true
             }
+            // The way back a swipe is otherwise the only one for. The overflow grid closes with it: it stands
+            // in for the keys, so it would still be there the next time they are asked for.
+            KeyCode.DICTATE_CLASSIC_LAYOUT -> {
+                closeInternalFields()
+                activeState.isActionsOverflowVisible = false
+                dev.patrickgold.florisboard.dictate.ui.LegacyLayoutState.showsKeyboard.value = false
+            }
             // Keys that are there to be looked at, not pressed: the अ key wearing the pending consonant
             // (issue #315). The consonant is already in the text, so writing anything would double it —
             // and without this branch the fallthrough below would try to encode a negative code point.
@@ -2498,6 +2505,11 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
                     // Opens the transcription history panel (issue #140); greyed out only when the history
                     // feature itself is turned off, since the panel is otherwise always available.
                     dev.patrickgold.florisboard.dictate.DictateController.isHistoryEnabled()
+                }
+                // Hidden from the bar and the grid in the other modes; this is for the one place a filter does
+                // not reach, a button that carries it as its second action.
+                KeyCode.DICTATE_CLASSIC_LAYOUT -> {
+                    prefs.dictate.legacyLayout.get() == dev.patrickgold.florisboard.dictate.DictateLegacyLayout.SWIPE
                 }
                 KeyCode.VIEW_NUMERIC_ADVANCED -> {
                     // The number-pad action (issue #388) is for digits in an ordinary text field. In a
