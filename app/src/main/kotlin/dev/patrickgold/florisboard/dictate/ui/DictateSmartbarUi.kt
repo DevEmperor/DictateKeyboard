@@ -695,9 +695,10 @@ private fun RowScope.ErrorContent(state: DictateController.UiState.Error) {
         if (detailOpen && hasDetail) {
             ErrorDetailPopup(detail = state.detail.orEmpty(), onDismiss = { detailOpen = false })
             // Nothing outside the popup can close it (see [ErrorDetailPopup]), so it closes itself rather
-            // than sitting over the keys until the next dictation.
+            // than sitting over the keys until the next dictation. A detail that explains what to do takes
+            // longer to read than a provider's one line.
             LaunchedEffect(Unit) {
-                delay(10_000L)
+                delay((state.detail.orEmpty().length * 70L).coerceIn(10_000L, 25_000L))
                 detailOpen = false
             }
         }
@@ -861,13 +862,18 @@ private fun ErrorDetailPopup(detail: String, onDismiss: () -> Unit) {
         properties = PopupProperties(focusable = false, clippingEnabled = false),
         popupPositionProvider = remember {
             object : PopupPositionProvider {
-                // Hangs from the chip's lower edge, over the keys — where the dropdown used to open.
+                // Hangs from the chip's lower edge, over the keys — where the dropdown used to open. Moved
+                // left as far as it must to stay on the screen: a short headline without a button sits in
+                // the middle, and a text wider than what is right of it was cut off at the edge.
                 override fun calculatePosition(
                     anchorBounds: IntRect,
                     windowSize: IntSize,
                     layoutDirection: LayoutDirection,
                     popupContentSize: IntSize,
-                ) = IntOffset(anchorBounds.left, anchorBounds.bottom)
+                ) = IntOffset(
+                    anchorBounds.left.coerceAtMost(windowSize.width - popupContentSize.width).coerceAtLeast(0),
+                    anchorBounds.bottom,
+                )
             }
         },
     ) {
