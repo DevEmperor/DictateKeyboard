@@ -1160,7 +1160,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: nekur nav vajadzīgs konts, nav vajadzīga API atslēga. Diktēšanas minūtes pērkat caur Google Play, un tās nekad nezaudē derīgumu. Ērtais ceļš — un mazliet dārgāks nekā doties tieši pie pakalpojuma sniedzēja.</string>
     <string name="setup__provider__choice_cloud_btn">Rādīt kredīta paketes</string>
     <string name="setup__provider__choice_own_title">Izmantot savu MI pakalpojuma sniedzēju</string>
-    <string name="setup__provider__choice_own_body">Izveidojiet atslēgu pie sev tīkama pakalpojuma sniedzēja — Groq ikdienas diktēšanai ir bez maksas. Jūs paturat savu kontu un maksājat tieši sniedzējam pēc viņa cenām. Aizņem apmēram divas minūtes.</string>
+    <string name="setup__provider__choice_own_body">Izveidojiet atslēgu pie sev tīkama pakalpojuma sniedzēja — Groq ir bez maksas ierobežotam diktātu skaitam dienā. Jūs paturat savu kontu un maksājat tieši sniedzējam pēc viņa cenām. Aizņem apmēram divas minūtes.</string>
     <string name="setup__provider__choice_own_btn">Iestatīt savu atslēgu</string>
     <string name="setup__provider__back_to_choice">Atpakaļ pie visām iespējām</string>
     <string name="setup__provider__more_ways">Labāk pavisam bez mākoņpakalpojuma?</string>
@@ -1176,7 +1176,7 @@
     <string name="setup__provider__local_all_models">Rādīt visus modeļus</string>
     <string name="setup__provider__intro">Dictate pārvērš jūsu runu tekstā ar tiešsaistes MI pakalpojuma palīdzību. Lai to izmantotu, jums ir vajadzīga sava personīgā atslēga šādam pakalpojumam.</string>
     <string name="setup__provider__what_is_key">API atslēga ir kā personīga parole, kas ļauj Dictate izmantot pakalpojumu jūsu vietā. Tās izveide ir bezmaksas un aizņem aptuveni divas minūtes.</string>
-    <string name="setup__provider__recommended">Mēs iesakām <b>Groq</b> — tas ir ātrs un bezmaksas ikdienas diktēšanai.</string>
+    <string name="setup__provider__recommended">Mēs iesakām <b>Groq</b> — tas ir ātrs un bez maksas ierobežotam diktātu skaitam dienā.</string>
     <string name="setup__provider__steps_groq">1. Pieskarieties zemāk esošajai pogai, lai atvērtu Groq.\n2. Pierakstieties ar Google vai savu e-pasta adresi.\n3. Pieskarieties “Create API Key”, piešķiriet jebkādu nosaukumu un apstipriniet.\n4. Nokopējiet atslēgu (tā sākas ar “gsk_”).\n5. Atgriezieties šeit un zemāk pieskarieties “Ielīmēt API atslēgu”.</string>
     <string name="setup__provider__steps_generic">1. Pieskarieties zemāk esošajai pogai, lai atvērtu {provider}.\n2. Izveidojiet kontu, ja jums tāda vēl nav.\n3. Izveidojiet jaunu API atslēgu un nokopējiet to.\n4. Atgriezieties šeit un zemāk pieskarieties “Ielīmēt API atslēgu”.</string>
     <string name="setup__provider__open_btn">Atvērt {provider} un izveidot atslēgu</string>

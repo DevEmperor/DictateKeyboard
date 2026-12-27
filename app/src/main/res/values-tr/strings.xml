@@ -1197,7 +1197,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: hiçbir yerde hesap yok, API anahtarı yok. Dikte dakikalarını Google Play üzerinden satın alırsınız ve süreleri hiç dolmaz. Rahat yol — ve doğrudan bir sağlayıcıya gitmekten biraz daha pahalı.</string>
     <string name="setup__provider__choice_cloud_btn">Kontör paketlerini göster</string>
     <string name="setup__provider__choice_own_title">Kendi yapay zekâ sağlayıcınızı kullanın</string>
-    <string name="setup__provider__choice_own_body">Seçtiğiniz sağlayıcıda bir anahtar oluşturun — Groq günlük dikte için ücretsiz. Kendi hesabınızı korur ve sağlayıcıya doğrudan kendi fiyatlarından ödersiniz. Yaklaşık iki dakika sürer.</string>
+    <string name="setup__provider__choice_own_body">Seçtiğiniz sağlayıcıda bir anahtar oluşturun — Groq günde sınırlı sayıda dikte için ücretsiz. Kendi hesabınızı korur ve sağlayıcıya doğrudan kendi fiyatlarından ödersiniz. Yaklaşık iki dakika sürer.</string>
     <string name="setup__provider__choice_own_btn">Kendi anahtarımı kur</string>
     <string name="setup__provider__back_to_choice">Tüm seçeneklere geri dön</string>
     <string name="setup__provider__more_ways">Hiç bulut hizmeti istemiyor musunuz?</string>
@@ -1213,7 +1213,7 @@
     <string name="setup__provider__local_all_models">Tüm modelleri göster</string>
     <string name="setup__provider__intro">Dictate, çevrimiçi bir yapay zekâ hizmetinin yardımıyla konuşmanızı metne dönüştürür. Bunu kullanmak için böyle bir hizmete ait kendi kişisel anahtarınıza ihtiyacınız vardır.</string>
     <string name="setup__provider__what_is_key">API anahtarı, Dictate\'in hizmeti sizin adınıza kullanmasını sağlayan kişisel bir parola gibidir. Oluşturmak ücretsizdir ve yaklaşık iki dakika sürer.</string>
-    <string name="setup__provider__recommended"><b>Groq</b>\'u öneriyoruz — günlük dikte için hızlı ve ücretsizdir.</string>
+    <string name="setup__provider__recommended"><b>Groq</b>\'u öneriyoruz — hızlıdır ve günde sınırlı sayıda dikte için ücretsizdir.</string>
     <string name="setup__provider__steps_groq">1. Groq\'u açmak için aşağıdaki düğmeye dokunun.\n2. Google ile veya e-posta adresinizle oturum açın.\n3. “Create API Key”e dokunun, herhangi bir ad verin ve onaylayın.\n4. Anahtarı kopyalayın (“gsk_” ile başlar).\n5. Buraya geri dönün ve aşağıdaki “API anahtarını yapıştır”a dokunun.</string>
     <string name="setup__provider__steps_generic">1. {provider} hizmetini açmak için aşağıdaki düğmeye dokunun.\n2. Henüz bir hesabınız yoksa oluşturun.\n3. Yeni bir API anahtarı oluşturun ve kopyalayın.\n4. Buraya geri dönün ve aşağıdaki “API anahtarını yapıştır”a dokunun.</string>
     <string name="setup__provider__open_btn">{provider} hizmetini aç ve anahtar oluştur</string>

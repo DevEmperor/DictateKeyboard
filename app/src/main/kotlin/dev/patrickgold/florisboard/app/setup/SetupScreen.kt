@@ -117,7 +117,11 @@ import org.florisboard.lib.compose.FlorisStepState
 import org.florisboard.lib.compose.stringRes
 import java.util.Locale
 
-/** The provider recommended to new (non-technical) users: fast and free for everyday dictation. */
+/**
+ * The provider recommended to new (non-technical) users: fast, one key for speech and rewording, and free up
+ * to a daily limit. That limit is Groq's to change (100 requests a day, read 2026-12-27), so the wizard says
+ * there is one and the wiki names the number.
+ */
 private const val RECOMMENDED_PROVIDER_ID = "groq"
 
 @Composable
@@ -519,7 +523,7 @@ private fun PreferenceUiScope<FlorisPreferenceModel>.steps(
 
 /**
  * The Dictate onboarding step that gets a non-technical user from "what is an API key" to a working
- * provider. It defaults to the recommended free provider (Groq) with a plain-language explanation and a
+ * provider. It defaults to the recommended provider (Groq) with a plain-language explanation and a
  * step-by-step mini guide, lets the user open the provider's sign-up page and paste the resulting key,
  * and offers an advanced picker for anyone who prefers a different provider. The key is saved into the
  * keyring on confirm, which (via the parent's auto-advance) moves the flow on to the final step.

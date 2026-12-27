@@ -1117,7 +1117,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: nergens een account, geen API-sleutel. Je koopt dicteerminuten via Google Play en ze verlopen nooit. De makkelijke weg — en wat duurder dan rechtstreeks naar een aanbieder gaan.</string>
     <string name="setup__provider__choice_cloud_btn">Tegoedpakketten tonen</string>
     <string name="setup__provider__choice_own_title">Je eigen AI-aanbieder gebruiken</string>
-    <string name="setup__provider__choice_own_body">Maak een sleutel aan bij een aanbieder naar keuze — Groq is gratis voor dagelijks dicteren. Je houdt je eigen account en betaalt de aanbieder rechtstreeks tegen diens prijzen. Duurt zo\'n twee minuten.</string>
+    <string name="setup__provider__choice_own_body">Maak een sleutel aan bij een aanbieder naar keuze — Groq is gratis voor een beperkt aantal dictaten per dag. Je houdt je eigen account en betaalt de aanbieder rechtstreeks tegen diens prijzen. Duurt zo\'n twee minuten.</string>
     <string name="setup__provider__choice_own_btn">Mijn eigen sleutel instellen</string>
     <string name="setup__provider__back_to_choice">Terug naar alle mogelijkheden</string>
     <string name="setup__provider__more_ways">Liever helemaal zonder clouddienst?</string>
@@ -1133,7 +1133,7 @@
     <string name="setup__provider__local_all_models">Alle modellen tonen</string>
     <string name="setup__provider__intro">Dictate zet je spraak om in tekst met behulp van een online AI-dienst. Om het te gebruiken heb je je eigen persoonlijke sleutel voor zo\'n dienst nodig.</string>
     <string name="setup__provider__what_is_key">Een API-sleutel is als een persoonlijk wachtwoord waarmee Dictate de dienst voor je kan gebruiken. Er een aanmaken is gratis en duurt ongeveer twee minuten.</string>
-    <string name="setup__provider__recommended">We raden <b>Groq</b> aan: snel en gratis voor dagelijks dicteren.</string>
+    <string name="setup__provider__recommended">We raden <b>Groq</b> aan: snel, en gratis voor een beperkt aantal dictaten per dag.</string>
     <string name="setup__provider__steps_groq">1. Tik op de knop hieronder om Groq te openen.\n2. Meld je aan met Google of je e-mailadres.\n3. Tik op «Create API Key», geef hem een willekeurige naam en bevestig.\n4. Kopieer de sleutel (begint met «gsk_»).\n5. Kom hier terug en tik hieronder op «API-sleutel plakken».</string>
     <string name="setup__provider__steps_generic">1. Tik op de knop hieronder om {provider} te openen.\n2. Maak een account aan als je er nog geen hebt.\n3. Maak een nieuwe API-sleutel aan en kopieer hem.\n4. Kom hier terug en tik hieronder op «API-sleutel plakken».</string>
     <string name="setup__provider__open_btn">{provider} openen en een sleutel aanmaken</string>

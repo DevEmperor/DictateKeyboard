@@ -1150,7 +1150,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud：どこにもアカウント不要、API キーも不要。Google Play で音声入力の分数を購入でき、有効期限はありません。手軽な方法ですが、プロバイダーに直接申し込むより少し割高です。</string>
     <string name="setup__provider__choice_cloud_btn">クレジットパックを見る</string>
     <string name="setup__provider__choice_own_title">自分の AI プロバイダーを使う</string>
-    <string name="setup__provider__choice_own_body">お好きなプロバイダーでキーを作成します。Groq は日常的な音声入力なら無料です。ご自身のアカウントのまま、プロバイダーの料金で直接支払います。2分ほどで終わります。</string>
+    <string name="setup__provider__choice_own_body">お好きなプロバイダーでキーを作成します。Groq は1日の回数に上限がありますが、無料で使えます。ご自身のアカウントのまま、プロバイダーの料金で直接支払います。2分ほどで終わります。</string>
     <string name="setup__provider__choice_own_btn">自分のキーを設定する</string>
     <string name="setup__provider__back_to_choice">すべての選択肢に戻る</string>
     <string name="setup__provider__more_ways">クラウドサービスは使いたくないですか？</string>
@@ -1166,7 +1166,7 @@
     <string name="setup__provider__local_all_models">すべてのモデルを表示</string>
     <string name="setup__provider__intro">Dictateは、オンラインのAIサービスを利用して音声をテキストに変換します。利用するには、そのサービスのご自身の個人キーが必要です。</string>
     <string name="setup__provider__what_is_key">APIキーは、Dictateがあなたに代わってサービスを利用できるようにする個人用パスワードのようなものです。作成は無料で、約2分で済みます。</string>
-    <string name="setup__provider__recommended"><b>Groq</b>をおすすめします。日常の音声入力に高速で無料です。</string>
+    <string name="setup__provider__recommended"><b>Groq</b>をおすすめします。高速で、1日の回数に上限はありますが無料で使えます。</string>
     <string name="setup__provider__steps_groq">1. 下のボタンをタップしてGroqを開きます。\n2. Googleまたはメールアドレスでサインインします。\n3. 「Create API Key」をタップし、任意の名前を付けて確定します。\n4. キー（「gsk_」で始まります）をコピーします。\n5. ここに戻り、下の「APIキーを貼り付け」をタップします。</string>
     <string name="setup__provider__steps_generic">1. 下のボタンをタップして{provider}を開きます。\n2. アカウントがなければ作成します。\n3. 新しいAPIキーを作成してコピーします。\n4. ここに戻り、下の「APIキーを貼り付け」をタップします。</string>
     <string name="setup__provider__open_btn">{provider}を開いてキーを作成</string>

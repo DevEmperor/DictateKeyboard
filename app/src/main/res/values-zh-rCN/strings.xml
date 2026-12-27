@@ -1210,7 +1210,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud：不用在任何地方注册账号，也不用 API 密钥。你通过 Google Play 购买听写分钟数，且永不过期。这是省事的方式——比直接找服务商略贵一些。</string>
     <string name="setup__provider__choice_cloud_btn">查看额度套餐</string>
     <string name="setup__provider__choice_own_title">使用你自己的 AI 服务商</string>
-    <string name="setup__provider__choice_own_body">在你选定的服务商处创建密钥——Groq 用于日常听写是免费的。你保留自己的账号，按服务商的价格直接付费。大约需要两分钟。</string>
+    <string name="setup__provider__choice_own_body">在你选定的服务商处创建密钥——Groq 每天可免费听写有限的次数。你保留自己的账号，按服务商的价格直接付费。大约需要两分钟。</string>
     <string name="setup__provider__choice_own_btn">设置我自己的密钥</string>
     <string name="setup__provider__back_to_choice">返回全部选项</string>
     <string name="setup__provider__more_ways">不想用云服务？</string>
@@ -1226,7 +1226,7 @@
     <string name="setup__provider__local_all_models">显示全部模型</string>
     <string name="setup__provider__intro">Dictate 借助在线 AI 服务将您的语音转换为文字。要使用它，您需要拥有该服务的个人密钥。</string>
     <string name="setup__provider__what_is_key">API 密钥就像一个个人密码，让 Dictate 代您使用该服务。创建它是免费的，大约需要两分钟。</string>
-    <string name="setup__provider__recommended">我们推荐 <b>Groq</b>——它快速且对日常听写免费。</string>
+    <string name="setup__provider__recommended">我们推荐 <b>Groq</b>——它速度快，每天可免费听写有限的次数。</string>
     <string name="setup__provider__steps_groq">1. 点按下方按钮打开 Groq。\n2. 使用 Google 或您的电子邮箱登录。\n3. 点按“Create API Key”，任意命名并确认。\n4. 复制密钥（以“gsk_”开头）。\n5. 返回此处，点按下方的“粘贴 API 密钥”。</string>
     <string name="setup__provider__steps_generic">1. 点按下方按钮打开 {provider}。\n2. 如果还没有账户，请先创建。\n3. 创建一个新的 API 密钥并复制。\n4. 返回此处，点按下方的“粘贴 API 密钥”。</string>
     <string name="setup__provider__open_btn">打开 {provider} 并创建密钥</string>

@@ -1313,7 +1313,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: no account anywhere, no API key. You buy dictation minutes through Google Play and they never expire. The convenient way — and somewhat more expensive than going to a provider directly.</string>
     <string name="setup__provider__choice_cloud_btn">Show credit packs</string>
     <string name="setup__provider__choice_own_title">Use your own AI provider</string>
-    <string name="setup__provider__choice_own_body">Create a key with a provider of your choice — Groq is free for everyday dictation. You keep your own account and pay the provider directly at their prices. Takes about two minutes.</string>
+    <string name="setup__provider__choice_own_body">Create a key with a provider of your choice — Groq is free for a limited number of dictations a day. You keep your own account and pay the provider directly at their prices. Takes about two minutes.</string>
     <string name="setup__provider__choice_own_btn">Set up my own key</string>
     <string name="setup__provider__back_to_choice">Back to all options</string>
     <!-- The two quieter ways below the cards: on-device and a server of the user's own. Both have
@@ -1331,7 +1331,7 @@
     <string name="setup__provider__local_all_models">Show all models</string>
     <string name="setup__provider__intro">Dictate turns your speech into text with the help of an online AI service. To use it, you need your own personal key for such a service.</string>
     <string name="setup__provider__what_is_key">An API key is like a personal password that lets Dictate use the service for you. Creating one is free and takes about two minutes.</string>
-    <string name="setup__provider__recommended">We recommend <b>Groq</b> — it\'s fast and free for everyday dictation.</string>
+    <string name="setup__provider__recommended">We recommend <b>Groq</b> — it\'s fast, and free for a limited number of dictations a day.</string>
     <string name="setup__provider__steps_groq">1. Tap the button below to open Groq.\n2. Sign in with Google or your email address.\n3. Tap “Create API Key”, give it any name, and confirm.\n4. Copy the key (it begins with “gsk_”).\n5. Come back here and tap “Paste API key” below.</string>
     <string name="setup__provider__steps_generic">1. Tap the button below to open {provider}.\n2. Create an account if you don\'t have one yet.\n3. Create a new API key and copy it.\n4. Come back here and tap “Paste API key” below.</string>
     <string name="setup__provider__open_btn" comment="{provider} is the provider name, e.g. Groq">Open {provider} &amp; create a key</string>

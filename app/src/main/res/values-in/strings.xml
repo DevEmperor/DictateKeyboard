@@ -1170,7 +1170,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: tanpa akun di mana pun, tanpa kunci API. Kamu membeli menit pendiktean lewat Google Play dan saldonya tidak pernah kedaluwarsa. Jalan yang praktis — dan sedikit lebih mahal daripada langsung ke penyedia.</string>
     <string name="setup__provider__choice_cloud_btn">Tampilkan paket saldo</string>
     <string name="setup__provider__choice_own_title">Pakai penyedia AI sendiri</string>
-    <string name="setup__provider__choice_own_body">Buat kunci di penyedia pilihanmu — Groq gratis untuk pendiktean sehari-hari. Kamu tetap memegang akunmu sendiri dan membayar langsung ke penyedia dengan harganya. Perlu sekitar dua menit.</string>
+    <string name="setup__provider__choice_own_body">Buat kunci di penyedia pilihanmu — Groq gratis untuk jumlah dikte yang terbatas per hari. Kamu tetap memegang akunmu sendiri dan membayar langsung ke penyedia dengan harganya. Perlu sekitar dua menit.</string>
     <string name="setup__provider__choice_own_btn">Siapkan kunci saya sendiri</string>
     <string name="setup__provider__back_to_choice">Kembali ke semua pilihan</string>
     <string name="setup__provider__more_ways">Lebih suka tanpa layanan awan?</string>
@@ -1186,7 +1186,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="setup__provider__local_all_models">Tampilkan semua model</string>
     <string name="setup__provider__intro">Dictate mengubah ucapan Anda menjadi teks dengan bantuan layanan AI online. Untuk menggunakannya, Anda memerlukan kunci pribadi Anda sendiri untuk layanan tersebut.</string>
     <string name="setup__provider__what_is_key">Kunci API seperti kata sandi pribadi yang memungkinkan Dictate menggunakan layanan untuk Anda. Membuatnya gratis dan memakan waktu sekitar dua menit.</string>
-    <string name="setup__provider__recommended">Kami merekomendasikan <b>Groq</b> — cepat dan gratis untuk dikte sehari-hari.</string>
+    <string name="setup__provider__recommended">Kami merekomendasikan <b>Groq</b> — cepat, dan gratis untuk jumlah dikte yang terbatas per hari.</string>
     <string name="setup__provider__steps_groq">1. Ketuk tombol di bawah untuk membuka Groq.\n2. Masuk dengan Google atau alamat email Anda.\n3. Ketuk “Create API Key”, beri nama apa saja, lalu konfirmasi.\n4. Salin kuncinya (diawali dengan “gsk_”).\n5. Kembali ke sini dan ketuk “Tempel kunci API” di bawah.</string>
     <string name="setup__provider__steps_generic">1. Ketuk tombol di bawah untuk membuka {provider}.\n2. Buat akun jika Anda belum punya.\n3. Buat kunci API baru dan salin.\n4. Kembali ke sini dan ketuk “Tempel kunci API” di bawah.</string>
     <string name="setup__provider__open_btn">Buka {provider} &amp; buat kunci</string>

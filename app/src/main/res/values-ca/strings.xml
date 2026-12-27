@@ -1085,7 +1085,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: cap compte enlloc, cap clau API. Compres minuts de dictat a través de Google Play i no caduquen mai. La via còmoda, i una mica més cara que anar directament a un proveïdor.</string>
     <string name="setup__provider__choice_cloud_btn">Mostra els paquets de saldo</string>
     <string name="setup__provider__choice_own_title">Utilitzar el teu propi proveïdor d\'IA</string>
-    <string name="setup__provider__choice_own_body">Crea una clau al proveïdor que vulguis: Groq és gratuït per al dictat del dia a dia. Conserves el teu compte i pagues directament al proveïdor als seus preus. Es triga uns dos minuts.</string>
+    <string name="setup__provider__choice_own_body">Crea una clau al proveïdor que vulguis: Groq és gratuït per a un nombre limitat de dictats al dia. Conserves el teu compte i pagues directament al proveïdor als seus preus. Es triga uns dos minuts.</string>
     <string name="setup__provider__choice_own_btn">Configura la meva clau</string>
     <string name="setup__provider__back_to_choice">Torna a totes les opcions</string>
     <string name="setup__provider__more_ways">Prefereixes no fer servir cap servei al núvol?</string>
@@ -1101,7 +1101,7 @@
     <string name="setup__provider__local_all_models">Mostra tots els models</string>
     <string name="setup__provider__intro">El Dictate converteix la teva veu en text amb l\'ajuda d\'un servei d\'IA en línia. Per usar-lo, necessites la teva pròpia clau personal per a aquest servei.</string>
     <string name="setup__provider__what_is_key">Una clau d\'API és com una contrasenya personal que permet al Dictate usar el servei per tu. Crear-ne una és gratuït i triga uns dos minuts.</string>
-    <string name="setup__provider__recommended">Recomanem <b>Groq</b>: és ràpid i gratuït per al dictat diari.</string>
+    <string name="setup__provider__recommended">Recomanem <b>Groq</b>: és ràpid, i gratuït per a un nombre limitat de dictats al dia.</string>
     <string name="setup__provider__steps_groq">1. Toca el botó de sota per obrir Groq.\n2. Inicia la sessió amb Google o el teu correu electrònic.\n3. Toca «Create API Key», posa-li qualsevol nom i confirma.\n4. Copia la clau (comença per «gsk_»).\n5. Torna aquí i toca «Enganxa la clau d\'API» a sota.</string>
     <string name="setup__provider__steps_generic">1. Toca el botó de sota per obrir {provider}.\n2. Crea un compte si encara no en tens cap.\n3. Crea una nova clau d\'API i copia-la.\n4. Torna aquí i toca «Enganxa la clau d\'API» a sota.</string>
     <string name="setup__provider__open_btn">Obre {provider} i crea una clau</string>

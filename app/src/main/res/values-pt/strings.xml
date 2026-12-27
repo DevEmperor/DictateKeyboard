@@ -1195,7 +1195,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: nenhuma conta em lado nenhum, nenhuma chave API. Compras minutos de ditado através do Google Play e nunca expiram. O caminho cómodo — e um pouco mais caro do que ir diretamente a um fornecedor.</string>
     <string name="setup__provider__choice_cloud_btn">Ver pacotes de saldo</string>
     <string name="setup__provider__choice_own_title">Usar o teu próprio fornecedor de IA</string>
-    <string name="setup__provider__choice_own_body">Cria uma chave no fornecedor à tua escolha — o Groq é gratuito para o ditado do dia a dia. Manténs a tua conta e pagas diretamente ao fornecedor, aos preços dele. Demora cerca de dois minutos.</string>
+    <string name="setup__provider__choice_own_body">Cria uma chave no fornecedor à tua escolha — o Groq é gratuito para um número limitado de ditados por dia. Manténs a tua conta e pagas diretamente ao fornecedor, aos preços dele. Demora cerca de dois minutos.</string>
     <string name="setup__provider__choice_own_btn">Configurar a minha chave</string>
     <string name="setup__provider__back_to_choice">Voltar a todas as opções</string>
     <string name="setup__provider__more_ways">Preferes ficar sem serviços na nuvem?</string>
@@ -1211,7 +1211,7 @@
     <string name="setup__provider__local_all_models">Mostrar todos os modelos</string>
     <string name="setup__provider__intro">O Dictate converte a sua voz em texto com a ajuda de um serviço de IA online. Para o usar, precisa da sua própria chave pessoal para esse serviço.</string>
     <string name="setup__provider__what_is_key">Uma chave de API é como uma palavra-passe pessoal que permite ao Dictate usar o serviço por si. Criar uma é gratuito e demora cerca de dois minutos.</string>
-    <string name="setup__provider__recommended">Recomendamos o <b>Groq</b>: é rápido e gratuito para o ditado do dia a dia.</string>
+    <string name="setup__provider__recommended">Recomendamos o <b>Groq</b>: é rápido, e gratuito para um número limitado de ditados por dia.</string>
     <string name="setup__provider__steps_groq">1. Toque no botão abaixo para abrir o Groq.\n2. Inicie sessão com a Google ou o seu e-mail.\n3. Toque em «Create API Key», dê-lhe qualquer nome e confirme.\n4. Copie a chave (começa por «gsk_»).\n5. Volte aqui e toque em «Colar chave de API» abaixo.</string>
     <string name="setup__provider__steps_generic">1. Toque no botão abaixo para abrir {provider}.\n2. Crie uma conta se ainda não tiver uma.\n3. Crie uma nova chave de API e copie-a.\n4. Volte aqui e toque em «Colar chave de API» abaixo.</string>
     <string name="setup__provider__open_btn">Abrir {provider} e criar uma chave</string>

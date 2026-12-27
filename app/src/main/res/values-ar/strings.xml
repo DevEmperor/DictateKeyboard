@@ -1074,7 +1074,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: لا حساب في أي مكان، ولا مفتاح API. تشتري دقائق الإملاء عبر Google Play ولا تنتهي صلاحيتها أبدًا. الطريق المريح — وأغلى قليلًا من التوجّه إلى مزوّد مباشرة.</string>
     <string name="setup__provider__choice_cloud_btn">عرض باقات الرصيد</string>
     <string name="setup__provider__choice_own_title">استخدام مزوّد ذكاء اصطناعي خاص بك</string>
-    <string name="setup__provider__choice_own_body">أنشئ مفتاحًا لدى مزوّد تختاره — Groq مجاني للإملاء اليومي. تحتفظ بحسابك وتدفع للمزوّد مباشرة بأسعاره. يستغرق نحو دقيقتين.</string>
+    <string name="setup__provider__choice_own_body">أنشئ مفتاحًا لدى مزوّد تختاره — Groq مجاني لعدد محدود من الإملاءات يوميًا. تحتفظ بحسابك وتدفع للمزوّد مباشرة بأسعاره. يستغرق نحو دقيقتين.</string>
     <string name="setup__provider__choice_own_btn">إعداد مفتاحي الخاص</string>
     <string name="setup__provider__back_to_choice">العودة إلى كل الخيارات</string>
     <string name="setup__provider__more_ways">تفضّل الاستغناء عن الخدمات السحابية؟</string>
@@ -1090,7 +1090,7 @@
     <string name="setup__provider__local_all_models">عرض كل النماذج</string>
     <string name="setup__provider__intro">يحوّل Dictate كلامك إلى نص بمساعدة خدمة ذكاء اصطناعي عبر الإنترنت. لاستخدامه، تحتاج إلى مفتاحك الشخصي الخاص بهذه الخدمة.</string>
     <string name="setup__provider__what_is_key">مفتاح API يشبه كلمة مرور شخصية تتيح لـ Dictate استخدام الخدمة نيابةً عنك. إنشاؤه مجاني ويستغرق نحو دقيقتين.</string>
-    <string name="setup__provider__recommended">نوصي بـ <b>Groq</b> — فهو سريع ومجاني للإملاء اليومي.</string>
+    <string name="setup__provider__recommended">نوصي بـ <b>Groq</b> — فهو سريع، ومجاني لعدد محدود من الإملاءات يوميًا.</string>
     <string name="setup__provider__steps_groq">1. انقر الزر أدناه لفتح Groq.\n2. سجّل الدخول بحساب Google أو بعنوان بريدك الإلكتروني.\n3. انقر على ”Create API Key“، وأعطه أي اسم، ثم أكّد.\n4. انسخ المفتاح (يبدأ بـ ”gsk_“).\n5. عُد إلى هنا وانقر على ”لصق مفتاح API“ أدناه.</string>
     <string name="setup__provider__steps_generic">1. انقر الزر أدناه لفتح {provider}.\n2. أنشئ حسابًا إن لم يكن لديك واحد بعد.\n3. أنشئ مفتاح API جديدًا وانسخه.\n4. عُد إلى هنا وانقر على ”لصق مفتاح API“ أدناه.</string>
     <string name="setup__provider__open_btn">افتح {provider} وأنشئ مفتاحًا</string>

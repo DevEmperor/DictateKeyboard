@@ -1221,7 +1221,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: нигде не нужен аккаунт, не нужен ключ API. Вы покупаете минуты диктовки через Google Play, и они не сгорают. Удобный путь — и немного дороже, чем идти к провайдеру напрямую.</string>
     <string name="setup__provider__choice_cloud_btn">Показать пакеты</string>
     <string name="setup__provider__choice_own_title">Использовать своего провайдера ИИ</string>
-    <string name="setup__provider__choice_own_body">Создайте ключ у провайдера на ваш выбор — Groq бесплатен для повседневной диктовки. Вы сохраняете свой аккаунт и платите провайдеру напрямую по его ценам. Займёт около двух минут.</string>
+    <string name="setup__provider__choice_own_body">Создайте ключ у провайдера на ваш выбор — Groq бесплатен для ограниченного числа диктовок в день. Вы сохраняете свой аккаунт и платите провайдеру напрямую по его ценам. Займёт около двух минут.</string>
     <string name="setup__provider__choice_own_btn">Настроить свой ключ</string>
     <string name="setup__provider__back_to_choice">Назад ко всем вариантам</string>
     <string name="setup__provider__more_ways">Предпочитаете обойтись без облака?</string>
@@ -1237,7 +1237,7 @@
     <string name="setup__provider__local_all_models">Показать все модели</string>
     <string name="setup__provider__intro">Dictate превращает вашу речь в текст с помощью онлайн-сервиса ИИ. Чтобы им пользоваться, нужен собственный личный ключ для такого сервиса.</string>
     <string name="setup__provider__what_is_key">Ключ API — это как личный пароль, позволяющий Dictate пользоваться сервисом от вашего имени. Создать его бесплатно и занимает около двух минут.</string>
-    <string name="setup__provider__recommended">Рекомендуем <b>Groq</b> — быстрый и бесплатный для повседневной диктовки.</string>
+    <string name="setup__provider__recommended">Рекомендуем <b>Groq</b> — быстрый и бесплатный для ограниченного числа диктовок в день.</string>
     <string name="setup__provider__steps_groq">1. Нажмите кнопку ниже, чтобы открыть Groq.\n2. Войдите через Google или по адресу эл. почты.\n3. Нажмите «Create API Key», задайте любое имя и подтвердите.\n4. Скопируйте ключ (начинается с «gsk_»).\n5. Вернитесь сюда и нажмите «Вставить ключ API» ниже.</string>
     <string name="setup__provider__steps_generic">1. Нажмите кнопку ниже, чтобы открыть {provider}.\n2. Создайте аккаунт, если у вас его ещё нет.\n3. Создайте новый ключ API и скопируйте его.\n4. Вернитесь сюда и нажмите «Вставить ключ API» ниже.</string>
     <string name="setup__provider__open_btn">Открыть {provider} и создать ключ</string>

@@ -1060,7 +1060,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: ніде не потрібен обліковий запис, не потрібен ключ API. Ви купуєте хвилини диктування через Google Play, і вони не згорають. Зручний шлях — і трохи дорожчий, ніж іти до постачальника напряму.</string>
     <string name="setup__provider__choice_cloud_btn">Показати пакети</string>
     <string name="setup__provider__choice_own_title">Використати власного постачальника ШІ</string>
-    <string name="setup__provider__choice_own_body">Створіть ключ у постачальника на ваш вибір — Groq безкоштовний для щоденного диктування. Ви зберігаєте власний обліковий запис і платите постачальнику напряму за його цінами. Займає близько двох хвилин.</string>
+    <string name="setup__provider__choice_own_body">Створіть ключ у постачальника на ваш вибір — Groq безкоштовний для обмеженої кількості диктувань на день. Ви зберігаєте власний обліковий запис і платите постачальнику напряму за його цінами. Займає близько двох хвилин.</string>
     <string name="setup__provider__choice_own_btn">Налаштувати власний ключ</string>
     <string name="setup__provider__back_to_choice">Назад до всіх варіантів</string>
     <string name="setup__provider__more_ways">Волієте обійтися без хмари?</string>
@@ -1076,7 +1076,7 @@
     <string name="setup__provider__local_all_models">Показати всі моделі</string>
     <string name="setup__provider__intro">Dictate перетворює ваше мовлення на текст за допомогою онлайн-сервісу ШІ. Щоб ним користуватися, потрібен власний особистий ключ для такого сервісу.</string>
     <string name="setup__provider__what_is_key">Ключ API — це як особистий пароль, що дозволяє Dictate користуватися сервісом від вашого імені. Створити його безкоштовно й займає близько двох хвилин.</string>
-    <string name="setup__provider__recommended">Рекомендуємо <b>Groq</b> — швидкий і безкоштовний для щоденного диктування.</string>
+    <string name="setup__provider__recommended">Рекомендуємо <b>Groq</b> — швидкий і безкоштовний для обмеженої кількості диктувань на день.</string>
     <string name="setup__provider__steps_groq">1. Торкніться кнопки нижче, щоб відкрити Groq.\n2. Увійдіть через Google або адресу ел. пошти.\n3. Торкніться «Create API Key», задайте будь-яке ім\'я та підтвердьте.\n4. Скопіюйте ключ (починається з «gsk_»).\n5. Поверніться сюди й торкніться «Вставити ключ API» нижче.</string>
     <string name="setup__provider__steps_generic">1. Торкніться кнопки нижче, щоб відкрити {provider}.\n2. Створіть обліковий запис, якщо ще не маєте.\n3. Створіть новий ключ API та скопіюйте його.\n4. Поверніться сюди й торкніться «Вставити ключ API» нижче.</string>
     <string name="setup__provider__open_btn">Відкрити {provider} і створити ключ</string>

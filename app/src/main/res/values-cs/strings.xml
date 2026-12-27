@@ -1231,7 +1231,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: nikde žádný účet, žádný klíč API. Minuty diktování kupujete přes Google Play a nikdy nevyprší. Pohodlná cesta — a o něco dražší než jít k poskytovateli přímo.</string>
     <string name="setup__provider__choice_cloud_btn">Zobrazit balíčky kreditu</string>
     <string name="setup__provider__choice_own_title">Použít vlastního poskytovatele AI</string>
-    <string name="setup__provider__choice_own_body">Vytvořte si klíč u poskytovatele podle svého výběru — Groq je pro běžné diktování zdarma. Zůstává vám vlastní účet a platíte přímo poskytovateli za jeho ceny. Zabere to asi dvě minuty.</string>
+    <string name="setup__provider__choice_own_body">Vytvořte si klíč u poskytovatele podle svého výběru — Groq je pro omezený počet diktátů denně zdarma. Zůstává vám vlastní účet a platíte přímo poskytovateli za jeho ceny. Zabere to asi dvě minuty.</string>
     <string name="setup__provider__choice_own_btn">Nastavit vlastní klíč</string>
     <string name="setup__provider__back_to_choice">Zpět ke všem možnostem</string>
     <string name="setup__provider__more_ways">Raději úplně bez cloudové služby?</string>
@@ -1247,7 +1247,7 @@
     <string name="setup__provider__local_all_models">Zobrazit všechny modely</string>
     <string name="setup__provider__intro">Dictate převádí váš hlas na text pomocí online služby AI. K jejímu používání potřebujete vlastní osobní klíč pro takovou službu.</string>
     <string name="setup__provider__what_is_key">Klíč API je jako osobní heslo, které aplikaci Dictate umožňuje používat službu za vás. Jeho vytvoření je zdarma a trvá asi dvě minuty.</string>
-    <string name="setup__provider__recommended">Doporučujeme <b>Groq</b> – je rychlý a zdarma pro každodenní diktování.</string>
+    <string name="setup__provider__recommended">Doporučujeme <b>Groq</b> – je rychlý a pro omezený počet diktátů denně zdarma.</string>
     <string name="setup__provider__steps_groq">1. Klepnutím na tlačítko níže otevřete Groq.\n2. Přihlaste se pomocí Googlu nebo e-mailu.\n3. Klepněte na „Create API Key\", zadejte libovolný název a potvrďte.\n4. Zkopírujte klíč (začíná na „gsk_\").\n5. Vraťte se sem a klepněte na „Vložit klíč API\" níže.</string>
     <string name="setup__provider__steps_generic">1. Klepnutím na tlačítko níže otevřete {provider}.\n2. Vytvořte si účet, pokud ještě žádný nemáte.\n3. Vytvořte nový klíč API a zkopírujte jej.\n4. Vraťte se sem a klepněte na „Vložit klíč API\" níže.</string>
     <string name="setup__provider__open_btn">Otevřít {provider} a vytvořit klíč</string>

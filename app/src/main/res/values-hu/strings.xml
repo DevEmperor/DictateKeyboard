@@ -1213,7 +1213,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: sehol nem kell fiók, nem kell API-kulcs. A diktálási perceket a Google Play-en keresztül veszi meg, és soha nem járnak le. A kényelmes út — és valamivel drágább, mintha közvetlenül egy szolgáltatóhoz fordulna.</string>
     <string name="setup__provider__choice_cloud_btn">Egyenlegcsomagok megjelenítése</string>
     <string name="setup__provider__choice_own_title">Saját MI-szolgáltató használata</string>
-    <string name="setup__provider__choice_own_body">Hozzon létre kulcsot egy tetszőleges szolgáltatónál — a Groq ingyenes a mindennapi diktáláshoz. Megmarad a saját fiókja, és közvetlenül a szolgáltatónak fizet, az ő árain. Nagyjából két perc.</string>
+    <string name="setup__provider__choice_own_body">Hozzon létre kulcsot egy tetszőleges szolgáltatónál — a Groq naponta korlátozott számú diktálásig ingyenes. Megmarad a saját fiókja, és közvetlenül a szolgáltatónak fizet, az ő árain. Nagyjából két perc.</string>
     <string name="setup__provider__choice_own_btn">Saját kulcs beállítása</string>
     <string name="setup__provider__back_to_choice">Vissza az összes lehetőséghez</string>
     <string name="setup__provider__more_ways">Inkább felhőszolgáltatás nélkül?</string>
@@ -1229,7 +1229,7 @@
     <string name="setup__provider__local_all_models">Összes modell megjelenítése</string>
     <string name="setup__provider__intro">A Dictate egy online MI-szolgáltatás segítségével alakítja át a beszédét szöveggé. A használatához saját személyes kulcsra van szüksége egy ilyen szolgáltatáshoz.</string>
     <string name="setup__provider__what_is_key">Az API-kulcs egy személyes jelszóhoz hasonlít, amely lehetővé teszi, hogy a Dictate Ön helyett használja a szolgáltatást. A létrehozása ingyenes, és körülbelül két percet vesz igénybe.</string>
-    <string name="setup__provider__recommended">A <b>Groq</b> szolgáltatást ajánljuk — gyors és ingyenes a mindennapi diktáláshoz.</string>
+    <string name="setup__provider__recommended">A <b>Groq</b> szolgáltatást ajánljuk — gyors, és naponta korlátozott számú diktálásig ingyenes.</string>
     <string name="setup__provider__steps_groq">1. Koppintson az alábbi gombra a Groq megnyitásához.\n2. Jelentkezzen be a Google-fiókjával vagy e-mail-címével.\n3. Koppintson a „Create API Key” lehetőségre, adjon neki tetszőleges nevet, és erősítse meg.\n4. Másolja ki a kulcsot (a „gsk_” karakterekkel kezdődik).\n5. Térjen vissza ide, és koppintson alább az „API-kulcs beillesztése” gombra.</string>
     <string name="setup__provider__steps_generic">1. Koppintson az alábbi gombra a(z) {provider} megnyitásához.\n2. Hozzon létre egy fiókot, ha még nincs.\n3. Hozzon létre egy új API-kulcsot, és másolja ki.\n4. Térjen vissza ide, és koppintson alább az „API-kulcs beillesztése” gombra.</string>
     <string name="setup__provider__open_btn">{provider} megnyitása és kulcs létrehozása</string>

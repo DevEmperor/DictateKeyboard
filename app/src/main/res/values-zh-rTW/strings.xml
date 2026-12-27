@@ -1311,7 +1311,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud：不需要任何帳號，也不需要 API 金鑰。你透過 Google Play 購買語音輸入分鐘，且永不會過期。這是最方便的做法 —— 價格也比直接向服務商購買稍高。</string>
     <string name="setup__provider__choice_cloud_btn">顯示點數方案</string>
     <string name="setup__provider__choice_own_title">使用你自己的 AI 服務商</string>
-    <string name="setup__provider__choice_own_body">在你選的服務商建立一把金鑰 —— Groq 的一般日常語音輸入是免費的。你保有自己的帳戶，直接依對方的價格付款。大約需要兩分鐘。</string>
+    <string name="setup__provider__choice_own_body">在你選的服務商建立一把金鑰 —— Groq 每天可免費進行有限次數的語音輸入。你保有自己的帳戶，直接依對方的價格付款。大約需要兩分鐘。</string>
     <string name="setup__provider__choice_own_btn">設定我自己的金鑰</string>
     <string name="setup__provider__back_to_choice">回到全部選項</string>
     <!-- The two quieter ways below the cards: on-device and a server of the user's own. Both have
@@ -1329,7 +1329,7 @@
     <string name="setup__provider__local_all_models">顯示所有模型</string>
     <string name="setup__provider__intro">Dictate 透過線上 AI 服務把你的語音轉成文字。要使用它，你需要一把該服務的專屬金鑰。</string>
     <string name="setup__provider__what_is_key">API 金鑰就像一組專屬密碼，讓 Dictate 能代你使用該服務。建立金鑰是免費的，大約兩分鐘。</string>
-    <string name="setup__provider__recommended">我們推薦 <b>Groq</b> —— 速度快，日常語音輸入免費。</string>
+    <string name="setup__provider__recommended">我們推薦 <b>Groq</b> —— 速度快，每天可免費進行有限次數的語音輸入。</string>
     <string name="setup__provider__steps_groq">1. 點擊下方按鈕開啟 Groq。\n2. 以 Google 或電子郵件地址登入。\n3. 點一下「Create API Key」，取任意名稱並確認。\n4. 複製金鑰（開頭是「gsk_」）。\n5. 回到這裡，點擊下方的「貼上 API 金鑰」。</string>
     <string name="setup__provider__steps_generic">1. 點擊下方按鈕開啟 {provider}。\n2. 若你還沒有帳號，請先建立。\n3. 建立一把新的 API 金鑰並複製。\n4. 回到這裡，點擊下方的「貼上 API 金鑰」。</string>
     <string name="setup__provider__open_btn" comment="{provider} is the provider name, e.g. Groq">開啟 {provider} 並建立金鑰</string>

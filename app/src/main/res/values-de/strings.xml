@@ -1152,7 +1152,7 @@
     <string name="setup__provider__choice_cloud_body">Dictate Cloud: kein Konto irgendwo, kein API-Schlüssel. Du kaufst Diktatminuten über Google Play, und sie verfallen nicht. Der bequeme Weg — und etwas teurer, als direkt zu einem Anbieter zu gehen.</string>
     <string name="setup__provider__choice_cloud_btn">Guthaben-Pakete anzeigen</string>
     <string name="setup__provider__choice_own_title">Eigenen KI-Anbieter nutzen</string>
-    <string name="setup__provider__choice_own_body">Leg dir bei einem Anbieter deiner Wahl einen Schlüssel an — Groq ist für den Alltag kostenlos. Du behältst dein eigenes Konto und zahlst direkt beim Anbieter zu dessen Preisen. Dauert etwa zwei Minuten.</string>
+    <string name="setup__provider__choice_own_body">Leg dir bei einem Anbieter deiner Wahl einen Schlüssel an — Groq ist für eine begrenzte Zahl von Diktaten am Tag kostenlos. Du behältst dein eigenes Konto und zahlst direkt beim Anbieter zu dessen Preisen. Dauert etwa zwei Minuten.</string>
     <string name="setup__provider__choice_own_btn">Eigenen Schlüssel einrichten</string>
     <string name="setup__provider__back_to_choice">Zurück zu allen Möglichkeiten</string>
     <string name="setup__provider__more_ways">Lieber ganz ohne Cloud-Dienst?</string>
@@ -1168,7 +1168,7 @@
     <string name="setup__provider__local_all_models">Alle Modelle anzeigen</string>
     <string name="setup__provider__intro">Dictate wandelt deine Sprache mit Hilfe eines Online-KI-Dienstes in Text um. Zur Nutzung brauchst du einen eigenen, persönlichen Schlüssel für einen solchen Dienst.</string>
     <string name="setup__provider__what_is_key">Ein API-Schlüssel ist wie ein persönliches Passwort, mit dem Dictate den Dienst für dich nutzen kann. Einen zu erstellen ist kostenlos und dauert etwa zwei Minuten.</string>
-    <string name="setup__provider__recommended">Wir empfehlen <b>Groq</b> — schnell und kostenlos für den täglichen Gebrauch.</string>
+    <string name="setup__provider__recommended">Wir empfehlen <b>Groq</b> — schnell und für eine begrenzte Zahl von Diktaten am Tag kostenlos.</string>
     <string name="setup__provider__steps_groq">1. Tippe auf den Button unten, um Groq zu öffnen.\n2. Melde dich mit Google oder deiner E-Mail-Adresse an.\n3. Tippe auf „Create API Key\", gib einen beliebigen Namen ein und bestätige.\n4. Kopiere den Schlüssel (er beginnt mit „gsk_\").\n5. Komm hierher zurück und tippe unten auf „API-Schlüssel einfügen\".</string>
     <string name="setup__provider__steps_generic">1. Tippe auf den Button unten, um {provider} zu öffnen.\n2. Erstelle ein Konto, falls du noch keines hast.\n3. Erstelle einen neuen API-Schlüssel und kopiere ihn.\n4. Komm hierher zurück und tippe unten auf „API-Schlüssel einfügen\".</string>
     <string name="setup__provider__open_btn">{provider} öffnen &amp; Schlüssel erstellen</string>
