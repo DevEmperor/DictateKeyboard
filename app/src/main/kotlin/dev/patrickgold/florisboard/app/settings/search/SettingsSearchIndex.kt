@@ -370,6 +370,8 @@ object SettingsSearchIndex {
         SettingsSearchEntry(R.string.prefs__media__sticker_folder_clear, R.string.settings__media__title, Routes.Settings.Media, anchor = "prefs__media__sticker_folder_clear"),
         SettingsSearchEntry(R.string.pref__smartbar__enabled__label, R.string.settings__smartbar__title, Routes.Settings.Smartbar, anchor = "pref__smartbar__enabled__label"),
         SettingsSearchEntry(R.string.pref__smartbar__layout__label, R.string.settings__smartbar__title, Routes.Settings.Smartbar, anchor = "pref__smartbar__layout__label"),
+        // Hand-added, the row that opens the actions editor on the keyboard.
+        SettingsSearchEntry(R.string.quick_actions_overflow__customize_actions_button, R.string.settings__smartbar__title, Routes.Settings.Smartbar, anchor = "quick_actions_overflow__customize_actions_button"),
         // Hand-added (issue #385), the row that opens the second actions screen.
         SettingsSearchEntry(R.string.settings__smartbar__second_actions__title, R.string.settings__smartbar__title, Routes.Settings.Smartbar, anchor = "settings__smartbar__second_actions__title"),
         SettingsSearchEntry(R.string.pref__smartbar__group_layout_specific__label, R.string.settings__smartbar__title, Routes.Settings.Smartbar),

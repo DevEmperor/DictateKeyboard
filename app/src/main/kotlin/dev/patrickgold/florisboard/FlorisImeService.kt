@@ -531,6 +531,7 @@ class FlorisImeService : LifecycleInputMethodService() {
         if (windowController.onWindowShown()) {
             flogInfo(LogTopic.IMS_EVENTS)
             inputFeedbackController.updateSystemPrefsState()
+            keyboardManager.onWindowShown()
         } else {
             flogWarning(LogTopic.IMS_EVENTS) { "Ignoring (is already shown)" }
         }

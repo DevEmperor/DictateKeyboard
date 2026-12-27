@@ -77,6 +77,7 @@ import dev.patrickgold.florisboard.ime.text.keyboard.DevanagariBase
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyboardCache
 import dev.patrickgold.florisboard.ime.window.ImeWindowMode
+import dev.patrickgold.florisboard.ime.window.KeyboardOpenRequest
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.lib.devtools.LogTopic
 import dev.patrickgold.florisboard.lib.devtools.flogError
@@ -145,6 +146,25 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     val activeState = ObservableKeyboardState.new()
     var smartbarVisibleDynamicActionsCount by mutableIntStateOf(0)
     private var lastToastReference = WeakReference<Toast>(null)
+    private val actionsEditorRequest = KeyboardOpenRequest()
+
+    /**
+     * Opens the actions editor from the settings (Dictate). It lives over the keyboard and its only door was
+     * a button below the last tile of the overflow grid, which is not where anyone goes looking for a
+     * setting. See [KeyboardOpenRequest] for a keyboard that is not up yet.
+     */
+    fun requestActionsEditor() {
+        if (FlorisImeService.windowControllerOrNull()?.isWindowShown?.value == true) {
+            activeState.isActionsEditorVisible = true
+        } else {
+            actionsEditorRequest.make()
+        }
+    }
+
+    /** The other half of [requestActionsEditor]. After the new input view, which closes every sheet. */
+    fun onWindowShown() {
+        if (actionsEditorRequest.take()) activeState.isActionsEditorVisible = true
+    }
 
     /**
      * Holds the live query of the in-keyboard emoji search (issue #110), or `null` when no search is

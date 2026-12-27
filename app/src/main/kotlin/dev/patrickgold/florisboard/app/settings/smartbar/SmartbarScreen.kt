@@ -17,10 +17,14 @@
 package dev.patrickgold.florisboard.app.settings.smartbar
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
@@ -29,7 +33,10 @@ import dev.patrickgold.florisboard.app.enumDisplayEntriesOf
 import dev.patrickgold.florisboard.ime.smartbar.CandidatesDisplayMode
 import dev.patrickgold.florisboard.ime.smartbar.ExtendedActionsPlacement
 import dev.patrickgold.florisboard.ime.smartbar.SmartbarLayout
+import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
+import dev.patrickgold.florisboard.lib.compose.LocalPreviewFieldController
+import dev.patrickgold.florisboard.lib.util.InputMethodUtils
 import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.datastore.ui.PreferenceGroup
@@ -43,6 +50,10 @@ fun SmartbarScreen() = FlorisScreen {
 
     content {
         val navController = LocalNavController.current
+        val context = LocalContext.current
+        val keyboardManager by context.keyboardManager()
+        val previewField = LocalPreviewFieldController.current
+        val softwareKeyboard = LocalSoftwareKeyboardController.current
 
         SwitchPreference(
             prefs.smartbar.enabled,
@@ -56,6 +67,23 @@ fun SmartbarScreen() = FlorisScreen {
             title = stringRes(R.string.pref__smartbar__layout__label),
             entries = enumDisplayEntriesOf(SmartbarLayout::class),
             enabledIf = { prefs.smartbar.enabled isEqualTo true },
+        )
+        // Opens the editor on the keyboard itself, over the preview field, the way "Keyboard size" does.
+        Preference(
+            icon = Icons.Default.Reorder,
+            modifier = Modifier.settingsSearchAnchor("quick_actions_overflow__customize_actions_button"),
+            title = stringRes(R.string.quick_actions_overflow__customize_actions_button),
+            enabledIf = { prefs.smartbar.enabled isEqualTo true },
+            onClick = {
+                if (InputMethodUtils.isFlorisboardSelected(context)) {
+                    keyboardManager.requestActionsEditor()
+                    previewField?.focusRequester?.requestFocus()
+                    softwareKeyboard?.show()
+                } else {
+                    // Another keyboard would come up, and the editor is part of this one.
+                    InputMethodUtils.showImePicker(context)
+                }
+            },
         )
         Preference(
             icon = Icons.Default.TouchApp,
