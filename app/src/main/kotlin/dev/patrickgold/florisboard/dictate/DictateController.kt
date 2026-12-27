@@ -229,7 +229,16 @@ object DictateController {
             val detail: String? = null,
             /** Informational (not a failure), e.g. "no speech detected" — rendered neutral, not red. */
             val neutral: Boolean = false,
-        ) : UiState
+            /**
+             * The recording is kept behind an [action] that is not the resend itself: the chip then offers ↻
+             * next to it, and stays while the settings it opened are used, so a dictation refused over a wrong
+             * key goes out again once the key is right (#524).
+             */
+            val canResend: Boolean = false,
+        ) : UiState {
+            /** Whether the kept recording can go out again from here, as the chip's one button or beside it. */
+            val offersResend: Boolean get() = action == ErrorAction.RESEND || canResend
+        }
         /**
          * Offer to send a recording that was interrupted because the keyboard closed mid-recording: the
          * audio was finalized and persisted, so on the next keyboard open this neutral (non-error) chip
@@ -1157,7 +1166,8 @@ object DictateController {
     /**
      * Opens the Dictate provider settings from the keyboard, used by the "fixable" errors (e.g. an
      * invalid or missing API key, roadmap 1.12). Launched as a new task since an IME has no activity of
-     * its own; clears the error afterwards so the Smartbar returns to normal. [addNew] lands on the
+     * its own; clears the error afterwards so the Smartbar returns to normal, unless it holds a recording
+     * that can be sent again once the setting is right ([UiState.Error.canResend]). [addNew] lands on the
      * add-a-provider list instead, for the keyboard's provider picker (issue #431).
      */
     fun openProviderSettings(context: Context, addNew: Boolean = false) {
@@ -1172,7 +1182,7 @@ object DictateController {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             )
         }
-        clearError()
+        clearErrorUnlessResendable()
     }
 
     /**
@@ -1187,7 +1197,12 @@ object DictateController {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             )
         }
-        clearError()
+        clearErrorUnlessResendable()
+    }
+
+    /** [clearError] for a chip whose button was used, except one that still has a recording to send. */
+    private fun clearErrorUnlessResendable() {
+        if ((_state.value as? UiState.Error)?.canResend != true) clearError()
     }
 
     /**
@@ -1347,7 +1362,11 @@ object DictateController {
         val action = when {
             outOfCredit -> ErrorAction.TOP_UP
             canResend && e.kind in EXPORTABLE_ERROR_KINDS -> ErrorAction.SAVE_AUDIO
-            canResend && e.kind.isRetryable -> ErrorAction.RESEND
+            // A limit too: many are per minute, and after that the same recording goes through. So does it
+            // once another provider is picked. Without the button the recording was only to be found in the
+            // history, and nothing said so (#524).
+            canResend && (e.kind.isRetryable || e.kind == DictateApiException.Kind.QUOTA_EXCEEDED) ->
+                ErrorAction.RESEND
             // A model the key may not use is changed where the key is: the provider's settings.
             e.kind == DictateApiException.Kind.INVALID_API_KEY ||
                 e.kind == DictateApiException.Kind.MODEL_UNAVAILABLE -> ErrorAction.OPEN_SETTINGS
@@ -1375,6 +1394,7 @@ object DictateController {
             },
             kind = e.kind,
             action = action,
+            canResend = canResend && (action == ErrorAction.OPEN_SETTINGS || action == ErrorAction.TOP_UP),
             detail = if (hint) {
                 listOfNotNull(detail, context.getString(R.string.dictate__error_try_on_device_detail))
                     .joinToString("\n\n")

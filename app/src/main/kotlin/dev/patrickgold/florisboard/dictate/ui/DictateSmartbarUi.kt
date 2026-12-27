@@ -719,6 +719,7 @@ private fun RowScope.ErrorContent(state: DictateController.UiState.Error) {
                     contentDescription = stringRes(R.string.dictate__action_settings),
                 )
             }
+            if (state.canResend) SendButton(onClick = { DictateController.sendRetainedAudio(context) })
             DismissButton()
         }
         DictateController.ErrorAction.TOP_UP -> {
@@ -732,6 +733,7 @@ private fun RowScope.ErrorContent(state: DictateController.UiState.Error) {
                     contentDescription = stringRes(R.string.dictate__action_top_up),
                 )
             }
+            if (state.canResend) SendButton(onClick = { DictateController.sendRetainedAudio(context) })
             DismissButton()
         }
         DictateController.ErrorAction.SAVE_AUDIO -> {

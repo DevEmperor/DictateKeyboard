@@ -2168,9 +2168,8 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         // Recovery (#160): if the previous floating-button dictation failed but its recording was kept
         // (e.g. a flaky signal dropped the upload), a tap re-sends that audio instead of starting a new
         // recording — so the dictation isn't lost just because the bubble has no resend chip of its own.
-        if (current is DictateController.UiState.Error &&
-            current.action == DictateController.ErrorAction.RESEND
-        ) {
+        // The same after a rejected key or a used-up credit, once that is put right (#524).
+        if (current is DictateController.UiState.Error && current.offersResend) {
             service.startMicForeground()
             weStartedDictation = true
             // Into the field this button is over, also when the keyboard started the dictation (#437).
@@ -2227,7 +2226,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
             ) {
                 weStartedDictation = false
                 // When the recording was kept (#160), tell the user a tap re-sends it.
-                val msg = if (state.action == DictateController.ErrorAction.RESEND) {
+                val msg = if (state.offersResend) {
                     context.getString(R.string.dictate__floating_button_retry_hint, state.message)
                 } else {
                     state.message

@@ -336,10 +336,8 @@ class DictateVoiceInputMethodService : InputMethodService() {
             // A failure with a kept recording stays on screen so it can be acted on; everything else
             // (no speech, a cancelled session) has nothing to offer and hands control back as before.
             val error = DictateController.state.value as? DictateController.UiState.Error
-            val action = error?.action
             if (error != null && DictateController.hasRetainedAudio() &&
-                (action == DictateController.ErrorAction.RESEND ||
-                    action == DictateController.ErrorAction.SAVE_AUDIO)
+                (error.offersResend || error.action == DictateController.ErrorAction.SAVE_AUDIO)
             ) {
                 showFailure(error)
             } else {
