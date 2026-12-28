@@ -264,7 +264,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Kolmannen osapuolen lisenssit</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Sovelluksen käyttämien kolmannen osapuolen kirjastojen lisenssit</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Tervetuloa!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Tietosuojakäytäntö</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Tietovarasto</string>
     <string name="setup__enable_ime__title">Ota käyttöön {app_name}</string>

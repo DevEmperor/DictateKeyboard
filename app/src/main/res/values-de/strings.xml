@@ -693,9 +693,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Drittanbieter-Lizenzen</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Lizenzen der Drittanbieter-Bibliotheken, die {app_name} verwendet</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Herzlich willkommen!</string>
     <string name="setup__choose__text">Alle Wege funktionieren in jeder App, und du kannst jederzeit wechseln.</string>
-    <string name="setup__choose__phone_body">Kostenlos und ohne Konto, und deine Stimme bleibt auf dem Handy. Lädt einmalig herunter: {model}</string>
+    <string name="setup__choose__phone_body">Kostenlos und ohne Konto, und deine Stimme bleibt auf dem Handy. Texte umformulieren geht nur online. Lädt einmalig herunter: {model}</string>
     <string name="setup__choose__phone_weak">{language}: Hier sind Online-Dienste deutlich genauer.</string>
     <string name="setup__choose__cloud_body">Online, ohne Konto und ohne Schlüssel. Du kaufst Diktatminuten über Google Play, und sie verfallen nicht. Etwas teurer, als direkt zu einem Anbieter zu gehen.</string>
     <string name="setup__choose__own_body">Online, mit einem Schlüssel von Groq, OpenAI, Google und anderen. Du zahlst direkt beim Anbieter, und Groq ist bis zu einer Tagesgrenze kostenlos. Dauert etwa zwei Minuten.</string>
@@ -737,6 +736,16 @@
     <string name="setup__finish__model_body">Auch auf deinem Handy und ohne laufende Kosten, aber ein größerer Download: {model}</string>
     <string name="setup__finish__online_title">Spracherkennung online</string>
     <string name="setup__finish__online_body">Oft genauer und kann deine Texte auch umformulieren. Kostet Geld oder hat ein Tageslimit.</string>
+    <string name="rewording_setup__title">Umformulieren einrichten</string>
+    <string name="rewording_setup__intro">Eine KI korrigiert, übersetzt oder formuliert deinen Text um, wenn du auf einen Prompt tippst. Dafür braucht es einen Online-Dienst.</string>
+    <string name="rewording_setup__dictation_stays">Diktieren bleibt auf deinem Handy. Nur der Text, den du umformulierst, wird gesendet.</string>
+    <string name="rewording_setup__cloud_body">Ohne Konto und ohne Schlüssel. Du kaufst Guthaben über Google Play, und es verfällt nicht. Etwas teurer, als direkt zu einem Anbieter zu gehen.</string>
+    <string name="rewording_setup__server_body">Ein KI-Modell, das du selbst betreibst, zum Beispiel mit Ollama, oder jeder OpenAI-kompatible Endpunkt.</string>
+    <string name="rewording_setup__recommended">Wir empfehlen <b>Groq</b> — schnell und bis zu einem Tageslimit kostenlos.</string>
+    <string name="rewording_setup__hide_text">Brauchst du nicht? In den Einstellungen unter „Umformulierung (KI)“ schaltest du es jederzeit wieder ein.</string>
+    <string name="rewording_setup__hide_btn">Umformulieren ausblenden</string>
+    <string name="rewording_setup__ready_title">Umformulieren ist bereit</string>
+    <string name="rewording_setup__ready_text">Schreib etwas und tippe dann auf der Tastatur auf einen Prompt.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Datenschutzrichtlinie</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Quellcode</string>
     <string name="setup__enable_ime__title">{app_name} aktivieren</string>
@@ -1441,6 +1450,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">Beim Live-Prompt ist das, was du sagst, die Anweisung und nicht der Text. Markiere zuerst den Text, mit dem er arbeiten soll, oder diktiere mit der Mikrofontaste.</string>
     <string name="dictate__error_rewording_default_model">%1$s ist das eingebaute Standardmodell von %2$s, nicht deine Wahl. Wähle unter KI-Anbieter ein Modell für die Umformulierung.</string>
     <string name="dictate__notice_rewording_failed">Umformulierung fehlgeschlagen – Rohtext eingefügt</string>
+    <string name="dictate__rewording_needs_online">Umformulieren braucht einen Online-Dienst</string>
+    <string name="dictate__action_set_up">Einrichten</string>
     <string name="dictate__error_overlay_insert_clipboard">Diese App hat den Text nicht angenommen. Er liegt in der Zwischenablage — Feld gedrückt halten und einfügen.</string>
     <string name="dictate__error_invalid_api_key">Überprüfe deinen API-Schlüssel</string>
     <string name="dictate__error_quota_exceeded">Kontingent oder Limit erreicht</string>

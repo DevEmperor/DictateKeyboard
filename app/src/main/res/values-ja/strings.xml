@@ -634,9 +634,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">サードパーティライセンス</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">このアプリに含まれるサードパーティライブラリのライセンス</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">ようこそ！</string>
     <string name="setup__choose__text">どれもすべてのアプリで使え、いつでも切り替えられます。</string>
-    <string name="setup__choose__phone_body">無料でアカウントも不要。声が端末の外に出ることはありません。ダウンロードは1回だけ：{model}</string>
+    <string name="setup__choose__phone_body">無料でアカウントも不要。声が端末の外に出ることはありません。文章の言い換えはオンラインでのみ使えます。ダウンロードは1回だけ：{model}</string>
     <string name="setup__choose__phone_weak">{language}：オンラインサービスのほうが明らかに正確です。</string>
     <string name="setup__choose__cloud_body">オンライン。アカウントもキーも不要です。Google Play で音声入力の分数を購入でき、有効期限はありません。プロバイダーに直接申し込むより少し割高です。</string>
     <string name="setup__choose__own_body">オンライン。Groq、OpenAI、Google などのキーを使います。料金はプロバイダーに直接支払い、Groq は1日の上限まで無料です。2分ほどで終わります。</string>
@@ -678,6 +677,16 @@
     <string name="setup__finish__model_body">こちらも端末の中で動き、継続的な費用はかかりませんが、ダウンロードは大きくなります：{model}</string>
     <string name="setup__finish__online_title">オンラインの音声認識</string>
     <string name="setup__finish__online_body">より正確なことが多く、文章の書き換えもできます。有料か、1日の回数に上限があります。</string>
+    <string name="rewording_setup__title">言い換えを設定</string>
+    <string name="rewording_setup__intro">プロンプトをタップすると、AI が文章を直したり、翻訳したり、言い換えたりします。これにはオンラインサービスが必要です。</string>
+    <string name="rewording_setup__dictation_stays">音声入力は端末の中で行われます。送信されるのは、言い換える文章だけです。</string>
+    <string name="rewording_setup__cloud_body">アカウントもキーも不要です。Google Play でクレジットを購入でき、有効期限はありません。プロバイダーに直接申し込むより少し割高です。</string>
+    <string name="rewording_setup__server_body">Ollama などを使って自分で動かしている AI モデル、または OpenAI 互換の任意のエンドポイント。</string>
+    <string name="rewording_setup__recommended"><b>Groq</b>をおすすめします。高速で、1日の上限までは無料です。</string>
+    <string name="rewording_setup__hide_text">使わない場合は非表示にできます。設定の「言い換え（AI）」からいつでも元に戻せます。</string>
+    <string name="rewording_setup__hide_btn">言い換えを非表示にする</string>
+    <string name="rewording_setup__ready_title">言い換えの準備ができました</string>
+    <string name="rewording_setup__ready_text">何か入力してから、キーボードのプロンプトをタップしてください。</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">プライバシーポリシー</string>
     <string name="setup__footer__repository" comment="Repository label for URL">リポジトリ</string>
     <string name="setup__enable_ime__title">{app_name}を有効にする</string>
@@ -935,6 +944,7 @@
     <string name="ext__check_updates__title">更新を確認</string>
     <!-- Action strings -->
     <string name="action__add">追加</string>
+    <string name="action__done">完了</string>
     <string name="action__apply">適用</string>
     <string name="action__back_up">バックアップ</string>
     <string name="action__cancel">キャンセル</string>
@@ -1327,6 +1337,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">音声指示では、話した内容はテキストではなく指示になります。先に対象のテキストを選択するか、マイクボタンで音声入力してください。</string>
     <string name="dictate__error_rewording_default_model">%1$s は %2$s の組み込みの既定モデルで、あなたが選んだものではありません。「AIプロバイダ」で書き換え用モデルを選んでください。</string>
     <string name="dictate__notice_rewording_failed">言い換えに失敗しました – 元のテキストを挿入しました</string>
+    <string name="dictate__rewording_needs_online">言い換えにはオンラインサービスが必要です</string>
+    <string name="dictate__action_set_up">設定</string>
     <string name="dictate__error_overlay_insert_clipboard">このアプリはテキストを受け付けませんでした。クリップボードにあります — 入力欄を長押しして貼り付けてください。</string>
     <string name="dictate__error_invalid_api_key">APIキーを確認してください</string>
     <string name="dictate__error_quota_exceeded">クォータまたは上限に達しました</string>

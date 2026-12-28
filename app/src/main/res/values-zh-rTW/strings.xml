@@ -1284,9 +1284,8 @@
     <string name="about__data_attributions__summary" comment="Preference summary listing what the attributions screen covers">裝置端模型、字典與語言資料的授權</string>
 
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">歡迎！</string>
     <string name="setup__choose__text" comment="Above the three ways to transcribe: on the phone, Dictate Cloud, own provider">每種方式都適用於所有應用程式，而且隨時可以更換。</string>
-    <string name="setup__choose__phone_body" comment="Below the title On your device, offline. {model} is languages and size, e.g. German · 137 MB">免費，不需帳號，你的聲音不會離開手機。只需下載一次：{model}</string>
+    <string name="setup__choose__phone_body" comment="Below the title On your device, offline. {model} is languages and size, e.g. German · 137 MB">免費，不需帳號，你的聲音不會離開手機。改寫文字只能在線上使用。只需下載一次：{model}</string>
     <string name="setup__choose__phone_weak" comment="Extra line on the offline choice for languages without a good on-device model. {language} is the name of the language, e.g. Greek">{language}：線上服務在這裡明顯更準確。</string>
     <string name="setup__choose__cloud_body" comment="Below the title Dictate Cloud">線上，不需帳號，也不需金鑰。你透過 Google Play 購買語音輸入分鐘，且永不會過期。價格比直接向服務商購買稍高。</string>
     <string name="setup__choose__own_body" comment="Below the title Use your own AI provider">線上，使用 Groq、OpenAI、Google 等服務商的金鑰。你直接付款給服務商，Groq 在每日上限內免費。大約需要兩分鐘。</string>
@@ -1328,6 +1327,16 @@
     <string name="setup__finish__model_body" comment="{model} is languages and size, e.g. 25 languages · 729 MB">同樣在手機上執行，沒有持續費用，但下載較大：{model}</string>
     <string name="setup__finish__online_title" comment="Optional extra on the last setup page">線上語音辨識</string>
     <string name="setup__finish__online_body" comment="Optional extra on the last setup page">通常更準確，還能改寫你的文字。需要付費或有每日限額。</string>
+    <string name="rewording_setup__title" comment="Title of the page that sets up rewording on its own">設定改寫</string>
+    <string name="rewording_setup__intro" comment="First sentence on that page, for people who have never used it">點一下提示，AI 就會校正、翻譯或改寫你的文字。這需要線上服務。</string>
+    <string name="rewording_setup__dictation_stays" comment="Shown to users who dictate with a model on their phone">語音輸入仍在你的手機上進行。只有你要改寫的文字會傳送出去。</string>
+    <string name="rewording_setup__cloud_body" comment="Below the title Dictate Cloud">不需帳號，也不需金鑰。你透過 Google Play 購買點數，且永不過期。價格比直接向服務商購買稍高。</string>
+    <string name="rewording_setup__server_body" comment="Below the title Your own server">你自己執行的 AI 模型（例如使用 Ollama），或任何相容於 OpenAI 的端點。</string>
+    <string name="rewording_setup__recommended" comment="Shown while Groq is the chosen provider">我們推薦 <b>Groq</b> —— 速度快，在每日限額內免費。</string>
+    <string name="rewording_setup__hide_text" comment="Above the button that hides rewording. The quoted name is the settings page dictate__rewording_title">不需要嗎？你隨時可以在設定的「改寫（AI）」中重新啟用。</string>
+    <string name="rewording_setup__hide_btn" comment="Button that removes the prompts from the keyboard">隱藏改寫</string>
+    <string name="rewording_setup__ready_title" comment="Headline once a service is set up">改寫已準備就緒</string>
+    <string name="rewording_setup__ready_text" comment="Below that headline">先寫點什麼，然後點一下鍵盤上的提示。</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">隱私權政策</string>
     <string name="setup__footer__repository" comment="Repository label for URL">程式碼倉庫</string>
     <string name="setup__nav_back" comment="Setup wizard: go to the previous step">上一步</string>
@@ -2107,6 +2116,8 @@
     <string name="dictate__error_live_prompt_without_text_detail" comment="Explanation in the error details popup for a live prompt (a spoken instruction) that was sent while no text was selected. Use the same name for the live prompt as in quick_action__dictate_live_prompt.">使用即時提示時，你說的話是指令，而不是文字。請先選取要處理的文字，或使用麥克風按鈕進行語音輸入。</string>
     <string name="dictate__error_rewording_default_model" comment="Rewording error detail: the failing model was the built-in default of the provider preset, because the user never chose one">%1$s 是 %2$s 的內建預設模型，並非你自行挑選的模型。請在「AI 服務商」中選擇改寫模型。</string>
     <string name="dictate__notice_rewording_failed" comment="Neutral notice (not a failure) shown after the raw transcript was inserted because the rewording step failed. The text is safely in the field – this only says why it was not polished. One line on the keyboard, so keep it short.">改寫失敗 – 已插入原始文字</string>
+    <string name="dictate__rewording_needs_online" comment="Neutral notice on the keyboard when a prompt is tapped and no service for rewording is set up. Shares one line with the button dictate__action_set_up, so keep it short.">改寫需要線上服務</string>
+    <string name="dictate__action_set_up" comment="Button next to dictate__rewording_needs_online. Opens the page that sets rewording up. One or two short words.">設定</string>
     <string name="dictate__error_overlay_insert_clipboard" comment="Floating-button error: the app's text field didn't accept the dictation, so it was put on the clipboard to paste manually">這個應用程式不接受插入文字，已將內容放到剪貼簿 —— 請長按欄位並貼上。</string>
 
     <!-- Dictate specific provider errors (roadmap 1.12). Kept short to fit the Smartbar; tap shows the full provider detail. -->

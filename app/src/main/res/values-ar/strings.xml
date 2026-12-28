@@ -544,9 +544,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">تراخيص الأطراف الثالثة</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">تراخيص مكتبات الطرف الثالث المدرجة في هذا التطبيق</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">مرحباً!</string>
     <string name="setup__choose__text">كلها تعمل في كل تطبيق، ويمكنك التبديل في أي وقت.</string>
-    <string name="setup__choose__phone_body">مجاني وبلا حساب، وصوتك لا يغادر هاتفك. يُنزَّل مرة واحدة: {model}</string>
+    <string name="setup__choose__phone_body">مجاني وبلا حساب، وصوتك لا يغادر هاتفك. إعادة صياغة النصوص تعمل عبر الإنترنت فقط. يُنزَّل مرة واحدة: {model}</string>
     <string name="setup__choose__phone_weak">{language}: الخدمات عبر الإنترنت أدقّ هنا بوضوح.</string>
     <string name="setup__choose__cloud_body">عبر الإنترنت، بلا حساب ولا مفتاح. تشتري دقائق الإملاء عبر Google Play ولا تنتهي صلاحيتها أبدًا. أغلى قليلًا من التوجّه إلى مزوّد مباشرة.</string>
     <string name="setup__choose__own_body">عبر الإنترنت، بمفتاح من Groq أو OpenAI أو Google أو غيرها. تدفع للمزوّد مباشرة، وGroq مجاني حتى حدّ يومي. يستغرق نحو دقيقتين.</string>
@@ -588,6 +587,16 @@
     <string name="setup__finish__model_body">على هاتفك أيضًا وبلا تكاليف مستمرة، لكن التنزيل أكبر: {model}</string>
     <string name="setup__finish__online_title">التعرّف على الكلام عبر الإنترنت</string>
     <string name="setup__finish__online_body">غالبًا أدق، ويمكنه إعادة صياغة نصوصك. مدفوع أو له حد يومي.</string>
+    <string name="rewording_setup__title">إعداد إعادة الصياغة</string>
+    <string name="rewording_setup__intro">يصحّح الذكاء الاصطناعي نصك أو يترجمه أو يعيد صياغته عندما تنقر على مطالبة. وهذا يحتاج إلى خدمة عبر الإنترنت.</string>
+    <string name="rewording_setup__dictation_stays">يبقى الإملاء على هاتفك. لا يُرسل إلا النص الذي تعيد صياغته.</string>
+    <string name="rewording_setup__cloud_body">بلا حساب ولا مفتاح. تشتري رصيدًا عبر Google Play ولا تنتهي صلاحيته أبدًا. أغلى قليلًا من التوجّه إلى مزوّد مباشرة.</string>
+    <string name="rewording_setup__server_body">نموذج ذكاء اصطناعي تشغّله بنفسك، مثلًا باستخدام Ollama، أو أي نقطة نهاية متوافقة مع OpenAI.</string>
+    <string name="rewording_setup__recommended">نوصي بـ <b>Groq</b> — فهو سريع، ومجاني حتى حد يومي.</string>
+    <string name="rewording_setup__hide_text">لا تحتاج إليها؟ يمكنك تفعيلها مجددًا في أي وقت من الإعدادات، تحت «إعادة الصياغة (ذكاء اصطناعي)».</string>
+    <string name="rewording_setup__hide_btn">إخفاء إعادة الصياغة</string>
+    <string name="rewording_setup__ready_title">إعادة الصياغة جاهزة</string>
+    <string name="rewording_setup__ready_text">اكتب شيئًا، ثم انقر على مطالبة في لوحة المفاتيح.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">سياسة الخصوصية</string>
     <string name="setup__footer__repository" comment="Repository label for URL">المستودع</string>
     <string name="setup__enable_ime__title">تفعيل {app_name}</string>
@@ -840,6 +849,7 @@
     <string name="ext__check_updates__title">التحقق من وجود تحديثات</string>
     <!-- Action strings -->
     <string name="action__add">إضافة</string>
+    <string name="action__done">تم</string>
     <string name="action__apply">تطبيق</string>
     <string name="action__back_up">نسخ احتياطي</string>
     <string name="action__cancel">إلغاء</string>
@@ -1251,6 +1261,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">في الأمر الصوتي، ما تقوله هو التعليمة وليس النص. حدّد أولًا النص الذي يجب أن يعمل عليه، أو استخدم زر الميكروفون للإملاء.</string>
     <string name="dictate__error_rewording_default_model">‏%1$s هو النموذج الافتراضي المدمج لدى %2$s، وليس نموذجًا اخترته. اختر نموذج إعادة الصياغة من مزوّدي الذكاء الاصطناعي.</string>
     <string name="dictate__notice_rewording_failed">فشلت إعادة الصياغة – تم إدراج النص الخام</string>
+    <string name="dictate__rewording_needs_online">إعادة الصياغة تحتاج إلى خدمة عبر الإنترنت</string>
+    <string name="dictate__action_set_up">إعداد</string>
     <string name="dictate__error_overlay_insert_clipboard">لم يقبل هذا التطبيق النص. تم نسخه إلى الحافظة — اضغط مطولاً على الحقل والصقه.</string>
     <string name="dictate__error_invalid_api_key">تحقّق من مفتاح API الخاص بك</string>
     <string name="dictate__error_quota_exceeded">تم بلوغ الحصة أو الحد</string>

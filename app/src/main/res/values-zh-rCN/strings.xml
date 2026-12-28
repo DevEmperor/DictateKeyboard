@@ -662,9 +662,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">第三方许可</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">此应用中包含的第三方库的许可证</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">欢迎！</string>
     <string name="setup__choose__text">每种方式都适用于所有应用，并且随时可以更换。</string>
-    <string name="setup__choose__phone_body">免费，无需账号，你的声音不会离开手机。只需下载一次：{model}</string>
+    <string name="setup__choose__phone_body">免费，无需账号，你的声音不会离开手机。改写文字只能在线使用。只需下载一次：{model}</string>
     <string name="setup__choose__phone_weak">{language}：在线服务在这里明显更准确。</string>
     <string name="setup__choose__cloud_body">在线，无需账号和密钥。你通过 Google Play 购买听写分钟数，且永不过期。比直接找服务商略贵一些。</string>
     <string name="setup__choose__own_body">在线，使用 Groq、OpenAI、Google 等服务商的密钥。你直接向服务商付费，Groq 在每日限额内免费。大约需要两分钟。</string>
@@ -706,6 +705,16 @@
     <string name="setup__finish__model_body">同样在手机上运行，没有持续费用，但下载更大：{model}</string>
     <string name="setup__finish__online_title">在线语音识别</string>
     <string name="setup__finish__online_body">通常更准确，还能改写你的文字。需要付费或有每日限额。</string>
+    <string name="rewording_setup__title">设置改写</string>
+    <string name="rewording_setup__intro">点按提示词，AI 就会纠正、翻译或改写你的文字。这需要一个在线服务。</string>
+    <string name="rewording_setup__dictation_stays">听写仍在你的手机上进行。只有你要改写的文字会被发送。</string>
+    <string name="rewording_setup__cloud_body">无需账号和密钥。你通过 Google Play 购买额度，且永不过期。比直接找服务商略贵一些。</string>
+    <string name="rewording_setup__server_body">你自己运行的 AI 模型（例如用 Ollama），或任何兼容 OpenAI 的端点。</string>
+    <string name="rewording_setup__recommended">我们推荐 <b>Groq</b>——它速度快，在每日限额内免费。</string>
+    <string name="rewording_setup__hide_text">不需要？你随时可以在设置的“改写（AI）”中重新开启。</string>
+    <string name="rewording_setup__hide_btn">隐藏改写</string>
+    <string name="rewording_setup__ready_title">改写已就绪</string>
+    <string name="rewording_setup__ready_text">先写点什么，然后点按键盘上的提示词。</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">隐私政策</string>
     <string name="setup__footer__repository" comment="Repository label for URL">源码库</string>
     <string name="setup__enable_ime__title">启用 {app_name}</string>
@@ -1387,6 +1396,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">使用实时指令时，你说的话是指令，而不是文本。请先选中要处理的文本，或使用麦克风按钮进行听写。</string>
     <string name="dictate__error_rewording_default_model">%1$s 是 %2$s 的内置默认模型，并非你选择的模型。请在“AI 提供商”中选择改写模型。</string>
     <string name="dictate__notice_rewording_failed">改写失败 – 已插入原始文本</string>
+    <string name="dictate__rewording_needs_online">改写需要在线服务</string>
+    <string name="dictate__action_set_up">设置</string>
     <string name="dictate__error_overlay_insert_clipboard">该应用没有接受这段文字。它已复制到剪贴板——长按输入框粘贴即可。</string>
     <string name="dictate__error_invalid_api_key">请检查您的 API 密钥</string>
     <string name="dictate__error_quota_exceeded">已达到配额或限额</string>

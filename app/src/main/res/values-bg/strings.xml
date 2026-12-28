@@ -662,9 +662,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Лицензи на трети страни</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Лицензи на библиотеките от трети страни, използвани от приложението</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Добре дошли!</string>
     <string name="setup__choose__text">Всички работят във всяко приложение и можете да смените по всяко време.</string>
-    <string name="setup__choose__phone_body">Безплатно и без акаунт, а гласът ви не напуска телефона. Изтегля се веднъж: {model}</string>
+    <string name="setup__choose__phone_body">Безплатно и без акаунт, а гласът ви не напуска телефона. Преформулирането на текстове работи само онлайн. Изтегля се веднъж: {model}</string>
     <string name="setup__choose__phone_weak">{language}: тук онлайн услугите са значително по-точни.</string>
     <string name="setup__choose__cloud_body">Онлайн, без акаунт и без ключ. Купувате минути за диктовка през Google Play и те никога не изтичат. Малко по-скъпо, отколкото директно при доставчик.</string>
     <string name="setup__choose__own_body">Онлайн, с ключ от Groq, OpenAI, Google и други. Плащате директно на доставчика, а Groq е безплатен до дневен лимит. Отнема около две минути.</string>
@@ -706,6 +705,16 @@
     <string name="setup__finish__model_body">Също на телефона и без текущи разходи, но с по-голямо изтегляне: {model}</string>
     <string name="setup__finish__online_title">Онлайн разпознаване на реч</string>
     <string name="setup__finish__online_body">Често е по-точно и може да преформулира текстовете ви. Платено е или има дневен лимит.</string>
+    <string name="rewording_setup__title">Настройка на преформулирането</string>
+    <string name="rewording_setup__intro">ИИ поправя, превежда или преформулира текста ви, когато докоснете подкана. За това е нужна онлайн услуга.</string>
+    <string name="rewording_setup__dictation_stays">Диктовката остава на телефона ви. Изпраща се само текстът, който преформулирате.</string>
+    <string name="rewording_setup__cloud_body">Без акаунт и без ключ. Купувате кредит през Google Play и той никога не изтича. Малко по-скъпо, отколкото директно при доставчик.</string>
+    <string name="rewording_setup__server_body">ИИ модел, който поддържате сами, например с Ollama, или всяка крайна точка, съвместима с OpenAI.</string>
+    <string name="rewording_setup__recommended">Препоръчваме <b>Groq</b> — бърз и безплатен до дневен лимит.</string>
+    <string name="rewording_setup__hide_text">Не ви трябва? Можете да го включите отново по всяко време в настройките, в „Преформулиране (ИИ)“.</string>
+    <string name="rewording_setup__hide_btn">Скриване на преформулирането</string>
+    <string name="rewording_setup__ready_title">Преформулирането е готово</string>
+    <string name="rewording_setup__ready_text">Напишете нещо, след което докоснете подкана на клавиатурата.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Политика за личните данни</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Хранилище</string>
     <string name="setup__enable_ime__title">Включване на {app_name}</string>
@@ -1394,6 +1403,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">При гласовата инструкция това, което казвате, е инструкцията, а не текстът. Първо маркирайте текста, върху който да работи, или диктувайте с бутона с микрофона.</string>
     <string name="dictate__error_rewording_default_model">%1$s е вградения модел по подразбиране на %2$s, а не избран от вас. Изберете модел за преформулиране в „Доставчици на ИИ“.</string>
     <string name="dictate__notice_rewording_failed">Преформулирането е неуспешно – вмъкнат е необработеният текст</string>
+    <string name="dictate__rewording_needs_online">Преформулирането е само онлайн</string>
+    <string name="dictate__action_set_up">Настройка</string>
     <string name="dictate__error_overlay_insert_clipboard">Това приложение не прие текста. Той е в клипборда — задръжте полето и поставете.</string>
     <string name="dictate__error_invalid_api_key">Проверете API ключа си</string>
     <string name="dictate__error_quota_exceeded">Достигнат лимит или квота</string>

@@ -585,9 +585,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Licenties van derden</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Licenties van de bibliotheken van derden die in deze app zijn opgenomen</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Welkom!</string>
     <string name="setup__choose__text">Ze werken allemaal in elke app, en je kunt altijd wisselen.</string>
-    <string name="setup__choose__phone_body">Gratis en zonder account, en je stem blijft op de telefoon. Eenmalige download: {model}</string>
+    <string name="setup__choose__phone_body">Gratis en zonder account, en je stem blijft op de telefoon. Teksten herformuleren werkt alleen online. Eenmalige download: {model}</string>
     <string name="setup__choose__phone_weak">{language}: hier zijn onlinediensten duidelijk nauwkeuriger.</string>
     <string name="setup__choose__cloud_body">Online, zonder account of sleutel. Je koopt dicteerminuten via Google Play en ze verlopen nooit. Iets duurder dan rechtstreeks naar een aanbieder gaan.</string>
     <string name="setup__choose__own_body">Online, met een sleutel van Groq, OpenAI, Google en andere. Je betaalt de aanbieder rechtstreeks, en Groq is gratis tot een daglimiet. Duurt zo\'n twee minuten.</string>
@@ -629,6 +628,16 @@
     <string name="setup__finish__model_body">Ook op je telefoon en zonder doorlopende kosten, maar een grotere download: {model}</string>
     <string name="setup__finish__online_title">Spraakherkenning online</string>
     <string name="setup__finish__online_body">Vaak nauwkeuriger, en kan je teksten herformuleren. Kost geld of heeft een daglimiet.</string>
+    <string name="rewording_setup__title">Herformuleren instellen</string>
+    <string name="rewording_setup__intro">Een AI verbetert, vertaalt of herformuleert je tekst als je op een prompt tikt. Daar is een onlinedienst voor nodig.</string>
+    <string name="rewording_setup__dictation_stays">Dicteren blijft op je telefoon. Alleen de tekst die je laat herformuleren, wordt verstuurd.</string>
+    <string name="rewording_setup__cloud_body">Zonder account of sleutel. Je koopt tegoed via Google Play en het verloopt nooit. Iets duurder dan rechtstreeks naar een aanbieder gaan.</string>
+    <string name="rewording_setup__server_body">Een AI-model dat je zelf draait, bijvoorbeeld met Ollama, of elk OpenAI-compatibel endpoint.</string>
+    <string name="rewording_setup__recommended">We raden <b>Groq</b> aan: snel, en gratis tot een daglimiet.</string>
+    <string name="rewording_setup__hide_text">Niet nodig? Je kunt het altijd weer inschakelen in de instellingen, onder ‘Herformulering (AI)’.</string>
+    <string name="rewording_setup__hide_btn">Herformuleren verbergen</string>
+    <string name="rewording_setup__ready_title">Herformuleren is klaar voor gebruik</string>
+    <string name="rewording_setup__ready_text">Schrijf iets en tik dan op een prompt op het toetsenbord.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Privacybeleid</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Opslagplaats</string>
     <string name="setup__enable_ime__title">{app_name} inschakelen</string>
@@ -891,6 +900,7 @@
     <string name="ext__check_updates__title">Controleren op Updates</string>
     <!-- Action strings -->
     <string name="action__add">Toevoegen</string>
+    <string name="action__done">Klaar</string>
     <string name="action__apply">Van toepassing zijn</string>
     <string name="action__back_up">Back-up</string>
     <string name="action__cancel">Annuleren</string>
@@ -1294,6 +1304,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">Bij de live-instructie is wat je zegt de instructie, niet de tekst. Selecteer eerst de tekst waarmee die moet werken, of dicteer met de microfoonknop.</string>
     <string name="dictate__error_rewording_default_model">%1$s is het ingebouwde standaardmodel van %2$s, niet een model dat je hebt gekozen. Kies een herformuleermodel bij AI-providers.</string>
     <string name="dictate__notice_rewording_failed">Herformulering mislukt – onbewerkte tekst ingevoegd</string>
+    <string name="dictate__rewording_needs_online">Herformuleren heeft een onlinedienst nodig</string>
+    <string name="dictate__action_set_up">Instellen</string>
     <string name="dictate__error_overlay_insert_clipboard">Deze app accepteerde de tekst niet. Hij staat op het klembord — houd het veld ingedrukt en plak.</string>
     <string name="dictate__error_invalid_api_key">Controleer je API-sleutel</string>
     <string name="dictate__error_quota_exceeded">Quotum of limiet bereikt</string>

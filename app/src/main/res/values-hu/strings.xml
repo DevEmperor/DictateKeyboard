@@ -662,9 +662,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Harmadik felek licencei</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Az alkalmazásban szereplő harmadik felektől származó könyvtárak licencei</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Üdvözöljük!</string>
     <string name="setup__choose__text">Mindegyik működik minden alkalmazásban, és bármikor válthat.</string>
-    <string name="setup__choose__phone_body">Ingyenes, fiók nélkül, és a hangja nem hagyja el a telefont. Egyszeri letöltés: {model}</string>
+    <string name="setup__choose__phone_body">Ingyenes, fiók nélkül, és a hangja nem hagyja el a telefont. A szövegek átfogalmazása csak online működik. Egyszeri letöltés: {model}</string>
     <string name="setup__choose__phone_weak">{language}: itt az online szolgáltatások jóval pontosabbak.</string>
     <string name="setup__choose__cloud_body">Online, fiók és kulcs nélkül. A diktálási perceket a Google Play-en keresztül veszi meg, és soha nem járnak le. Valamivel drágább, mint közvetlenül egy szolgáltatónál.</string>
     <string name="setup__choose__own_body">Online, a Groq, az OpenAI, a Google vagy mások kulcsával. Közvetlenül a szolgáltatónak fizet, a Groq pedig egy napi korlátig ingyenes. Nagyjából két perc.</string>
@@ -706,6 +705,16 @@
     <string name="setup__finish__model_body">Szintén a telefonon fut, folyamatos költség nélkül, de nagyobb letöltés: {model}</string>
     <string name="setup__finish__online_title">Online beszédfelismerés</string>
     <string name="setup__finish__online_body">Gyakran pontosabb, és át tudja fogalmazni a szövegeit. Pénzbe kerül, vagy napi korlátja van.</string>
+    <string name="rewording_setup__title">Átfogalmazás beállítása</string>
+    <string name="rewording_setup__intro">Egy MI kijavítja, lefordítja vagy átfogalmazza a szövegét, amikor egy utasításra koppint. Ehhez online szolgáltatás kell.</string>
+    <string name="rewording_setup__dictation_stays">A diktálás a telefonján marad. Csak az a szöveg kerül elküldésre, amelyet átfogalmaz.</string>
+    <string name="rewording_setup__cloud_body">Fiók és kulcs nélkül. Az egyenleget a Google Play-en keresztül veszi meg, és soha nem jár le. Valamivel drágább, mint közvetlenül egy szolgáltatónál.</string>
+    <string name="rewording_setup__server_body">Egy saját üzemeltetésű MI-modell, például Ollamával, vagy bármilyen OpenAI-kompatibilis végpont.</string>
+    <string name="rewording_setup__recommended">A <b>Groq</b> szolgáltatást ajánljuk — gyors, és egy napi korlátig ingyenes.</string>
+    <string name="rewording_setup__hide_text">Nincs rá szüksége? A beállításokban, az „Átfogalmazás (MI)” alatt bármikor újra bekapcsolhatja.</string>
+    <string name="rewording_setup__hide_btn">Átfogalmazás elrejtése</string>
+    <string name="rewording_setup__ready_title">Az átfogalmazás készen áll</string>
+    <string name="rewording_setup__ready_text">Írjon valamit, majd koppintson egy utasításra a billentyűzeten.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Adatvédelmi irányelvek</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Tároló</string>
     <string name="setup__enable_ime__title">{app_name} engedélyezése</string>
@@ -1390,6 +1399,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">Az élő utasításnál az, amit mond, az utasítás, nem a szöveg. Előbb jelölje ki a szöveget, amelyen dolgoznia kell, vagy diktáljon a mikrofon gombbal.</string>
     <string name="dictate__error_rewording_default_model">A(z) %1$s a(z) %2$s beépített alapértelmezett modellje, nem az, amit kiválasztottál. Válassz átfogalmazó modellt az MI-szolgáltatóknál.</string>
     <string name="dictate__notice_rewording_failed">Az átfogalmazás sikertelen – nyers szöveg beszúrva</string>
+    <string name="dictate__rewording_needs_online">Az átfogalmazáshoz online szolgáltatás kell</string>
+    <string name="dictate__action_set_up">Beállítás</string>
     <string name="dictate__error_overlay_insert_clipboard">Ez az alkalmazás nem fogadta el a szöveget. A vágólapon van — tartsa nyomva a mezőt és illessze be.</string>
     <string name="dictate__error_invalid_api_key">Ellenőrizze az API-kulcsát</string>
     <string name="dictate__error_quota_exceeded">Kvóta vagy korlát elérve</string>

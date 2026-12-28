@@ -1286,7 +1286,6 @@
     <string name="about__data_attributions__summary" comment="Preference summary listing what the attributions screen covers">Licenses for the on-device models, dictionaries and language data</string>
 
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Welcome!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Privacy policy</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repository</string>
     <string name="setup__nav_back" comment="Setup wizard: go to the previous step">Back</string>
@@ -1304,7 +1303,7 @@
     <string name="setup__provider__title">Choose how Dictate transcribes</string>
     <string name="setup__choose__text" comment="Above the three ways to transcribe: on the phone, Dictate Cloud, own provider">All of them work in every app, and you can switch at any time.</string>
     <string name="setup__provider__choice_local_title">On your device, offline</string>
-    <string name="setup__choose__phone_body" comment="Below the title On your device, offline. {model} is languages and size, e.g. German · 137 MB">Free and without an account, and your voice never leaves the phone. Downloads once: {model}</string>
+    <string name="setup__choose__phone_body" comment="Below the title On your device, offline. {model} is languages and size, e.g. German · 137 MB">Free and without an account, and your voice never leaves the phone. Rewording texts only works online. Downloads once: {model}</string>
     <string name="setup__choose__phone_weak" comment="Extra line on the offline choice for languages without a good on-device model. {language} is the name of the language, e.g. Greek">{language}: online services are clearly more accurate here.</string>
     <string name="setup__choose__cloud_body" comment="Below the title Dictate Cloud">Online, without an account or key. You buy dictation minutes through Google Play, and they never expire. Costs a bit more than going to a provider directly.</string>
     <string name="setup__provider__choice_own_title">Use your own AI provider</string>
@@ -1382,6 +1381,17 @@
     <string name="setup__finish__model_body" comment="{model} is languages and size, e.g. 25 languages · 729 MB">Also on your phone and without running costs, but a bigger download: {model}</string>
     <string name="setup__finish__online_title" comment="Optional extra on the last setup page">Online speech recognition</string>
     <string name="setup__finish__online_body" comment="Optional extra on the last setup page">Often more accurate, and it can reword your texts. Costs money or has a daily limit.</string>
+    <!-- The page that sets up rewording for someone who dictates with a model on their phone -->
+    <string name="rewording_setup__title" comment="Title of the page that sets up rewording on its own">Set up rewording</string>
+    <string name="rewording_setup__intro" comment="First sentence on that page, for people who have never used it">An AI corrects, translates or rephrases your text when you tap a prompt. This needs an online service.</string>
+    <string name="rewording_setup__dictation_stays" comment="Shown to users who dictate with a model on their phone">Dictation stays on your phone. Only the text you reword is sent.</string>
+    <string name="rewording_setup__cloud_body" comment="Below the title Dictate Cloud">Without an account or key. You buy credit through Google Play, and it never expires. Costs a bit more than going to a provider directly.</string>
+    <string name="rewording_setup__server_body" comment="Below the title Your own server">An AI model you run yourself, for example with Ollama, or any OpenAI-compatible endpoint.</string>
+    <string name="rewording_setup__recommended" comment="Shown while Groq is the chosen provider">We recommend <b>Groq</b> — it’s fast, and free up to a daily limit.</string>
+    <string name="rewording_setup__hide_text" comment="Above the button that hides rewording. The quoted name is the settings page dictate__rewording_title">Don’t need it? You can turn it back on any time in the settings, under “Rewording (AI)”.</string>
+    <string name="rewording_setup__hide_btn" comment="Button that removes the prompts from the keyboard">Hide rewording</string>
+    <string name="rewording_setup__ready_title" comment="Headline once a service is set up">Rewording is ready</string>
+    <string name="rewording_setup__ready_text" comment="Below that headline">Write something, then tap a prompt on the keyboard.</string>
     <string name="setup__floating_button__btn" comment="Onboarding button that opens the floating-button settings">Set up the floating button</string>
     <string name="setup__floating_button__intro" comment="Explanation on the optional floating-button onboarding step">The floating button puts a small dictation bubble over any app, so you can speak into any text field without switching keyboards.</string>
     <string name="setup__floating_button__accessibility_note" comment="Transparency note about the accessibility service the floating button relies on">To do this, {app_name} uses Android\'s accessibility settings — that\'s how the bubble can show over other apps and insert the transcribed text for you. The next screen guides you through enabling it.</string>
@@ -2114,6 +2124,8 @@
     <string name="dictate__error_live_prompt_without_text_detail" comment="Explanation in the error details popup for a live prompt (a spoken instruction) that was sent while no text was selected. Use the same name for the live prompt as in quick_action__dictate_live_prompt.">With the live prompt, what you say is the instruction, not the text. Select the text it should work on first, or use the microphone button to dictate.</string>
     <string name="dictate__error_rewording_default_model" comment="Rewording error detail: the failing model was the built-in default of the provider preset, because the user never chose one">%1$s is %2$s\'s built-in default model, not one you picked. Choose a rewording model under AI providers.</string>
     <string name="dictate__notice_rewording_failed" comment="Neutral notice (not a failure) shown after the raw transcript was inserted because the rewording step failed. The text is safely in the field – this only says why it was not polished. One line on the keyboard, so keep it short.">Rewording failed – raw text inserted</string>
+    <string name="dictate__rewording_needs_online" comment="Neutral notice on the keyboard when a prompt is tapped and no service for rewording is set up. Shares one line with the button dictate__action_set_up, so keep it short.">Rewording needs an online service</string>
+    <string name="dictate__action_set_up" comment="Button next to dictate__rewording_needs_online. Opens the page that sets rewording up. One or two short words.">Set up</string>
     <string name="dictate__error_overlay_insert_clipboard" comment="Floating-button error: the app's text field didn't accept the dictation, so it was put on the clipboard to paste manually">This app wouldn\'t take the text. It\'s on your clipboard — long-press the field and paste.</string>
 
     <!-- Dictate specific provider errors (roadmap 1.12). Kept short to fit the Smartbar; tap shows the full provider detail. -->

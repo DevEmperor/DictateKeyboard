@@ -218,7 +218,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Lîsansên partiya sêyem</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Lîsansên pirtûkxaneyên sêyemîn ên di vê sepanê de cih digirin</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Hûn bi xêr hatin!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Polîtîkaya nepenîtiyê</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Depo</string>
     <string name="setup__enable_ime__title">Çalak kirin {app_name}</string>

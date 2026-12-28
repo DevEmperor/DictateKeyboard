@@ -649,9 +649,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="about__third_party_licenses__title" comment="Preference title">Lisensi pihak ketiga</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Lisensi pustaka pihak ketiga yang digunakan di aplikasi ini</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Selamat datang!</string>
     <string name="setup__choose__text">Semuanya berfungsi di setiap aplikasi, dan kamu bisa berganti kapan saja.</string>
-    <string name="setup__choose__phone_body">Gratis dan tanpa akun, dan suaramu tidak keluar dari ponsel. Cukup diunduh sekali: {model}</string>
+    <string name="setup__choose__phone_body">Gratis dan tanpa akun, dan suaramu tidak keluar dari ponsel. Menulis ulang teks hanya bisa secara online. Cukup diunduh sekali: {model}</string>
     <string name="setup__choose__phone_weak">{language}: layanan online jauh lebih akurat di sini.</string>
     <string name="setup__choose__cloud_body">Online, tanpa akun dan tanpa kunci. Kamu membeli menit pendiktean lewat Google Play dan saldonya tidak pernah kedaluwarsa. Sedikit lebih mahal daripada langsung ke penyedia.</string>
     <string name="setup__choose__own_body">Online, dengan kunci dari Groq, OpenAI, Google, dan lainnya. Kamu membayar langsung ke penyedia, dan Groq gratis sampai batas harian. Perlu sekitar dua menit.</string>
@@ -693,6 +692,16 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="setup__finish__model_body">Juga di ponselmu dan tanpa biaya berkelanjutan, tetapi unduhannya lebih besar: {model}</string>
     <string name="setup__finish__online_title">Pengenalan suara online</string>
     <string name="setup__finish__online_body">Sering lebih akurat dan bisa menulis ulang teksmu. Berbayar atau ada batas harian.</string>
+    <string name="rewording_setup__title">Siapkan penyusunan ulang</string>
+    <string name="rewording_setup__intro">AI memperbaiki, menerjemahkan, atau menyusun ulang teksmu saat kamu mengetuk sebuah perintah. Untuk itu dibutuhkan layanan online.</string>
+    <string name="rewording_setup__dictation_stays">Pendiktean tetap di ponselmu. Hanya teks yang kamu susun ulang yang dikirim.</string>
+    <string name="rewording_setup__cloud_body">Tanpa akun dan tanpa kunci. Kamu membeli saldo lewat Google Play dan saldonya tidak pernah kedaluwarsa. Sedikit lebih mahal daripada langsung ke penyedia.</string>
+    <string name="rewording_setup__server_body">Model AI yang kamu jalankan sendiri, misalnya dengan Ollama, atau endpoint apa pun yang kompatibel dengan OpenAI.</string>
+    <string name="rewording_setup__recommended">Kami merekomendasikan <b>Groq</b> — cepat, dan gratis sampai batas harian.</string>
+    <string name="rewording_setup__hide_text">Tidak butuh? Kamu bisa mengaktifkannya lagi kapan saja di pengaturan, di bagian “Penyusunan ulang (AI)”.</string>
+    <string name="rewording_setup__hide_btn">Sembunyikan penyusunan ulang</string>
+    <string name="rewording_setup__ready_title">Penyusunan ulang siap</string>
+    <string name="rewording_setup__ready_text">Tulis sesuatu, lalu ketuk sebuah perintah di keyboard.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Kebijakan privasi</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repositori</string>
     <string name="setup__enable_ime__title">Aktifkan {app_name}</string>
@@ -954,6 +963,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="ext__check_updates__title">Periksa Pembaruan</string>
     <!-- Action strings -->
     <string name="action__add">Tambahkan</string>
+    <string name="action__done">Selesai</string>
     <string name="action__apply">Terapkan</string>
     <string name="action__back_up">Cadangkan</string>
     <string name="action__cancel">Batal</string>
@@ -1347,6 +1357,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__error_live_prompt_without_text_detail">Pada perintah suara, yang Anda ucapkan adalah instruksinya, bukan teksnya. Pilih dahulu teks yang harus diolah, atau gunakan tombol mikrofon untuk mendikte.</string>
     <string name="dictate__error_rewording_default_model">%1$s adalah model bawaan default %2$s, bukan yang kamu pilih. Pilih model penyusunan ulang di Penyedia AI.</string>
     <string name="dictate__notice_rewording_failed">Penyusunan ulang gagal – teks mentah dimasukkan</string>
+    <string name="dictate__rewording_needs_online">Penyusunan ulang butuh layanan online</string>
+    <string name="dictate__action_set_up">Siapkan</string>
     <string name="dictate__error_overlay_insert_clipboard">Aplikasi ini tidak menerima teksnya. Teks ada di papan klip — tekan lama kolomnya lalu tempel.</string>
     <string name="dictate__error_invalid_api_key">Periksa kunci API Anda</string>
     <string name="dictate__error_quota_exceeded">Kuota atau batas tercapai</string>

@@ -259,7 +259,6 @@
     <string name="about__version_copied__title" comment="Title of the toast for copying the version string">הגרסה הועתקה ללוח</string>
     <string name="about__privacy_policy__title" comment="Preference title">מדיניות פרטיות</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">ברוכים הבאים!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">מדיניות פרטיות</string>
     <!-- Physical keyboard -->
     <!-- Back up & Restore -->

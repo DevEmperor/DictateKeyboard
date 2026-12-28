@@ -370,7 +370,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Tria-partaj permesiloj</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Permesiloj de la tria-partaj bibliotekoj enhavata en tiu ĉi apo</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Bonvenon!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Privateca politiko</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Deponejo</string>
     <string name="setup__enable_ime__open_settings_btn">Malfermi sistemajn agordojn</string>

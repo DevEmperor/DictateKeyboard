@@ -545,9 +545,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Ліцензії третіх сторін</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Ліцензії сторонніх бібліотек, включених до цього застосунку</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Ласкаво просимо!</string>
     <string name="setup__choose__text">Усі варіанти працюють у будь-якому додатку, і змінити їх можна будь-коли.</string>
-    <string name="setup__choose__phone_body">Безкоштовно й без облікового запису, а ваш голос не залишає телефон. Завантажується один раз: {model}</string>
+    <string name="setup__choose__phone_body">Безкоштовно й без облікового запису, а ваш голос не залишає телефон. Переформулювання текстів працює лише онлайн. Завантажується один раз: {model}</string>
     <string name="setup__choose__phone_weak">{language}: тут онлайн-сервіси помітно точніші.</string>
     <string name="setup__choose__cloud_body">Онлайн, без облікового запису й без ключа. Ви купуєте хвилини диктування через Google Play, і вони не згорають. Трохи дорожче, ніж у постачальника напряму.</string>
     <string name="setup__choose__own_body">Онлайн, із ключем Groq, OpenAI, Google та інших. Ви платите постачальнику напряму, а Groq безкоштовний у межах денного ліміту. Займає близько двох хвилин.</string>
@@ -589,6 +588,16 @@
     <string name="setup__finish__model_body">Теж на телефоні й без постійних витрат, але завантажувати більше: {model}</string>
     <string name="setup__finish__online_title">Розпізнавання мовлення онлайн</string>
     <string name="setup__finish__online_body">Часто точніше й може переформулювати ваші тексти. Платно або з денним лімітом.</string>
+    <string name="rewording_setup__title">Налаштування переформулювання</string>
+    <string name="rewording_setup__intro">ШІ виправляє, перекладає або переформульовує ваш текст, коли ви торкаєтеся промпту. Для цього потрібен онлайн-сервіс.</string>
+    <string name="rewording_setup__dictation_stays">Диктування залишається на телефоні. Надсилається лише текст, який ви переформульовуєте.</string>
+    <string name="rewording_setup__cloud_body">Без облікового запису й без ключа. Ви поповнюєте баланс через Google Play, і він не згорає. Трохи дорожче, ніж у постачальника напряму.</string>
+    <string name="rewording_setup__server_body">Модель ШІ, яку ви тримаєте самі, наприклад через Ollama, або будь-яка кінцева точка, сумісна з OpenAI.</string>
+    <string name="rewording_setup__recommended">Рекомендуємо <b>Groq</b> — швидкий і безкоштовний у межах денного ліміту.</string>
+    <string name="rewording_setup__hide_text">Не потрібно? Увімкнути знову можна будь-коли в налаштуваннях, у розділі «Переформулювання (ШІ)».</string>
+    <string name="rewording_setup__hide_btn">Приховати переформулювання</string>
+    <string name="rewording_setup__ready_title">Переформулювання готове до роботи</string>
+    <string name="rewording_setup__ready_text">Напишіть щось, а потім торкніться промпту на клавіатурі.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Політика конфіденційності</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Сховище</string>
     <string name="setup__enable_ime__title">Ввімкнути {app_name}</string>
@@ -840,6 +849,7 @@
     <string name="ext__check_updates__title">Перевірити оновлення</string>
     <!-- Action strings -->
     <string name="action__add">Додати</string>
+    <string name="action__done">Готово</string>
     <string name="action__apply">Застосувати</string>
     <string name="action__back_up">Резервне копіювання</string>
     <string name="action__cancel">Скасувати</string>
@@ -1237,6 +1247,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">У голосовій інструкції те, що ви кажете, — це інструкція, а не текст. Спочатку виділіть текст, з яким вона має працювати, або диктуйте кнопкою мікрофона.</string>
     <string name="dictate__error_rewording_default_model">%1$s — вбудована типова модель для %2$s, а не вибрана вами. Виберіть модель перефразування в розділі «Постачальники ШІ».</string>
     <string name="dictate__notice_rewording_failed">Не вдалося переформулювати – вставлено вихідний текст</string>
+    <string name="dictate__rewording_needs_online">Потрібен онлайн-сервіс</string>
+    <string name="dictate__action_set_up">Налаштувати</string>
     <string name="dictate__error_overlay_insert_clipboard">Цей застосунок не прийняв текст. Він у буфері обміну — утримуйте поле й вставте.</string>
     <string name="dictate__error_invalid_api_key">Перевірте свій ключ API</string>
     <string name="dictate__error_quota_exceeded">Досягнуто квоту або ліміт</string>

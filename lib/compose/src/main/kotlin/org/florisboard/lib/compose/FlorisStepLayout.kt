@@ -17,6 +17,7 @@
 package org.florisboard.lib.compose
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VisibilityThreshold
@@ -32,6 +33,7 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -40,6 +42,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -49,12 +52,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
@@ -91,6 +92,11 @@ import androidx.compose.ui.unit.sp
  * [onBack] is for a step that has opened a page of its own inside itself: while it is set, "back" leaves that
  * page instead of the whole step. The layout cannot know about such pages, so without it the button skipped
  * past the choice the user had just made and landed on the step before.
+ *
+ * [actions] are the step's buttons. They stay at the bottom of the screen, where the thumb is and where they are on
+ * every step, while [content] scrolls above them. Without [pinActions] they are there too as long as everything fits,
+ * but scroll with the rest if it does not: for a step whose main thing is in its content and must not be pushed out
+ * of sight by the buttons beside it.
  */
 data class FlorisStep(
     val id: Int,
@@ -98,12 +104,13 @@ data class FlorisStep(
     val icon: ImageVector? = null,
     val art: (@Composable () -> Unit)? = null,
     val onBack: (() -> Unit)? = null,
+    val actions: (@Composable FlorisStepLayoutScope.() -> Unit)? = null,
+    val pinActions: Boolean = true,
     val content: @Composable FlorisStepLayoutScope.() -> Unit,
 )
 
 class FlorisStepLayoutScope(
     columnScope: ColumnScope,
-    private val primaryColor: Color,
     private val scrollState: ScrollState? = null,
 ) : ColumnScope by columnScope {
 
@@ -135,31 +142,14 @@ class FlorisStepLayoutScope(
         fontStyle: FontStyle = FontStyle.Normal,
     ) {
         Text(
-            modifier = modifier,
+            // A measure the eye can follow. Centred text past roughly 45 characters a line stops being
+            // scannable and starts being a wall.
+            modifier = modifier.widthIn(max = 360.dp),
             text = text,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontStyle = fontStyle,
         )
-    }
-
-    @Composable
-    fun StepButton(
-        label: String,
-        modifier: Modifier = Modifier,
-        onClick: () -> Unit,
-    ) {
-        Button(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = primaryColor,
-            ),
-            onClick = onClick,
-        ) {
-            Text(text = label)
-        }
     }
 }
 
@@ -213,16 +203,13 @@ class FlorisStepState private constructor(
 
 /**
  * A paged setup wizard: each step gets a full page of its own instead of being crammed into a shared
- * accordion. A segmented progress bar at the top shows where the user is, the current step slides in
- * horizontally, and a bottom bar lets the user move back (and forward through already-reached steps).
+ * accordion. One row at the top shows where the user is and lets them move back (and forward through
+ * already-reached steps), and the current step slides in horizontally below it.
  * Forward progress is still driven automatically by [FlorisStepState.setCurrentAuto] as prerequisites
  * are fulfilled, so the wizard advances on its own once a permission is granted etc.
  *
- * [header] is shown once, above the first step's content (e.g. an intro line); [footer] stays pinned at
- * the bottom on every page (e.g. privacy/repository links that must remain reachable during setup).
- *
- * [compact] drops the bar and the footer while a keyboard takes half the screen: with both of them there, a
- * small phone had about two lines left for the step itself.
+ * [compact] pins no step's buttons while a keyboard takes half the screen: a small phone had about two lines left
+ * for the step itself.
  */
 @Composable
 fun FlorisStepLayout(
@@ -233,8 +220,6 @@ fun FlorisStepLayout(
     modifier: Modifier = Modifier,
     primaryColor: Color = MaterialTheme.colorScheme.primary,
     compact: Boolean = false,
-    header: @Composable FlorisStepLayoutScope.() -> Unit = { },
-    footer: @Composable FlorisStepLayoutScope.() -> Unit = { },
 ) {
     val currentStepId by stepState.getCurrent()
     val autoStepId by stepState.getCurrentAuto()
@@ -247,12 +232,45 @@ fun FlorisStepLayout(
     val canGoForward = currentIndex < autoIndex && onBackInStep == null
 
     Column(modifier = modifier.fillMaxSize()) {
-        // Progress: one segment per step, filled up to and including the current one.
-        StepProgressBar(
-            stepCount = steps.size,
-            currentIndex = currentIndex,
-            primaryColor = primaryColor,
-        )
+        // The step's own button (and auto-advance) handles getting past the current requirement; the arrows are for
+        // looking again at what has been done.
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AnimatedVisibility(visible = canGoBack) {
+                FilledTonalIconButton(
+                    onClick = { onBackInStep?.invoke() ?: stepState.setCurrentManual(steps[currentIndex - 1].id) },
+                    modifier = Modifier.padding(end = 12.dp),
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backLabel)
+                }
+            }
+            // One segment per step, filled up to and including the current one.
+            StepProgressBar(
+                stepCount = steps.size,
+                currentIndex = currentIndex,
+                primaryColor = primaryColor,
+                modifier = Modifier.weight(1f),
+            )
+            // Digits rather than a worded "step n of m": no translation needed and read the
+            // same in every language this app ships in.
+            Text(
+                text = "${currentIndex + 1} / ${steps.size}",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                letterSpacing = 1.4.sp,
+                modifier = Modifier.padding(start = 12.dp),
+            )
+            AnimatedVisibility(visible = canGoForward) {
+                FilledTonalIconButton(
+                    onClick = { stepState.setCurrentManual(steps[currentIndex + 1].id) },
+                    modifier = Modifier.padding(start = 12.dp),
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = nextLabel)
+                }
+            }
+        }
         val animSpec = spring<Float>(stiffness = Spring.StiffnessMediumLow)
         AnimatedContent(
             modifier = Modifier
@@ -272,113 +290,81 @@ fun FlorisStepLayout(
             label = "setup-step",
         ) { stepId ->
             val step = steps.firstOrNull { it.id == stepId } ?: return@AnimatedContent
-            val isFirst = indexOfId(stepId) == 0
-            val index = indexOfId(stepId)
             // Hoisted rather than left inside the modifier, so a step can send its own page back to
             // the top when it replaces its content without the layout ever changing step.
             val scrollState = rememberScrollState()
+            val pinned = step.pinActions && !compact
             Column(
                 modifier = Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // Outside the scrolling area on purpose. Inside it, the counter sat wherever the
-                // page happened to start — centred on a short step, jammed against the progress bar
-                // on a tall one — so it appeared to jump as you moved through the wizard. It still
-                // slides with the page, because the whole block is what animates.
-                //
-                // Digits rather than a worded "step n of m": no translation needed and read the
-                // same in every language this app ships in.
-                Spacer(modifier = Modifier.height(14.dp))
-                Text(
-                    text = "${index + 1} / ${steps.size}",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    letterSpacing = 1.4.sp,
-                )
-                Spacer(modifier = Modifier.height(14.dp))
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .florisVerticalScroll(scrollState),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    // Centred while the page fits, top-anchored once it has to scroll. A short step
-                    // otherwise clings to the top and leaves the lower half empty.
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    if (step.art != null) {
-                        step.art.invoke()
-                    } else if (step.icon != null) {
-                        StepIconPlate(step.icon)
-                    }
-                    if (step.art != null || step.icon != null) {
-                        Spacer(modifier = Modifier.height(20.dp))
-                    }
-
-                    Text(
-                        text = step.title,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth().weight(1f)) {
                     Column(
-                        // A measure the eye can follow. Centred text past roughly 45 characters a
-                        // line stops being scannable and starts being a wall.
-                        modifier = Modifier.widthIn(max = 360.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .florisVerticalScroll(scrollState)
+                            .heightIn(min = maxHeight),
                         horizontalAlignment = Alignment.CenterHorizontally,
+                        // The page is centred in what the buttons leave of the screen, and starts at the top
+                        // once it has to scroll. A short step otherwise clings to the top and leaves the lower
+                        // half empty.
+                        verticalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        val scope = FlorisStepLayoutScope(this, primaryColor, scrollState)
-                        if (isFirst) {
-                            header(scope)
-                        }
-                        step.content(scope)
+                        Spacer(modifier = Modifier.height(0.dp))
+                        StepPage(step, scrollState)
+                        if (pinned) Spacer(modifier = Modifier.height(0.dp)) else StepActions(step, scrollState)
                     }
-                    Spacer(modifier = Modifier.height(16.dp))
                 }
+                if (pinned) StepActions(step, scrollState)
             }
         }
-
-        // Bottom navigation: back to a previous step, or forward through already-reached ones. The
-        // step's own primary button (and auto-advance) handles getting past the current requirement.
-        if (!compact) Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (canGoBack) {
-                TextButton(
-                    onClick = { onBackInStep?.invoke() ?: stepState.setCurrentManual(steps[currentIndex - 1].id) },
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.size(4.dp))
-                    Text(backLabel)
-                }
-            }
-            Spacer(modifier = Modifier.weight(1f))
-            if (canGoForward) {
-                TextButton(onClick = { stepState.setCurrentManual(steps[currentIndex + 1].id) }) {
-                    Text(nextLabel)
-                    Spacer(modifier = Modifier.size(4.dp))
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-            }
-        }
-
-        if (!compact) footer(FlorisStepLayoutScope(this, primaryColor))
     }
 }
+
+@Composable
+private fun StepPage(step: FlorisStep, scrollState: ScrollState) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        if (step.art != null) {
+            step.art.invoke()
+        } else if (step.icon != null) {
+            StepIconPlate(step.icon)
+        }
+        if (step.art != null || step.icon != null) {
+            Spacer(modifier = Modifier.height(24.dp))
+        }
+
+        Text(
+            text = step.title,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Column(
+            // As wide as the buttons below, so that cards and buttons share their edges.
+            modifier = Modifier.widthIn(max = StepWidth),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            step.content(FlorisStepLayoutScope(this, scrollState))
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun StepActions(step: FlorisStep, scrollState: ScrollState) {
+    val actions = step.actions ?: return
+    Column(
+        modifier = Modifier.widthIn(max = StepWidth).fillMaxWidth().padding(top = 12.dp, bottom = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        actions(FlorisStepLayoutScope(this, scrollState))
+    }
+}
+
+private val StepWidth = 400.dp
 
 /**
  * The tinted plate a step opens with.
@@ -422,9 +408,10 @@ private fun StepProgressBar(
     stepCount: Int,
     currentIndex: Int,
     primaryColor: Color,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),

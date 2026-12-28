@@ -401,7 +401,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">مۆڵەتی سەرچاوە-دەرەکییەکان</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">مۆڵەتی ئەو سەرچاوە-دەرەکییانەی کە لە بەرنامەکەدا بەکارهاتووە</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">بەخێربێیت!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">تایبەتمەندێتی ڕامیاری</string>
     <string name="setup__footer__repository" comment="Repository label for URL">کۆگا</string>
     <string name="setup__enable_ime__title">چالاککردنی {app_name}</string>

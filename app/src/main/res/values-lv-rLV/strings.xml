@@ -615,9 +615,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Trešo pušu licences</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Šajā lietotnē iekļauto trešo pušu bibliotēku licences</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Sveiciens!</string>
     <string name="setup__choose__text">Visi veidi darbojas jebkurā lietotnē, un jūs varat mainīt jebkurā laikā.</string>
-    <string name="setup__choose__phone_body">Bez maksas un bez konta, un jūsu balss paliek tālrunī. Vienreizēja lejupielāde: {model}</string>
+    <string name="setup__choose__phone_body">Bez maksas un bez konta, un jūsu balss paliek tālrunī. Tekstu pārformulēšana darbojas tikai tiešsaistē. Vienreizēja lejupielāde: {model}</string>
     <string name="setup__choose__phone_weak">{language}: šeit tiešsaistes pakalpojumi ir ievērojami precīzāki.</string>
     <string name="setup__choose__cloud_body">Tiešsaistē, bez konta un bez atslēgas. Diktēšanas minūtes pērkat caur Google Play, un tās nekad nezaudē derīgumu. Mazliet dārgāk nekā tieši pie pakalpojuma sniedzēja.</string>
     <string name="setup__choose__own_body">Tiešsaistē, ar Groq, OpenAI, Google vai citu atslēgu. Maksājat tieši pakalpojuma sniedzējam, un Groq ir bez maksas līdz dienas limitam. Aizņem apmēram divas minūtes.</string>
@@ -659,6 +658,16 @@
     <string name="setup__finish__model_body">Arī tālrunī un bez pastāvīgām izmaksām, taču lejupielāde ir lielāka: {model}</string>
     <string name="setup__finish__online_title">Runas atpazīšana tiešsaistē</string>
     <string name="setup__finish__online_body">Bieži precīzāka un var pārfrāzēt jūsu tekstus. Maksā naudu, vai arī ir dienas limits.</string>
+    <string name="rewording_setup__title">Iestatīt pārformulēšanu</string>
+    <string name="rewording_setup__intro">MI izlabo, iztulko vai pārformulē jūsu tekstu, kad pieskaraties uzvednei. Tam vajadzīgs tiešsaistes pakalpojums.</string>
+    <string name="rewording_setup__dictation_stays">Diktēšana paliek jūsu tālrunī. Tiek nosūtīts tikai teksts, ko pārformulējat.</string>
+    <string name="rewording_setup__cloud_body">Bez konta un bez atslēgas. Kredītu pērkat caur Google Play, un tas nekad nezaudē derīgumu. Mazliet dārgāk nekā tieši pie pakalpojuma sniedzēja.</string>
+    <string name="rewording_setup__server_body">MI modelis, ko uzturat pats, piemēram, ar Ollama, vai jebkurš ar OpenAI saderīgs galapunkts.</string>
+    <string name="rewording_setup__recommended">Mēs iesakām <b>Groq</b> — tas ir ātrs un līdz dienas limitam bez maksas.</string>
+    <string name="rewording_setup__hide_text">Nav vajadzīgs? Jebkurā laikā varat to atkal ieslēgt iestatījumos, sadaļā “Pārformulēšana (MI)”.</string>
+    <string name="rewording_setup__hide_btn">Paslēpt pārformulēšanu</string>
+    <string name="rewording_setup__ready_title">Pārformulēšana ir gatava</string>
+    <string name="rewording_setup__ready_text">Uzrakstiet kaut ko un pēc tam pieskarieties uzvednei uz tastatūras.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Privātuma nosacījumi</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Glabātava</string>
     <string name="setup__enable_ime__title">Iespējot {app_name}</string>
@@ -927,6 +936,7 @@
     <string name="ext__check_updates__title">Pārbaudīt atjauninājumus</string>
     <!-- Action strings -->
     <string name="action__add">Pievienot</string>
+    <string name="action__done">Gatavs</string>
     <string name="action__apply">Pielietot</string>
     <string name="action__back_up">Veikt rezerves kopēšanu</string>
     <string name="action__cancel">Atcelt</string>
@@ -1337,6 +1347,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">Balss norādījumā tas, ko sakāt, ir norādījums, nevis teksts. Vispirms atlasiet tekstu, ar kuru tam jādarbojas, vai diktējiet ar mikrofona pogu.</string>
     <string name="dictate__error_rewording_default_model">%1$s ir %2$s iebūvētais noklusējuma modelis, nevis jūsu izvēlētais. Izvēlieties pārfrāzēšanas modeli sadaļā MI pakalpojumu sniedzēji.</string>
     <string name="dictate__notice_rewording_failed">Pārformulēšana neizdevās – ievietots neapstrādāts teksts</string>
+    <string name="dictate__rewording_needs_online">Pārformulēšanai vajag tiešsaistes pakalpojumu</string>
+    <string name="dictate__action_set_up">Iestatīt</string>
     <string name="dictate__error_overlay_insert_clipboard">Šī lietotne tekstu nepieņēma. Tas ir starpliktuvē — turiet lauku un ielīmējiet.</string>
     <string name="dictate__error_invalid_api_key">Pārbaudiet savu API atslēgu</string>
     <string name="dictate__error_quota_exceeded">Sasniegta kvota vai ierobežojums</string>

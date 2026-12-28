@@ -238,7 +238,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">گواهی های شخص ثالث</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">گواهی های استفاده از کتابخانه های شخص ثالث استفاده شده در این برنامه</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">خوش آمدید!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">سیاست حفظ حریم خصوصی</string>
     <!-- Physical keyboard -->
     <!-- Back up & Restore -->

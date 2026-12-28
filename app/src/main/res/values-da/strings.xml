@@ -407,7 +407,6 @@
     <string name="about__privacy_policy__summary" comment="Preference summary">Privatlivspolitikken for dette projekt</string>
     <string name="about__project_license__title" comment="Preference title">Projektlicens</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Velkommen!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Privatlivspolitik</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Projektarkiv</string>
     <string name="setup__enable_ime__title">Aktivér {app_name}</string>

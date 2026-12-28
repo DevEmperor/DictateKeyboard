@@ -559,9 +559,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Licenze di terze parti</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Licenze delle librerie di terze parti incluse in questa app</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Benvenuto!</string>
     <string name="setup__choose__text">Funzionano tutti in ogni app, e puoi cambiare quando vuoi.</string>
-    <string name="setup__choose__phone_body">Gratis e senza account, e la tua voce non lascia il telefono. Si scarica una volta: {model}</string>
+    <string name="setup__choose__phone_body">Gratis e senza account, e la tua voce non lascia il telefono. La riformulazione dei testi funziona solo online. Si scarica una volta: {model}</string>
     <string name="setup__choose__phone_weak">{language}: qui i servizi online sono nettamente più precisi.</string>
     <string name="setup__choose__cloud_body">Online, senza account né chiave. Acquisti minuti di dettatura tramite Google Play e non scadono mai. Costa un po\' di più che rivolgersi direttamente a un fornitore.</string>
     <string name="setup__choose__own_body">Online, con una chiave di Groq, OpenAI, Google e altri. Paghi direttamente il fornitore, e Groq è gratuito fino a un limite giornaliero. Servono circa due minuti.</string>
@@ -603,6 +602,16 @@
     <string name="setup__finish__model_body">Anch\'esso sul telefono e senza costi ricorrenti, ma con un download più grande: {model}</string>
     <string name="setup__finish__online_title">Riconoscimento vocale online</string>
     <string name="setup__finish__online_body">Spesso più preciso, e può riformulare i tuoi testi. Costa denaro o ha un limite giornaliero.</string>
+    <string name="rewording_setup__title">Configura la riformulazione</string>
+    <string name="rewording_setup__intro">Un’IA corregge, traduce o riformula il tuo testo quando tocchi un prompt. Per questo serve un servizio online.</string>
+    <string name="rewording_setup__dictation_stays">La dettatura resta sul telefono. Viene inviato solo il testo che riformuli.</string>
+    <string name="rewording_setup__cloud_body">Senza account né chiave. Acquisti credito tramite Google Play e non scade mai. Costa un po’ di più che rivolgersi direttamente a un fornitore.</string>
+    <string name="rewording_setup__server_body">Un modello di IA che gestisci tu, per esempio con Ollama, o qualsiasi endpoint compatibile con OpenAI.</string>
+    <string name="rewording_setup__recommended">Consigliamo <b>Groq</b>: è veloce, e gratuito fino a un limite giornaliero.</string>
+    <string name="rewording_setup__hide_text">Non ti serve? Puoi riattivarla quando vuoi nelle impostazioni, in «Riformulazione (IA)».</string>
+    <string name="rewording_setup__hide_btn">Nascondi la riformulazione</string>
+    <string name="rewording_setup__ready_title">La riformulazione è pronta</string>
+    <string name="rewording_setup__ready_text">Scrivi qualcosa, poi tocca un prompt sulla tastiera.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Informativa sulla privacy</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repository</string>
     <string name="setup__enable_ime__title">Abilita {app_name}</string>
@@ -817,6 +826,7 @@
     <string name="ext__list__view_details">Visualizza dettagli</string>
     <!-- Action strings -->
     <string name="action__add">Aggiungi</string>
+    <string name="action__done">Fatto</string>
     <string name="action__apply">Applica</string>
     <string name="action__back_up">Backup</string>
     <string name="action__cancel">Annulla</string>
@@ -1182,6 +1192,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">Con l’istruzione dal vivo, quello che dici è l’istruzione, non il testo. Seleziona prima il testo su cui deve agire, oppure usa il pulsante del microfono per dettare.</string>
     <string name="dictate__error_rewording_default_model">%1$s è il modello predefinito integrato di %2$s, non uno scelto da te. Scegli un modello di riformulazione in Provider IA.</string>
     <string name="dictate__notice_rewording_failed">Riformulazione non riuscita – inserito il testo grezzo</string>
+    <string name="dictate__rewording_needs_online">Per riformulare serve un servizio online</string>
+    <string name="dictate__action_set_up">Configura</string>
     <string name="dictate__error_overlay_insert_clipboard">Questa app non ha accettato il testo. È negli appunti: tieni premuto il campo e incollalo.</string>
     <string name="dictate__error_invalid_api_key">Controlla la tua chiave API</string>
     <string name="dictate__error_quota_exceeded">Quota o limite raggiunto</string>

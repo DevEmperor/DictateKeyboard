@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,21 +38,32 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Adjust
 import androidx.compose.material.icons.filled.Celebration
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Keyboard
-import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -89,8 +99,7 @@ import dev.patrickgold.florisboard.dictate.provider.LocalModelDownloads
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.LocalModelSpec
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
-import dev.patrickgold.florisboard.dictate.ui.DictateWaveform
-import dev.patrickgold.florisboard.lib.compose.FlorisScreen
+import dev.patrickgold.florisboard.lib.compose.LocalPreviewFieldController
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
 import dev.patrickgold.florisboard.lib.util.launchActivity
 import dev.patrickgold.florisboard.lib.util.launchUrl
@@ -98,7 +107,6 @@ import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.florisboard.lib.android.AndroidVersion
-import org.florisboard.lib.compose.FlorisBulletSpacer
 import org.florisboard.lib.compose.FlorisStep
 import org.florisboard.lib.compose.FlorisStepLayout
 import org.florisboard.lib.compose.FlorisStepLayoutScope
@@ -116,13 +124,15 @@ private const val NO_DIALOG_MILLIS = 600L
 private val STEPS_WITH_PAGES =
     listOf(SetupFlow.Step.CHOOSE, SetupFlow.Step.TRY_IT, SetupFlow.Step.FINISH).map { it.id }
 
+/**
+ * Not a [dev.patrickgold.florisboard.lib.compose.FlorisScreen] like the others: its app bar said "Welcome!" on every
+ * page and had nothing else to do, while the wizard brings a row of its own for the way back and the progress.
+ */
 @Composable
-fun SetupScreen() = FlorisScreen {
-    title = stringRes(R.string.setup__title)
-    navigationIconVisible = false
-    scrollable = false
-
-    content { SetupWizard() }
+fun SetupScreen() {
+    val previewFieldController = LocalPreviewFieldController.current
+    SideEffect { previewFieldController?.isVisible = false }
+    Scaffold { innerPadding -> SetupWizard(Modifier.padding(innerPadding)) }
 }
 
 /**
@@ -131,7 +141,7 @@ fun SetupScreen() = FlorisScreen {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SetupWizard() {
+private fun SetupWizard(modifier: Modifier) {
     val context = LocalContext.current
     val activity = LocalActivity.current
     val navController = LocalNavController.current
@@ -297,7 +307,12 @@ private fun SetupWizard() {
             running?.modelId == wantedModelId && LocalModelCatalog.byId(phoneModelId)?.speaks(language) != true
         )
 
+    val triesOut = canDictate && !waitsForModel
+
     val trial = rememberSetupTrial()
+    val heard = triesOut && trial.state is SetupTrial.State.Heard
+
+    fun dictate() = if (micGranted) trial.onMicTap() else askForMic()
 
     // What transcribes at the moment. A sentence heard by another engine says nothing about this one, and
     // coming back from a settings screen that set one up means the page that led there has done its job.
@@ -416,6 +431,11 @@ private fun SetupWizard() {
         navController.navigate(Routes.Settings.DictateProviders)
     }
 
+    fun pickKeyboard() {
+        withoutKeyboard = false
+        InputMethodUtils.showImePicker(context)
+    }
+
     /** What a step opens inside itself: getting a key, another model, and on the last page the online ways. */
     @Composable
     fun FlorisStepLayoutScope.OpenPage(open: SetupPage) = SetupPageContent(
@@ -465,7 +485,7 @@ private fun SetupWizard() {
     val ready = canDictate && !withoutKeyboard
 
     FlorisStepLayout(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp),
         stepState = stepState,
@@ -473,14 +493,37 @@ private fun SetupWizard() {
         nextLabel = stringRes(R.string.setup__nav_next),
         // Also for a phone on its side and for split screen, where they left a strip of the page to read.
         compact = WindowInsets.isImeVisible || LocalConfiguration.current.screenHeightDp < 480,
-        footer = { Footer(context) },
         steps = listOf(
             FlorisStep(
                 id = SetupFlow.Step.WELCOME.id,
                 title = stringRes(R.string.setup__welcome__title),
-                // The app greets with its waveform rather than a glyph — the same animation the "What's new"
-                // tour opens with, so the two screens rhyme from the first second.
-                art = { SetupWelcomeWave() },
+                art = { WelcomeArt() },
+                actions = {
+                    SetupButton(
+                        label = stringRes(
+                            when {
+                                micGranted || !micDenied -> R.string.setup__welcome__btn
+                                micBlocked -> R.string.setup__enable_ime__open_settings_btn
+                                else -> R.string.setup__grant_mic_permission__btn
+                            },
+                        ),
+                        trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
+                        weight = ButtonWeight.MAIN,
+                    ) {
+                        if (micGranted) stepState.returnToAuto() else askForMic()
+                    }
+                    if (micDenied && !micGranted) {
+                        SetupButton(
+                            label = stringRes(R.string.setup__welcome__without_mic_btn),
+                            icon = Icons.Default.MicOff,
+                            weight = ButtonWeight.PAST,
+                        ) {
+                            withoutMic = true
+                            stepState.returnToAuto()
+                        }
+                    }
+                    Links(context)
+                },
             ) {
                 StepText(stringRes(R.string.setup__welcome__text))
                 if (micDenied && !micGranted) {
@@ -497,28 +540,24 @@ private fun SetupWizard() {
                         textAlign = TextAlign.Center,
                     )
                 }
-                StepButton(
-                    label = stringRes(
-                        when {
-                            micGranted || !micDenied -> R.string.setup__welcome__btn
-                            micBlocked -> R.string.setup__enable_ime__open_settings_btn
-                            else -> R.string.setup__grant_mic_permission__btn
-                        },
-                    ),
-                ) {
-                    if (micGranted) stepState.returnToAuto() else askForMic()
-                }
-                if (micDenied && !micGranted) {
-                    QuietButton(stringRes(R.string.setup__welcome__without_mic_btn)) {
-                        withoutMic = true
-                        stepState.returnToAuto()
-                    }
-                }
             },
             FlorisStep(
                 id = SetupFlow.Step.CHOOSE.id,
                 title = pageTitle(page, stringRes(R.string.setup__provider__title)),
                 onBack = if (page != null) ::closePage else null,
+                actions = if (page != null) null else {
+                    {
+                        SetupButton(
+                            label = stringRes(R.string.setup__provider__skip_btn),
+                            weight = ButtonWeight.PAST,
+                        ) {
+                            triedOrSkipped = true
+                            stepState.returnToAuto()
+                        }
+                    }
+                },
+                // On a small phone it comes after the ways it is about, and does not cover them.
+                pinActions = false,
             ) {
                 ScrollToTopOn(page)
                 page?.let {
@@ -539,15 +578,41 @@ private fun SetupWizard() {
                     onOwnKey = { page = SetupPage.OWN_KEY },
                     onServer = { openEditor(ProviderSetupHandoff.ADD_CUSTOM) },
                 )
-                QuietButton(stringRes(R.string.setup__provider__skip_btn)) {
-                    triedOrSkipped = true
-                    stepState.returnToAuto()
-                }
             },
             FlorisStep(
                 id = SetupFlow.Step.TRY_IT.id,
-                title = pageTitle(page, stringRes(R.string.setup__try__title)),
+                title = pageTitle(
+                    page,
+                    stringRes(if (heard) R.string.setup__try__success_text else R.string.setup__try__title),
+                ),
+                icon = Icons.Default.Download.takeIf { page == null && !triesOut },
+                art = if (page == null && heard) { { BouncingCheck(88.dp) } } else null,
                 onBack = if (page != null) ::closePage else null,
+                actions = if (page != null) null else {
+                    {
+                        TryItActions(
+                            trial = trial,
+                            canDictate = triesOut,
+                            downloading = running != null,
+                            onPhone = activeProviderId == ProviderRegistry.LOCAL.id,
+                            keyboardReady = keyboardSelected || withoutKeyboard,
+                            onDownload = { download(wantedModel) },
+                            onMicTap = ::dictate,
+                            onContinue = {
+                                trial.cancel()
+                                triedOrSkipped = true
+                                stepState.returnToAuto()
+                            },
+                            onOtherModel = { page = SetupPage.ON_DEVICE },
+                            onOtherWay = {
+                                trial.cancel()
+                                stepState.setCurrentManual(SetupFlow.Step.CHOOSE.id)
+                            },
+                        )
+                    }
+                },
+                // While there is something to say, the microphone is the button of this page.
+                pinActions = heard || !triesOut,
             ) {
                 ScrollToTopOn(page)
                 page?.let {
@@ -557,8 +622,7 @@ private fun SetupWizard() {
                 TryItPage(
                     trial = trial,
                     onPhoneChosen = onPhoneChosen,
-                    canDictate = canDictate && !waitsForModel,
-                    onPhone = activeProviderId == ProviderRegistry.LOCAL.id,
+                    canDictate = triesOut,
                     engineName = engineName(
                         activeProviderId,
                         providerDisplayName(activeProviderId, accounts),
@@ -566,26 +630,38 @@ private fun SetupWizard() {
                     ),
                     model = wantedModel,
                     downloadStopped = downloadStopped,
-                    keyboardReady = keyboardSelected || withoutKeyboard,
                     onDownload = { download(wantedModel) },
                     onStopDownload = ::stopDownload,
-                    onMicTap = { if (micGranted) trial.onMicTap() else askForMic() },
-                    onContinue = {
-                        trial.cancel()
-                        triedOrSkipped = true
-                        stepState.returnToAuto()
-                    },
-                    onOtherModel = { page = SetupPage.ON_DEVICE },
-                    onOtherWay = {
-                        trial.cancel()
-                        stepState.setCurrentManual(SetupFlow.Step.CHOOSE.id)
-                    },
+                    onMicTap = ::dictate,
                 )
             },
             FlorisStep(
                 id = SetupFlow.Step.ENABLE_KEYBOARD.id,
                 title = stringRes(R.string.setup__enable_ime__title),
-                icon = Icons.Default.Keyboard,
+                art = {
+                    KeyboardListArt(
+                        pick = false,
+                        keyboardName = keyboardName,
+                        otherName = stringRes(R.string.dictate__voice_ime_label),
+                        onClick = { InputMethodUtils.showImeEnablerActivity(context) },
+                    )
+                },
+                actions = {
+                    SetupButton(
+                        label = stringRes(R.string.setup__enable_ime__open_settings_btn),
+                        trailingIcon = Icons.AutoMirrored.Filled.OpenInNew,
+                        weight = ButtonWeight.MAIN,
+                    ) {
+                        InputMethodUtils.showImeEnablerActivity(context)
+                    }
+                    SetupButton(
+                        label = stringRes(R.string.setup__enable_ime__only_button_btn),
+                        icon = Icons.Default.Adjust,
+                    ) {
+                        withoutKeyboard = true
+                        stepState.returnToAuto()
+                    }
+                },
             ) {
                 // The list has a second entry of ours, the voice input for other keyboards, and the one name the
                 // user has seen so far is on neither of them.
@@ -596,24 +672,28 @@ private fun SetupWizard() {
                         "voice_input" to stringRes(R.string.dictate__voice_ime_label),
                     ),
                 )
-                StepButton(label = stringRes(R.string.setup__enable_ime__open_settings_btn)) {
-                    InputMethodUtils.showImeEnablerActivity(context)
-                }
-                QuietButton(stringRes(R.string.setup__enable_ime__only_button_btn)) {
-                    withoutKeyboard = true
-                    stepState.returnToAuto()
-                }
             },
             FlorisStep(
                 id = SetupFlow.Step.SELECT_KEYBOARD.id,
                 title = stringRes(R.string.setup__select_ime__title),
-                icon = Icons.Default.SwapHoriz,
+                art = {
+                    KeyboardListArt(
+                        pick = true,
+                        keyboardName = keyboardName,
+                        otherName = null,
+                        onClick = { pickKeyboard() },
+                    )
+                },
+                actions = {
+                    SetupButton(
+                        label = stringRes(R.string.setup__select_ime__switch_keyboard_btn),
+                        icon = Icons.Default.Keyboard,
+                        weight = ButtonWeight.MAIN,
+                        onClick = { pickKeyboard() },
+                    )
+                },
             ) {
                 StepText(stringRes(R.string.setup__select_ime__description))
-                StepButton(label = stringRes(R.string.setup__select_ime__switch_keyboard_btn)) {
-                    withoutKeyboard = false
-                    InputMethodUtils.showImePicker(context)
-                }
             },
             FlorisStep(
                 id = SetupFlow.Step.FINISH.id,
@@ -628,6 +708,22 @@ private fun SetupWizard() {
                     else -> Icons.Default.Download
                 },
                 onBack = if (page != null) ::closePage else null,
+                actions = if (page != null) null else {
+                    {
+                        FinishActions(
+                            nothingYet = !canDictate && running == null,
+                            withoutKeyboard = withoutKeyboard,
+                            asksForNotifications = asksForNotifications,
+                            // Starts over from what is missing, the microphone included.
+                            onSetUpSpeech = {
+                                withoutMic = false
+                                onPhoneChosen = false
+                                chosen(if (micGranted) SetupFlow.Step.CHOOSE else SetupFlow.Step.WELCOME)
+                            },
+                            onFinish = ::finish,
+                        )
+                    }
+                },
             ) {
                 ScrollToTopOn(page)
                 page?.let {
@@ -644,16 +740,9 @@ private fun SetupWizard() {
                             phoneModelId == offer.picks.first().id
                     },
                     offersOnline = !canDictate || activeProviderId == ProviderRegistry.LOCAL.id,
-                    asksForNotifications = asksForNotifications,
                     onStopDownload = ::stopDownload,
-                    // Starts over from what is missing, the microphone included.
-                    onSetUpSpeech = {
-                        withoutMic = false
-                        onPhoneChosen = false
-                        chosen(if (micGranted) SetupFlow.Step.CHOOSE else SetupFlow.Step.WELCOME)
-                    },
                     onOpenPage = { page = it },
-                    onFinish = ::finish,
+                    onFloatingButton = { finish(toFloatingButton = true) },
                 )
             },
         ),
@@ -661,9 +750,10 @@ private fun SetupWizard() {
 }
 
 /**
- * The last page. The keyboard gets tried out right here, and what it could do beyond this comes below the
- * button that ends the setup: nobody has to read it, and by now it can be judged.
+ * The last page. The keyboard gets tried out right here, and what it could do beyond this comes below:
+ * nobody has to read it, and by now it can be judged.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FlorisStepLayoutScope.FinishPage(
     canDictate: Boolean,
@@ -671,16 +761,12 @@ private fun FlorisStepLayoutScope.FinishPage(
     running: LocalModelDownloads.State?,
     betterModel: LocalModelSpec?,
     offersOnline: Boolean,
-    asksForNotifications: Boolean,
     onStopDownload: (modelId: String) -> Unit,
-    onSetUpSpeech: () -> Unit,
     onOpenPage: (SetupPage) -> Unit,
-    onFinish: (toFloatingButton: Boolean) -> Unit,
+    onFloatingButton: () -> Unit,
 ) {
-    val nothingYet = !canDictate && running == null
-    if (nothingYet) {
+    if (!canDictate && running == null) {
         StepText(stringRes(R.string.setup__finish__missing_text))
-        StepButton(label = stringRes(R.string.setup__finish__missing_btn), onClick = onSetUpSpeech)
         Spacer(modifier = Modifier.height(16.dp))
     }
     if (!canDictate && running != null) {
@@ -696,35 +782,28 @@ private fun FlorisStepLayoutScope.FinishPage(
         StepText(stringRes(R.string.setup__floating_button__intro))
         Spacer(modifier = Modifier.height(8.dp))
         StepText(stringRes(R.string.setup__floating_button__accessibility_note))
-        StepButton(label = stringRes(R.string.setup__floating_button__btn)) { onFinish(true) }
-        QuietButton(stringRes(R.string.setup__finish_up__finish_btn)) { onFinish(false) }
-    } else {
-        if (canDictate) {
-            var tried by rememberSaveable { mutableStateOf("") }
-            StepText(stringRes(R.string.setup__finish__try_text))
-            OutlinedTextField(
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                value = tried,
-                onValueChange = { tried = it },
-                placeholder = { Text(stringRes(R.string.setup__finish__field_hint)) },
-                minLines = 2,
-            )
-        }
-        if (nothingYet) {
-            QuietButton(stringRes(R.string.setup__finish_up__finish_btn)) { onFinish(false) }
-        } else {
-            StepButton(label = stringRes(R.string.setup__finish_up__finish_btn)) { onFinish(false) }
-        }
+    } else if (canDictate) {
+        var tried by rememberSaveable { mutableStateOf("") }
+        StepText(stringRes(R.string.setup__finish__try_text))
+        OutlinedTextField(
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            value = tried,
+            onValueChange = { tried = it },
+            placeholder = { Text(stringRes(R.string.setup__finish__field_hint)) },
+            shape = RoundedCornerShape(20.dp),
+            minLines = 2,
+        )
     }
-    if (asksForNotifications) SmallPrint(stringRes(R.string.setup__finish__notifications_note))
 
+    // While the keyboard is being tried out, the button that ends the setup comes right below the field.
+    if (WindowInsets.isImeVisible) return
     val extras = buildList<@Composable () -> Unit> {
         if (!withoutKeyboard) add {
             MoreWayRow(
                 icon = Icons.Default.Adjust,
                 title = stringRes(R.string.dictate__floating_button_title),
                 body = stringRes(R.string.setup__floating_button__intro),
-                onClick = { onFinish(true) },
+                onClick = onFloatingButton,
             )
         }
         if (betterModel != null) add {
@@ -751,70 +830,75 @@ private fun FlorisStepLayoutScope.FinishPage(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 28.dp, bottom = 8.dp),
     )
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors()) {
         Column {
             extras.forEachIndexed { index, row ->
-                if (index > 0) HorizontalDivider()
+                if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 row()
             }
         }
     }
 }
 
-/** What a button is about to set off, right below it. */
+/** The buttons of [FinishPage]: what is still missing comes before the one that ends the setup. */
 @Composable
-private fun SmallPrint(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.padding(top = 8.dp),
-    )
-}
-
-@Composable
-private fun Footer(context: Context) {
-    Spacer(modifier = Modifier.height(16.dp))
-    // A FlowRow, because a Row broke the second link in the middle of its word on a narrow phone with large text.
-    FlowRow(
-        modifier = Modifier
-            .fillMaxWidth(),
-        itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        val linkPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
-        val privacyPolicyUrl = stringRes(R.string.florisboard__privacy_policy_url)
-        TextButton(onClick = { context.launchUrl(privacyPolicyUrl) }, contentPadding = linkPadding) {
-            Text(text = stringRes(R.string.setup__footer__privacy_policy))
-        }
-        FlorisBulletSpacer()
-        val repositoryUrl = stringRes(R.string.florisboard__repo_url)
-        TextButton(onClick = { context.launchUrl(repositoryUrl) }, contentPadding = linkPadding) {
-            Text(text = stringRes(R.string.setup__footer__repository))
-        }
+private fun FinishActions(
+    nothingYet: Boolean,
+    withoutKeyboard: Boolean,
+    asksForNotifications: Boolean,
+    onSetUpSpeech: () -> Unit,
+    onFinish: (toFloatingButton: Boolean) -> Unit,
+) {
+    if (nothingYet) {
+        SetupButton(
+            label = stringRes(R.string.setup__finish__missing_btn),
+            icon = Icons.Default.Mic,
+            weight = ButtonWeight.MAIN,
+            onClick = onSetUpSpeech,
+        )
+    }
+    if (withoutKeyboard) {
+        SetupButton(
+            label = stringRes(R.string.setup__floating_button__btn),
+            icon = Icons.Default.Adjust,
+            weight = if (nothingYet) ButtonWeight.OTHER else ButtonWeight.MAIN,
+        ) { onFinish(true) }
+    }
+    SetupButton(
+        label = stringRes(R.string.setup__finish_up__finish_btn),
+        icon = Icons.Default.Check,
+        weight = if (nothingYet || withoutKeyboard) ButtonWeight.PAST else ButtonWeight.MAIN,
+    ) { onFinish(false) }
+    // What the button is about to set off.
+    if (asksForNotifications) {
+        Text(
+            text = stringRes(R.string.setup__finish__notifications_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
-/**
- * The welcome: Dictate's waveform, the same one the "What's new" tour opens with.
- *
- * Chosen over the cloud orb deliberately. The orb is one of several floating-button skins and only
- * some users ever see it, so as a first impression it promises a look the app may not have. The
- * waveform is Dictate's general picture of itself — it says "this listens" without committing to a
- * skin, and it follows the user's own accent colour.
- *
- * This one loops, unlike the plates on the other steps: it is the page's subject rather than its
- * decoration, and a frozen equaliser would look broken.
- */
+/** On the first page only, which is where somebody looks who wants to know whom they are dealing with. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SetupWelcomeWave() {
-    DictateWaveform(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp)
-            .height(96.dp),
-    )
+private fun Links(context: Context) {
+    // A FlowRow, because a Row broke the second link in the middle of its word on a narrow phone with large text.
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)) {
+        val privacyPolicyUrl = stringRes(R.string.florisboard__privacy_policy_url)
+        AssistChip(
+            onClick = { context.launchUrl(privacyPolicyUrl) },
+            label = { Text(stringRes(R.string.setup__footer__privacy_policy)) },
+            leadingIcon = { Icon(Icons.Default.Shield, contentDescription = null, Modifier.size(18.dp)) },
+        )
+        val repositoryUrl = stringRes(R.string.florisboard__repo_url)
+        AssistChip(
+            onClick = { context.launchUrl(repositoryUrl) },
+            label = { Text(stringRes(R.string.setup__footer__repository)) },
+            leadingIcon = { Icon(Icons.Default.Code, contentDescription = null, Modifier.size(18.dp)) },
+        )
+    }
 }
 
 /** The caption under the trial's microphone: which provider, or which model and that it stays on the phone. */

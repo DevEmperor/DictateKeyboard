@@ -165,7 +165,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Llicencies de terceros</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Les llicencies de les biblioteques de terceros que s\'inclúin nesta aplicación</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">¡Afáyate!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Política de privacidá</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Depósitu</string>
     <string name="setup__enable_ime__title">Activación de {app_name}</string>

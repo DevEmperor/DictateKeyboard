@@ -76,7 +76,6 @@
     <string name="about__license__title" comment="Title of Open-source licenses dialog">Licenser för öppen källkod</string>
     <string name="about__privacy_policy__title" comment="Preference title">Sekretesspolicy</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Välkommen!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Sekretesspolicy</string>
     <!-- Physical keyboard -->
     <!-- Back up & Restore -->

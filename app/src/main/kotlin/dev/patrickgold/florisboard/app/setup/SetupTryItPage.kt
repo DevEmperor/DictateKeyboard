@@ -13,30 +13,45 @@ package dev.patrickgold.florisboard.app.setup
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -46,13 +61,18 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.settings.dictate.modelSizeLabel
+import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.LocalModelDownloads
 import dev.patrickgold.florisboard.dictate.provider.LocalModelSpec
@@ -66,7 +86,7 @@ import org.florisboard.lib.compose.stringRes
  * The page the wizard is built around: the speech model arrives, and the user dictates one sentence.
  *
  * Nothing is asked here. What transcribes was chosen on the page before, a model for the phone is already on its
- * way when this one opens, and what is left to do is speak. Another model and another way are a quiet line each.
+ * way when this one opens, and what is left to do is speak. What else there is to do is in [TryItActions].
  */
 @Composable
 internal fun FlorisStepLayoutScope.TryItPage(
@@ -74,20 +94,14 @@ internal fun FlorisStepLayoutScope.TryItPage(
     onPhoneChosen: Boolean,
     /** Whether what was *chosen* can transcribe, which a provider from before the choice does not count for. */
     canDictate: Boolean,
-    /** Whether that is a model on this phone, which has others to offer beside it. */
-    onPhone: Boolean,
     /** What does the transcribing, shown under the microphone once there is something. */
     engineName: String,
     /** The model to download while nothing can transcribe yet: the first pick, or what the user chose instead. */
     model: LocalModelSpec,
     downloadStopped: Boolean,
-    keyboardReady: Boolean,
     onDownload: () -> Unit,
     onStopDownload: (modelId: String) -> Unit,
     onMicTap: () -> Unit,
-    onContinue: () -> Unit,
-    onOtherModel: () -> Unit,
-    onOtherWay: () -> Unit,
 ) {
     val running = runningModelDownload()
     val downloads by LocalModelDownloads.state.collectAsState()
@@ -110,37 +124,17 @@ internal fun FlorisStepLayoutScope.TryItPage(
                 Spacer(modifier = Modifier.height(12.dp))
                 ModelDownloadCard(running, onCancel = { onStopDownload(running.modelId) })
             }
-            val heard = trial.state is SetupTrial.State.Heard
-            if (heard) {
-                StepButton(label = stringRes(R.string.setup__try__continue_btn), onClick = onContinue)
-                QuietButton(stringRes(R.string.setup__try__again_btn), onClick = onMicTap)
-            }
-            // Also below what was heard: gibberish is how somebody notices that the model is for the language
-            // of the phone and not for the one they speak into it.
-            if (onPhone) QuietButton(stringRes(R.string.setup__try__other_model_btn), onClick = onOtherModel)
-            if (!heard) {
-                QuietButton(stringRes(R.string.setup__try__other_way_btn), onClick = onOtherWay)
-                QuietButton(stringRes(R.string.setup__try__skip_btn), onClick = onContinue)
-            }
         }
         running != null -> {
             StepText(stringRes(R.string.setup__try__downloading_text))
             Spacer(modifier = Modifier.height(16.dp))
             ModelDownloadCard(running, onCancel = { onStopDownload(running.modelId) })
-            StepButton(
-                label = stringRes(
-                    if (keyboardReady) R.string.setup__try__continue_btn else R.string.setup__try__meanwhile_btn,
-                ),
-                onClick = onContinue,
-            )
-            QuietButton(stringRes(R.string.setup__try__other_model_btn), onClick = onOtherModel)
-            QuietButton(stringRes(R.string.setup__try__other_way_btn), onClick = onOtherWay)
         }
         else -> {
             StepText(stringRes(R.string.setup__provider__choice_local_body))
             Spacer(modifier = Modifier.height(16.dp))
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp)) {
+            Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors()) {
+                Column(modifier = Modifier.padding(20.dp)) {
                     ModelHeading(model)
                     obstacle?.let {
                         Text(
@@ -151,124 +145,236 @@ internal fun FlorisStepLayoutScope.TryItPage(
                             } else {
                                 MaterialTheme.colorScheme.error
                             },
-                            modifier = Modifier.padding(top = 6.dp),
+                            modifier = Modifier.padding(top = 8.dp),
                         )
-                    }
-                    FilledTonalButton(
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                        onClick = onDownload,
-                    ) {
-                        Text(stringRes(R.string.setup__provider__local_download_btn))
                     }
                 }
             }
-            QuietButton(stringRes(R.string.setup__try__other_model_btn), onClick = onOtherModel)
-            QuietButton(stringRes(R.string.setup__try__other_way_btn), onClick = onOtherWay)
-            QuietButton(stringRes(R.string.setup__provider__skip_btn), onClick = onContinue)
         }
     }
 }
 
-/** One sentence to say, one button, and then what was said. */
+/** The buttons of [TryItPage]: on with it once there is something to go on with, and what to change if not. */
 @Composable
-private fun FlorisStepLayoutScope.TrialArea(state: SetupTrial.State, engineName: String, onMicTap: () -> Unit) {
-    val step = this
-    // A fixed stage for what changes: without it the button jumped away from under the thumb that has to find
-    // it a second time to stop.
-    Column(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 132.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        when (state) {
-            SetupTrial.State.Ready -> step.SampleSentence(stringRes(R.string.setup__try__say_text))
-            is SetupTrial.State.Failed -> step.SampleSentence(
-                state.message?.ifEmpty { stringRes(R.string.setup__try__failed) }
-                    ?: stringRes(R.string.setup__try__nothing_heard),
-            )
-            SetupTrial.State.Listening -> {
-                RecordingWaveform(
-                    color = MaterialTheme.colorScheme.primary,
-                    paused = false,
-                    frozen = false,
-                    modifier = Modifier.fillMaxWidth().height(56.dp),
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                step.StepText(stringRes(R.string.setup__try__listening))
-            }
-            SetupTrial.State.Working -> step.StepText(stringRes(R.string.dictate__voice_input_transcribing))
-            is SetupTrial.State.Heard -> {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        text = state.text,
-                        style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.padding(16.dp),
-                    )
-                }
-                Spacer(modifier = Modifier.height(12.dp))
-                step.StepText(stringRes(R.string.setup__try__success_text))
-            }
-        }
+internal fun TryItActions(
+    trial: SetupTrial,
+    canDictate: Boolean,
+    downloading: Boolean,
+    /** Whether a model on this phone transcribes, which has others to offer beside it. */
+    onPhone: Boolean,
+    keyboardReady: Boolean,
+    onDownload: () -> Unit,
+    onMicTap: () -> Unit,
+    onContinue: () -> Unit,
+    onOtherModel: () -> Unit,
+    onOtherWay: () -> Unit,
+) {
+    val again = SetupTile(Icons.Default.Refresh, stringRes(R.string.setup__try__again_btn), onMicTap)
+    val otherModel = SetupTile(Icons.Default.Translate, stringRes(R.string.setup__try__other_model_btn), onOtherModel)
+    val otherWay = SetupTile(Icons.Default.SwapHoriz, stringRes(R.string.setup__try__other_way_btn), onOtherWay)
+    val heard = trial.state is SetupTrial.State.Heard
+    when {
+        canDictate && heard -> SetupButton(
+            label = stringRes(R.string.setup__try__continue_btn),
+            trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
+            weight = ButtonWeight.MAIN,
+            onClick = onContinue,
+        )
+        canDictate -> Unit
+        downloading -> SetupButton(
+            label = stringRes(
+                if (keyboardReady) R.string.setup__try__continue_btn else R.string.setup__try__meanwhile_btn,
+            ),
+            trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
+            weight = ButtonWeight.MAIN,
+            onClick = onContinue,
+        )
+        else -> SetupButton(
+            label = stringRes(R.string.setup__provider__local_download_btn),
+            icon = Icons.Default.Download,
+            weight = ButtonWeight.MAIN,
+            onClick = onDownload,
+        )
     }
-    if (state !is SetupTrial.State.Heard) {
-        Spacer(modifier = Modifier.height(16.dp))
-        MicButton(state, onClick = onMicTap)
-        Text(
-            text = engineName,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
+    // Another model also beside what was heard: gibberish is how somebody notices that the model is for the language
+    // of the phone and not for the one they speak into it.
+    SetupTiles(
+        listOfNotNull(
+            again.takeIf { canDictate && heard },
+            otherModel.takeIf { onPhone || !canDictate },
+            otherWay.takeIf { !(canDictate && heard) },
+        ),
+    )
+    if (canDictate && !heard || !canDictate && !downloading) {
+        SetupButton(
+            label = stringRes(
+                if (canDictate) R.string.setup__try__skip_btn else R.string.setup__provider__skip_btn,
+            ),
+            weight = ButtonWeight.PAST,
+            onClick = onContinue,
         )
     }
 }
 
+/**
+ * One sentence to say, one button, and then what was said.
+ *
+ * The sentence stays where it is while it is being read: it used to make room for the waveform the moment the
+ * recording began, which is when it is needed.
+ */
 @Composable
-private fun FlorisStepLayoutScope.SampleSentence(lead: String) {
-    StepText(lead)
-    Spacer(modifier = Modifier.height(10.dp))
+private fun FlorisStepLayoutScope.TrialArea(state: SetupTrial.State, engineName: String, onMicTap: () -> Unit) {
+    if (state is SetupTrial.State.Heard) return HeardBubble(state.text)
     Text(
-        text = stringRes(R.string.setup__try__sample),
-        style = MaterialTheme.typography.titleMedium,
+        text = when (state) {
+            SetupTrial.State.Listening -> stringRes(R.string.setup__try__listening)
+            SetupTrial.State.Working -> stringRes(R.string.dictate__voice_input_transcribing)
+            is SetupTrial.State.Failed -> state.message?.ifEmpty { stringRes(R.string.setup__try__failed) }
+                ?: stringRes(R.string.setup__try__nothing_heard)
+            else -> stringRes(R.string.setup__try__say_text)
+        },
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        // Room for the longest of them, or the button jumps away from under the thumb that has to find it a
+        // second time to stop.
+        minLines = 2,
+    )
+    Spacer(modifier = Modifier.height(16.dp))
+    Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors()) {
+        Column(
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = stringRes(R.string.setup__try__sample),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            // Before and after, the row of dots it is without a voice.
+            RecordingWaveform(
+                color = MaterialTheme.colorScheme.primary,
+                paused = state != SetupTrial.State.Listening,
+                frozen = false,
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(36.dp),
+            )
+        }
+    }
+    Spacer(modifier = Modifier.height(12.dp))
+    MicButton(state, onClick = onMicTap)
+    Text(
+        text = engineName,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
     )
 }
 
+/** What was said, as the message it would have been. The page's title and mark say the rest. */
 @Composable
-private fun MicButton(state: SetupTrial.State, onClick: () -> Unit) {
-    val listening = state == SetupTrial.State.Listening
-    val working = state == SetupTrial.State.Working
-    Box(
-        modifier = Modifier
-            .size(88.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primary)
-            .clickable(enabled = !working, role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (working) {
-            CircularProgressIndicator(
-                color = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(36.dp),
-            )
-        } else {
-            Icon(
-                imageVector = if (listening) Icons.Default.Stop else Icons.Default.Mic,
-                contentDescription = stringRes(
-                    if (listening) R.string.dictate__voice_input_stop else R.string.setup__try__title,
-                ),
-                tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(40.dp),
+private fun HeardBubble(text: String) {
+    val appear = remember(text) { Animatable(0f) }
+    LaunchedEffect(text) {
+        appear.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMediumLow))
+    }
+    Box(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.CenterEnd) {
+        Surface(
+            modifier = Modifier.graphicsLayer {
+                alpha = appear.value.coerceIn(0f, 1f)
+                scaleX = 0.7f + 0.3f * appear.value
+                scaleY = scaleX
+                transformOrigin = TransformOrigin(1f, 1f)
+            },
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomEnd = 6.dp, bottomStart = 24.dp),
+            color = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+        ) {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
             )
         }
     }
 }
 
-/** A way around the page's own button: always there, never competing with it. */
+/** The microphone: it calls for a tap, then moves with the voice, then waits. */
 @Composable
-internal fun QuietButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    TextButton(modifier = modifier, onClick = onClick) {
-        Text(text = label, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+private fun MicButton(state: SetupTrial.State, onClick: () -> Unit) {
+    val listening = state == SetupTrial.State.Listening
+    val working = state == SetupTrial.State.Working
+    val corner by animateIntAsState(if (listening) 32 else 50, label = "mic-corner")
+    Box(modifier = Modifier.size(MicStage), contentAlignment = Alignment.Center) {
+        when {
+            listening -> VoiceRing()
+            !working -> CallingRings()
+        }
+        Surface(
+            onClick = onClick,
+            enabled = !working,
+            modifier = Modifier.size(MicSize).semantics { role = Role.Button },
+            shape = RoundedCornerShape(corner),
+            color = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                if (working) {
+                    CircularProgressIndicator(
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(40.dp),
+                    )
+                } else {
+                    Icon(
+                        imageVector = if (listening) Icons.Default.Stop else Icons.Default.Mic,
+                        contentDescription = stringRes(
+                            if (listening) R.string.dictate__voice_input_stop else R.string.setup__try__title,
+                        ),
+                        modifier = Modifier.size(44.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+private val MicSize = 96.dp
+
+/** The button and the room its rings take. */
+private val MicStage = 164.dp
+
+/** Two rings that leave the button one after the other: this is the thing to tap. */
+@Composable
+private fun CallingRings() {
+    val color = MaterialTheme.colorScheme.primary
+    val phase by rememberInfiniteTransition(label = "mic-rings").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(2_600, easing = LinearEasing)),
+        label = "mic-rings-phase",
+    )
+    Canvas(modifier = Modifier.size(MicStage)) {
+        val from = MicSize.toPx() / 2
+        val to = size.minDimension / 2
+        for (offset in listOf(0f, 0.5f)) {
+            val way = (phase + offset) % 1f
+            drawCircle(color, radius = from + (to - from) * way, alpha = 0.35f * (1f - way))
+        }
+    }
+}
+
+/** As wide as the voice is loud. */
+@Composable
+private fun VoiceRing() {
+    val color = MaterialTheme.colorScheme.primary
+    val level by DictateController.audioLevel.collectAsState()
+    val width = animateFloatAsState(level, spring(stiffness = Spring.StiffnessMedium), label = "voice")
+    Canvas(modifier = Modifier.size(MicStage)) {
+        val from = MicSize.toPx() / 2
+        val to = size.minDimension / 2
+        val voice = width.value.coerceIn(0f, 1f)
+        drawCircle(color, radius = from + (to - from) * voice, alpha = 0.18f)
+        drawCircle(color, radius = from + (to - from) * voice * 0.55f, alpha = 0.28f)
     }
 }
 
@@ -281,24 +387,29 @@ internal fun runningModelDownload(): LocalModelDownloads.State? {
 
 @Composable
 internal fun ModelDownloadCard(download: LocalModelDownloads.State, onCancel: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+    val progress by animateFloatAsState(download.percent / 100f, label = "model-download")
+    Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors()) {
+        Column(modifier = Modifier.padding(20.dp)) {
             LocalModelCatalog.byId(download.modelId)?.let { ModelHeading(it) }
             LinearProgressIndicator(
-                progress = { download.percent / 100f },
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                progress = { progress },
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp).height(8.dp),
             )
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = stringRes(R.string.dictate__local_model_downloading, "percent" to download.percent),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onCancel) {
+                FilledTonalButton(
+                    onClick = onCancel,
+                    contentPadding = PaddingValues(start = 12.dp, end = 16.dp),
+                ) {
+                    Icon(Icons.Default.Close, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(stringRes(R.string.dictate__local_model_action_cancel))
                 }
             }

@@ -560,9 +560,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Llicències de tercers</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Llicències de les biblioteques de tercers incloses en aquesta aplicació</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Benvinguts!</string>
     <string name="setup__choose__text">Totes funcionen a qualsevol aplicació, i pots canviar quan vulguis.</string>
-    <string name="setup__choose__phone_body">Gratuït i sense compte, i la teva veu no surt del telèfon. Es baixa una vegada: {model}</string>
+    <string name="setup__choose__phone_body">Gratuït i sense compte, i la teva veu no surt del telèfon. La reformulació de textos només funciona en línia. Es baixa una vegada: {model}</string>
     <string name="setup__choose__phone_weak">{language}: aquí els serveis en línia són clarament més precisos.</string>
     <string name="setup__choose__cloud_body">En línia, sense compte ni clau. Compres minuts de dictat a través de Google Play i no caduquen mai. Una mica més car que anar directament a un proveïdor.</string>
     <string name="setup__choose__own_body">En línia, amb una clau de Groq, OpenAI, Google i altres. Pagues directament al proveïdor, i Groq és gratuït fins a un límit diari. Es triga uns dos minuts.</string>
@@ -604,6 +603,16 @@
     <string name="setup__finish__model_body">També al telèfon i sense costos recurrents, però amb una descàrrega més gran: {model}</string>
     <string name="setup__finish__online_title">Reconeixement de veu en línia</string>
     <string name="setup__finish__online_body">Sovint més precís, i pot reformular els teus textos. Costa diners o té un límit diari.</string>
+    <string name="rewording_setup__title">Configura la reformulació</string>
+    <string name="rewording_setup__intro">Una IA corregeix, tradueix o reformula el teu text quan toques un prompt. Per això cal un servei en línia.</string>
+    <string name="rewording_setup__dictation_stays">El dictat es queda al telèfon. Només s’envia el text que reformules.</string>
+    <string name="rewording_setup__cloud_body">Sense compte ni clau. Compres saldo a través de Google Play i no caduca mai. Una mica més car que anar directament a un proveïdor.</string>
+    <string name="rewording_setup__server_body">Un model d’IA que gestiones tu mateix, per exemple amb Ollama, o qualsevol endpoint compatible amb OpenAI.</string>
+    <string name="rewording_setup__recommended">Recomanem <b>Groq</b>: és ràpid, i gratuït fins a un límit diari.</string>
+    <string name="rewording_setup__hide_text">No ho necessites? Ho pots tornar a activar quan vulguis a la configuració, a «Reformulació (IA)».</string>
+    <string name="rewording_setup__hide_btn">Amaga la reformulació</string>
+    <string name="rewording_setup__ready_title">La reformulació és a punt</string>
+    <string name="rewording_setup__ready_text">Escriu alguna cosa i després toca un prompt al teclat.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Política de privacitat</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repositori</string>
     <string name="setup__enable_ime__title">Habilita {app_name}</string>
@@ -862,6 +871,7 @@
     <string name="ext__check_updates__title">Comprova les actualitzacions</string>
     <!-- Action strings -->
     <string name="action__add">Afegeix</string>
+    <string name="action__done">Fet</string>
     <string name="action__apply">Aplica</string>
     <string name="action__back_up">Còpia de seguretat</string>
     <string name="action__cancel">Cancel·la</string>
@@ -1262,6 +1272,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">Amb la instrucció en directe, el que dius és la instrucció, no el text. Selecciona primer el text sobre el qual ha d’actuar, o fes servir el botó del micròfon per dictar.</string>
     <string name="dictate__error_rewording_default_model">%1$s és el model predeterminat integrat de %2$s, no pas un que hàgiu triat. Trieu un model de reformulació a Proveïdors d\'IA.</string>
     <string name="dictate__notice_rewording_failed">Ha fallat la reformulació – text brut inserit</string>
+    <string name="dictate__rewording_needs_online">Reformular necessita un servei en línia</string>
+    <string name="dictate__action_set_up">Configura</string>
     <string name="dictate__error_overlay_insert_clipboard">Aquesta aplicació no ha acceptat el text. És al porta-retalls: manteniu premut el camp i enganxeu-lo.</string>
     <string name="dictate__error_invalid_api_key">Comprova la teva clau d\'API</string>
     <string name="dictate__error_quota_exceeded">Quota o límit assolit</string>

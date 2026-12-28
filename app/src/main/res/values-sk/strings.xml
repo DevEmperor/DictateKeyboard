@@ -266,7 +266,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Licencie tretích strán</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Licencie knižníc tretích strán, ktoré sú zahrnuté v tejto aplikácii</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Vitajte!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Zásady ochrany osobných údajov</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repozitár</string>
     <string name="setup__enable_ime__title">Povoliť {app_name}</string>

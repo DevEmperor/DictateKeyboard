@@ -206,7 +206,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Άδειες χρήσης τρίτων</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Άδειες χρήσης βιβλιοθηκών τρίτων που έχουν συμπεριληφθεί σε αυτήν την εφαρμογή</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Καλώς ήλθατε!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Πολιτική απορρήτου</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Αποθετήριο</string>
     <string name="setup__enable_ime__title">Ενεργοποίηση {app_name}</string>

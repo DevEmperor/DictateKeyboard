@@ -662,9 +662,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Licence třetích stran</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Licence knihoven třetích stran zahrnutých v této aplikaci</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Vítejte!</string>
     <string name="setup__choose__text">Všechny možnosti fungují v každé aplikaci a kdykoli je můžete změnit.</string>
-    <string name="setup__choose__phone_body">Zdarma a bez účtu a váš hlas zůstává v telefonu. Stáhne se jednou: {model}</string>
+    <string name="setup__choose__phone_body">Zdarma a bez účtu a váš hlas zůstává v telefonu. Přeformulování textů funguje jen online. Stáhne se jednou: {model}</string>
     <string name="setup__choose__phone_weak">{language}: online služby jsou tu výrazně přesnější.</string>
     <string name="setup__choose__cloud_body">Online, bez účtu a bez klíče. Minuty diktování kupujete přes Google Play a nikdy nevyprší. O něco dražší než přímo u poskytovatele.</string>
     <string name="setup__choose__own_body">Online, s klíčem od Groq, OpenAI, Google a dalších. Platíte přímo poskytovateli a Groq je do denního limitu zdarma. Zabere to asi dvě minuty.</string>
@@ -706,6 +705,16 @@
     <string name="setup__finish__model_body">Také v telefonu a bez průběžných nákladů, ale stahuje se víc dat: {model}</string>
     <string name="setup__finish__online_title">Rozpoznávání řeči online</string>
     <string name="setup__finish__online_body">Často přesnější a umí vaše texty přeformulovat. Stojí peníze nebo má denní limit.</string>
+    <string name="rewording_setup__title">Nastavit přeformulování</string>
+    <string name="rewording_setup__intro">AI po klepnutí na prompt opraví, přeloží nebo přeformuluje váš text. K tomu je potřeba online služba.</string>
+    <string name="rewording_setup__dictation_stays">Diktování zůstává v telefonu. Odesílá se jen text, který necháte přeformulovat.</string>
+    <string name="rewording_setup__cloud_body">Bez účtu a bez klíče. Kredit kupujete přes Google Play a nikdy nevyprší. O něco dražší než přímo u poskytovatele.</string>
+    <string name="rewording_setup__server_body">Model AI, který provozujete sami, například s Ollama, nebo jakýkoli koncový bod kompatibilní s OpenAI.</string>
+    <string name="rewording_setup__recommended">Doporučujeme <b>Groq</b> – je rychlý a do denního limitu zdarma.</string>
+    <string name="rewording_setup__hide_text">Nepotřebujete to? Kdykoli to znovu zapnete v nastavení v části „Přeformulování (AI)“.</string>
+    <string name="rewording_setup__hide_btn">Skrýt přeformulování</string>
+    <string name="rewording_setup__ready_title">Přeformulování je připravené</string>
+    <string name="rewording_setup__ready_text">Něco napište a pak klepněte na prompt na klávesnici.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Soukromí</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repozitář</string>
     <string name="setup__enable_ime__title">Povolit {app_name}</string>
@@ -1408,6 +1417,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">U pokynu naživo je to, co řeknete, pokyn, ne text. Nejdřív označte text, se kterým má pracovat, nebo diktujte tlačítkem mikrofonu.</string>
     <string name="dictate__error_rewording_default_model">%1$s je vestavěný výchozí model poskytovatele %2$s, ne ten, který jste vybrali. Vyberte model pro přeformulování v části Poskytovatelé AI.</string>
     <string name="dictate__notice_rewording_failed">Přeformulování selhalo – vložen původní text</string>
+    <string name="dictate__rewording_needs_online">Přeformulování potřebuje online službu</string>
+    <string name="dictate__action_set_up">Nastavit</string>
     <string name="dictate__error_overlay_insert_clipboard">Tato aplikace text nepřijala. Je ve schránce — podržte pole a vložte ho.</string>
     <string name="dictate__error_invalid_api_key">Zkontrolujte svůj klíč API</string>
     <string name="dictate__error_quota_exceeded">Dosažen limit nebo kvóta</string>

@@ -21,20 +21,27 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Key
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -169,17 +176,22 @@ internal fun FlorisStepLayoutScope.ChooseWay(
  * The server below them has worked for releases and was invisible here. This screen is where people form their
  * idea of what the app can do, so a paying self-hoster went looking for it, did not find it, and concluded it
  * did not exist (issue #273). A row and not a card of its own size: for most people the answer is one of the others.
+ *
+ * [forRewording] is the same choice for someone who dictates another way and only wants to reword with it.
  */
 @Composable
-private fun OnlineWays(
+internal fun OnlineWays(
     onCloud: () -> Unit,
     onOwnKey: () -> Unit,
     onServer: () -> Unit,
+    forRewording: Boolean = false,
 ) {
     WayCard(
         icon = providerIcon(ProviderRegistry.CLOUD.id),
         title = stringRes(R.string.dictate__cloud_title),
-        body = stringRes(R.string.setup__choose__cloud_body),
+        body = stringRes(
+            if (forRewording) R.string.rewording_setup__cloud_body else R.string.setup__choose__cloud_body,
+        ),
         onClick = onCloud,
     )
     Spacer(modifier = Modifier.height(12.dp))
@@ -190,13 +202,19 @@ private fun OnlineWays(
         onClick = onOwnKey,
     )
     Spacer(modifier = Modifier.height(12.dp))
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors()) {
         MoreWayRow(
             // The same mark the settings list gives a server of the user's own, so the two read as
             // the same thing in both places.
             icon = Icons.Default.Dns,
             title = stringRes(R.string.setup__provider__choice_server_title),
-            body = stringRes(R.string.setup__provider__choice_server_body),
+            body = stringRes(
+                if (forRewording) {
+                    R.string.rewording_setup__server_body
+                } else {
+                    R.string.setup__provider__choice_server_body
+                },
+            ),
             onClick = onServer,
         )
     }
@@ -206,13 +224,30 @@ private fun OnlineWays(
  * Gets a non-technical user from "what is an API key" to a working provider. It starts with the recommended
  * one, with a plain-language explanation and a step-by-step mini guide, opens the provider's sign-up page and
  * takes the key from the clipboard; the card below offers everyone else.
+ *
+ * [forRewording] offers the providers that can reword instead of those that can transcribe. [savedKeys] are the
+ * keys there are already, by provider: whoever has one finds it filled in and only has to save it.
  */
 @Composable
-private fun FlorisStepLayoutScope.OwnKeyPage(onSaveKey: (providerId: String, key: String) -> Unit) {
+internal fun FlorisStepLayoutScope.OwnKeyPage(
+    onSaveKey: (providerId: String, key: String) -> Unit,
+    forRewording: Boolean = false,
+    savedKeys: Map<String, String> = emptyMap(),
+) {
     val context = LocalContext.current
 
-    var selectedProviderId by rememberSaveable { mutableStateOf(RECOMMENDED_PROVIDER_ID) }
-    var apiKey by rememberSaveable { mutableStateOf("") }
+    // Neither Dictate Cloud, the on-device engine nor Ollama has a key page, so there is nothing to paste: credit
+    // is the other card, the engine has a page of its own, and Ollama is a server of the user's own.
+    val offered = remember(forRewording) {
+        ProviderRegistry.presets.filter {
+            it.apiKeyUrl != null &&
+                if (forRewording) it.capabilities.chat else it.capabilities.transcription
+        }
+    }
+    var selectedProviderId by rememberSaveable {
+        mutableStateOf(offered.firstOrNull { it.id in savedKeys }?.id ?: RECOMMENDED_PROVIDER_ID)
+    }
+    var apiKey by rememberSaveable { mutableStateOf(savedKeys[selectedProviderId].orEmpty()) }
     var showManualEntry by rememberSaveable { mutableStateOf(false) }
     var pasteHint by remember { mutableStateOf<String?>(null) }
     var providerMenuExpanded by remember { mutableStateOf(false) }
@@ -222,19 +257,14 @@ private fun FlorisStepLayoutScope.OwnKeyPage(onSaveKey: (providerId: String, key
 
     // The whole key flow in one card. The provider's own mark sits at the top: it is what the user is about
     // to open in a browser, and recognising the logo there is half of not getting lost.
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+    Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors()) {
+        Column(modifier = Modifier.padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = providerIcon(selectedProviderId),
-                    contentDescription = null,
-                    modifier = Modifier.size(30.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
+                IconPlate(providerIcon(selectedProviderId), accent = true)
                 Text(
                     text = selectedPreset.displayName,
-                    modifier = Modifier.padding(start = 12.dp),
-                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(start = 14.dp),
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
@@ -242,7 +272,13 @@ private fun FlorisStepLayoutScope.OwnKeyPage(onSaveKey: (providerId: String, key
             if (isRecommended) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = stringRes(R.string.setup__provider__recommended),
+                    text = stringRes(
+                        if (forRewording) {
+                            R.string.rewording_setup__recommended
+                        } else {
+                            R.string.setup__provider__recommended
+                        },
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -255,32 +291,33 @@ private fun FlorisStepLayoutScope.OwnKeyPage(onSaveKey: (providerId: String, key
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = if (isRecommended) {
+            Spacer(modifier = Modifier.height(16.dp))
+            NumberedSteps(
+                if (isRecommended) {
                     stringRes(R.string.setup__provider__steps_groq)
                 } else {
                     stringRes(R.string.setup__provider__steps_generic, "provider" to selectedPreset.displayName)
                 },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
-            FilledTonalButton(
-                modifier = Modifier.fillMaxWidth(),
+            // The strongest button is always the next one to press: this until there is a key, then the one
+            // that saves it.
+            Spacer(modifier = Modifier.height(20.dp))
+            SetupButton(
+                label = stringRes(R.string.setup__provider__open_btn, "provider" to selectedPreset.displayName),
+                icon = Icons.AutoMirrored.Filled.OpenInNew,
+                weight = if (apiKey.isBlank()) ButtonWeight.MAIN else ButtonWeight.OTHER,
                 onClick = { selectedPreset.apiKeyUrl?.let { context.launchUrl(it) } },
-            ) {
-                Text(stringRes(R.string.setup__provider__open_btn, "provider" to selectedPreset.displayName))
-            }
+            )
 
             // Paste-first: the user has just copied the key on the provider page, so the common path
             // needs no on-screen keyboard — which would otherwise cover this cramped step. Typing
             // stays available underneath.
             val clipboardEmptyMsg = stringRes(R.string.setup__provider__clipboard_empty)
-            Spacer(modifier = Modifier.height(8.dp))
-            FilledTonalButton(
-                modifier = Modifier.fillMaxWidth(),
+            Spacer(modifier = Modifier.height(10.dp))
+            SetupButton(
+                label = stringRes(R.string.setup__provider__paste_btn),
+                icon = Icons.Default.ContentPaste,
                 onClick = {
                     val pasted = readClipboardText(context)?.trim()
                     if (pasted.isNullOrBlank()) {
@@ -290,9 +327,7 @@ private fun FlorisStepLayoutScope.OwnKeyPage(onSaveKey: (providerId: String, key
                         pasteHint = null
                     }
                 },
-            ) {
-                Text(stringRes(R.string.setup__provider__paste_btn))
-            }
+            )
 
             if (apiKey.isNotBlank()) {
                 Spacer(modifier = Modifier.height(10.dp))
@@ -312,29 +347,32 @@ private fun FlorisStepLayoutScope.OwnKeyPage(onSaveKey: (providerId: String, key
                 )
             }
 
-            TextButton(onClick = { showManualEntry = !showManualEntry }) {
-                Text(stringRes(R.string.setup__provider__enter_manually))
-            }
+            Spacer(modifier = Modifier.height(10.dp))
+            SetupButton(
+                label = stringRes(R.string.setup__provider__enter_manually),
+                icon = Icons.Default.Keyboard,
+                weight = ButtonWeight.PAST,
+                onClick = { showManualEntry = !showManualEntry },
+            )
             if (showManualEntry) {
                 OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                     value = apiKey,
                     onValueChange = { apiKey = it },
                     singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
                     label = { Text(stringRes(R.string.setup__provider__key_field)) },
                 )
             }
 
             if (apiKey.isNotBlank()) {
-                Spacer(modifier = Modifier.height(10.dp))
-                // A plain Button rather than the layout's StepButton: that one is an extension on
-                // FlorisStepLayoutScope, and inside this Card the receiver is out of reach.
-                Button(
-                    modifier = Modifier.fillMaxWidth(),
+                Spacer(modifier = Modifier.height(16.dp))
+                SetupButton(
+                    label = stringRes(R.string.setup__provider__save_btn),
+                    trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
+                    weight = ButtonWeight.MAIN,
                     onClick = { onSaveKey(selectedProviderId, apiKey) },
-                ) {
-                    Text(stringRes(R.string.setup__provider__save_btn))
-                }
+                )
             }
         }
     }
@@ -342,8 +380,8 @@ private fun FlorisStepLayoutScope.OwnKeyPage(onSaveKey: (providerId: String, key
     // Changing provider is its own card rather than a disclosure triangle: it is a decision, not a
     // detail, and the marks make the choice legible before the menu is even opened.
     Spacer(modifier = Modifier.height(12.dp))
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+    Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors()) {
+        Column(modifier = Modifier.padding(20.dp)) {
             Text(
                 text = stringRes(R.string.setup__provider__other_provider),
                 style = MaterialTheme.typography.titleSmall,
@@ -357,40 +395,36 @@ private fun FlorisStepLayoutScope.OwnKeyPage(onSaveKey: (providerId: String, key
             )
             Spacer(modifier = Modifier.height(10.dp))
             Box {
-                FilledTonalButton(onClick = { providerMenuExpanded = true }) {
-                    Icon(
-                        imageVector = providerIcon(selectedProviderId),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.padding(start = 8.dp))
-                    Text("${selectedPreset.displayName}  ▾")
-                }
+                SelectButton(
+                    label = selectedPreset.displayName,
+                    icon = providerIcon(selectedProviderId),
+                    onClick = { providerMenuExpanded = true },
+                )
                 DropdownMenu(
                     expanded = providerMenuExpanded,
                     onDismissRequest = { providerMenuExpanded = false },
                 ) {
-                    ProviderRegistry.presets
-                        .filter { it.capabilities.transcription }
-                        // Neither has a key page and there is nothing to paste: Dictate Cloud is the other
-                        // card, and the on-device engine has a page of its own.
-                        .filter { it.id != ProviderRegistry.CLOUD.id && it.id != ProviderRegistry.LOCAL.id }
-                        .forEach { preset ->
-                            DropdownMenuItem(
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = providerIcon(preset.id),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(20.dp),
-                                    )
-                                },
-                                text = { Text(preset.displayName) },
-                                onClick = {
-                                    selectedProviderId = preset.id
-                                    providerMenuExpanded = false
-                                },
-                            )
-                        }
+                    offered.forEach { preset ->
+                        DropdownMenuItem(
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = providerIcon(preset.id),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                            },
+                            text = { Text(preset.displayName) },
+                            onClick = {
+                                // A key belongs to its provider: the one filled in for the provider before
+                                // goes, one that was typed in stays.
+                                if (apiKey.isBlank() || apiKey == savedKeys[selectedProviderId]) {
+                                    apiKey = savedKeys[preset.id].orEmpty()
+                                }
+                                selectedProviderId = preset.id
+                                providerMenuExpanded = false
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -451,42 +485,48 @@ private fun FlorisStepLayoutScope.OnDeviceModels(
             if (index == 0) R.string.setup__provider__local_recommended else R.string.setup__provider__local_bigger,
         )
         val percent = downloads[spec.id]?.takeIf { it.error == null }?.percent
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp)) {
+        Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors()) {
+            Column(modifier = Modifier.padding(20.dp)) {
                 ModelHeading(spec)
                 Text(
                     text = note,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(top = 4.dp, bottom = 10.dp),
+                    modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
                 )
                 when {
                     percent != null -> ModelStatus(
                         stringRes(R.string.dictate__local_model_downloading, "percent" to percent),
+                        Icons.Default.Download,
                     )
-                    spec.id !in installed -> FilledTonalButton(
-                        modifier = Modifier.fillMaxWidth(),
+                    spec.id !in installed -> SetupButton(
+                        label = stringRes(R.string.setup__provider__local_download_btn),
+                        icon = Icons.Default.Download,
                         onClick = { onDownload(spec) },
-                    ) {
-                        Text(stringRes(R.string.setup__provider__local_download_btn))
-                    }
-                    spec.id == activeModelId -> ModelStatus(stringRes(R.string.dictate__local_model_status_active))
-                    else -> FilledTonalButton(
-                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    spec.id == activeModelId -> ModelStatus(
+                        stringRes(R.string.dictate__local_model_status_active),
+                        Icons.Default.CheckCircle,
+                    )
+                    else -> SetupButton(
+                        label = stringRes(R.string.setup__provider__local_use_btn),
+                        icon = Icons.Default.Check,
                         onClick = { onUse(spec) },
-                    ) {
-                        Text(stringRes(R.string.setup__provider__local_use_btn))
-                    }
+                    )
                 }
             }
         }
     }
-    TextButton(modifier = Modifier.padding(top = 6.dp), onClick = onOpenAllModels) {
-        Text(stringRes(R.string.setup__provider__local_all_models))
-    }
+    Spacer(modifier = Modifier.height(16.dp))
+    SetupButton(
+        label = stringRes(R.string.setup__provider__local_all_models),
+        icon = Icons.AutoMirrored.Filled.List,
+        weight = ButtonWeight.PAST,
+        onClick = onOpenAllModels,
+    )
 }
 
-/** "Spoken language: German ▾", over every language Dictate knows: Whisper alone reads all but Cantonese. */
+/** "Spoken language: German", over every language Dictate knows: Whisper alone reads all but Cantonese. */
 @Composable
 private fun SpokenLanguage(language: String, onChoose: (code: String) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
@@ -500,9 +540,7 @@ private fun SpokenLanguage(language: String, onChoose: (code: String) -> Unit) {
             modifier = Modifier.padding(end = 12.dp),
         )
         Box {
-            FilledTonalButton(onClick = { expanded = true }) {
-                Text("${DictateLanguages.of(language).displayName()}  ▾")
-            }
+            SelectButton(DictateLanguages.of(language).displayName(), onClick = { expanded = true })
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 languages.forEach {
                     DropdownMenuItem(
@@ -519,13 +557,21 @@ private fun SpokenLanguage(language: String, onChoose: (code: String) -> Unit) {
 }
 
 @Composable
-private fun ModelStatus(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.primary,
-        fontWeight = FontWeight.Medium,
-    )
+private fun ModelStatus(text: String, icon: ImageVector) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp),
+        )
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+    }
 }
 
 /** What a model is called, what it covers and how big it is: the size decides, so it stands before any button. */
@@ -533,7 +579,7 @@ private fun ModelStatus(text: String) {
 internal fun ModelHeading(spec: LocalModelSpec) {
     Text(
         text = spec.displayName,
-        style = MaterialTheme.typography.titleSmall,
+        style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.SemiBold,
     )
     Text(
@@ -558,13 +604,11 @@ internal fun MoreWayRow(
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.size(22.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
+        // As wide as the plate of a WayCard, so that the texts line up under each other.
+        Box(modifier = Modifier.width(44.dp), contentAlignment = Alignment.Center) {
+            IconPlate(icon, accent = false, size = 36.dp)
+        }
+        Column(modifier = Modifier.weight(1f).padding(start = 14.dp, end = 8.dp)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,
@@ -596,15 +640,10 @@ private fun WayCard(
     note: String? = null,
     onClick: () -> Unit,
 ) {
-    Card(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
+    Card(modifier = Modifier.fillMaxWidth(), shape = SetupCardShape, colors = setupCardColors(), onClick = onClick) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(30.dp),
-                tint = MaterialTheme.colorScheme.primary,
-            )
-            Column(modifier = Modifier.weight(1f).padding(start = 16.dp, end = 8.dp)) {
+            IconPlate(icon, accent = true)
+            Column(modifier = Modifier.weight(1f).padding(start = 14.dp, end = 8.dp)) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,

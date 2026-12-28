@@ -663,9 +663,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Licencje stron trzecich</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Licencje zewnętrznych bibliotek zawartych w tej aplikacji</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Witaj!</string>
     <string name="setup__choose__text">Każdy sposób działa w każdej aplikacji i w każdej chwili możesz go zmienić.</string>
-    <string name="setup__choose__phone_body">Za darmo i bez konta, a twój głos nie opuszcza telefonu. Jednorazowe pobranie: {model}</string>
+    <string name="setup__choose__phone_body">Za darmo i bez konta, a twój głos nie opuszcza telefonu. Przeformułowanie tekstów działa tylko online. Jednorazowe pobranie: {model}</string>
     <string name="setup__choose__phone_weak">{language}: tutaj usługi online są wyraźnie dokładniejsze.</string>
     <string name="setup__choose__cloud_body">Online, bez konta i bez klucza. Kupujesz minuty dyktowania przez Google Play i nigdy nie tracą ważności. Nieco drożej niż bezpośrednio u dostawcy.</string>
     <string name="setup__choose__own_body">Online, z kluczem od Groq, OpenAI, Google i innych. Płacisz bezpośrednio dostawcy, a Groq jest bezpłatny do dziennego limitu. Zajmuje około dwóch minut.</string>
@@ -707,6 +706,16 @@
     <string name="setup__finish__model_body">Także na telefonie i bez stałych kosztów, ale do pobrania jest więcej: {model}</string>
     <string name="setup__finish__online_title">Rozpoznawanie mowy online</string>
     <string name="setup__finish__online_body">Często dokładniejsze i potrafi przeredagować twoje teksty. Kosztuje lub ma dzienny limit.</string>
+    <string name="rewording_setup__title">Skonfiguruj przeformułowanie</string>
+    <string name="rewording_setup__intro">AI poprawia, tłumaczy lub przeformułowuje twój tekst, gdy dotkniesz promptu. Do tego potrzebna jest usługa online.</string>
+    <string name="rewording_setup__dictation_stays">Dyktowanie zostaje na telefonie. Wysyłany jest tylko tekst, który przeformułowujesz.</string>
+    <string name="rewording_setup__cloud_body">Bez konta i bez klucza. Kupujesz środki przez Google Play i nigdy nie tracą ważności. Nieco drożej niż bezpośrednio u dostawcy.</string>
+    <string name="rewording_setup__server_body">Model AI, który prowadzisz sam, na przykład z Ollama, albo dowolny punkt końcowy zgodny z OpenAI.</string>
+    <string name="rewording_setup__recommended">Polecamy <b>Groq</b> – jest szybki i bezpłatny do dziennego limitu.</string>
+    <string name="rewording_setup__hide_text">Nie potrzebujesz tego? W każdej chwili włączysz to ponownie w ustawieniach, w sekcji „Przeformułowanie (AI)”.</string>
+    <string name="rewording_setup__hide_btn">Ukryj przeformułowanie</string>
+    <string name="rewording_setup__ready_title">Przeformułowanie jest gotowe</string>
+    <string name="rewording_setup__ready_text">Napisz coś, a potem dotknij promptu na klawiaturze.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Polityka prywatności</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repozytorium</string>
     <string name="setup__enable_ime__title">Wlącz {app_name}</string>
@@ -1409,6 +1418,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">W poleceniu na żywo to, co mówisz, jest poleceniem, a nie tekstem. Najpierw zaznacz tekst, na którym ma działać, albo dyktuj przyciskiem mikrofonu.</string>
     <string name="dictate__error_rewording_default_model">%1$s to wbudowany domyślny model dostawcy %2$s, a nie wybrany przez Ciebie. Wybierz model przeredagowania w sekcji Dostawcy AI.</string>
     <string name="dictate__notice_rewording_failed">Przeformułowanie nie powiodło się – wstawiono surowy tekst</string>
+    <string name="dictate__rewording_needs_online">Przeformułowanie wymaga usługi online</string>
+    <string name="dictate__action_set_up">Ustaw</string>
     <string name="dictate__error_overlay_insert_clipboard">Ta aplikacja nie przyjęła tekstu. Jest w schowku — przytrzymaj pole i wklej.</string>
     <string name="dictate__error_invalid_api_key">Sprawdź swój klucz API</string>
     <string name="dictate__error_quota_exceeded">Osiągnięto limit lub przydział</string>

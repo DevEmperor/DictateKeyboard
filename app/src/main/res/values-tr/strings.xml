@@ -654,9 +654,8 @@
     <string name="about__third_party_licenses__title" comment="Preference title">Üçüncü taraf lisansları</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Bu uygulamada yer alan üçüncü taraf kütüphanelerin lisansları</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">Hoş geldiniz!</string>
     <string name="setup__choose__text">Hepsi her uygulamada çalışır ve istediğiniz zaman değiştirebilirsiniz.</string>
-    <string name="setup__choose__phone_body">Ücretsiz ve hesapsız, sesiniz de telefonunuzdan çıkmaz. Bir kez indirilir: {model}</string>
+    <string name="setup__choose__phone_body">Ücretsiz ve hesapsız, sesiniz de telefonunuzdan çıkmaz. Metinleri yeniden ifade etmek yalnızca çevrimiçi çalışır. Bir kez indirilir: {model}</string>
     <string name="setup__choose__phone_weak">{language}: burada çevrimiçi hizmetler belirgin biçimde daha doğru.</string>
     <string name="setup__choose__cloud_body">Çevrimiçi, hesap ve anahtar gerekmez. Dikte dakikalarını Google Play üzerinden satın alırsınız ve süreleri hiç dolmaz. Doğrudan bir sağlayıcıya gitmekten biraz daha pahalı.</string>
     <string name="setup__choose__own_body">Çevrimiçi; Groq, OpenAI, Google ve diğerlerinden bir anahtarla. Sağlayıcıya doğrudan ödersiniz, Groq günlük bir sınıra kadar ücretsizdir. Yaklaşık iki dakika sürer.</string>
@@ -698,6 +697,16 @@
     <string name="setup__finish__model_body">Bu da telefonunuzda ve sürekli ücret olmadan çalışır, ama indirme daha büyüktür: {model}</string>
     <string name="setup__finish__online_title">Çevrimiçi konuşma tanıma</string>
     <string name="setup__finish__online_body">Çoğu zaman daha doğrudur ve metinlerinizi yeniden ifade edebilir. Ücretlidir veya günlük sınırı vardır.</string>
+    <string name="rewording_setup__title">Yeniden ifade etmeyi ayarla</string>
+    <string name="rewording_setup__intro">Bir komuta dokunduğunuzda yapay zekâ metninizi düzeltir, çevirir veya yeniden ifade eder. Bunun için çevrimiçi bir hizmet gerekir.</string>
+    <string name="rewording_setup__dictation_stays">Dikte telefonunuzda kalır. Yalnızca yeniden ifade ettirdiğiniz metin gönderilir.</string>
+    <string name="rewording_setup__cloud_body">Hesap ve anahtar gerekmez. Kontörü Google Play üzerinden satın alırsınız ve süresi hiç dolmaz. Doğrudan bir sağlayıcıya gitmekten biraz daha pahalı.</string>
+    <string name="rewording_setup__server_body">Kendi çalıştırdığınız bir yapay zekâ modeli, örneğin Ollama ile, ya da OpenAI uyumlu herhangi bir uç nokta.</string>
+    <string name="rewording_setup__recommended"><b>Groq</b>’u öneriyoruz — hızlıdır ve günlük sınıra kadar ücretsizdir.</string>
+    <string name="rewording_setup__hide_text">Gerekmiyor mu? Ayarlarda “Yeniden ifade etme (yapay zekâ)” altından istediğiniz zaman yeniden açabilirsiniz.</string>
+    <string name="rewording_setup__hide_btn">Yeniden ifade etmeyi gizle</string>
+    <string name="rewording_setup__ready_title">Yeniden ifade etme hazır</string>
+    <string name="rewording_setup__ready_text">Bir şey yazın, ardından klavyedeki bir komuta dokunun.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Gizlilik politikası</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Depo</string>
     <string name="setup__enable_ime__title">{app_name} uygulamasını etkinleştirin</string>
@@ -1374,6 +1383,8 @@
     <string name="dictate__error_live_prompt_without_text_detail">Canlı komutta söylediğiniz şey metin değil, talimattır. Önce üzerinde çalışacağı metni seçin veya dikte etmek için mikrofon düğmesini kullanın.</string>
     <string name="dictate__error_rewording_default_model">%1$s, %2$s sağlayıcısının yerleşik varsayılan modelidir, senin seçtiğin değil. Yapay zekâ sağlayıcıları bölümünden bir yeniden ifade modeli seç.</string>
     <string name="dictate__notice_rewording_failed">Yeniden ifade etme başarısız – ham metin eklendi</string>
+    <string name="dictate__rewording_needs_online">Yeniden ifade için çevrimiçi hizmet gerekir</string>
+    <string name="dictate__action_set_up">Ayarla</string>
     <string name="dictate__error_overlay_insert_clipboard">Bu uygulama metni kabul etmedi. Metin panoda — alana uzun basıp yapıştırın.</string>
     <string name="dictate__error_invalid_api_key">API anahtarınızı kontrol edin</string>
     <string name="dictate__error_quota_exceeded">Kota veya sınıra ulaşıldı</string>

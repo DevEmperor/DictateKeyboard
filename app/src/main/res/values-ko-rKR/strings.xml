@@ -309,7 +309,6 @@
     <string name="about__third_party_licenses__title" comment="Preference title">서드파티 라이선스</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">이 앱에서 사용하는 서드파티 라이브러리의 라이선스</string>
     <!-- Setup UI strings -->
-    <string name="setup__title" comment="Title of Setup">어서오세요!</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">개인 정보 보호 정책</string>
     <string name="setup__footer__repository" comment="Repository label for URL">리포지터리</string>
     <string name="setup__enable_ime__title">{app_name} 켜기</string>
