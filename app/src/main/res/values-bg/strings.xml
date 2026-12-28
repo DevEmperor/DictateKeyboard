@@ -469,6 +469,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">пример: превключване на езика с плъзгане, плъзгащо писане</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">пример: придвижване на курсора с жест</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Клавиатура</string>
+    <string name="pref__keyboard__group_keys__label">Клавиши</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Ред с цифрите</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Показва се ред с цифрите над първия ред</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Ред с цифрите в подсказка</string>
@@ -528,8 +529,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Разменят се бутоните, превключващи редовете</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Брояч на избраното</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Думи и знаци в избрания текст</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Автоматично разтваряне/сгъване</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Автоматично се разтваря/сгъва споделения ред с действия, на базата на състоянието</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Място на реда с действия</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Втори действия</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Задръжте бутон от Smartbar, за да изпълните второ действие</string>
@@ -572,16 +571,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Потребителски речнци</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Търси в потребителските речници</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Потребителски речници</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Системен потребителски речник</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Предлагат се думи от системния потребителски речник</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Управление на системния потреб. речник</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Преглед, добавяне и премахване на думи от системния потребителски речник</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Потребителски речник към приложението</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Предлагат се думи от потребителския речник към приложението</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Управление на потреб. речник към приложението</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Преглед, добавяне и премахване на думи от потребителския речник към приложението</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Потребителски речник към приложението</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Системен потребителски речник</string>
+    <string name="settings__dictionary__summary">Вашите и научените думи</string>
+    <string name="settings__dictionary__group_dictate">В Dictate</string>
+    <string name="settings__dictionary__group_android">В Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Използване на речника на Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Предлага думите, които ползват и други клавиатури</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Редактиране на речника на Android</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Преглед, добавяне и премахване на думи</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Използване на речника на Dictate</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Предлага думите, които сте добавили</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Редактиране на речника на Dictate</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Преглед, добавяне и премахване на думи</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Речник на Dictate</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Речник на Android</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Потребителският речник не съдържа никакви думи.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Честота: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Честота: {freq} | ключова дума: {shortcut}</string>
@@ -757,10 +759,10 @@
     <string name="backup_and_restore__back_up__files">Изберете какво да бъде архивирано</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Настройки</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">API ключове и пароли</string>
-    <string name="backup_and_restore__back_up__credentials_warning">Този архив съдържа вашите API ключове и пароли в явен текст, както и кредита ви в Dictate Cloud — всеки, който го получи, може да диктува за ваша сметка. Не го предавайте, а ако вече сте го направили, сменете ключа при доставчика си. Всичко друго, отметнато по-долу, пътува с него, включително историята на транскрипциите и клипборда.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">Този архив не съдържа API ключове, пароли или кредит в Dictate Cloud, така че може да бъде предаден, но и вашите няма да възстанови. Всичко друго, отметнато по-долу, остава в него, включително историята на транскрипциите и клипборда.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">Този архив не съдържа API ключове и пароли, но съдържа всичко, отметнато по-долу: историята на транскрипциите заедно със запазените записи, клипборда, вашите промптове и думите, които клавиатурата е научила от вас.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">Този архив е шифрован с вашата парола и всичко, отметнато по-долу, може да бъде възстановено само с нея. Ако забравите паролата, никой не може да възстанови това резервно копие – дори вие.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">Този архив съдържа вашите API ключове, пароли и кредита ви в Dictate Cloud в явен текст. Всеки, който го получи, може да диктува за ваша сметка. Не го предавайте.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">Този архив не съдържа API ключове, пароли и кредит в Dictate Cloud, но съдържа всичко, отметнато по-долу.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">Този архив не съдържа API ключове и пароли, но съдържа лично съдържание: всичко, отметнато по-долу.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Този архив е шифрован с вашата парола. Ако я забравите, никой не може да възстанови копието, дори вие.</string>
     <string name="backup_and_restore__back_up__password">Защита с парола</string>
     <string name="backup_and_restore__back_up__password_enabled">Шифроване с парола</string>
     <string name="backup_and_restore__back_up__password_too_short">Поне {count} знака</string>
@@ -846,6 +848,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Внасяне от системната междинна памет</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Изнасяне в системната междинна памет</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Предложения от междинната памет</string>
+    <string name="pref__clipboard__group_copy_paste__label">Копиране и поставяне</string>
+    <string name="pref__clipboard__group_internal__label">Собствена междинна памет на Dictate</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Предложения от съдържанието на междинната памет</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Изрязване при копиране</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Премахва интервалите и новите редове в краищата</string>
@@ -1315,6 +1319,7 @@
     <string name="dictate__floating_button_title">Плаващ бутон</string>
     <string name="dictate__floating_button_enable_title">Плаващ бутон за диктуване</string>
     <string name="dictate__floating_button_enable_summary">Показвай плаващ бутон за диктуване във всяко приложение, дори когато е активна друга клавиатура.</string>
+    <string name="dictate__floating_button_off_hint">Включете го, за да изберете кога се показва и как изглежда.</string>
     <string name="dictate__floating_button_permission_group">Настройка</string>
     <string name="dictate__floating_button_service_title">Услуга за достъпност</string>
     <string name="dictate__floating_button_service_enabled">Включена · докоснете, за да отворите системните настройки</string>
@@ -2520,8 +2525,8 @@
     <string name="dictate__cloud_row_summary_none">Купете кредит за диктовка — без API ключ</string>
     <string name="dictate__cloud_row_summary_balance">Остават {minutes} минути кредит</string>
     <string name="dictate__cloud_intro_title">Диктовка без API ключ</string>
-    <string name="dictate__cloud_intro_body">Купете кредит за диктовка направо тук, в приложението. Без акаунт при ИИ доставчик, без API ключ, без абонамент. Кредитът не изтича и се изразходва само когато наистина го използвате: минута диктовка струва минута, преформулиране — около две секунди.</string>
-    <string name="dictate__cloud_intro_alternative">Това е напълно доброволно. Dictate работи също толкова добре със собствения ви ключ при доставчик по ваш избор — няколко са безплатни — и тогава запазвате акаунта си и плащате директно на доставчика по неговите цени.</string>
+    <string name="dictate__cloud_intro_body">Купете кредит тук и диктувайте веднага: без акаунт, без API ключ, без абонамент. Той не изтича. Минута диктовка струва минута, преформулиране — около 7 секунди.</string>
+    <string name="dictate__cloud_intro_alternative">Също толкова добре работи с ваш собствен ключ при доставчик. Няколко са безплатни.</string>
     <string name="dictate__cloud_use_own_provider_btn">По-скоро собствен доставчик</string>
     <string name="dictate__cloud_balance_label">Оставащ кредит</string>
     <string name="dictate__cloud_balance_minutes">{minutes} мин</string>
@@ -2555,7 +2560,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Запази профила</string>
     <string name="dictate__cloud_notice_dismiss">Добре</string>
     <string name="dictate__cloud_recovery_title">Код за възстановяване</string>
-    <string name="dictate__cloud_recovery_explain">Запишете си този код. Google не възстановява изразходван кредит след преинсталиране, така че този код е единственият начин да пренесете оставащите си минути на нов телефон. Той ви позволява и да ползвате същия кредит на второ устройство.</string>
+    <string name="dictate__cloud_recovery_explain">Запишете си този код. Само с него ще си върнете кредита след преинсталиране или на нов телефон. Важи и на второ устройство.</string>
     <string name="dictate__cloud_recovery_copy">Копирай кода за възстановяване</string>
     <string name="dictate__cloud_recovery_copied">Кодът за възстановяване е копиран</string>
     <string name="dictate__cloud_recovery_restore_btn">Възстанови кредита</string>
@@ -2572,9 +2577,9 @@
     <string name="dictate__cloud_devices_never_used">Още не е ползвано</string>
     <string name="dictate__cloud_recovery_error">Сървърът е недостъпен. Проверете връзката си и опитайте отново.</string>
     <string name="dictate__cloud_limits_title">Какво Dictate Cloud не прави</string>
-    <string name="dictate__cloud_limits_body">Транскрибиране на живо, докато говорите, няма с кредит — струва около четири пъти повече на минута, а машината в устройството го прави офлайн и безплатно. ИИ моделът и колко мисли се задават от сървъра, затова изборът на модел, усилието за разсъждение и собствените адреси остават изключени. Всичко останало е непроменено: подсказки, история, плаващият бутон, дългата диктовка и часовникът.</string>
+    <string name="dictate__cloud_limits_body">Тук няма текст на живо, докато говорите; разпознаването на устройството го прави безплатно. ИИ моделът и усилието му за разсъждение са зададени. Всичко останало работи както обикновено.</string>
     <string name="dictate__cloud_privacy_title">Какво се съхранява</string>
-    <string name="dictate__cloud_privacy_body">Записите и текстовете ви се препращат и никога не се записват на диск. Пазят се само числа: кой акаунт, кога, колко дълго и дали е сработило. Зад кредитния акаунт няма име, няма имейл и няма Google акаунт — само случаен идентификатор.</string>
+    <string name="dictate__cloud_privacy_body">Записите и текстовете ви само се препращат и никога не се съхраняват. Пази се кога сте диктували, колко дълго и дали е успяло, под случаен идентификатор без име, имейл или акаунт в Google.</string>
     <string name="dictate__cloud_other_way_title">Собственият ви доставчик остава възможен</string>
     <string name="dictate__cloud_other_way_body">По всяко време можете да преминете към собствения си API ключ и обратно. Кредитът ви остава там, където е.</string>
     <string name="dictate__error_out_of_credit">Кредитът е изчерпан</string>

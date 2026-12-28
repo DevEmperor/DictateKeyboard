@@ -33,7 +33,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Label
+import androidx.compose.material.icons.outlined.Abc
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
+import androidx.compose.material.icons.outlined.AspectRatio
+import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material.icons.outlined.FormatListNumbered
+import androidx.compose.material.icons.outlined.Preview
+import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.outlined.Delete
@@ -168,6 +179,7 @@ fun MediaScreen() = FlorisScreen {
             )
             ListPreference(
                 prefs.emoji.historyPinnedUpdateStrategy,
+                icon = Icons.Outlined.PushPin,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_history_pinned_update_strategy"),
                 title = stringRes(R.string.prefs__media__emoji_history_pinned_update_strategy),
                 entries = enumDisplayEntriesOf(EmojiHistory.UpdateStrategy::class),
@@ -175,6 +187,7 @@ fun MediaScreen() = FlorisScreen {
             )
             ListPreference(
                 prefs.emoji.historyRecentUpdateStrategy,
+                icon = Icons.Outlined.SwapVert,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_history_recent_update_strategy"),
                 title = stringRes(R.string.prefs__media__emoji_history_recent_update_strategy),
                 entries = enumDisplayEntriesOf(EmojiHistory.UpdateStrategy::class),
@@ -183,6 +196,7 @@ fun MediaScreen() = FlorisScreen {
             DialogSliderPreference(
                 primaryPref = prefs.emoji.historyPinnedMaxSize,
                 secondaryPref = prefs.emoji.historyRecentMaxSize,
+                icon = Icons.Outlined.FormatListNumbered,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_history_max_size"),
                 title = stringRes(R.string.prefs__media__emoji_history_max_size),
                 primaryLabel = stringRes(R.string.emoji__history__pinned),
@@ -200,6 +214,7 @@ fun MediaScreen() = FlorisScreen {
                 enabledIf = { prefs.emoji.historyEnabled.isTrue() },
             )
             Preference(
+                icon = Icons.Outlined.RestartAlt,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_history_pinned_reset"),
                 title = stringRes(R.string.prefs__media__emoji_history_pinned_reset),
                 onClick = {
@@ -208,6 +223,7 @@ fun MediaScreen() = FlorisScreen {
                 enabledIf = { prefs.emoji.historyEnabled.isTrue() },
             )
             Preference(
+                icon = Icons.Outlined.DeleteSweep,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_history_reset"),
                 title = stringRes(R.string.prefs__media__emoji_history_reset),
                 onClick = {
@@ -228,6 +244,7 @@ fun MediaScreen() = FlorisScreen {
             )
             ListPreference(
                 prefs.emoji.suggestionType,
+                icon = Icons.Outlined.TextFields,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_suggestion_type"),
                 title = stringRes(R.string.prefs__media__emoji_suggestion_type),
                 entries = enumDisplayEntriesOf(EmojiSuggestionType::class),
@@ -235,6 +252,7 @@ fun MediaScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.emoji.suggestionUpdateHistory,
+                icon = Icons.Outlined.Sync,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_suggestion_update_history"),
                 title = stringRes(R.string.prefs__media__emoji_suggestion_update_history),
                 summary = stringRes(R.string.prefs__media__emoji_suggestion_update_history__summary),
@@ -244,6 +262,7 @@ fun MediaScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.emoji.suggestionCandidateShowName,
+                icon = Icons.AutoMirrored.Outlined.Label,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_suggestion_candidate_show_name"),
                 title = stringRes(R.string.prefs__media__emoji_suggestion_candidate_show_name),
                 summary = stringRes(R.string.prefs__media__emoji_suggestion_candidate_show_name__summary),
@@ -251,6 +270,7 @@ fun MediaScreen() = FlorisScreen {
             )
             DialogSliderPreference(
                 prefs.emoji.suggestionQueryMinLength,
+                icon = Icons.Outlined.Abc,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_suggestion_query_min_length"),
                 title = stringRes(R.string.prefs__media__emoji_suggestion_query_min_length),
                 valueLabel = { length ->
@@ -263,6 +283,7 @@ fun MediaScreen() = FlorisScreen {
             )
             DialogSliderPreference(
                 prefs.emoji.suggestionCandidateMaxCount,
+                icon = Icons.Outlined.FormatListNumbered,
                 modifier = Modifier.settingsSearchAnchor("prefs__media__emoji_suggestion_candidate_max_count"),
                 title = stringRes(R.string.prefs__media__emoji_suggestion_candidate_max_count),
                 valueLabel = { count ->
@@ -484,6 +505,7 @@ fun MediaScreen() = FlorisScreen {
                 )
                 DialogSliderPreference(
                     prefs.sticker.thumbnailSize,
+                    icon = Icons.Outlined.AspectRatio,
                     modifier = Modifier.settingsSearchAnchor("prefs__media__sticker_thumbnail_size"),
                     title = stringRes(R.string.prefs__media__sticker_thumbnail_size),
                     valueLabel = { size -> "$size dp" },
@@ -493,6 +515,7 @@ fun MediaScreen() = FlorisScreen {
                 )
                 DialogSliderPreference(
                     prefs.sticker.historyRecentMaxSize,
+                    icon = Icons.Outlined.FormatListNumbered,
                     modifier = Modifier.settingsSearchAnchor("prefs__media__sticker_history_recent_max_size"),
                     title = stringRes(R.string.prefs__media__sticker_history_recent_max_size),
                     valueLabel = { maxSize ->
@@ -504,16 +527,19 @@ fun MediaScreen() = FlorisScreen {
                 )
                 SwitchPreference(
                     prefs.sticker.confirmBeforeInsert,
+                    icon = Icons.Outlined.Preview,
                     modifier = Modifier.settingsSearchAnchor("prefs__media__sticker_confirm_before_insert"),
                     title = stringRes(R.string.prefs__media__sticker_confirm_before_insert),
                     summary = stringRes(R.string.prefs__media__sticker_confirm_before_insert__summary),
                 )
                 Preference(
+                    icon = Icons.Outlined.RestartAlt,
                     modifier = Modifier.settingsSearchAnchor("prefs__media__sticker_pinned_reset"),
                     title = stringRes(R.string.prefs__media__sticker_pinned_reset),
                     onClick = { scope.launch { StickerHistoryHelper.clearPinned(prefs) } },
                 )
                 Preference(
+                    icon = Icons.Outlined.DeleteSweep,
                     modifier = Modifier.settingsSearchAnchor("prefs__media__sticker_history_reset"),
                     title = stringRes(R.string.prefs__media__sticker_history_reset),
                     onClick = { scope.launch { StickerHistoryHelper.clearRecent(prefs) } },

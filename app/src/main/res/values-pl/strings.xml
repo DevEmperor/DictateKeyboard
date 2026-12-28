@@ -469,6 +469,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">np. przesunięcie zmieniające język, pisanie przesuwaniem</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">np. gest kontroli karetki (kursora)</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Klawiatura</string>
+    <string name="pref__keyboard__group_keys__label">Klawisze</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Wiersz numeryczny</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Pokaż wiersz liczb nad układem znaków</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Zasugerowany rząd liczb</string>
@@ -528,8 +529,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Odwraca wiersze akcji</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Licznik zaznaczenia</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Słowa i znaki w zaznaczeniu</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Automatycznie rozwiń/zwiń</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Automatycznie rozszerza/zwęża współdzielony wiersz akcji na podstawie bieżącego stanu</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Rozmieszczenie wiersza czynności</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Akcje dodatkowe</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Przytrzymaj przycisk Smartbara, aby wykonać akcję dodatkową</string>
@@ -572,16 +571,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Użyj wpisów słownika użytkownika</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Wyszukaj hasła w słownikach użytkownika</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Słowniki użytkownika</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Włącz systemowy słownik użytkownika</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Sugeruj słowa przechowywane w słowniku użytkownika systemu</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Zarządzaj systemowym słownikiem użytkownika</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Dodawaj, przeglądaj i usuwaj wpisy do systemowego słownika użytkownika</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Włącz wewnętrzny słownik użytkownika</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Sugeruj słowa przechowywane w wewnętrznym słowniku użytkownika</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Zarządzaj wewnętrznym słownikiem użytkownika</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Dodawaj, przeglądaj i usuwaj wpisy z wewnętrznego słownika użytkownika</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Wewnętrzny Słownik Użytkownika</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Systemowy Słownik Użytkownika</string>
+    <string name="settings__dictionary__summary">Twoje słowa i słowa wyuczone</string>
+    <string name="settings__dictionary__group_dictate">W Dictate</string>
+    <string name="settings__dictionary__group_android">W Androidzie</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Używaj słownika Androida</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Podpowiada słowa, z których korzystają też inne klawiatury</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Edytuj słownik Androida</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Przeglądaj, dodawaj i usuwaj słowa</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Używaj słownika Dictate</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Podpowiada słowa dodane przez ciebie</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Edytuj słownik Dictate</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Przeglądaj, dodawaj i usuwaj słowa</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Słownik Dictate</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Słownik Androida</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Ten słownik użytkownika nie zawiera żadnych słów.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Częstotliwość: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Częstotliwość: {freq} | Skrót: {shortcut}</string>
@@ -758,10 +760,10 @@
     <string name="backup_and_restore__back_up__files">Wybierz, co chcesz zapisać w kopii bezpieczeństwa</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Preferencje</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">Klucze API i hasła</string>
-    <string name="backup_and_restore__back_up__credentials_warning">To archiwum zawiera twoje klucze API i hasła w postaci jawnej, a także twoje środki Dictate Cloud — każdy, kto je otrzyma, może dyktować na twój koszt. Nie przekazuj go dalej, a jeśli już to zrobiłeś, zmień klucz u swojego dostawcy. Wszystko inne zaznaczone poniżej jedzie razem z nim, w tym historia transkrypcji i schowek.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">To archiwum nie zawiera kluczy API, haseł ani środków Dictate Cloud, więc można je przekazać dalej, ale nie przywróci też twoich. Wszystko inne zaznaczone poniżej nadal w nim jest, w tym historia transkrypcji i schowek.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">To archiwum nie zawiera kluczy API ani haseł, ale zawiera wszystko, co zaznaczono poniżej: historię transkrypcji wraz z zachowanymi nagraniami, schowek, twoje prompty i słowa, których klawiatura się od ciebie nauczyła.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">To archiwum jest zaszyfrowane twoim hasłem i wszystko, co zaznaczono poniżej, da się przywrócić tylko z nim. Jeśli zapomnisz hasła, nikt nie przywróci tej kopii zapasowej – nawet ty.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">To archiwum zawiera twoje klucze API, hasła i środki Dictate Cloud w postaci jawnej. Każdy, kto je otrzyma, może dyktować na twój koszt. Nie przekazuj go dalej.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">To archiwum nie zawiera kluczy API, haseł ani środków Dictate Cloud, ale zawiera wszystko, co zaznaczono poniżej.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">To archiwum nie zawiera kluczy API ani haseł, ale zawiera treści osobiste: wszystko, co zaznaczono poniżej.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">To archiwum jest zaszyfrowane twoim hasłem. Jeśli je zapomnisz, nikt nie przywróci tej kopii, nawet ty.</string>
     <string name="backup_and_restore__back_up__password">Ochrona hasłem</string>
     <string name="backup_and_restore__back_up__password_enabled">Zaszyfruj hasłem</string>
     <string name="backup_and_restore__back_up__password_too_short">Co najmniej {count} znaków</string>
@@ -847,6 +849,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Synchronizuj ze schowkiem systemowym</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Synchronizuj do schowka systemowego</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Sugestie schowka</string>
+    <string name="pref__clipboard__group_copy_paste__label">Kopiowanie i wklejanie</string>
+    <string name="pref__clipboard__group_internal__label">Własny schowek Dictate</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Sugestie dotyczące zawartości schowka</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Przycinaj przy kopiowaniu</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Usuwa spacje i znaki nowej linii z końców</string>
@@ -1330,6 +1334,7 @@
     <string name="dictate__floating_button_title">Pływający przycisk</string>
     <string name="dictate__floating_button_enable_title">Pływający przycisk dyktowania</string>
     <string name="dictate__floating_button_enable_summary">Pokazuj pływający przycisk do dyktowania w dowolnej aplikacji, nawet gdy aktywna jest inna klawiatura.</string>
+    <string name="dictate__floating_button_off_hint">Włącz go, aby wybrać, kiedy się pojawia i jak wygląda.</string>
     <string name="dictate__floating_button_permission_group">Konfiguracja</string>
     <string name="dictate__floating_button_service_title">Usługa ułatwień dostępu</string>
     <string name="dictate__floating_button_service_enabled">Włączona · dotknij, aby otworzyć ustawienia systemowe</string>
@@ -2543,8 +2548,8 @@
     <string name="dictate__cloud_row_summary_none">Kup środki na dyktowanie — bez klucza API</string>
     <string name="dictate__cloud_row_summary_balance">Pozostało {minutes} minut środków</string>
     <string name="dictate__cloud_intro_title">Dyktowanie bez klucza API</string>
-    <string name="dictate__cloud_intro_body">Kup środki na dyktowanie wprost tutaj, w aplikacji. Żadnego konta u dostawcy AI, żadnego klucza API, żadnej subskrypcji. Środki nie tracą ważności i są zużywane tylko wtedy, gdy naprawdę z nich korzystasz: minuta dyktowania kosztuje minutę, a przeformułowanie około dwóch sekund.</string>
-    <string name="dictate__cloud_intro_alternative">To całkowicie dobrowolne. Dictate działa równie dobrze z twoim własnym kluczem u wybranego dostawcy — kilku jest bezpłatnych — i wtedy zachowujesz własne konto i płacisz dostawcy bezpośrednio, według jego cen.</string>
+    <string name="dictate__cloud_intro_body">Kup tutaj środki i dyktuj od razu: bez konta, bez klucza API, bez subskrypcji. Nie tracą ważności. Minuta dyktowania kosztuje minutę, przeredagowanie około 7 sekund.</string>
+    <string name="dictate__cloud_intro_alternative">Równie dobrze działa to z twoim własnym kluczem u dostawcy. Kilku jest bezpłatnych.</string>
     <string name="dictate__cloud_use_own_provider_btn">Wolę własnego dostawcę</string>
     <string name="dictate__cloud_balance_label">Pozostałe środki</string>
     <string name="dictate__cloud_balance_minutes">{minutes} min</string>
@@ -2578,7 +2583,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Zachowaj konto</string>
     <string name="dictate__cloud_notice_dismiss">OK</string>
     <string name="dictate__cloud_recovery_title">Kod odzyskiwania</string>
-    <string name="dictate__cloud_recovery_explain">Zapisz sobie ten kod. Google nie przywraca zużytych środków po ponownej instalacji, więc ten kod to jedyny sposób, by przenieść pozostałe minuty na nowy telefon. Pozwala też korzystać z tych samych środków na drugim urządzeniu.</string>
+    <string name="dictate__cloud_recovery_explain">Zapisz ten kod. Tylko z nim odzyskasz środki po ponownej instalacji lub na nowym telefonie. Działa też na drugim urządzeniu.</string>
     <string name="dictate__cloud_recovery_copy">Kopiuj kod odzyskiwania</string>
     <string name="dictate__cloud_recovery_copied">Skopiowano kod odzyskiwania</string>
     <string name="dictate__cloud_recovery_restore_btn">Przywróć środki</string>
@@ -2595,9 +2600,9 @@
     <string name="dictate__cloud_devices_never_used">Jeszcze nieużywane</string>
     <string name="dictate__cloud_recovery_error">Serwer nieosiągalny. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="dictate__cloud_limits_title">Czego Dictate Cloud nie robi</string>
-    <string name="dictate__cloud_limits_body">Transkrypcji na żywo podczas mówienia nie ma przy środkach — kosztuje na minutę mniej więcej czterokrotnie więcej, a silnik na urządzeniu robi to offline i za darmo. Model AI i to, jak długo myśli, ustala serwer, więc wybór modelu, poziom rozumowania i własne punkty końcowe pozostają wyłączone. Cała reszta jest bez zmian: prompty, historia, pływający przycisk, długie dyktowanie i zegarek.</string>
+    <string name="dictate__cloud_limits_body">Tekstu na żywo podczas mówienia tu nie ma; rozpoznawanie na urządzeniu robi to za darmo. Model AI i poziom rozumowania są ustalone. Cała reszta działa jak zwykle.</string>
     <string name="dictate__cloud_privacy_title">Co jest zapisywane</string>
-    <string name="dictate__cloud_privacy_body">Twoje nagrania i teksty są przekazywane dalej i nigdy nie trafiają na dysk. Zapisywane są tylko liczby: które konto, kiedy, jak długo i czy się udało. Za kontem środków nie stoi żadne imię, żaden adres e-mail ani żadne konto Google — tylko losowy identyfikator.</string>
+    <string name="dictate__cloud_privacy_body">Twoje nagrania i teksty są tylko przekazywane dalej i nigdy niezapisywane. Zapisywane jest, kiedy dyktowano, jak długo i czy się udało, pod losowym identyfikatorem bez nazwiska, adresu e-mail i konta Google.</string>
     <string name="dictate__cloud_other_way_title">Własny dostawca pozostaje możliwy</string>
     <string name="dictate__cloud_other_way_body">W każdej chwili możesz przejść na własny klucz API i wrócić z powrotem. Twoje środki zostają tam, gdzie są.</string>
     <string name="dictate__error_out_of_credit">Środki wyczerpane</string>

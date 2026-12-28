@@ -23,6 +23,18 @@ import android.content.IntentFilter
 import android.media.AudioManager
 import android.provider.Settings
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Gesture
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Keyboard
+import androidx.compose.material.icons.filled.Repeat
+import androidx.compose.material.icons.filled.Swipe
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Vibration
+import androidx.compose.material.icons.filled.Waves
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -59,7 +71,6 @@ import org.florisboard.lib.compose.stringRes
 fun InputFeedbackScreen() = FlorisScreen {
     title = stringRes(R.string.settings__input_feedback__title)
     previewFieldVisible = true
-    iconSpaceReserved = false
 
     val context = LocalContext.current
     val vibrator = context.systemVibratorOrNull()
@@ -124,6 +135,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             ListPreference(
                 listPref = prefs.inputFeedback.audioActivationMode,
                 switchPref = prefs.inputFeedback.audioEnabled,
+                icon = Icons.AutoMirrored.Filled.VolumeUp,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__audio_enabled__label"),
                 title = stringRes(R.string.pref__input_feedback__audio_enabled__label),
                 summarySwitchDisabled = stringRes(R.string.pref__input_feedback__audio_enabled__summary_disabled),
@@ -131,6 +143,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             DialogSliderPreference(
                 prefs.inputFeedback.audioVolume,
+                icon = Icons.Default.GraphicEq,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__audio_volume__label"),
                 title = stringRes(R.string.pref__input_feedback__audio_volume__label),
                 valueLabel = { stringRes(R.string.unit__percent__symbol, "v" to it) },
@@ -153,6 +166,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.audioFeatKeyPress,
+                icon = Icons.Default.Keyboard,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__audio_feat_key_press__label"),
                 title = stringRes(R.string.pref__input_feedback__audio_feat_key_press__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_key_press__summary),
@@ -160,6 +174,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.audioFeatKeyLongPress,
+                icon = Icons.Default.TouchApp,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__audio_feat_key_long_press__label"),
                 title = stringRes(R.string.pref__input_feedback__audio_feat_key_long_press__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_key_long_press__summary),
@@ -167,6 +182,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.audioFeatKeyRepeatedAction,
+                icon = Icons.Default.Repeat,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__audio_feat_key_repeated_action__label"),
                 title = stringRes(R.string.pref__input_feedback__audio_feat_key_repeated_action__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_key_repeated_action__summary),
@@ -174,6 +190,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.audioFeatGestureSwipe,
+                icon = Icons.Default.Swipe,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__audio_feat_gesture_swipe__label"),
                 title = stringRes(R.string.pref__input_feedback__audio_feat_gesture_swipe__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_gesture_swipe__summary),
@@ -181,6 +198,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.audioFeatGestureMovingSwipe,
+                icon = Icons.Default.Gesture,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__audio_feat_gesture_moving_swipe__label"),
                 title = stringRes(R.string.pref__input_feedback__audio_feat_gesture_moving_swipe__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_gesture_moving_swipe__summary),
@@ -192,6 +210,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             ListPreference(
                 listPref = prefs.inputFeedback.hapticActivationMode,
                 switchPref = prefs.inputFeedback.hapticEnabled,
+                icon = Icons.Default.Vibration,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_enabled__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_enabled__label),
                 summarySwitchDisabled = stringRes(R.string.pref__input_feedback__haptic_enabled__summary_disabled),
@@ -199,6 +218,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             ListPreference(
                 prefs.inputFeedback.hapticVibrationMode,
+                icon = Icons.Default.Tune,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_vibration_mode__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_vibration_mode__label),
                 enabledIf = { prefs.inputFeedback.hapticEnabled isEqualTo true },
@@ -206,6 +226,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             DialogSliderPreference(
                 prefs.inputFeedback.hapticVibrationDuration,
+                icon = Icons.Default.Timer,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_vibration_duration__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_vibration_duration__label),
                 valueLabel = { stringRes(R.string.unit__milliseconds__symbol, "v" to it) },
@@ -231,6 +252,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             DialogSliderPreference(
                 prefs.inputFeedback.hapticVibrationStrength,
+                icon = Icons.Default.Waves,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_vibration_strength__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_vibration_strength__label),
                 valueLabel = { stringRes(R.string.unit__percent__symbol, "v" to it) },
@@ -259,6 +281,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.hapticFeatKeyPress,
+                icon = Icons.Default.Keyboard,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_feat_key_press__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_feat_key_press__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_key_press__summary),
@@ -266,6 +289,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.hapticFeatKeyLongPress,
+                icon = Icons.Default.TouchApp,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_feat_key_long_press__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_feat_key_long_press__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_key_long_press__summary),
@@ -273,6 +297,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.hapticFeatKeyRepeatedAction,
+                icon = Icons.Default.Repeat,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_feat_key_repeated_action__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_feat_key_repeated_action__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_key_repeated_action__summary),
@@ -280,6 +305,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.hapticFeatGestureSwipe,
+                icon = Icons.Default.Swipe,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_feat_gesture_swipe__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_feat_gesture_swipe__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_gesture_swipe__summary),
@@ -287,6 +313,7 @@ fun InputFeedbackScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.inputFeedback.hapticFeatGestureMovingSwipe,
+                icon = Icons.Default.Gesture,
                 modifier = Modifier.settingsSearchAnchor("pref__input_feedback__haptic_feat_gesture_moving_swipe__label"),
                 title = stringRes(R.string.pref__input_feedback__haptic_feat_gesture_moving_swipe__label),
                 summary = stringRes(R.string.pref__input_feedback__any_feat_gesture_moving_swipe__summary),

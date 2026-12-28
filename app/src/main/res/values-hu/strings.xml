@@ -468,6 +468,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">pl. nyelvváltás húzással, húzva gépelés</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">pl. kurzor húzás</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Billentyűzet</string>
+    <string name="pref__keyboard__group_keys__label">Billentyűk</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Számsor</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Számsor megjelenítése a karakterelrendezés felett</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Tipp számsor</string>
@@ -527,8 +528,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Műveleti kapcsolók váltása</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Kijelölés számlálója</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">A kijelölés szavai és karakterei</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Automatikus kinyitás/összecsukás</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">A megosztott műveleti sor automata kinyitása/összecsukása a pillanatnyi állapot alapján</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Műveleti sor helye</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Másodlagos műveletek</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Tartson nyomva egy Smartbar-gombot másodlagos művelet futtatásához</string>
@@ -571,16 +570,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Felhasználói szótárbejegyzések használata</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Bejegyzések kikeresése a felhasználói szótárakból</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Felhasználói szótárak</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Rendszer felhasználói szótárának engedélyezése</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">A rendszer felhasználói szótárában tárolt szavak ajánlása</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Rendszer felhasználói szótárának kezelése</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Elemek hozzáadása, megtekintése és eltávolítása a rendszer felhasználói szótárából</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Belső felhasználói szótár engedélyezése</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">A belső felhasználói szótárban tárolt szavak ajánlása</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Belső felhasználói szótár kezelése</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Elemek hozzáadása, megtekintése és eltávolítása a belső felhasználói szótárból</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Belső felhasználói szótár</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Rendszer felhasználói szótára</string>
+    <string name="settings__dictionary__summary">Saját és megtanult szavak</string>
+    <string name="settings__dictionary__group_dictate">A Dictate-ben</string>
+    <string name="settings__dictionary__group_android">Az Androidban</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Az Android szótárának használata</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Azokat a szavakat javasolja, amelyeket más billentyűzetek is használnak</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Az Android szótárának szerkesztése</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Szavak megtekintése, hozzáadása és törlése</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">A Dictate szótárának használata</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Az Ön által hozzáadott szavakat javasolja</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">A Dictate szótárának szerkesztése</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Szavak megtekintése, hozzáadása és törlése</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">A Dictate szótára</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Az Android szótára</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Ez a felhasználói szótár egyetlen szót sem tartalmaz.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Gyakoriság: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Gyakoriság: {freq} | Rövidítés: {shortcut}</string>
@@ -757,10 +759,10 @@
     <string name="backup_and_restore__back_up__files">Válassza ki, hogy miről készít biztonsági mentést</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Beállítások</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">API-kulcsok és jelszavak</string>
-    <string name="backup_and_restore__back_up__credentials_warning">Ez az archívum tisztán olvasható formában tartalmazza az API-kulcsaidat és jelszavaidat, valamint a Dictate Cloud egyenlegedet — aki megkapja, a te költségedre diktálhat. Ne add tovább, és ha már megtetted, változtasd meg a kulcsot a szolgáltatónál. Minden más, ami alább be van jelölve, vele együtt utazik, beleértve az átírási előzményeket és a vágólapot.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">Ez az archívum nem tartalmaz API-kulcsot, jelszót és Dictate Cloud egyenleget, így továbbadható, de a tiédet sem állítja vissza. Minden más, ami alább be van jelölve, továbbra is benne van, az átírási előzmények és a vágólap is.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">Ez az archívum nem tartalmaz API-kulcsot és jelszót, de tartalmaz mindent, ami alább be van jelölve: az átírási előzményeket a megtartott felvételekkel, a vágólapot, a promptjaidat és azokat a szavakat, amelyeket a billentyűzet tőled tanult.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">Ez az archívum a jelszavaddal van titkosítva, és mindent, ami alább be van jelölve, csak vele lehet visszaállítani. Ha elfelejted a jelszót, senki sem tudja visszaállítani ezt a biztonsági mentést – még te sem.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">Ez az archívum olvasható formában tartalmazza az API-kulcsait, jelszavait és a Dictate Cloud-egyenlegét. Aki megkapja, az Ön költségére diktálhat. Ne adja tovább.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">Ez az archívum nem tartalmaz API-kulcsokat, jelszavakat és Dictate Cloud-egyenleget, de mindent, ami lent be van jelölve.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">Ez az archívum nem tartalmaz API-kulcsokat és jelszavakat, de személyes tartalmat igen: mindent, ami lent be van jelölve.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Ez az archívum az Ön jelszavával van titkosítva. Ha elfelejti, senki sem tudja visszaállítani a mentést, Ön sem.</string>
     <string name="backup_and_restore__back_up__password">Jelszavas védelem</string>
     <string name="backup_and_restore__back_up__password_enabled">Titkosítás jelszóval</string>
     <string name="backup_and_restore__back_up__password_too_short">Legalább {count} karakter</string>
@@ -846,6 +848,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Szinkronizálás a rendszervágólapról</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Szinkronizálás a rendszervágólapra</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Vágólapjavaslatok</string>
+    <string name="pref__clipboard__group_copy_paste__label">Másolás és beillesztés</string>
+    <string name="pref__clipboard__group_internal__label">A Dictate saját vágólapja</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Vágólaptartalom-javaslatok</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Vágás másoláskor</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Eltávolítja a széleken lévő szóközöket és sortöréseket</string>
@@ -1311,6 +1315,7 @@
     <string name="dictate__floating_button_title">Lebegő gomb</string>
     <string name="dictate__floating_button_enable_title">Lebegő diktálógomb</string>
     <string name="dictate__floating_button_enable_summary">Lebegő gomb megjelenítése, hogy bármely alkalmazásba diktálhass, akkor is, ha másik billentyűzet aktív.</string>
+    <string name="dictate__floating_button_off_hint">Kapcsolja be, és válassza ki, mikor jelenjen meg és hogyan nézzen ki.</string>
     <string name="dictate__floating_button_permission_group">Beállítás</string>
     <string name="dictate__floating_button_service_title">Kisegítő szolgáltatás</string>
     <string name="dictate__floating_button_service_enabled">Bekapcsolva · koppints a rendszerbeállítások megnyitásához</string>
@@ -2516,8 +2521,8 @@
     <string name="dictate__cloud_row_summary_none">Diktálási egyenleg vásárlása — API-kulcs nélkül</string>
     <string name="dictate__cloud_row_summary_balance">Még {minutes} perc egyenleg</string>
     <string name="dictate__cloud_intro_title">Diktálás API-kulcs nélkül</string>
-    <string name="dictate__cloud_intro_body">Vegyen diktálási egyenleget itt, az alkalmazásban. Nincs fiók MI-szolgáltatónál, nincs API-kulcs, nincs előfizetés. Az egyenleg nem jár le, és csak akkor fogy, ha tényleg használja: egy perc diktálás egy percbe kerül, egy átfogalmazás nagyjából két másodpercbe.</string>
-    <string name="dictate__cloud_intro_alternative">Ez teljesen önkéntes. A Dictate ugyanilyen jól működik a saját kulcsával egy tetszőleges szolgáltatónál — több is ingyenes —, és akkor megmarad a saját fiókja, és közvetlenül a szolgáltatónak fizet, az ő árain.</string>
+    <string name="dictate__cloud_intro_body">Vegyen itt egyenleget, és diktáljon azonnal: fiók, API-kulcs és előfizetés nélkül. Nem jár le. Egy perc diktálás egy percbe kerül, egy átfogalmazás körülbelül 7 másodpercbe.</string>
+    <string name="dictate__cloud_intro_alternative">Ugyanolyan jól működik saját kulccsal egy szolgáltatónál. Több is ingyenes.</string>
     <string name="dictate__cloud_use_own_provider_btn">Inkább a saját szolgáltatóm</string>
     <string name="dictate__cloud_balance_label">Fennmaradó egyenleg</string>
     <string name="dictate__cloud_balance_minutes">{minutes} perc</string>
@@ -2551,7 +2556,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Fiók megtartása</string>
     <string name="dictate__cloud_notice_dismiss">OK</string>
     <string name="dictate__cloud_recovery_title">Helyreállítási kód</string>
-    <string name="dictate__cloud_recovery_explain">Írja fel ezt a kódot. A Google újratelepítés után nem állítja vissza az elhasznált egyenleget, így ez a kód az egyetlen mód arra, hogy a maradék perceket új telefonra vigye. Ezzel használhatja ugyanazt az egyenleget egy második eszközön is.</string>
+    <string name="dictate__cloud_recovery_explain">Írja fel ezt a kódot. Újratelepítés után vagy új telefonon csak ezzel kapja vissza az egyenlegét. Egy második eszközön is érvényes.</string>
     <string name="dictate__cloud_recovery_copy">Helyreállítási kód másolása</string>
     <string name="dictate__cloud_recovery_copied">Helyreállítási kód másolva</string>
     <string name="dictate__cloud_recovery_restore_btn">Egyenleg visszaállítása</string>
@@ -2568,9 +2573,9 @@
     <string name="dictate__cloud_devices_never_used">Még nem használt</string>
     <string name="dictate__cloud_recovery_error">A kiszolgáló nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="dictate__cloud_limits_title">Amit a Dictate Cloud nem tud</string>
-    <string name="dictate__cloud_limits_body">Élő átírás beszéd közben egyenleggel nincs — percenként nagyjából négyszer annyiba kerül, az eszközön futó motor pedig offline és ingyen elvégzi. Az MI-modellt és a gondolkodás mértékét a kiszolgáló határozza meg, ezért a modellválasztás, a gondolkodási ráfordítás és a saját végpontok kikapcsolva maradnak. Minden más változatlan: promptok, előzmények, lebegő gomb, hosszú diktálás és az óra.</string>
+    <string name="dictate__cloud_limits_body">Beszéd közbeni élő szöveg itt nincs; ezt az eszközön futó felismerés ingyen tudja. Az MI-modell és a gondolkodási szintje rögzített. Minden más a megszokott módon működik.</string>
     <string name="dictate__cloud_privacy_title">Mit tárolunk</string>
-    <string name="dictate__cloud_privacy_body">A felvételei és szövegei csak áthaladnak, és soha nem íródnak lemezre. Csak számok maradnak meg: melyik fiók, mikor, mennyi ideig, és hogy sikerült-e. Egy egyenlegfiók mögött nincs név, nincs e-mail-cím és nincs Google-fiók — csak egy véletlenszerű azonosító.</string>
+    <string name="dictate__cloud_privacy_body">A felvételeit és szövegeit csak továbbítjuk, soha nem tároljuk. Azt őrizzük meg, mikor diktált, mennyi ideig és sikerült-e, egy véletlenszerű azonosító alatt, név, e-mail-cím és Google-fiók nélkül.</string>
     <string name="dictate__cloud_other_way_title">A saját szolgáltató továbbra is elérhető</string>
     <string name="dictate__cloud_other_way_body">Bármikor átválthat a saját API-kulcsára, és vissza is. Az egyenlege ott marad, ahol van.</string>
     <string name="dictate__error_out_of_credit">Az egyenleg elfogyott</string>

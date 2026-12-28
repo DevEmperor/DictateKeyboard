@@ -294,7 +294,14 @@ fun DictateProvidersScreen() = FlorisScreen {
                 .sortedByDescending { it.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE }
             fun roles(id: String): (@Composable () -> Unit)? =
                 if (id in activeIds) {
-                    { ActiveRoleIcons(id, activeTranscriptionId, activeRewordingId, effectiveFallbackId) }
+                    {
+                        ActiveRoleIcons(
+                            id,
+                            activeTranscriptionId,
+                            activeRewordingId.takeIf { rewordingSetUp }.orEmpty(),
+                            effectiveFallbackId,
+                        )
+                    }
                 } else {
                     null
                 }

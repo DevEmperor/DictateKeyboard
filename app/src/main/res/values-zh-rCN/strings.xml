@@ -469,6 +469,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">例如：滑动切换语言、滑行输入</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">例如：光标控制滑动</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">键盘</string>
+    <string name="pref__keyboard__group_keys__label">按键</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">数字行</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">在字母布局上方显示数字行</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">提示数字行</string>
@@ -528,8 +529,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">翻转操作栏开关按钮位置</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">选中内容统计</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">显示所选文字的词数和字符数</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">自动展开 / 折叠</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">根据当前状态自动展开 / 折叠共用操作行</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">操作行位置</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">第二操作</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">长按 Smartbar 按钮可执行第二操作</string>
@@ -572,16 +571,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">使用用户词典条目</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">从用户词典中查找条目</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">用户词典</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">启用系统用户词典</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">建议中使用存储在系统用户词典中的词条</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">管理系统用户词典</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">添加、查看和删除系统用户词典的条目</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">启用内部用户词典</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">建议中使用存储在内部用户词典中的词条</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">管理内部用户词典</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">添加、查看和删除内部用户词典的条目</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">内部用户词典</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">系统用户词典</string>
+    <string name="settings__dictionary__summary">你的词语和已学习的词语</string>
+    <string name="settings__dictionary__group_dictate">Dictate 中</string>
+    <string name="settings__dictionary__group_android">Android 中</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">使用 Android 的词典</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">建议其他键盘也会使用的词语</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">编辑 Android 的词典</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">查看、添加和移除词语</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">使用 Dictate 的词典</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">建议你添加的词语</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">编辑 Dictate 的词典</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">查看、添加和移除词语</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Dictate 的词典</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Android 的词典</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">此用户词典不包含任何词条。</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">频率：{freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">频率：{freq} | 快捷键：{shortcut}</string>
@@ -757,10 +759,10 @@
     <string name="backup_and_restore__back_up__files">选择要备份的内容</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">选项</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">API 密钥和密码</string>
-    <string name="backup_and_restore__back_up__credentials_warning">该归档以明文保存你的 API 密钥和密码，还包含你的 Dictate Cloud 余额——拿到它的人都能用你的账户来听写。不要转交；如果已经转交过，请在服务商处更换密钥。下面勾选的其他内容也会一同带走，包括听写历史和剪贴板。</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">该归档不含 API 密钥、密码和 Dictate Cloud 余额，因此可以转交——但也不会恢复你的密钥。下面勾选的其他内容仍在其中，包括听写历史和剪贴板。</string>
-    <string name="backup_and_restore__back_up__personal_content_note">该归档不含 API 密钥和密码，但包含下面勾选的一切：听写历史及保留的录音、剪贴板、你的提示词，以及键盘从你这里学到的词。</string>
-    <string name="backup_and_restore__back_up__encrypted_note">该归档已用你的密码加密，下面勾选的一切都只能凭此密码恢复。如果忘记密码，任何人都无法恢复这份备份，包括你自己。</string>
+    <string name="backup_and_restore__back_up__credentials_warning">该归档以明文包含你的 API 密钥、密码和 Dictate Cloud 额度。拿到它的人都能花你的钱来听写。请勿转交。</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">该归档不含 API 密钥、密码和 Dictate Cloud 额度，但包含下面勾选的所有内容。</string>
+    <string name="backup_and_restore__back_up__personal_content_note">该归档不含 API 密钥和密码，但包含个人内容：下面勾选的所有内容。</string>
+    <string name="backup_and_restore__back_up__encrypted_note">该归档已用你的密码加密。如果忘记密码，任何人都无法恢复此备份，包括你自己。</string>
     <string name="backup_and_restore__back_up__password">密码保护</string>
     <string name="backup_and_restore__back_up__password_enabled">使用密码加密</string>
     <string name="backup_and_restore__back_up__password_too_short">至少 {count} 个字符</string>
@@ -846,6 +848,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">从系统剪贴板同步</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">同步到系统剪贴板</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">根据剪切板内容给出的建议</string>
+    <string name="pref__clipboard__group_copy_paste__label">复制和粘贴</string>
+    <string name="pref__clipboard__group_internal__label">Dictate 自己的剪贴板</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">剪贴板内容建议</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">复制时去除空白</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">删除首尾的空格和换行</string>
@@ -1308,6 +1312,7 @@
     <string name="dictate__floating_button_title">悬浮按钮</string>
     <string name="dictate__floating_button_enable_title">悬浮听写按钮</string>
     <string name="dictate__floating_button_enable_summary">显示一个悬浮按钮，即使在使用其他键盘时也可向任意应用听写。</string>
+    <string name="dictate__floating_button_off_hint">打开后，可以在这里选择它何时出现以及外观。</string>
     <string name="dictate__floating_button_permission_group">设置</string>
     <string name="dictate__floating_button_service_title">无障碍服务</string>
     <string name="dictate__floating_button_service_enabled">已启用 · 点按以打开系统设置</string>
@@ -2508,8 +2513,8 @@
     <string name="dictate__cloud_row_summary_none">购买听写额度——无需 API 密钥</string>
     <string name="dictate__cloud_row_summary_balance">还剩 {minutes} 分钟额度</string>
     <string name="dictate__cloud_intro_title">无需 API 密钥即可听写</string>
-    <string name="dictate__cloud_intro_body">直接在应用内购买听写额度。不用在 AI 服务商处注册账号，不用 API 密钥，也没有订阅。额度不会过期，只在你真正使用时才消耗：听写一分钟花一分钟，改写约花两秒。</string>
-    <string name="dictate__cloud_intro_alternative">这完全是可选的。用你自己在任意服务商处的密钥，Dictate 同样好用——其中好几家是免费的——那样你保留自己的账号，按服务商的价格直接付费。</string>
+    <string name="dictate__cloud_intro_body">在这里购买额度，立即开始听写：无需账号，无需 API 密钥，无需订阅。额度不会过期。听写一分钟花一分钟，改写约花 7 秒。</string>
+    <string name="dictate__cloud_intro_alternative">用你自己在服务商处的密钥同样好用，其中有几家是免费的。</string>
     <string name="dictate__cloud_use_own_provider_btn">还是用我自己的服务商</string>
     <string name="dictate__cloud_balance_label">剩余额度</string>
     <string name="dictate__cloud_balance_minutes">{minutes} 分钟</string>
@@ -2543,7 +2548,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">保留账户</string>
     <string name="dictate__cloud_notice_dismiss">好</string>
     <string name="dictate__cloud_recovery_title">恢复码</string>
-    <string name="dictate__cloud_recovery_explain">请把这个码记下来。重装后 Google 不会恢复已消耗的额度，因此这个码是把剩余分钟数带到新手机上的唯一办法。它也让你在第二台设备上使用同一份额度。</string>
+    <string name="dictate__cloud_recovery_explain">请记下这个码。重装后或换新手机时，只有它能找回你的额度。它也可以在第二台设备上使用。</string>
     <string name="dictate__cloud_recovery_copy">复制恢复码</string>
     <string name="dictate__cloud_recovery_copied">已复制恢复码</string>
     <string name="dictate__cloud_recovery_restore_btn">恢复额度</string>
@@ -2560,9 +2565,9 @@
     <string name="dictate__cloud_devices_never_used">尚未使用</string>
     <string name="dictate__cloud_recovery_error">无法连接服务器。请检查网络后重试。</string>
     <string name="dictate__cloud_limits_title">Dictate Cloud 做不到的事</string>
-    <string name="dictate__cloud_limits_body">用额度无法边说边实时转写——每分钟费用约为四倍，而设备端引擎可以离线且免费地完成。AI 模型及其思考深度由服务器决定，因此模型选择、推理强度和自定义端点保持关闭。其余一切照旧：提示词、历史记录、悬浮按钮、长篇听写以及手表。</string>
+    <string name="dictate__cloud_limits_body">这里没有边说边显示的实时文字，设备端引擎可以免费做到。AI 模型及其思考深度是固定的。其余一切照旧。</string>
     <string name="dictate__cloud_privacy_title">会存储什么</string>
-    <string name="dictate__cloud_privacy_body">你的录音和文本只是被转发，绝不会写入磁盘。保存的只有数字：哪个账户、何时、多长时间、是否成功。额度账户背后没有姓名、没有邮箱、也没有 Google 账号——只有一个随机标识。</string>
+    <string name="dictate__cloud_privacy_body">你的录音和文本只会被转发，绝不会保存。只记录你何时听写、时长以及是否成功，使用随机标识，不含姓名、邮箱或 Google 账号。</string>
     <string name="dictate__cloud_other_way_title">你自己的服务商依然可用</string>
     <string name="dictate__cloud_other_way_body">你随时可以切换到自己的 API 密钥，也可以再切回来。你的额度会原样保留。</string>
     <string name="dictate__error_out_of_credit">额度已用完</string>

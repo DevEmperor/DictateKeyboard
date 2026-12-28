@@ -460,6 +460,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">ör. dil değiştirme kaydırması, kaydırarak yazma</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">ör. imleç kontrolü kaydırması</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Klavye</string>
+    <string name="pref__keyboard__group_keys__label">Tuşlar</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Sayı satırı</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Karakter düzeninin üzerinde bir sayı satırı göster</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">İpuçlu sayı satırı</string>
@@ -519,8 +520,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Eylem satırı geçişlerini çevirir</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Seçim sayacı</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Seçilen kelime ve karakter sayısı</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Otomatik genişlet/daralt</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Paylaşılan eylem satırını mevcut duruma göre otomatik genişletir/daraltır</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Eylem satırı yerleşimi</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">İkincil eylemler</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">İkincil bir eylemi çalıştırmak için bir Smartbar düğmesini basılı tutun</string>
@@ -563,16 +562,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Kullanıcı sözlüğü girdilerini kullan</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Kullanıcı sözlüklerindeki girdileri ara</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Kullanıcı Sözlükleri</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Kullanıcı sözlüğünü etkinleştir</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Kullanıcı sözlüğünde saklanan kelimeleri öner</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Sistem kullanıcı sözlüğünü yönet</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Sistem kullanıcı sözlüğü için girdiler ekle, görüntüle ve kaldır</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Dahili kullanıcı sözlüğünü etkinleştir</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Dahili kullanıcı sözlüğünde saklanan kelimeleri öner</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Dahili kullanıcı sözlüğünü yönet</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Dahili kullanıcı sözlüğü için girdiler ekle, görüntüle ve kaldır</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Dahili Kullanıcı Sözlüğü</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Sistem Kullanıcı Sözlüğü</string>
+    <string name="settings__dictionary__summary">Kendi sözcükleriniz ve öğrenilenler</string>
+    <string name="settings__dictionary__group_dictate">Dictate içinde</string>
+    <string name="settings__dictionary__group_android">Android içinde</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Android sözlüğünü kullan</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Diğer klavyelerin de kullandığı sözcükleri önerir</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Android sözlüğünü düzenle</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Sözcükleri görüntüle, ekle ve kaldır</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Dictate sözlüğünü kullan</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Eklediğiniz sözcükleri önerir</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Dictate sözlüğünü düzenle</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Sözcükleri görüntüle, ekle ve kaldır</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Dictate sözlüğü</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Android sözlüğü</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Bu kullanıcı sözlüğü herhangi bir kelime içermiyor.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Sıklık: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Sıklık: {freq} | Kısayol: {shortcut}</string>
@@ -749,10 +751,10 @@
     <string name="backup_and_restore__back_up__files">Nelerin yedekleneceğini seç</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Tercihler</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">API anahtarları ve şifreler</string>
-    <string name="backup_and_restore__back_up__credentials_warning">Bu arşiv API anahtarlarınızı ve şifrelerinizi düz metin olarak, Dictate Cloud bakiyenizle birlikte içerir — onu alan herkes sizin hesabınıza dikte edebilir. Başkasına vermeyin; verdiyseniz sağlayıcınızdaki anahtarı değiştirin. Aşağıda işaretli olan her şey onunla birlikte gider, dikte geçmişiniz ve panonuz da dahil.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">Bu arşivde API anahtarı, şifre veya Dictate Cloud bakiyesi yok, bu yüzden paylaşılabilir; ama sizinkileri de geri yüklemez. Aşağıda işaretli olan her şey hâlâ içindedir, dikte geçmişiniz ve panonuz da dahil.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">Bu arşivde API anahtarı ve şifre yok, ama aşağıda işaretli olan her şey var: saklanan kayıtlarla birlikte dikte geçmişiniz, panonuz, istemleriniz ve klavyenin sizden öğrendiği kelimeler.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">Bu arşiv şifrenizle şifrelenir ve aşağıda işaretli olan her şey yalnızca bu şifreyle geri yüklenebilir. Şifreyi unutursanız bu yedeği kimse geri yükleyemez, siz bile.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">Bu arşiv API anahtarlarınızı, şifrelerinizi ve Dictate Cloud kontörünüzü düz metin olarak içerir. Onu alan herkes sizin hesabınıza dikte edebilir. Başkasına vermeyin.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">Bu arşiv API anahtarı, şifre veya Dictate Cloud kontörü içermez, ancak aşağıda işaretli olan her şeyi içerir.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">Bu arşiv API anahtarı veya şifre içermez, ancak kişisel içerik barındırır: aşağıda işaretli olan her şey.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Bu arşiv şifrenizle korunuyor. Şifreyi unutursanız yedeği hiç kimse geri yükleyemez, siz de.</string>
     <string name="backup_and_restore__back_up__password">Şifre koruması</string>
     <string name="backup_and_restore__back_up__password_enabled">Şifreyle koru</string>
     <string name="backup_and_restore__back_up__password_too_short">En az {count} karakter</string>
@@ -838,6 +840,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Sistem panosundan senkronize et</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Sistem panosuna senkronize et</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Pano önerileri</string>
+    <string name="pref__clipboard__group_copy_paste__label">Kopyalama ve yapıştırma</string>
+    <string name="pref__clipboard__group_internal__label">Dictate’in kendi panosu</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Pano içeriği önerileri</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Kopyalarken kırp</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Baştaki ve sondaki boşlukları ve satır sonlarını siler</string>
@@ -1295,6 +1299,7 @@
     <string name="dictate__floating_button_title">Kayan düğme</string>
     <string name="dictate__floating_button_enable_title">Kayan dikte düğmesi</string>
     <string name="dictate__floating_button_enable_summary">Başka bir klavye etkin olsa bile herhangi bir uygulamaya dikte etmek için kayan bir düğme göster.</string>
+    <string name="dictate__floating_button_off_hint">Ne zaman görüneceğini ve nasıl görüneceğini seçmek için açın.</string>
     <string name="dictate__floating_button_permission_group">Kurulum</string>
     <string name="dictate__floating_button_service_title">Erişilebilirlik hizmeti</string>
     <string name="dictate__floating_button_service_enabled">Etkin · sistem ayarlarını açmak için dokunun</string>
@@ -2500,8 +2505,8 @@
     <string name="dictate__cloud_row_summary_none">Dikte kontörü satın alın — API anahtarı gerekmez</string>
     <string name="dictate__cloud_row_summary_balance">{minutes} dakika kontör kaldı</string>
     <string name="dictate__cloud_intro_title">API anahtarı olmadan dikte</string>
-    <string name="dictate__cloud_intro_body">Dikte kontörünü doğrudan burada, uygulamada satın alın. Yapay zekâ sağlayıcısında hesap yok, API anahtarı yok, abonelik yok. Kontörün süresi dolmaz ve yalnızca gerçekten kullandığınızda harcanır: bir dakika dikte bir dakikaya, bir yeniden ifade yaklaşık iki saniyeye mal olur.</string>
-    <string name="dictate__cloud_intro_alternative">Bu tamamen isteğe bağlı. Dictate, seçtiğiniz bir sağlayıcıdaki kendi anahtarınızla da aynı derecede iyi çalışır — birkaçı ücretsizdir — ve o zaman kendi hesabınızı korur, sağlayıcıya doğrudan kendi fiyatlarından ödersiniz.</string>
+    <string name="dictate__cloud_intro_body">Buradan kontör alın ve hemen dikte edin: hesap yok, API anahtarı yok, abonelik yok. Süresi dolmaz. Bir dakika dikte bir dakika, bir yeniden yazma yaklaşık 7 saniye harcar.</string>
+    <string name="dictate__cloud_intro_alternative">Bir sağlayıcıdaki kendi anahtarınızla da aynı şekilde çalışır. Birkaçı ücretsizdir.</string>
     <string name="dictate__cloud_use_own_provider_btn">Kendi sağlayıcımı kullanayım</string>
     <string name="dictate__cloud_balance_label">Kalan kontör</string>
     <string name="dictate__cloud_balance_minutes">{minutes} dk</string>
@@ -2535,7 +2540,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Hesabı koru</string>
     <string name="dictate__cloud_notice_dismiss">Tamam</string>
     <string name="dictate__cloud_recovery_title">Kurtarma kodu</string>
-    <string name="dictate__cloud_recovery_explain">Bu kodu bir yere yazın. Google, yeniden kurulumdan sonra harcanmış kontörü geri getirmez; kalan dakikalarınızı yeni bir telefona taşımanın tek yolu bu koddur. Aynı kontörü ikinci bir cihazda kullanmanızı da sağlar.</string>
+    <string name="dictate__cloud_recovery_explain">Bu kodu bir yere yazın. Yeniden kurulumdan sonra veya yeni bir telefonda kontörünüzü yalnızca bununla geri alırsınız. İkinci bir cihazda da geçerlidir.</string>
     <string name="dictate__cloud_recovery_copy">Kurtarma kodunu kopyala</string>
     <string name="dictate__cloud_recovery_copied">Kurtarma kodu kopyalandı</string>
     <string name="dictate__cloud_recovery_restore_btn">Kontörü geri yükle</string>
@@ -2552,9 +2557,9 @@
     <string name="dictate__cloud_devices_never_used">Henüz kullanılmadı</string>
     <string name="dictate__cloud_recovery_error">Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.</string>
     <string name="dictate__cloud_limits_title">Dictate Cloud\'un yapmadıkları</string>
-    <string name="dictate__cloud_limits_body">Siz konuşurken canlı yazıya dökme kontörle yoktur — dakika başına yaklaşık dört katı tutar ve cihaz üzerindeki motor bunu çevrimdışı ve ücretsiz yapar. Yapay zekâ modelini ve ne kadar düşüneceğini sunucu belirler, bu yüzden model seçimi, akıl yürütme düzeyi ve kendi uç noktalarınız kapalı kalır. Geri kalan her şey aynı: istemler, geçmiş, yüzen düğme, uzun dikte ve saat.</string>
+    <string name="dictate__cloud_limits_body">Burada siz konuşurken canlı metin yoktur; cihazdaki tanıma bunu ücretsiz yapar. Yapay zekâ modeli ve düşünme düzeyi sabittir. Geri kalan her şey her zamanki gibi çalışır.</string>
     <string name="dictate__cloud_privacy_title">Neler saklanıyor</string>
-    <string name="dictate__cloud_privacy_body">Kayıtlarınız ve metinleriniz doğrudan iletilir, hiçbir zaman diske yazılmaz. Yalnızca sayılar saklanır: hangi hesap, ne zaman, ne kadar süre ve işe yarayıp yaramadığı. Bir kontör hesabının arkasında ad, e-posta veya Google hesabı yoktur — yalnızca rastgele bir kimlik.</string>
+    <string name="dictate__cloud_privacy_body">Kayıtlarınız ve metinleriniz yalnızca iletilir, asla saklanmaz. Ne zaman, ne kadar süre dikte ettiğiniz ve başarılı olup olmadığı, ad, e-posta veya Google hesabı olmadan rastgele bir kimlikle saklanır.</string>
     <string name="dictate__cloud_other_way_title">Kendi sağlayıcınız açık kalır</string>
     <string name="dictate__cloud_other_way_body">İstediğiniz zaman kendi API anahtarınıza geçebilir, sonra geri dönebilirsiniz. Kontörünüz olduğu yerde kalır.</string>
     <string name="dictate__error_out_of_credit">Kontör bitti</string>

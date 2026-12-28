@@ -263,8 +263,6 @@
     <string name="pref__smartbar__group_layout_specific__label" comment="Preference group title">Aranĝo-specifaj opcioj</string>
     <string name="pref__smartbar__flip_toggles__label" comment="Preference title">Inversigi baskulajn butonojn</string>
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Inversigi baskulojn de la aga vico</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Aŭtomate etendi/maletendi</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Aŭtomate etendi/maletendi la kunan agan vicon laŭ nuna stato</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Pozicio de la aga vico</string>
     <!-- Typing strings -->
     <string name="settings__typing__title" comment="Title of Typing screen">Tajpado</string>

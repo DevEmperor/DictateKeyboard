@@ -21,6 +21,9 @@ import android.content.res.Configuration
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Keyboard
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +53,7 @@ fun PhysicalKeyboardScreen() = FlorisScreen {
     content {
         if (physicalKeyboardAttached) {
             Preference(
+                icon = Icons.Default.Keyboard,
                 modifier = Modifier.settingsSearchAnchor("physical_keyboard__system_settings__title"),
                 title = stringRes(R.string.physical_keyboard__system_settings__title),
                 summary = stringRes(R.string.physical_keyboard__system_settings__summary),
@@ -59,12 +63,14 @@ fun PhysicalKeyboardScreen() = FlorisScreen {
             )
         } else {
             Preference(
+                icon = Icons.Default.Keyboard,
                 title = stringRes(R.string.physical_keyboard__system_settings__title),
                 summary = stringRes(R.string.physical_keyboard__system_settings__summary_not_attached),
             )
         }
         SwitchPreference(
             pref = prefs.physicalKeyboard.showOnScreenKeyboard,
+            icon = Icons.Default.PhoneAndroid,
             modifier = Modifier.settingsSearchAnchor("physical_keyboard__show_on_screen_keyboard__title"),
             title = stringRes(R.string.physical_keyboard__show_on_screen_keyboard__title),
             summary = stringRes(R.string.physical_keyboard__show_on_screen_keyboard__summary),

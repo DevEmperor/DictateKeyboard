@@ -372,6 +372,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">p. e. lliscar per canviar d\'idioma, escriptura lliscant</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">p. e. el control d\'arrossegament del cursor</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Teclat</string>
+    <string name="pref__keyboard__group_keys__label">Tecles</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Fila amb els números</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Mostra una fila amb els números a la part superior del teclat</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Números suggerits a les tecles</string>
@@ -431,8 +432,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Commuta la posició dels botons a la fila d\'accions</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Comptador de selecció</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Paraules i caràcters seleccionats</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Desplega / Replega automàticament</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Desplega / Replega automàticament la fila d\'accions en relació amb l\'estat actual</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Ubicació de la fila d\'accions</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Accions secundàries</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Mantén premut un botó de la Smartbar per executar una acció secundària</string>
@@ -475,16 +474,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Usa les entrades del diccionari d\'usuari</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Cerca a les entrades del diccionari d\'usuari</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Diccionaris d\'usuari</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Habilita el diccionari d\'usuari del sistema</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Suggereix paraules emmagatzemades al diccionari d\'usuari del sistema</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Gestiona el diccionari d\'usuari del sistema</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Afegeix, visualitza i suprimeix entrades per al diccionari d\'usuari del sistema</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Habilita el diccionari intern d\'usuari</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Suggereix les paraules emmagatzemades al diccionari intern d\'usuari</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Gestiona el diccionari intern d\'usuari</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Afegeix, visualitza i suprimeix entrades per al diccionari intern d\'usuari</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Diccionari intern d\'usuari</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Diccionari d\'usuari del sistema</string>
+    <string name="settings__dictionary__summary">Les teves paraules i les apreses</string>
+    <string name="settings__dictionary__group_dictate">A Dictate</string>
+    <string name="settings__dictionary__group_android">A Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Usa el diccionari d’Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Suggereix les paraules que també fan servir altres teclats</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Edita el diccionari d’Android</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Mostra, afegeix i treu paraules</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Usa el diccionari de Dictate</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Suggereix les paraules que has afegit</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Edita el diccionari de Dictate</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Mostra, afegeix i treu paraules</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Diccionari de Dictate</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Diccionari d’Android</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Aquest diccionari d\'usuari no conté cap paraula.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Freqüència: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Freqüència: {freq} | Drecera: {shortcut}</string>
@@ -656,10 +658,10 @@
     <string name="backup_and_restore__back_up__files">Tria de què fer còpia de seguretat</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Preferències</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">Claus API i contrasenyes</string>
-    <string name="backup_and_restore__back_up__credentials_warning">Aquest arxiu conté les teves claus API i contrasenyes en text net, juntament amb el teu crèdit de Dictate Cloud: qui el rebi pot dictar a càrrec teu. No el comparteixis i, si ja ho has fet, canvia la clau al teu proveïdor. Tota la resta que estigui marcada a sota hi viatja, inclòs l’historial de transcripcions i el porta-retalls.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">Aquest arxiu no conté claus API, contrasenyes ni crèdit de Dictate Cloud, així que es pot compartir, però tampoc no restaurarà les teves. Tota la resta que estigui marcada a sota hi continua, inclòs l’historial de transcripcions i el porta-retalls.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">Aquest arxiu no conté claus API ni contrasenyes, però sí tot el que estigui marcat a sota: l’historial de transcripcions amb els enregistraments conservats, el porta-retalls, els teus prompts i les paraules que el teclat ha après de tu.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">Aquest arxiu està xifrat amb la teva contrasenya, i tot el que estigui marcat a sota només es pot restaurar amb ella. Si oblides la contrasenya, ningú no podrà restaurar aquesta còpia de seguretat, ni tan sols tu.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">Aquest arxiu conté les teves claus API, contrasenyes i saldo de Dictate Cloud en text net. Qui el rebi pot dictar a càrrec teu. No el comparteixis.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">Aquest arxiu no conté claus API, contrasenyes ni saldo de Dictate Cloud, però sí tot el que hi ha marcat a sota.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">Aquest arxiu no conté claus API ni contrasenyes, però sí contingut personal: tot el que hi ha marcat a sota.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Aquest arxiu està xifrat amb la teva contrasenya. Si l’oblides, ningú no podrà restaurar la còpia, tu tampoc.</string>
     <string name="backup_and_restore__back_up__password">Protecció amb contrasenya</string>
     <string name="backup_and_restore__back_up__password_enabled">Xifra amb una contrasenya</string>
     <string name="backup_and_restore__back_up__password_too_short">Com a mínim {count} caràcters</string>
@@ -743,6 +745,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Sincronitza des del porta-retalls del sistema</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Sincronitza cap al porta-retalls del sistema</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Suggeriments del porta-retalls</string>
+    <string name="pref__clipboard__group_copy_paste__label">Copiar i enganxar</string>
+    <string name="pref__clipboard__group_internal__label">Porta-retalls propi de Dictate</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Suggeriments del contingut del porta-retalls</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Retalla en copiar</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Elimina espais i salts de línia dels extrems</string>
@@ -1190,6 +1194,7 @@
     <string name="dictate__floating_button_title">Botó flotant</string>
     <string name="dictate__floating_button_enable_title">Botó de dictat flotant</string>
     <string name="dictate__floating_button_enable_summary">Mostra un botó flotant per dictar a qualsevol aplicació, fins i tot quan hi ha un altre teclat actiu.</string>
+    <string name="dictate__floating_button_off_hint">Activa’l per triar quan apareix i quin aspecte té.</string>
     <string name="dictate__floating_button_permission_group">Configuració</string>
     <string name="dictate__floating_button_service_title">Servei d’accessibilitat</string>
     <string name="dictate__floating_button_service_enabled">Activat · toca per obrir la configuració del sistema</string>
@@ -2395,8 +2400,8 @@
     <string name="dictate__cloud_row_summary_none">Compra saldo de dictat, sense clau API</string>
     <string name="dictate__cloud_row_summary_balance">Queden {minutes} minuts de saldo</string>
     <string name="dictate__cloud_intro_title">Dictar sense clau API</string>
-    <string name="dictate__cloud_intro_body">Compra saldo de dictat aquí mateix, a l\'aplicació. Cap compte amb un proveïdor d\'IA, cap clau API, cap subscripció. El saldo no caduca i només es gasta quan el fas servir de debò: un minut de dictat costa un minut, i una reformulació uns dos segons.</string>
-    <string name="dictate__cloud_intro_alternative">És totalment opcional. El Dictate funciona igual de bé amb la teva pròpia clau del proveïdor que vulguis —n\'hi ha uns quants de gratuïts— i així conserves el teu compte i pagues directament al proveïdor als seus preus.</string>
+    <string name="dictate__cloud_intro_body">Compra saldo aquí i dicta de seguida: sense compte, sense clau API, sense subscripció. No caduca. Un minut de dictat costa un minut i una reformulació, uns 7 segons.</string>
+    <string name="dictate__cloud_intro_alternative">Funciona igual de bé amb la teva pròpia clau d’un proveïdor. Diversos són gratuïts.</string>
     <string name="dictate__cloud_use_own_provider_btn">Millor el meu propi proveïdor</string>
     <string name="dictate__cloud_balance_label">Saldo restant</string>
     <string name="dictate__cloud_balance_minutes">{minutes} min</string>
@@ -2430,7 +2435,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Conserva el compte</string>
     <string name="dictate__cloud_notice_dismiss">D\'acord</string>
     <string name="dictate__cloud_recovery_title">Codi de recuperació</string>
-    <string name="dictate__cloud_recovery_explain">Apunta\'t aquest codi. Google no restaura el saldo ja gastat després d\'una reinstal·lació, així que aquest codi és l\'única manera de portar els minuts que et queden a un telèfon nou. També et permet fer servir el mateix saldo en un segon dispositiu.</string>
+    <string name="dictate__cloud_recovery_explain">Apunta’t aquest codi. Només amb ell recuperes el saldo després de reinstal·lar o en un telèfon nou. També val en un segon dispositiu.</string>
     <string name="dictate__cloud_recovery_copy">Copia el codi de recuperació</string>
     <string name="dictate__cloud_recovery_copied">Codi de recuperació copiat</string>
     <string name="dictate__cloud_recovery_restore_btn">Restaura el saldo</string>
@@ -2447,9 +2452,9 @@
     <string name="dictate__cloud_devices_never_used">Encara no s\'ha fet servir</string>
     <string name="dictate__cloud_recovery_error">No s\'ha pogut contactar amb el servidor. Comprova la connexió i torna-ho a provar.</string>
     <string name="dictate__cloud_limits_title">Què no fa el Dictate Cloud</string>
-    <string name="dictate__cloud_limits_body">La transcripció en directe mentre parles no està disponible amb saldo: costa unes quatre vegades més per minut, i el motor del dispositiu ho fa fora de línia i de franc. El model d\'IA i quant raona els fixa el servidor, així que la tria de model, l\'esforç de raonament i els extrems propis queden desactivats. Tota la resta és igual: indicacions, historial, botó flotant, dictat llarg i el rellotge.</string>
+    <string name="dictate__cloud_limits_body">Aquí no hi ha text en directe mentre parles; el motor del dispositiu ho fa de franc. El model d’IA i el seu raonament són fixos. Tota la resta funciona com sempre.</string>
     <string name="dictate__cloud_privacy_title">Què es desa</string>
-    <string name="dictate__cloud_privacy_body">Els teus enregistraments i textos només es reenvien i mai no s\'escriuen al disc. Només es desen xifres: quin compte, quan, quanta estona i si ha funcionat. Darrere d\'un compte de saldo no hi ha cap nom, cap adreça electrònica ni cap compte de Google, només un identificador aleatori.</string>
+    <string name="dictate__cloud_privacy_body">Els teus enregistraments i textos només es transmeten i no es desen mai. Es guarda quan has dictat, durant quant de temps i si ha funcionat, sota un identificador aleatori sense nom, correu ni compte de Google.</string>
     <string name="dictate__cloud_other_way_title">El teu proveïdor continua disponible</string>
     <string name="dictate__cloud_other_way_body">Pots passar a la teva pròpia clau API quan vulguis, i tornar enrere. El teu saldo es queda on és.</string>
     <string name="dictate__error_out_of_credit">Saldo esgotat</string>

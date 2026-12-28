@@ -17,10 +17,15 @@
 package dev.patrickgold.florisboard.app.settings.smartbar
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ShortText
+import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Reorder
+import androidx.compose.material.icons.filled.SmartButton
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.ViewAgenda
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -57,12 +62,14 @@ fun SmartbarScreen() = FlorisScreen {
 
         SwitchPreference(
             prefs.smartbar.enabled,
+            icon = Icons.Default.SmartButton,
             modifier = Modifier.settingsSearchAnchor("pref__smartbar__enabled__label"),
             title = stringRes(R.string.pref__smartbar__enabled__label),
             summary = stringRes(R.string.pref__smartbar__enabled__summary),
         )
         ListPreference(
             listPref = prefs.smartbar.layout,
+            icon = Icons.Default.ViewAgenda,
             modifier = Modifier.settingsSearchAnchor("pref__smartbar__layout__label"),
             title = stringRes(R.string.pref__smartbar__layout__label),
             entries = enumDisplayEntriesOf(SmartbarLayout::class),
@@ -97,6 +104,7 @@ fun SmartbarScreen() = FlorisScreen {
         PreferenceGroup(title = stringRes(R.string.pref__smartbar__group_layout_specific__label)) {
             ListPreference(
                 prefs.suggestion.displayMode,
+                icon = Icons.AutoMirrored.Filled.ShortText,
                 modifier = Modifier.settingsSearchAnchor("pref__suggestion__display_mode__label"),
                 title = stringRes(R.string.pref__suggestion__display_mode__label),
                 entries = enumDisplayEntriesOf(CandidatesDisplayMode::class),
@@ -106,6 +114,7 @@ fun SmartbarScreen() = FlorisScreen {
             // Shown in the suggestion strip, so it is offered exactly where that strip exists (issue #335).
             SwitchPreference(
                 prefs.smartbar.selectionMetrics,
+                icon = Icons.Default.Numbers,
                 modifier = Modifier.settingsSearchAnchor("pref__smartbar__selection_metrics__label"),
                 title = stringRes(R.string.pref__smartbar__selection_metrics__label),
                 summary = stringRes(R.string.pref__smartbar__selection_metrics__summary),
@@ -114,6 +123,7 @@ fun SmartbarScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.smartbar.flipToggles,
+                icon = Icons.Default.SwapHoriz,
                 modifier = Modifier.settingsSearchAnchor("pref__smartbar__flip_toggles__label"),
                 title = stringRes(R.string.pref__smartbar__flip_toggles__label),
                 summary = stringRes(R.string.pref__smartbar__flip_toggles__summary),
@@ -123,21 +133,9 @@ fun SmartbarScreen() = FlorisScreen {
                         prefs.smartbar.layout isEqualTo SmartbarLayout.SUGGESTIONS_ACTIONS_EXTENDED
                 },
             )
-            // TODO: schedule to remove this preference in the future, but keep it for now so users
-            //  know why the setting is not available anymore. Also force enable it for UI display.
-            SideEffect {
-                // prefs.smartbar.sharedActionsAutoExpandCollapse.set(true)
-            }
-            SwitchPreference(
-                prefs.smartbar.sharedActionsAutoExpandCollapse,
-                modifier = Modifier.settingsSearchAnchor("pref__smartbar__shared_actions_auto_expand_collapse__label"),
-                title = stringRes(R.string.pref__smartbar__shared_actions_auto_expand_collapse__label),
-                summary = "[Since v0.4.1] Always enabled due to UX issues",
-                enabledIf = { false },
-                visibleIf = { prefs.smartbar.layout isEqualTo SmartbarLayout.SUGGESTIONS_ACTIONS_SHARED },
-            )
             ListPreference(
                 listPref = prefs.smartbar.extendedActionsPlacement,
+                icon = Icons.Default.SwapVert,
                 modifier = Modifier.settingsSearchAnchor("pref__smartbar__extended_actions_placement__label"),
                 title = stringRes(R.string.pref__smartbar__extended_actions_placement__label),
                 entries = enumDisplayEntriesOf(ExtendedActionsPlacement::class),

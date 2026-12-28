@@ -668,6 +668,7 @@
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">e.g. cursor control swipe</string>
 
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Keyboard</string>
+    <string name="pref__keyboard__group_keys__label" comment="Preference group title: number row, symbols on the keys, space bar">Keys</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Number row</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Show a number row above the character layout</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Hinted number row</string>
@@ -729,8 +730,6 @@
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Words and characters of the selection</string>
     <string name="pref__smartbar__flip_toggles__label" comment="Preference title">Flip toggle buttons</string>
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Flips action row toggles</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Auto-expand/collapse</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Auto-expands/collapses the shared action row based on current state</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Action row placement</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Second actions</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Hold a Smartbar button to run a second action</string>
@@ -796,14 +795,17 @@
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Look up entries from the user dictionaries</string>
 
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">User dictionaries</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Enable system user dictionary</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Suggest words stored in the system user dictionary</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Manage system user dictionary</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Add, view, and remove entries for the system user dictionary</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Enable internal user dictionary</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Suggest words stored in the internal user dictionary</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Manage internal user dictionary</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Add, view, and remove entries for the internal user dictionary</string>
+    <string name="settings__dictionary__summary" comment="Line under the User dictionaries row on the Typing page">Your own and learned words</string>
+    <string name="settings__dictionary__group_dictate" comment="Group heading on the User dictionaries screen: the dictionary that belongs to this app">In Dictate</string>
+    <string name="settings__dictionary__group_android" comment="Group heading on the User dictionaries screen: the dictionary in Android\'s own settings, which every keyboard can use">In Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Use Android\'s dictionary</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Suggests the words other keyboards use too</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Edit Android\'s dictionary</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">View, add and remove words</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Use Dictate\'s dictionary</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Suggests the words you have added</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Edit Dictate\'s dictionary</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">View, add and remove words</string>
     <string name="pref__dictionary__learn_typed_words__label" comment="Preference title for automatic word learning">Learn words as you type</string>
     <string name="pref__dictionary__learn_typed_words__summary" comment="Preference summary for automatic word learning">Remember names and terms no dictionary knows. Stays on this device.</string>
     <string name="pref__dictionary__manage_learned_words__label" comment="Preference title">Learned words</string>
@@ -831,8 +833,8 @@
     <string name="settings__learned__how_it_works" comment="Explanation shown at the top of the learned words screen">A word is only remembered once it looks deliberate rather than mistyped. It is suggested from the second time you type it, and added to your dictionary at the third — from then on autocorrect leaves it alone.\n\nEverything stays on this device. Nothing is learned in incognito mode, in password fields, or from dictation — only from what you actually typed.</string>
     <string name="suggestion__forgot_word" comment="Toast after forgetting a learned word. The placeholder inserts the word.">Forgot “{word}”</string>
 
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Internal User Dictionary</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">System User Dictionary</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Dictate\'s dictionary</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Android\'s dictionary</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">This user dictionary does not contain any words.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Frequency: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Frequency: {freq} | Shortcut: {shortcut}</string>
@@ -1430,10 +1432,10 @@
     <string name="backup_and_restore__back_up__files">Select what to back up</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Preferences</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">API keys and passwords</string>
-    <string name="backup_and_restore__back_up__credentials_warning">This archive contains your API keys and passwords in plain text, along with your Dictate Cloud credit — anyone you give it to can dictate at your expense. Do not pass it on, and if you already have, change the key at your provider. Whatever else is ticked below travels with it, including your transcription history and your clipboard.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">This archive carries no API keys, passwords or Dictate Cloud credit, so it can be passed on — but it will not restore yours either. Whatever else is ticked below is still in it, including your transcription history and your clipboard.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">This archive carries no API keys or passwords, but it does carry what is ticked below — your transcription history with any kept recordings, your clipboard, your prompts and the words the keyboard has learned from you.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">This archive is encrypted with your password, and everything ticked below can only be restored with it. If you forget the password, nobody can restore this backup — not even you.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">This archive contains your API keys, passwords and Dictate Cloud credit in plain text. Anyone who gets it can dictate at your expense. Don\'t pass it on.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">This archive contains no API keys, passwords or Dictate Cloud credit, but it does contain everything ticked below.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">This archive contains no API keys or passwords, but it does contain personal content: everything ticked below.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">This archive is encrypted with your password. If you forget it, nobody can restore this backup, not even you.</string>
     <string name="backup_and_restore__back_up__password">Password protection</string>
     <string name="backup_and_restore__back_up__password_enabled">Encrypt with a password</string>
     <string name="backup_and_restore__back_up__password_too_short">At least {count} characters</string>
@@ -1526,6 +1528,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Sync from system clipboard</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Sync to system clipboard</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Clipboard suggestions</string>
+    <string name="pref__clipboard__group_copy_paste__label" comment="Preference group title: what happens to text while it is copied or pasted">Copying and pasting</string>
+    <string name="pref__clipboard__group_internal__label" comment="Preference group title: a clipboard of its own inside this app, apart from Android\'s">Dictate\'s own clipboard</string>
     <string name="pref__clipboard__strip_tracking_params__label" comment="Preference title">Remove tracking from links</string>
     <string name="pref__clipboard__strip_tracking_params__summary" comment="Preference summary">Strips utm_, si, fbclid and the like when pasting</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Trim when copying</string>
@@ -1999,6 +2003,7 @@
     <string name="dictate__floating_button_title" comment="Title of the floating-button settings screen">Floating button</string>
     <string name="dictate__floating_button_enable_title" comment="Master toggle for the floating dictation button">Floating dictation button</string>
     <string name="dictate__floating_button_enable_summary" comment="Summary under the floating-button master toggle">Show a floating button to dictate into any app, even when another keyboard is active.</string>
+    <string name="dictate__floating_button_off_hint" comment="Shown on the floating-button page below the master toggle while that is off">Switch it on to choose when it appears and what it looks like.</string>
     <string name="dictate__floating_button_permission_group" comment="Group title for the accessibility-permission setup">Setup</string>
     <string name="dictate__floating_button_service_title" comment="Row that leads to the system accessibility settings">Accessibility service</string>
     <string name="dictate__floating_button_service_enabled" comment="Status when the accessibility service is on">Enabled · tap to open system settings</string>
@@ -2326,8 +2331,8 @@
     <string name="dictate__cloud_row_summary_none" comment="Summary of the Dictate Cloud row when no credit account exists">Buy dictation credit — no API key needed</string>
     <string name="dictate__cloud_row_summary_balance" comment="Summary of the Dictate Cloud row when credit exists; {minutes} is a number">{minutes} minutes of credit left</string>
     <string name="dictate__cloud_intro_title">Dictate without an API key</string>
-    <string name="dictate__cloud_intro_body">Buy dictation credit right here in the app. No account with an AI provider, no API key, no subscription. Credit never expires and is only used up when you actually use it — a minute of dictation costs a minute, a rewording about two seconds.</string>
-    <string name="dictate__cloud_intro_alternative">This is entirely optional. Dictate works just as well with your own key from a provider of your choice — several are free — and then you keep your own account and pay the provider directly, at their prices.</string>
+    <string name="dictate__cloud_intro_body">Buy credit here and start dictating right away: no account, no API key, no subscription. It never expires. A minute of dictation costs a minute, a rewording about 7 seconds.</string>
+    <string name="dictate__cloud_intro_alternative">Your own key from a provider works just as well. Several are free.</string>
     <string name="dictate__cloud_use_own_provider_btn">Use my own provider instead</string>
     <string name="dictate__cloud_balance_label">Credit remaining</string>
     <string name="dictate__cloud_balance_minutes" comment="{minutes} is a number">{minutes} min</string>
@@ -2361,7 +2366,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Keep my account</string>
     <string name="dictate__cloud_notice_dismiss">OK</string>
     <string name="dictate__cloud_recovery_title">Recovery code</string>
-    <string name="dictate__cloud_recovery_explain">Write this code down. Google doesn\'t restore used-up credit after a reinstall, so this code is the only way to get your remaining minutes onto a new phone. It also lets you use the same credit on a second device.</string>
+    <string name="dictate__cloud_recovery_explain">Write this code down. After a reinstall or on a new phone, only this code brings your credit back. It also works on a second device.</string>
     <string name="dictate__cloud_recovery_copy">Copy recovery code</string>
     <string name="dictate__cloud_recovery_copied">Recovery code copied</string>
     <string name="dictate__cloud_recovery_restore_btn">Restore credit</string>
@@ -2378,9 +2383,9 @@
     <string name="dictate__cloud_devices_never_used">Never used</string>
     <string name="dictate__cloud_recovery_error">Couldn\'t reach the server. Check your connection and try again.</string>
     <string name="dictate__cloud_limits_title">What Dictate Cloud can\'t do</string>
-    <string name="dictate__cloud_limits_body">Live transcription while you speak isn\'t available on credit — it costs about four times as much per minute, and the on-device engine does it offline and for free. The AI model and how hard it thinks are set by the server, so model choice, reasoning effort and custom endpoints stay off. Everything else is unchanged: prompts, history, the floating button, long-form dictation and the watch.</string>
+    <string name="dictate__cloud_limits_body">There is no live text while you speak here; the on-device engine does that for free. The AI model and its reasoning effort are fixed. Everything else works as usual.</string>
     <string name="dictate__cloud_privacy_title">What gets stored</string>
-    <string name="dictate__cloud_privacy_body">Your recordings and texts are passed straight through and never written to disk. Only numbers are kept: which account, when, how long, and whether it worked. There\'s no name, no email address and no Google account behind a credit account — only a random ID.</string>
+    <string name="dictate__cloud_privacy_body">Your recordings and texts are only passed through and never stored. What is kept is when you dictated, for how long and whether it worked, under a random ID without a name, email address or Google account.</string>
     <string name="dictate__cloud_other_way_title">Your own provider stays available</string>
     <string name="dictate__cloud_other_way_body">You can switch to your own API key at any time, and back again. Your credit stays where it is.</string>
 

@@ -16,25 +16,29 @@
 
 package dev.patrickgold.florisboard.app.settings.typing
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
+import androidx.compose.material.icons.automirrored.filled.NextPlan
+import androidx.compose.material.icons.filled.AppBlocking
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Contacts
 import androidx.compose.material.icons.filled.FormatClear
+import androidx.compose.material.icons.filled.KeyboardCapslock
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.SpaceBar
-import androidx.compose.material3.Card
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.filled.Title
+import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.settings.search.settingsSearchAnchor
 import dev.patrickgold.florisboard.app.LocalNavController
@@ -44,9 +48,7 @@ import dev.patrickgold.florisboard.ime.keyboard.DoubleSpaceAction
 import dev.patrickgold.florisboard.ime.keyboard.IncognitoMode
 import dev.patrickgold.florisboard.ime.nlp.SpellingLanguageMode
 import dev.patrickgold.florisboard.ime.nlp.latin.AutoCorrectStrength
-import dev.patrickgold.florisboard.lib.compose.FlorisHyperlinkText
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
-import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.ExperimentalJetPrefDatastoreUi
 import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.datastore.ui.Preference
@@ -67,24 +69,25 @@ fun TypingScreen() = FlorisScreen {
         // First on this screen rather than last (issue #375): the personal dictionary and the words the
         // keyboard picks up are what make it yours, and they were at the bottom of the longest settings
         // page in the app — reported as "too hidden under Typing".
-        PreferenceGroup(title = stringRes(R.string.settings__dictionary__title)) {
-            Preference(
-                icon = Icons.AutoMirrored.Filled.LibraryBooks,
-                modifier = Modifier.settingsSearchAnchor("settings__dictionary__title"),
-                title = stringRes(R.string.settings__dictionary__title),
-                onClick = { navController.navigate(Routes.Settings.Dictionary) },
-            )
-        }
+        Preference(
+            icon = Icons.AutoMirrored.Filled.LibraryBooks,
+            modifier = Modifier.settingsSearchAnchor("settings__dictionary__title"),
+            title = stringRes(R.string.settings__dictionary__title),
+            summary = stringRes(R.string.settings__dictionary__summary),
+            onClick = { navController.navigate(Routes.Settings.Dictionary) },
+        )
 
         PreferenceGroup(title = stringRes(R.string.pref__suggestion__title)) {
             SwitchPreference(
                 prefs.suggestion.enabled,
+                icon = Icons.Default.Lightbulb,
                 modifier = Modifier.settingsSearchAnchor("pref__suggestion__enabled__label"),
                 title = stringRes(R.string.pref__suggestion__enabled__label),
                 summary = stringRes(R.string.pref__suggestion__enabled__summary),
             )
             SwitchPreference(
                 prefs.suggestion.autoCorrect,
+                icon = Icons.Default.AutoFixHigh,
                 modifier = Modifier.settingsSearchAnchor("pref__suggestion__auto_correct__label"),
                 title = stringRes(R.string.pref__suggestion__auto_correct__label),
                 summary = stringRes(R.string.pref__suggestion__auto_correct__summary),
@@ -92,6 +95,7 @@ fun TypingScreen() = FlorisScreen {
             )
             ListPreference(
                 prefs.correction.autoCorrectStrength,
+                icon = Icons.Default.Tune,
                 modifier = Modifier.settingsSearchAnchor("pref__correction__auto_correct_strength__label"),
                 title = stringRes(R.string.pref__correction__auto_correct_strength__label),
                 entries = enumDisplayEntriesOf(AutoCorrectStrength::class),
@@ -105,6 +109,7 @@ fun TypingScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.suggestion.multilingualTyping,
+                icon = Icons.Default.Translate,
                 modifier = Modifier.settingsSearchAnchor("pref__suggestion__multilingual_typing__label"),
                 title = stringRes(R.string.pref__suggestion__multilingual_typing__label),
                 summary = stringRes(R.string.pref__suggestion__multilingual_typing__summary),
@@ -112,6 +117,7 @@ fun TypingScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.suggestion.nextWordPrediction,
+                icon = Icons.AutoMirrored.Filled.NextPlan,
                 modifier = Modifier.settingsSearchAnchor("pref__suggestion__next_word_prediction__label"),
                 title = stringRes(R.string.pref__suggestion__next_word_prediction__label),
                 summary = stringRes(R.string.pref__suggestion__next_word_prediction__summary),
@@ -119,6 +125,7 @@ fun TypingScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.suggestion.ignoreAppSuggestionBlock,
+                icon = Icons.Default.AppBlocking,
                 modifier = Modifier.settingsSearchAnchor("pref__suggestion__ignore_app_suggestion_block__label"),
                 title = stringRes(R.string.pref__suggestion__ignore_app_suggestion_block__label),
                 summary = stringRes(R.string.pref__suggestion__ignore_app_suggestion_block__summary),
@@ -133,6 +140,7 @@ fun TypingScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.suggestion.api30InlineSuggestionsEnabled,
+                icon = Icons.Default.Password,
                 modifier = Modifier.settingsSearchAnchor("pref__suggestion__api30_inline_suggestions_enabled__label"),
                 title = stringRes(R.string.pref__suggestion__api30_inline_suggestions_enabled__label),
                 summary = stringRes(R.string.pref__suggestion__api30_inline_suggestions_enabled__summary),
@@ -150,11 +158,11 @@ fun TypingScreen() = FlorisScreen {
         PreferenceGroup(title = stringRes(R.string.pref__correction__title)) {
             SwitchPreference(
                 prefs.correction.autoCapitalization,
+                icon = Icons.Default.Title,
                 modifier = Modifier.settingsSearchAnchor("pref__correction__auto_capitalization__label"),
                 title = stringRes(R.string.pref__correction__auto_capitalization__label),
                 summary = stringRes(R.string.pref__correction__auto_capitalization__summary),
             )
-            val isAutoSpacePunctuationEnabled by prefs.correction.autoSpacePunctuation.collectAsState()
             SwitchPreference(
                 prefs.correction.autoSpacePunctuation,
                 icon = Icons.Default.SpaceBar,
@@ -162,23 +170,6 @@ fun TypingScreen() = FlorisScreen {
                 title = stringRes(R.string.pref__correction__auto_space_punctuation__label),
                 summary = stringRes(R.string.pref__correction__auto_space_punctuation__summary),
             )
-            if (isAutoSpacePunctuationEnabled) {
-                Card(modifier = Modifier.padding(8.dp)) {
-                    Column(modifier = Modifier.padding(8.dp)) {
-                        Text(
-                            text = """
-                                Auto-space after punctuation is an experimental feature which may break or behave
-                                unexpectedly. If you want, please give feedback about it in below linked feedback
-                                thread. This helps a lot in improving this feature. Thanks!
-                            """.trimIndent().replace('\n', ' '),
-                        )
-                        FlorisHyperlinkText(
-                            text = "Feedback thread (GitHub)",
-                            url = "https://github.com/florisboard/florisboard/discussions/1935",
-                        )
-                    }
-                }
-            }
             // The other half of auto-space (issue #329), and its own switch on purpose: auto-space adds
             // a character, this one takes one the user already typed away.
             SwitchPreference(
@@ -190,6 +181,7 @@ fun TypingScreen() = FlorisScreen {
             )
             SwitchPreference(
                 prefs.correction.rememberCapsLockState,
+                icon = Icons.Default.KeyboardCapslock,
                 modifier = Modifier.settingsSearchAnchor("pref__correction__remember_caps_lock_state__label"),
                 title = stringRes(R.string.pref__correction__remember_caps_lock_state__label),
                 summary = stringRes(R.string.pref__correction__remember_caps_lock_state__summary),
@@ -200,6 +192,7 @@ fun TypingScreen() = FlorisScreen {
             ListPreference(
                 listPref = prefs.correction.doubleSpaceAction,
                 switchPref = prefs.correction.doubleSpacePeriod,
+                icon = Icons.Default.MoreHoriz,
                 modifier = Modifier.settingsSearchAnchor("pref__correction__double_space_period__label"),
                 title = stringRes(R.string.pref__correction__double_space_period__label),
                 summarySwitchDisabled = stringRes(R.string.state__disabled),

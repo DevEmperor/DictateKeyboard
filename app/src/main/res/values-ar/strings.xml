@@ -358,6 +358,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">على سبيل المثال السحب لتبديل اللغة، الكتابة بالسحب</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">على سبيل المثال ايماءة السحب</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">لوحة المفاتيح</string>
+    <string name="pref__keyboard__group_keys__label">المفاتيح</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">صف الأعداد</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">إظهار صف الأعداد فوق تخطيط الحروف</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">تلميحات صف الأعداد</string>
@@ -417,8 +418,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">زر تبديل صف المهام</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">عدّاد التحديد</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">عدد الكلمات والأحرف المحددة</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">توسيع/طي تلقائي</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">توسيع/طي صف الإجراء المشترك تلقائيا استنادا إلى الحالة الحالية</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">مبدل إجراءات المهام</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">الإجراءات الثانية</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">اضغط مطولاً على زر في Smartbar لتنفيذ إجراء ثانٍ</string>
@@ -461,16 +460,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">استخدم إدخالات قاموس المستخدم</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">النظر إلى المدخلات من قاموس المستخدم</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">قاموس المستخدم</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">تفعيل قاموس مستخدم النظام</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">اقترح كلمات مخزنة في قاموس مستخدم النظام</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">إدارة قاموس مستخدم النظام</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">إضافة وعرض وإزالة الإدخالات لقاموس مستخدم النظام</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">تفعيل القاموس الداخلي للمستخدم</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">اقترح كلمات مخزنة في القاموس الداخلي للمستخدم</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">إدارة قاموس الداخلي للمستخدم</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">إضافة وعرض وإزالة الإدخالات لقاموس المستخدم الداخلي</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">القاموس الداخلي للمستخدم</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">قاموس مستخدم النظام</string>
+    <string name="settings__dictionary__summary">كلماتك والكلمات المتعلَّمة</string>
+    <string name="settings__dictionary__group_dictate">في Dictate</string>
+    <string name="settings__dictionary__group_android">في Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">استخدام قاموس Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">يقترح الكلمات التي تستخدمها لوحات المفاتيح الأخرى أيضًا</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">تعديل قاموس Android</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">عرض الكلمات وإضافتها وإزالتها</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">استخدام قاموس Dictate</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">يقترح الكلمات التي أضفتها</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">تعديل قاموس Dictate</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">عرض الكلمات وإضافتها وإزالتها</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">قاموس Dictate</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">قاموس Android</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">ملف القاموس هذا لا يحتوي على اي كلمات.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">التكرار: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">التردد: {freq} | الإختصار: {shortcut}</string>
@@ -641,10 +643,10 @@
     <string name="backup_and_restore__back_up__files">حدد ما يتم نسخه احتياطيا</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">تفضيلات</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">مفاتيح API وكلمات المرور</string>
-    <string name="backup_and_restore__back_up__credentials_warning">يحتوي هذا الأرشيف على مفاتيح API وكلمات المرور الخاصة بك بنص واضح، إلى جانب رصيدك في Dictate Cloud — ومن يحصل عليه يمكنه الإملاء على حسابك. لا تُشاركه، وإذا كنت قد شاركته بالفعل فغيِّر المفتاح عند مزوّدك. كل ما هو محدَّد أدناه يرحل معه أيضًا، بما في ذلك سجل النسخ النصي والحافظة.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">لا يحتوي هذا الأرشيف على مفاتيح API أو كلمات مرور أو رصيد Dictate Cloud، فيمكن مشاركته، لكنه لن يستعيد مفاتيحك كذلك. كل ما هو محدَّد أدناه لا يزال فيه، بما في ذلك سجل النسخ النصي والحافظة.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">لا يحتوي هذا الأرشيف على مفاتيح API أو كلمات مرور، لكنه يحتوي على كل ما هو محدَّد أدناه: سجل النسخ النصي مع التسجيلات المحفوظة، والحافظة، ومطالباتك، والكلمات التي تعلّمتها لوحة المفاتيح منك.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">هذا الأرشيف مشفَّر بكلمة المرور الخاصة بك، ولا يمكن استعادة كل ما هو محدَّد أدناه إلا بها. إذا نسيت كلمة المرور، فلن يتمكن أحد من استعادة هذه النسخة الاحتياطية، ولا حتى أنت.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">يحتوي هذا الأرشيف على مفاتيح API وكلمات المرور ورصيد Dictate Cloud بنص واضح. ومن يحصل عليه يمكنه الإملاء على حسابك. لا تُشاركه.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">لا يحتوي هذا الأرشيف على مفاتيح API ولا كلمات مرور ولا رصيد Dictate Cloud، لكنه يحتوي على كل ما هو محدَّد أدناه.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">لا يحتوي هذا الأرشيف على مفاتيح API ولا كلمات مرور، لكنه يحتوي على محتوى شخصي: كل ما هو محدَّد أدناه.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">هذا الأرشيف مشفَّر بكلمة مرورك. إذا نسيتها فلن يستطيع أحد استعادة النسخة الاحتياطية، ولا حتى أنت.</string>
     <string name="backup_and_restore__back_up__password">الحماية بكلمة مرور</string>
     <string name="backup_and_restore__back_up__password_enabled">التشفير بكلمة مرور</string>
     <string name="backup_and_restore__back_up__password_too_short">{count} أحرف على الأقل</string>
@@ -728,6 +730,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">مزامنة حافظة النظام</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">مزامنة الى حافظة النظام</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">إقتراحات الحافظة</string>
+    <string name="pref__clipboard__group_copy_paste__label">النسخ واللصق</string>
+    <string name="pref__clipboard__group_internal__label">حافظة Dictate الخاصة</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">إقتراحات محتوى الحافظة</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">اقتصاص عند النسخ</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">إزالة المسافات وفواصل الأسطر من الطرفين</string>
@@ -1180,6 +1184,7 @@
     <string name="dictate__floating_button_title">الزر العائم</string>
     <string name="dictate__floating_button_enable_title">زر الإملاء العائم</string>
     <string name="dictate__floating_button_enable_summary">إظهار زر عائم للإملاء في أي تطبيق، حتى عندما تكون لوحة مفاتيح أخرى نشطة.</string>
+    <string name="dictate__floating_button_off_hint">فعِّله لتختار متى يظهر وكيف يبدو.</string>
     <string name="dictate__floating_button_permission_group">الإعداد</string>
     <string name="dictate__floating_button_service_title">خدمة إمكانية الوصول</string>
     <string name="dictate__floating_button_service_enabled">مُفعَّلة · اضغط لفتح إعدادات النظام</string>
@@ -2401,8 +2406,8 @@
     <string name="dictate__cloud_row_summary_none">اشترِ رصيد إملاء — دون مفتاح API</string>
     <string name="dictate__cloud_row_summary_balance">بقي {minutes} دقيقة من الرصيد</string>
     <string name="dictate__cloud_intro_title">الإملاء دون مفتاح API</string>
-    <string name="dictate__cloud_intro_body">اشترِ رصيد الإملاء هنا مباشرة داخل التطبيق. لا حساب لدى مزوّد ذكاء اصطناعي، ولا مفتاح API، ولا اشتراك. الرصيد لا تنتهي صلاحيته ولا يُستهلك إلا عند الاستخدام الفعلي: دقيقة إملاء تكلّف دقيقة، وإعادة الصياغة نحو ثانيتين.</string>
-    <string name="dictate__cloud_intro_alternative">هذا اختياري تمامًا. يعمل Dictate بالكفاءة نفسها بمفتاحك الخاص لدى مزوّد تختاره — وعدد منها مجاني — وعندئذٍ تحتفظ بحسابك وتدفع للمزوّد مباشرة بأسعاره.</string>
+    <string name="dictate__cloud_intro_body">اشترِ الرصيد هنا وابدأ الإملاء فورًا: دون حساب ولا مفتاح API ولا اشتراك. لا تنتهي صلاحيته. دقيقة الإملاء تكلّف دقيقة، وإعادة الصياغة نحو 7 ثوانٍ.</string>
+    <string name="dictate__cloud_intro_alternative">ويعمل بالجودة نفسها بمفتاحك الخاص لدى أحد المزوّدين. وعدد منهم مجاني.</string>
     <string name="dictate__cloud_use_own_provider_btn">أفضّل مزوّدي الخاص</string>
     <string name="dictate__cloud_balance_label">الرصيد المتبقي</string>
     <string name="dictate__cloud_balance_minutes">{minutes} د</string>
@@ -2436,7 +2441,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">الاحتفاظ بالحساب</string>
     <string name="dictate__cloud_notice_dismiss">حسنًا</string>
     <string name="dictate__cloud_recovery_title">رمز الاسترداد</string>
-    <string name="dictate__cloud_recovery_explain">دوِّن هذا الرمز. لا يستعيد Google الرصيد المستهلك بعد إعادة التثبيت، فهذا الرمز هو السبيل الوحيد لنقل دقائقك المتبقية إلى هاتف جديد. كما يتيح لك استخدام الرصيد نفسه على جهاز ثانٍ.</string>
+    <string name="dictate__cloud_recovery_explain">دوِّن هذا الرمز. به وحده تستعيد رصيدك بعد إعادة التثبيت أو على هاتف جديد. وهو صالح أيضًا على جهاز ثانٍ.</string>
     <string name="dictate__cloud_recovery_copy">نسخ رمز الاسترداد</string>
     <string name="dictate__cloud_recovery_copied">تم نسخ رمز الاسترداد</string>
     <string name="dictate__cloud_recovery_restore_btn">استرداد الرصيد</string>
@@ -2453,9 +2458,9 @@
     <string name="dictate__cloud_devices_never_used">لم يُستخدم بعد</string>
     <string name="dictate__cloud_recovery_error">تعذّر الوصول إلى الخادم. تحقّق من اتصالك وحاول مجددًا.</string>
     <string name="dictate__cloud_limits_title">ما لا يفعله Dictate Cloud</string>
-    <string name="dictate__cloud_limits_body">التفريغ المباشر أثناء الكلام غير متاح بالرصيد — فتكلفته للدقيقة نحو أربعة أضعاف، ومحرّك الجهاز يؤدّيه دون اتصال ومجانًا. نموذج الذكاء الاصطناعي ومقدار تفكيره يحدّدهما الخادم، لذا يظلّ اختيار النموذج ومستوى التفكير والعناوين المخصّصة معطَّلين. وكل ما عدا ذلك دون تغيير: التوجيهات، السجل، الزر العائم، الإملاء الطويل، والساعة.</string>
+    <string name="dictate__cloud_limits_body">لا يوجد هنا نص مباشر أثناء الكلام؛ فمحرّك الجهاز يؤدّي ذلك مجانًا. نموذج الذكاء الاصطناعي ومقدار تفكيره ثابتان. وكل ما عدا ذلك يعمل كالمعتاد.</string>
     <string name="dictate__cloud_privacy_title">ما الذي يُخزَّن</string>
-    <string name="dictate__cloud_privacy_body">تُمرَّر تسجيلاتك ونصوصك مباشرة ولا تُكتب على القرص أبدًا. لا يُحفظ سوى أرقام: أي حساب، ومتى، وكم المدة، وهل نجحت العملية. لا يقف خلف حساب الرصيد اسم ولا بريد إلكتروني ولا حساب Google — بل معرّف عشوائي فقط.</string>
+    <string name="dictate__cloud_privacy_body">تُمرَّر تسجيلاتك ونصوصك فقط ولا تُحفظ أبدًا. يُحفظ وقت الإملاء ومدته وهل نجح، تحت معرّف عشوائي دون اسم أو بريد إلكتروني أو حساب Google.</string>
     <string name="dictate__cloud_other_way_title">مزوّدك الخاص يظلّ متاحًا</string>
     <string name="dictate__cloud_other_way_body">يمكنك التبديل إلى مفتاح API الخاص بك في أي وقت، والعودة كذلك. يبقى رصيدك كما هو.</string>
     <string name="dictate__error_out_of_credit">نفد الرصيد</string>

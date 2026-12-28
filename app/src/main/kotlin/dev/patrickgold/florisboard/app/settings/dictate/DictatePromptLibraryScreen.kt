@@ -32,13 +32,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SearchOff
-import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -338,16 +336,13 @@ private fun LibraryRow(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            PromptTypeTags(
+                requiresSelection = entry.requiresSelection,
+                autoApply = entry.autoApply,
+                modifier = Modifier.padding(top = 6.dp),
+            )
         }
-        Spacer(Modifier.width(8.dp))
-        if (entry.requiresSelection) {
-            PromptTypeBadge(Icons.Default.SelectAll)
-        }
-        if (entry.autoApply) {
-            Spacer(Modifier.width(4.dp))
-            PromptTypeBadge(Icons.Default.Autorenew)
-        }
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(12.dp))
         if (added) {
             Icon(
                 modifier = Modifier.padding(end = 16.dp).size(22.dp),
@@ -380,16 +375,6 @@ private fun CategoryTag(category: String) {
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )
     }
-}
-
-@Composable
-private fun PromptTypeBadge(icon: androidx.compose.ui.graphics.vector.ImageVector) {
-    Icon(
-        modifier = Modifier.size(18.dp),
-        imageVector = icon,
-        contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-    )
 }
 
 @Composable

@@ -471,6 +471,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">z.B. Wischen zum Sprachwechsel, Wischen zum Schreiben</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">z.B. Geste zum Bewegen des Cursors</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Tastatur</string>
+    <string name="pref__keyboard__group_keys__label">Tasten</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Zahlenreihe</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Eine Zahlenreihe über dem Tastaturlayout anzeigen</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Angedeutete Zahlenreihe</string>
@@ -530,8 +531,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Vertauscht die Schnellzugriffs-Leisten</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Auswahl-Zähler</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Wörter und Zeichen der Markierung</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Automatisch aus-/einklappen</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Klappt die geteilte Aktionsleiste abhängig vom aktuellen Status automatisch ein/aus</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Platzierung der Aktionszeile</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Zweitaktionen</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Eine Smartbar-Taste halten, um eine zweite Aktion auszuführen</string>
@@ -574,14 +573,17 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Benutzerwörterbücher verwenden</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Nach Einträgen in den Benutzerwörterbüchern suchen</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Benutzerwörterbücher</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">System-Wörterbuch aktivieren</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Wörter vorschlagen, die im System-Benutzerwörterbuch gespeichert sind</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">System-Benutzerwörterbuch verwalten</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Hinzufügen, ansehen und bearbeiten von Einträgen für das System-Benutzerwörterbuch</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Internes Wörterbuch aktivieren</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Wörter vorschlagen, die im internen Benutzerwörterbuch gespeichert sind</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Internes Benutzerwörterbuch verwalten</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Hinzufügen, ansehen und bearbeiten von Einträgen für das interne Benutzerwörterbuch</string>
+    <string name="settings__dictionary__summary">Eigene und gelernte Wörter</string>
+    <string name="settings__dictionary__group_dictate">In Dictate</string>
+    <string name="settings__dictionary__group_android">In Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Wörterbuch von Android nutzen</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Schlägt die Wörter vor, die auch andere Tastaturen kennen</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Wörterbuch von Android bearbeiten</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Wörter ansehen, hinzufügen und entfernen</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Wörterbuch von Dictate nutzen</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Schlägt die Wörter vor, die du hinzugefügt hast</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Wörterbuch von Dictate bearbeiten</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Wörter ansehen, hinzufügen und entfernen</string>
     <string name="pref__dictionary__learn_typed_words__label" comment="Preference title for automatic word learning">Wörter beim Tippen lernen</string>
     <string name="pref__dictionary__learn_typed_words__summary" comment="Preference summary for automatic word learning">Merkt sich Namen und Fachbegriffe, die kein Wörterbuch kennt. Bleibt auf dem Gerät.</string>
     <string name="pref__dictionary__manage_learned_words__label" comment="Preference title">Gelernte Wörter</string>
@@ -609,8 +611,8 @@
     <string name="settings__learned__how_it_works" comment="Explanation shown at the top of the learned words screen">Ein Wort wird erst gemerkt, wenn es absichtlich getippt aussieht und nicht wie ein Vertipper. Ab dem zweiten Mal wird es vorgeschlagen, ab dem dritten steht es im Wörterbuch — von da an lässt die Autokorrektur es in Ruhe.\n\nAlles bleibt auf diesem Gerät. Im Inkognito-Modus, in Passwortfeldern und aus Diktaten wird nichts gelernt — ausschließlich aus dem, was du wirklich getippt hast.</string>
     <string name="suggestion__forgot_word" comment="Toast after forgetting a learned word. The placeholder inserts the word.">„{word}“ vergessen</string>
 
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Internes Benutzerwörterbuch</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">System-Benutzerwörterbuch</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Wörterbuch von Dictate</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Wörterbuch von Android</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Dieses Wörterbuch enthält keine Wörter.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Häufigkeit: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Häufigkeit: {freq} | Shortcut: {shortcut}</string>
@@ -793,10 +795,10 @@
     <string name="backup_and_restore__back_up__files">Auswählen, wovon eine Sicherung erstellt werden soll</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Einstellungen</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">API-Schlüssel und Passwörter</string>
-    <string name="backup_and_restore__back_up__credentials_warning">Dieses Archiv enthält deine API-Schlüssel und Passwörter im Klartext, dazu dein Dictate-Cloud-Guthaben – wer es bekommt, kann auf deine Kosten diktieren. Gib es nicht weiter, und wenn du das schon getan hast, ändere den Schlüssel bei deinem Anbieter. Alles andere, was unten angehakt ist, geht mit – auch dein Transkriptionsverlauf und deine Zwischenablage.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">Dieses Archiv enthält keine API-Schlüssel, Passwörter und kein Dictate-Cloud-Guthaben, du kannst es also weitergeben – es stellt deine aber auch nicht wieder her. Alles andere, was unten angehakt ist, ist weiterhin enthalten, auch dein Transkriptionsverlauf und deine Zwischenablage.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">Dieses Archiv enthält keine API-Schlüssel und Passwörter, aber alles, was unten angehakt ist – deinen Transkriptionsverlauf samt aufbewahrter Aufnahmen, deine Zwischenablage, deine Prompts und die Wörter, die die Tastatur von dir gelernt hat.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">Dieses Archiv ist mit deinem Passwort verschlüsselt, und alles, was unten angehakt ist, lässt sich nur damit wiederherstellen. Vergisst du das Passwort, kann niemand diese Sicherung wiederherstellen – auch du nicht.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">Dieses Archiv enthält deine API-Schlüssel, Passwörter und dein Dictate-Cloud-Guthaben im Klartext. Wer es bekommt, kann auf deine Kosten diktieren. Gib es nicht weiter.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">Dieses Archiv enthält keine API-Schlüssel, Passwörter und kein Dictate-Cloud-Guthaben, aber alles, was unten angehakt ist.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">Dieses Archiv enthält keine API-Schlüssel und Passwörter, aber persönliche Inhalte: alles, was unten angehakt ist.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Dieses Archiv ist mit deinem Passwort verschlüsselt. Vergisst du es, kann niemand die Sicherung wiederherstellen, auch du nicht.</string>
     <string name="backup_and_restore__back_up__password">Passwortschutz</string>
     <string name="backup_and_restore__back_up__password_enabled">Mit einem Passwort verschlüsseln</string>
     <string name="backup_and_restore__back_up__password_too_short">Mindestens {count} Zeichen</string>
@@ -884,6 +886,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Von Systemzwischenablage synchronisieren</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Zur Systemzwischenablage synchronisieren</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Vorschläge aus der Zwischenablage</string>
+    <string name="pref__clipboard__group_copy_paste__label">Kopieren und Einfügen</string>
+    <string name="pref__clipboard__group_internal__label">Eigene Zwischenablage von Dictate</string>
     <string name="pref__clipboard__strip_tracking_params__label" comment="Preference title">Tracking aus Links entfernen</string>
     <string name="pref__clipboard__strip_tracking_params__summary" comment="Preference summary">Entfernt utm_, si, fbclid und Ähnliches beim Einfügen</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Beim Kopieren kürzen</string>
@@ -1378,6 +1382,7 @@
     <string name="dictate__floating_button_title">Floating-Button</string>
     <string name="dictate__floating_button_enable_title">Schwebender Diktier-Button</string>
     <string name="dictate__floating_button_enable_summary">Zeigt einen schwebenden Button, um in jede App zu diktieren – auch wenn eine andere Tastatur aktiv ist.</string>
+    <string name="dictate__floating_button_off_hint">Schalte ihn ein, dann kannst du hier festlegen, wann er erscheint und wie er aussieht.</string>
     <string name="dictate__floating_button_permission_group">Einrichtung</string>
     <string name="dictate__floating_button_service_title">Bedienungshilfe-Dienst</string>
     <string name="dictate__floating_button_service_enabled">Aktiviert · tippen, um die Systemeinstellungen zu öffnen</string>
@@ -1611,8 +1616,8 @@
     <string name="dictate__cloud_row_summary_none">Diktat-Guthaben kaufen — ohne API-Schlüssel</string>
     <string name="dictate__cloud_row_summary_balance">Noch {minutes} Minuten Guthaben</string>
     <string name="dictate__cloud_intro_title">Diktieren ohne API-Schlüssel</string>
-    <string name="dictate__cloud_intro_body">Kauf dir Diktat-Guthaben direkt hier in der App. Kein Konto bei einem KI-Anbieter, kein API-Schlüssel, kein Abo. Das Guthaben verfällt nicht und wird nur verbraucht, wenn du es wirklich nutzt: eine Minute Diktat kostet eine Minute, eine Umformulierung rund zwei Sekunden.</string>
-    <string name="dictate__cloud_intro_alternative">Das ist völlig freiwillig. Dictate funktioniert genauso gut mit deinem eigenen Schlüssel bei einem Anbieter deiner Wahl — mehrere sind kostenlos — und dann behältst du dein eigenes Konto und zahlst direkt beim Anbieter zu dessen Preisen.</string>
+    <string name="dictate__cloud_intro_body">Kauf hier Guthaben und diktiere sofort los: ohne Konto, ohne API-Schlüssel, ohne Abo. Es verfällt nicht. Eine Minute Diktat kostet eine Minute, eine Umformulierung rund 7 Sekunden.</string>
+    <string name="dictate__cloud_intro_alternative">Genauso gut geht es mit deinem eigenen Schlüssel bei einem Anbieter. Mehrere sind kostenlos.</string>
     <string name="dictate__cloud_use_own_provider_btn">Lieber eigenen Anbieter nutzen</string>
     <string name="dictate__cloud_balance_label">Verbleibendes Guthaben</string>
     <string name="dictate__cloud_balance_minutes">{minutes} Min.</string>
@@ -1646,7 +1651,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Konto behalten</string>
     <string name="dictate__cloud_notice_dismiss">OK</string>
     <string name="dictate__cloud_recovery_title">Wiederherstellungscode</string>
-    <string name="dictate__cloud_recovery_explain">Schreib dir diesen Code auf. Google stellt verbrauchtes Guthaben nach einer Neuinstallation nicht wieder her — dieser Code ist der einzige Weg, deine restlichen Minuten auf ein neues Handy zu holen. Er erlaubt dir außerdem, dasselbe Guthaben auf einem zweiten Gerät zu nutzen.</string>
+    <string name="dictate__cloud_recovery_explain">Schreib dir diesen Code auf. Nur damit bekommst du dein Guthaben nach einer Neuinstallation oder auf einem neuen Handy zurück. Er gilt auch auf einem zweiten Gerät.</string>
     <string name="dictate__cloud_recovery_copy">Wiederherstellungscode kopieren</string>
     <string name="dictate__cloud_recovery_copied">Wiederherstellungscode kopiert</string>
     <string name="dictate__cloud_recovery_restore_btn">Guthaben wiederherstellen</string>
@@ -1663,9 +1668,9 @@
     <string name="dictate__cloud_devices_never_used">Noch nie genutzt</string>
     <string name="dictate__cloud_recovery_error">Der Server war nicht erreichbar. Prüf deine Verbindung und versuch es noch einmal.</string>
     <string name="dictate__cloud_limits_title">Was Dictate Cloud nicht kann</string>
-    <string name="dictate__cloud_limits_body">Live-Transkription während des Sprechens gibt es mit Guthaben nicht — sie kostet je Minute etwa das Vierfache, und die Erkennung auf dem Gerät macht das offline und kostenlos. Das KI-Modell und wie lange es nachdenkt gibt der Server vor, deshalb bleiben Modellauswahl, Denkaufwand und eigene Endpunkte aus. Alles andere ist unverändert: Prompts, Verlauf, der schwebende Knopf, Langform-Diktat und die Uhr.</string>
+    <string name="dictate__cloud_limits_body">Live-Text beim Sprechen gibt es hier nicht, das kann die Erkennung auf dem Gerät kostenlos. KI-Modell und Denkaufwand sind fest vorgegeben. Alles andere funktioniert wie gewohnt.</string>
     <string name="dictate__cloud_privacy_title">Was gespeichert wird</string>
-    <string name="dictate__cloud_privacy_body">Deine Aufnahmen und Texte werden durchgereicht und nie auf die Festplatte geschrieben. Gespeichert werden nur Zahlen: welches Konto, wann, wie lange und ob es geklappt hat. Hinter einem Guthabenkonto steht kein Name, keine E-Mail-Adresse und kein Google-Konto — nur eine zufällige Kennung.</string>
+    <string name="dictate__cloud_privacy_body">Deine Aufnahmen und Texte werden nur durchgereicht und nie gespeichert. Gespeichert wird, wann du diktiert hast, wie lange und ob es geklappt hat, unter einer zufälligen Kennung ohne Name, E-Mail-Adresse oder Google-Konto.</string>
     <string name="dictate__cloud_other_way_title">Dein eigener Anbieter bleibt möglich</string>
     <string name="dictate__cloud_other_way_body">Du kannst jederzeit auf deinen eigenen API-Schlüssel wechseln und wieder zurück. Dein Guthaben bleibt, wo es ist.</string>
 

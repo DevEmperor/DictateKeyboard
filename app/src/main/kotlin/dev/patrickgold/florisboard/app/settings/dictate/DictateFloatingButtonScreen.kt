@@ -76,6 +76,7 @@ import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import dev.patrickgold.jetpref.datastore.model.PreferenceData
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
+import org.florisboard.lib.compose.EmptyState
 import org.florisboard.lib.compose.rippleClickable
 import dev.patrickgold.florisboard.dictate.DictateFloatingButtonDesign
 import dev.patrickgold.florisboard.dictate.DictateFloatingButtonShowWhen
@@ -143,6 +144,11 @@ fun DictateFloatingButtonScreen() = FlorisScreen {
             title = stringRes(R.string.dictate__floating_button_enable_title),
             summary = stringRes(R.string.dictate__floating_button_enable_summary),
         )
+
+        if (!enabled) {
+            // One switch on an otherwise blank page looked as if something had failed to load.
+            EmptyState(Icons.Default.TouchApp, stringRes(R.string.dictate__floating_button_off_hint))
+        }
 
         if (enabled) {
             // Setup first, right under the master toggle: the accessibility service (and mic) must be on

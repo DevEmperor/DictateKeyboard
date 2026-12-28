@@ -423,6 +423,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">piemēram, valodas maiņa ar pavilkšanu, vilkšanas rakstīšana</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">piemēram, rādītāja vadīšanas pavilkšana</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Tastatūra</string>
+    <string name="pref__keyboard__group_keys__label">Taustiņi</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Ciparu rinda</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Rādīt ciparu rindu virs rakstzīmju izkārtojuma</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Slēpta ciparu rinda</string>
@@ -482,8 +483,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Apvērš darbību rindas slēdžus</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Atlases skaitītājs</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Atlasītie vārdi un rakstzīmes</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Pašizpildoša izvēršanās/sakļaušanās</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Pašizpildoši izvērš/sakļauj kopīgo darbību rindu atbilstoši pašreizējam stāvoklim</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Darbību rindas novietojums</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Otrās darbības</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Turiet Smartbar pogu, lai izpildītu otro darbību</string>
@@ -526,16 +525,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Izmantot lietotāja vārdnīcas ierakstus</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Meklēt ierakstus lietotāja vārdnīcās</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Lietotāja vārdnīcas</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Iespējot sistēmas lietotāja vārdnīcu</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Ieteikt vārdus, kas tiek glabāti sistēmas lietotāja vārdnīcā</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Pārvaldīt sistēmas lietotāja vārdnīcu</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Pievienot, skatīt un noņemt ierakstus sistēmas lietotāja vārdnīcā</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Iespējot iekšējo lietotāja vārdnīcu</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Ieteikt vārdus, kas tiek glabāti iekšējā lietotāja vārdnīcā</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Pārvaldīt iekšējo lietotāja vārdnīcu</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Pievienot, skatīt un noņemt ierakstus iekšējā lietotāja vārdnīcā</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Iekšējā lietotāja vārdnīca</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Sistēmas lietotāja vārdnīca</string>
+    <string name="settings__dictionary__summary">Jūsu un apgūtie vārdi</string>
+    <string name="settings__dictionary__group_dictate">Lietotnē Dictate</string>
+    <string name="settings__dictionary__group_android">Sistēmā Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Izmantot Android vārdnīcu</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Iesaka vārdus, ko izmanto arī citas tastatūras</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Labot Android vārdnīcu</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Skatīt, pievienot un noņemt vārdus</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Izmantot Dictate vārdnīcu</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Iesaka jūsu pievienotos vārdus</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Labot Dictate vārdnīcu</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Skatīt, pievienot un noņemt vārdus</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Dictate vārdnīca</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Android vārdnīca</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Šī lietotāja vārdnīca nesatur nevienu vārdu.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Biežums: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Biežums: {freq} | Saīsne: {shortcut}</string>
@@ -712,10 +714,10 @@
     <string name="backup_and_restore__back_up__files">Atlasīt, kam veidot rezerves kopiju</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Uzstādījumi</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">API atslēgas un paroles</string>
-    <string name="backup_and_restore__back_up__credentials_warning">Šis arhīvs satur tavas API atslēgas un paroles atklātā tekstā, kā arī tavu Dictate Cloud kredītu — ikviens, kas to saņem, var diktēt uz tava rēķina. Nenodod to tālāk, un, ja jau esi nodevis, nomaini atslēgu pie sava pakalpojuma sniedzēja. Viss pārējais, kas atzīmēts zemāk, ceļo kopā ar to, tostarp transkripcijas vēsture un starpliktuve.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">Šajā arhīvā nav ne API atslēgu, ne paroļu, ne Dictate Cloud kredīta, tāpēc to var nodot tālāk, taču tavas tas arī neatjaunos. Viss pārējais, kas atzīmēts zemāk, tajā joprojām ir, tostarp transkripcijas vēsture un starpliktuve.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">Šajā arhīvā nav API atslēgu un paroļu, bet ir viss, kas atzīmēts zemāk: transkripcijas vēsture kopā ar saglabātajiem ierakstiem, starpliktuve, tavi uzvedņi un vārdi, ko tastatūra no tevis iemācījusies.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">Šis arhīvs ir šifrēts ar tavu paroli, un visu, kas atzīmēts zemāk, var atjaunot tikai ar to. Ja aizmirsīsi paroli, neviens nevarēs atjaunot šo dublējumu – pat ne tu.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">Šis arhīvs satur jūsu API atslēgas, paroles un Dictate Cloud kredītu atklātā tekstā. Ikviens, kas to saņem, var diktēt uz jūsu rēķina. Nenododiet to tālāk.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">Šis arhīvs nesatur API atslēgas, paroles un Dictate Cloud kredītu, bet satur visu, kas atzīmēts zemāk.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">Šis arhīvs nesatur API atslēgas un paroles, bet satur personisku saturu: visu, kas atzīmēts zemāk.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Šis arhīvs ir šifrēts ar jūsu paroli. Ja to aizmirsīsiet, rezerves kopiju nevarēs atjaunot neviens, arī jūs ne.</string>
     <string name="backup_and_restore__back_up__password">Aizsardzība ar paroli</string>
     <string name="backup_and_restore__back_up__password_enabled">Šifrēt ar paroli</string>
     <string name="backup_and_restore__back_up__password_too_short">Vismaz {count} rakstzīmes</string>
@@ -801,6 +803,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Sinhronizēt no sistēmas starpliktuves</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Sinhronizēt uz sistēmas starpliktuvi</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Starpliktuves ieteikumi</string>
+    <string name="pref__clipboard__group_copy_paste__label">Kopēšana un ielīmēšana</string>
+    <string name="pref__clipboard__group_internal__label">Dictate starpliktuve</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Starpliktuves satura ieteikumi</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Apgriezt kopējot</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Noņem atstarpes un rindu pārtraukumus galos</string>
@@ -1261,6 +1265,7 @@
     <string name="dictate__floating_button_title">Peldošā poga</string>
     <string name="dictate__floating_button_enable_title">Peldošā diktēšanas poga</string>
     <string name="dictate__floating_button_enable_summary">Rādīt peldošu pogu, lai diktētu jebkurā lietotnē, pat ja ir aktīva cita tastatūra.</string>
+    <string name="dictate__floating_button_off_hint">Ieslēdziet to, lai izvēlētos, kad tā parādās un kā izskatās.</string>
     <string name="dictate__floating_button_permission_group">Iestatīšana</string>
     <string name="dictate__floating_button_service_title">Pieejamības pakalpojums</string>
     <string name="dictate__floating_button_service_enabled">Iespējots · pieskarieties, lai atvērtu sistēmas iestatījumus</string>
@@ -2470,8 +2475,8 @@
     <string name="dictate__cloud_row_summary_none">Pirkt diktēšanas kredītu — bez API atslēgas</string>
     <string name="dictate__cloud_row_summary_balance">Atlikušas {minutes} minūtes kredīta</string>
     <string name="dictate__cloud_intro_title">Diktēšana bez API atslēgas</string>
-    <string name="dictate__cloud_intro_body">Nopērciet diktēšanas kredītu tepat lietotnē. Nav vajadzīgs konts pie MI pakalpojuma sniedzēja, nav vajadzīga API atslēga, nav abonementa. Kredīts nezaudē derīgumu un tiek tērēts tikai tad, kad to patiešām lietojat: minūte diktēšanas maksā minūti, pārformulēšana aptuveni divas sekundes.</string>
-    <string name="dictate__cloud_intro_alternative">Tas ir pilnīgi brīvprātīgi. Dictate tikpat labi darbojas ar jūsu paša atslēgu pie izvēlēta pakalpojuma sniedzēja — vairāki ir bez maksas — un tad jūs paturat savu kontu un maksājat tieši sniedzējam pēc viņa cenām.</string>
+    <string name="dictate__cloud_intro_body">Nopērciet kredītu šeit un diktējiet uzreiz: bez konta, bez API atslēgas, bez abonementa. Tas nezaudē derīgumu. Diktēšanas minūte maksā minūti, pārformulēšana aptuveni 7 sekundes.</string>
+    <string name="dictate__cloud_intro_alternative">Tikpat labi darbojas jūsu pašu atslēga pie pakalpojuma sniedzēja. Vairāki ir bez maksas.</string>
     <string name="dictate__cloud_use_own_provider_btn">Labāk savs pakalpojuma sniedzējs</string>
     <string name="dictate__cloud_balance_label">Atlikušais kredīts</string>
     <string name="dictate__cloud_balance_minutes">{minutes} min</string>
@@ -2505,7 +2510,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Paturēt kontu</string>
     <string name="dictate__cloud_notice_dismiss">Labi</string>
     <string name="dictate__cloud_recovery_title">Atkopšanas kods</string>
-    <string name="dictate__cloud_recovery_explain">Pierakstiet šo kodu. Pēc pārinstalēšanas Google neatjauno iztērēto kredītu, tāpēc šis kods ir vienīgais veids, kā pārnest atlikušās minūtes uz jaunu tālruni. Tas arī ļauj izmantot to pašu kredītu otrā ierīcē.</string>
+    <string name="dictate__cloud_recovery_explain">Pierakstiet šo kodu. Tikai ar to atgūsiet kredītu pēc pārinstalēšanas vai jaunā tālrunī. Tas der arī otrā ierīcē.</string>
     <string name="dictate__cloud_recovery_copy">Kopēt atkopšanas kodu</string>
     <string name="dictate__cloud_recovery_copied">Atkopšanas kods nokopēts</string>
     <string name="dictate__cloud_recovery_restore_btn">Atjaunot kredītu</string>
@@ -2522,9 +2527,9 @@
     <string name="dictate__cloud_devices_never_used">Vēl nav lietota</string>
     <string name="dictate__cloud_recovery_error">Serveris nav sasniedzams. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
     <string name="dictate__cloud_limits_title">Ko Dictate Cloud nedara</string>
-    <string name="dictate__cloud_limits_body">Tiešā atšifrēšana runas laikā ar kredītu nav pieejama — minūte maksā apmēram četras reizes vairāk, un ierīcē esošais dzinējs to paveic bezsaistē un bez maksas. MI modeli un cik ilgi tas domā nosaka serveris, tāpēc modeļa izvēle, domāšanas apjoms un pašu galapunkti paliek izslēgti. Viss pārējais nemainās: uzvednes, vēsture, peldošā poga, garā diktēšana un pulkstenis.</string>
+    <string name="dictate__cloud_limits_body">Šeit nav tiešraides teksta runas laikā; ierīces dzinējs to dara bez maksas. MI modelis un tā spriešanas apjoms ir nemainīgi. Viss pārējais darbojas kā parasti.</string>
     <string name="dictate__cloud_privacy_title">Kas tiek glabāts</string>
-    <string name="dictate__cloud_privacy_body">Jūsu ieraksti un teksti tiek tikai pārsūtīti un nekad netiek rakstīti diskā. Tiek glabāti vienīgi skaitļi: kurš konts, kad, cik ilgi un vai izdevās. Aiz kredīta konta nav ne vārda, ne e-pasta adreses, ne Google konta — tikai nejaušs identifikators.</string>
+    <string name="dictate__cloud_privacy_body">Jūsu ieraksti un teksti tiek tikai pārsūtīti un nekad netiek saglabāti. Tiek glabāts, kad diktējāt, cik ilgi un vai izdevās, ar nejaušu identifikatoru bez vārda, e-pasta un Google konta.</string>
     <string name="dictate__cloud_other_way_title">Jūsu pakalpojuma sniedzējs paliek pieejams</string>
     <string name="dictate__cloud_other_way_body">Jebkurā brīdī varat pāriet uz savu API atslēgu un atgriezties atpakaļ. Jūsu kredīts paliek turpat.</string>
     <string name="dictate__error_out_of_credit">Kredīts iztērēts</string>

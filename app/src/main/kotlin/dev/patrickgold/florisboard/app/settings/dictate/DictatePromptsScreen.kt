@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +35,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -74,6 +76,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
@@ -261,6 +264,8 @@ fun DictatePromptsScreen(
                         .weight(1f)
                         .florisScrollbar(listState, isVertical = true),
                     state = listState,
+                    // So that the last prompts can be scrolled clear of the "Add prompt" button.
+                    contentPadding = PaddingValues(bottom = 88.dp),
                 ) {
                 itemsIndexed(prompts, key = { _, it -> it.id }) { index, prompt ->
                     val isDragging = draggingId == prompt.id
@@ -307,32 +312,26 @@ fun DictatePromptsScreen(
                             },
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            JetPrefListItem(
+                            Column(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable { editorTarget = prompt.copy() },
-                                text = prompt.name.orEmpty(),
-                                // A typed trigger goes in front of the text, so it is readable without
-                                // opening the prompt which snippet has a shortcut (issue #283).
-                                secondaryText = prompt.trigger?.trim()?.takeIf { it.isNotEmpty() }
-                                    ?.let { "$it · ${prompt.prompt.orEmpty()}" }
-                                    ?: prompt.prompt.orEmpty(),
-                                singleLineSecondaryText = true,
-                            )
-                            // Two status indicators, mirroring the legacy app: select-all = "needs a
-                            // selection", auto-renew = "applies automatically". Tinted with the accent
-                            // when active, dimmed when not, so the prompt's type is readable at a glance.
-                            PromptStatusIcon(
-                                icon = Icons.Default.SelectAll,
-                                active = prompt.requiresSelection,
-                                contentDescription = stringRes(R.string.dictate__prompt_badge_selection),
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            PromptStatusIcon(
-                                icon = Icons.Default.Autorenew,
-                                active = prompt.autoApply,
-                                contentDescription = stringRes(R.string.dictate__prompt_badge_auto),
-                            )
+                            ) {
+                                JetPrefListItem(
+                                    text = prompt.name.orEmpty(),
+                                    // A typed trigger goes in front of the text, so it is readable without
+                                    // opening the prompt which snippet has a shortcut (issue #283).
+                                    secondaryText = prompt.trigger?.trim()?.takeIf { it.isNotEmpty() }
+                                        ?.let { "$it · ${prompt.prompt.orEmpty()}" }
+                                        ?: prompt.prompt.orEmpty(),
+                                    singleLineSecondaryText = true,
+                                )
+                                PromptTypeTags(
+                                    requiresSelection = prompt.requiresSelection,
+                                    autoApply = prompt.autoApply,
+                                    modifier = Modifier.padding(start = 16.dp, bottom = 12.dp),
+                                )
+                            }
                             Icon(
                                 modifier = Modifier.padding(start = 8.dp, end = 16.dp),
                                 imageVector = Icons.Default.DragHandle,
@@ -818,23 +817,44 @@ private fun CommunityLibraryEntry(onClick: () -> Unit) {
     }
 }
 
-/** A small prompt-type indicator: accent-tinted when [active], dimmed otherwise. */
+/**
+ * What sets a prompt apart, in words, and only where there is something to say. These were two bare icons on
+ * every row, dimmed when they did not apply, and nothing on the page said what they mean.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PromptStatusIcon(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    active: Boolean,
-    contentDescription: String,
-) {
-    Icon(
-        modifier = Modifier.size(18.dp),
-        imageVector = icon,
-        contentDescription = if (active) contentDescription else null,
-        tint = if (active) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-        },
-    )
+internal fun PromptTypeTags(requiresSelection: Boolean, autoApply: Boolean, modifier: Modifier = Modifier) {
+    if (!requiresSelection && !autoApply) return
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        if (requiresSelection) {
+            PromptTypeTag(Icons.Default.SelectAll, stringRes(R.string.dictate__prompt_badge_selection))
+        }
+        if (autoApply) {
+            PromptTypeTag(Icons.Default.Autorenew, stringRes(R.string.dictate__prompt_badge_auto))
+        }
+    }
+}
+
+@Composable
+private fun PromptTypeTag(icon: ImageVector, text: String) {
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 6.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(14.dp))
+            Text(text, style = MaterialTheme.typography.labelSmall)
+        }
+    }
 }
 
 /**

@@ -455,6 +455,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">mis. geser untuk ganti bahasa, mengetik geser</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">mis. geser kontrol kursor</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Papan ketik</string>
+    <string name="pref__keyboard__group_keys__label">Tombol</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Baris angka</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Tampilkan baris nomor di atas tata letak karakter</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Petunjuk baris nomor</string>
@@ -514,8 +515,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Membalikkan alih baris tindakan</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Penghitung seleksi</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Kata dan karakter yang dipilih</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Otomatis buka/tutup</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Membuka/menutup baris tindakan utama secara otomatis berdasarkan keadaan saat ini</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Penempatan baris tindakan</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Tindakan kedua</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Tahan tombol Smartbar untuk menjalankan tindakan kedua</string>
@@ -558,16 +557,19 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Gunakan entri kamus pengguna</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Lihat entri dari kamus pengguna</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Kamus pengguna</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Aktifkan kamus pengguna sistem</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Sarankan kata-kata tersimpan di kamus pengguna sistem</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Kelola kamus pengguna sistem</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Tambah, lihat, dan hapus entri untuk kamus pengguna sistem</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Aktifkan kamus pengguna internal</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Sarankan kata-kata tersimpan di kamus pengguna internal</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Kelola kamus pengguna internal</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Tambah, lihat, dan hapus entri untuk kamus pengguna internal</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Kamus Pengguna Internal</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Kamus Pengguna Sistem</string>
+    <string name="settings__dictionary__summary">Kata Anda dan kata yang dipelajari</string>
+    <string name="settings__dictionary__group_dictate">Di Dictate</string>
+    <string name="settings__dictionary__group_android">Di Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Gunakan kamus Android</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Menyarankan kata yang juga dipakai keyboard lain</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Edit kamus Android</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Lihat, tambah, dan hapus kata</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Gunakan kamus Dictate</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Menyarankan kata yang Anda tambahkan</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Edit kamus Dictate</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Lihat, tambah, dan hapus kata</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Kamus Dictate</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Kamus Android</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Kamus pengguna ini tidak berisi kata-kata apa pun.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Frekuensi: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Frekuensi: {freq} | Pintasan: {shortcut}</string>
@@ -742,10 +744,10 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="backup_and_restore__back_up__files">Pilih apa yang akan dicadangkan</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Preferensi</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">Kunci API dan kata sandi</string>
-    <string name="backup_and_restore__back_up__credentials_warning">Arsip ini memuat kunci API dan kata sandi Anda dalam teks biasa, beserta saldo Dictate Cloud Anda — siapa pun yang menerimanya bisa mendikte atas biaya Anda. Jangan meneruskannya, dan jika sudah, gantilah kuncinya di penyedia Anda. Semua hal lain yang dicentang di bawah ikut terbawa, termasuk riwayat transkripsi dan papan klip Anda.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">Arsip ini tidak memuat kunci API, kata sandi, maupun saldo Dictate Cloud, jadi boleh diteruskan, tetapi juga tidak akan memulihkan milik Anda. Semua hal lain yang dicentang di bawah tetap ada di dalamnya, termasuk riwayat transkripsi dan papan klip Anda.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">Arsip ini tidak memuat kunci API dan kata sandi, tetapi memuat semua yang dicentang di bawah: riwayat transkripsi beserta rekaman yang disimpan, papan klip, prompt Anda, dan kata-kata yang dipelajari papan ketik dari Anda.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">Arsip ini dienkripsi dengan kata sandi Anda, dan semua yang dicentang di bawah hanya dapat dipulihkan dengan kata sandi tersebut. Jika Anda lupa kata sandinya, tidak ada yang bisa memulihkan cadangan ini, bahkan Anda sendiri.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">Arsip ini memuat kunci API, kata sandi, dan saldo Dictate Cloud Anda dalam teks biasa. Siapa pun yang menerimanya bisa mendikte atas biaya Anda. Jangan meneruskannya.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">Arsip ini tidak memuat kunci API, kata sandi, atau saldo Dictate Cloud, tetapi memuat semua yang dicentang di bawah.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">Arsip ini tidak memuat kunci API atau kata sandi, tetapi memuat konten pribadi: semua yang dicentang di bawah.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Arsip ini dienkripsi dengan kata sandi Anda. Jika Anda lupa, tidak ada yang bisa memulihkan cadangan ini, termasuk Anda.</string>
     <string name="backup_and_restore__back_up__password">Perlindungan kata sandi</string>
     <string name="backup_and_restore__back_up__password_enabled">Enkripsi dengan kata sandi</string>
     <string name="backup_and_restore__back_up__password_too_short">Minimal {count} karakter</string>
@@ -829,6 +831,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__clipboard__sync_from_system_clipboard__label">Sinkronkan dari papan klip sistem</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Sinkronkan ke papan klip sistem</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Saran papan klip</string>
+    <string name="pref__clipboard__group_copy_paste__label">Salin dan tempel</string>
+    <string name="pref__clipboard__group_internal__label">Papan klip milik Dictate</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Saran konten papan klip</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Pangkas saat menyalin</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Menghapus spasi dan baris baru di kedua ujung</string>
@@ -1269,6 +1273,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__floating_button_title">Tombol mengambang</string>
     <string name="dictate__floating_button_enable_title">Tombol dikte mengambang</string>
     <string name="dictate__floating_button_enable_summary">Tampilkan tombol mengambang untuk mendikte ke aplikasi mana pun, bahkan saat keyboard lain aktif.</string>
+    <string name="dictate__floating_button_off_hint">Aktifkan untuk memilih kapan tombol muncul dan seperti apa tampilannya.</string>
     <string name="dictate__floating_button_permission_group">Penyiapan</string>
     <string name="dictate__floating_button_service_title">Layanan aksesibilitas</string>
     <string name="dictate__floating_button_service_enabled">Aktif · ketuk untuk membuka pengaturan sistem</string>
@@ -2470,8 +2475,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__cloud_row_summary_none">Beli saldo pendiktean — tanpa kunci API</string>
     <string name="dictate__cloud_row_summary_balance">Sisa {minutes} menit saldo</string>
     <string name="dictate__cloud_intro_title">Mendikte tanpa kunci API</string>
-    <string name="dictate__cloud_intro_body">Beli saldo pendiktean langsung di sini, di dalam aplikasi. Tanpa akun di penyedia AI, tanpa kunci API, tanpa langganan. Saldo tidak kedaluwarsa dan hanya terpakai saat benar-benar dipakai: satu menit pendiktean menghabiskan satu menit, satu penulisan ulang sekitar dua detik.</string>
-    <string name="dictate__cloud_intro_alternative">Ini sepenuhnya pilihan. Dictate bekerja sama baiknya dengan kuncimu sendiri di penyedia pilihanmu — beberapa di antaranya gratis — dan dengan begitu kamu tetap memegang akunmu dan membayar langsung ke penyedia dengan harganya.</string>
+    <string name="dictate__cloud_intro_body">Beli saldo di sini dan langsung mendikte: tanpa akun, tanpa kunci API, tanpa langganan. Saldo tidak kedaluwarsa. Satu menit dikte memakai satu menit, satu penulisan ulang sekitar 7 detik.</string>
+    <string name="dictate__cloud_intro_alternative">Dengan kunci Anda sendiri dari penyedia, hasilnya sama baiknya. Beberapa gratis.</string>
     <string name="dictate__cloud_use_own_provider_btn">Pakai penyedia saya saja</string>
     <string name="dictate__cloud_balance_label">Sisa saldo</string>
     <string name="dictate__cloud_balance_minutes">{minutes} mnt</string>
@@ -2505,7 +2510,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__cloud_delete_dialog_cancel">Pertahankan akun</string>
     <string name="dictate__cloud_notice_dismiss">Oke</string>
     <string name="dictate__cloud_recovery_title">Kode pemulihan</string>
-    <string name="dictate__cloud_recovery_explain">Catat kode ini. Google tidak memulihkan saldo yang sudah terpakai setelah pemasangan ulang, jadi kode ini satu-satunya cara membawa sisa menitmu ke ponsel baru. Kode ini juga memungkinkanmu memakai saldo yang sama di perangkat kedua.</string>
+    <string name="dictate__cloud_recovery_explain">Catat kode ini. Hanya dengan kode ini saldo Anda kembali setelah pemasangan ulang atau di ponsel baru. Kode ini juga berlaku di perangkat kedua.</string>
     <string name="dictate__cloud_recovery_copy">Salin kode pemulihan</string>
     <string name="dictate__cloud_recovery_copied">Kode pemulihan disalin</string>
     <string name="dictate__cloud_recovery_restore_btn">Pulihkan saldo</string>
@@ -2522,9 +2527,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__cloud_devices_never_used">Belum pernah dipakai</string>
     <string name="dictate__cloud_recovery_error">Server tidak dapat dihubungi. Periksa koneksimu dan coba lagi.</string>
     <string name="dictate__cloud_limits_title">Yang tidak dilakukan Dictate Cloud</string>
-    <string name="dictate__cloud_limits_body">Transkripsi langsung sambil berbicara tidak tersedia dengan saldo — biayanya sekitar empat kali lipat per menit, sedangkan mesin di perangkat melakukannya luring dan gratis. Model AI dan seberapa lama ia berpikir ditentukan oleh server, jadi pemilihan model, tingkat penalaran, dan endpoint sendiri tetap nonaktif. Selebihnya tidak berubah: prompt, riwayat, tombol mengambang, pendiktean panjang, dan jam tangan.</string>
+    <string name="dictate__cloud_limits_body">Di sini tidak ada teks langsung saat Anda berbicara; mesin di perangkat melakukannya gratis. Model AI dan tingkat penalarannya tetap. Selebihnya berfungsi seperti biasa.</string>
     <string name="dictate__cloud_privacy_title">Yang disimpan</string>
-    <string name="dictate__cloud_privacy_body">Rekaman dan teksmu hanya diteruskan dan tidak pernah ditulis ke disk. Yang disimpan hanya angka: akun mana, kapan, berapa lama, dan apakah berhasil. Di balik akun saldo tidak ada nama, alamat email, maupun akun Google — hanya sebuah pengenal acak.</string>
+    <string name="dictate__cloud_privacy_body">Rekaman dan teks Anda hanya diteruskan dan tidak pernah disimpan. Yang disimpan adalah kapan Anda mendikte, berapa lama, dan apakah berhasil, dengan ID acak tanpa nama, email, atau akun Google.</string>
     <string name="dictate__cloud_other_way_title">Penyedia sendiri tetap tersedia</string>
     <string name="dictate__cloud_other_way_body">Kamu bisa beralih ke kunci API milikmu kapan saja, dan kembali lagi. Saldomu tetap di tempatnya.</string>
     <string name="dictate__error_out_of_credit">Saldo habis</string>

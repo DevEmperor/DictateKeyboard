@@ -468,6 +468,7 @@
     <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">např. přepnutí jazyka tažením, psaní tahem</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">např. posunutí při ovládání kurzoru</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Klávesnice</string>
+    <string name="pref__keyboard__group_keys__label">Klávesy</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Řádek čísel</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Zobrazit číselný řádek nad znakovým rozložením</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Řádek čísel s návrhy</string>
@@ -527,8 +528,6 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Prohodí přepínače řádku akcí</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Počítadlo výběru</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Slova a znaky ve výběru</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Automatické rozšíření/sbalení</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Automaticky rozšíří/sbalí řádek sdílených akcí v závislosti na současném stavu</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Umístění akčního řádku</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">Druhé akce</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">Podržením tlačítka na Smartbaru spustíte druhou akci</string>
@@ -571,16 +570,19 @@
     <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Použít slova z vlastního slovníku</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Hledat položky z uživatelských slovníků</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Uživatelské slovníky</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Použít vlastní systémový slovník</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Nabízet slova uložená ve vlastním systémovém slovníku</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Spravovat vlastní systémový slovník</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Přidat, prohlédnout nebo upravit slova ve vlastním systémovém slovníku</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Použít vlastní interní slovník</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Nabízet slova uložená ve vlastním interním slovníku</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Spravovat vlastní interní slovník</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Přidat, prohlédnout nebo upravit slova ve vlastním interním slovníku</string>
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Vlastní interní slovník</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Vlastní systémový slovník</string>
+    <string name="settings__dictionary__summary">Vaše a naučená slova</string>
+    <string name="settings__dictionary__group_dictate">V Dictate</string>
+    <string name="settings__dictionary__group_android">V Androidu</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Používat slovník Androidu</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Navrhuje slova, která používají i jiné klávesnice</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Upravit slovník Androidu</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Zobrazit, přidat a odebrat slova</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Používat slovník Dictate</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Navrhuje slova, která jste přidali</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Upravit slovník Dictate</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Zobrazit, přidat a odebrat slova</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Slovník Dictate</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Slovník Androidu</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Tento uživatelský slovník neobsahuje žádná slova.</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Frekvence: {freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Frekvence: {freq} | Zkratka: {shortcut}</string>
@@ -757,10 +759,10 @@
     <string name="backup_and_restore__back_up__files">Vyberte, co chcete zálohovat</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">Předvolby</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">Klíče API a hesla</string>
-    <string name="backup_and_restore__back_up__credentials_warning">Tento archiv obsahuje tvoje klíče API a hesla v čitelné podobě i tvůj kredit Dictate Cloud — kdokoli ho dostane, může diktovat na tvůj účet. Nepředávej ho dál, a pokud jsi to už udělal, změň klíč u svého poskytovatele. Všechno ostatní zaškrtnuté níže jde s ním, včetně historie přepisů a schránky.</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">Tento archiv neobsahuje žádné klíče API, hesla ani kredit Dictate Cloud, takže ho můžeš předat dál, ale tvoje také neobnoví. Všechno ostatní zaškrtnuté níže v něm zůstává, včetně historie přepisů a schránky.</string>
-    <string name="backup_and_restore__back_up__personal_content_note">Tento archiv neobsahuje klíče API ani hesla, ale obsahuje všechno zaškrtnuté níže: historii přepisů i s uchovanými nahrávkami, schránku, tvoje prompty a slova, která se klávesnice od tebe naučila.</string>
-    <string name="backup_and_restore__back_up__encrypted_note">Tento archiv je zašifrovaný tvým heslem a vše zaškrtnuté níže lze obnovit jen s ním. Pokud heslo zapomeneš, tuto zálohu nikdo neobnoví – ani ty.</string>
+    <string name="backup_and_restore__back_up__credentials_warning">Tento archiv obsahuje vaše klíče API, hesla a kredit Dictate Cloud v čitelné podobě. Kdo ho dostane, může diktovat na váš účet. Nepředávejte ho dál.</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">Tento archiv neobsahuje klíče API, hesla ani kredit Dictate Cloud, ale obsahuje vše, co je níže zaškrtnuto.</string>
+    <string name="backup_and_restore__back_up__personal_content_note">Tento archiv neobsahuje klíče API ani hesla, ale obsahuje osobní obsah: vše, co je níže zaškrtnuto.</string>
+    <string name="backup_and_restore__back_up__encrypted_note">Tento archiv je zašifrovaný vaším heslem. Pokud ho zapomenete, zálohu nikdo neobnoví, ani vy.</string>
     <string name="backup_and_restore__back_up__password">Ochrana heslem</string>
     <string name="backup_and_restore__back_up__password_enabled">Zašifrovat heslem</string>
     <string name="backup_and_restore__back_up__password_too_short">Alespoň {count} znaků</string>
@@ -846,6 +848,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">Synchronizovat ze systémovou schránkou</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Synchronizovat do systémové schránky</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Návrhy schránky</string>
+    <string name="pref__clipboard__group_copy_paste__label">Kopírování a vkládání</string>
+    <string name="pref__clipboard__group_internal__label">Vlastní schránka Dictate</string>
     <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Obsah návrhu schránky</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Oříznout při kopírování</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Odstraní mezery a zalomení řádků na koncích</string>
@@ -1329,6 +1333,7 @@
     <string name="dictate__floating_button_title">Plovoucí tlačítko</string>
     <string name="dictate__floating_button_enable_title">Plovoucí tlačítko diktování</string>
     <string name="dictate__floating_button_enable_summary">Zobrazit plovoucí tlačítko pro diktování do libovolné aplikace, i když je aktivní jiná klávesnice.</string>
+    <string name="dictate__floating_button_off_hint">Zapněte ho a zvolte, kdy se zobrazí a jak vypadá.</string>
     <string name="dictate__floating_button_permission_group">Nastavení</string>
     <string name="dictate__floating_button_service_title">Služba přístupnosti</string>
     <string name="dictate__floating_button_service_enabled">Zapnuto · klepnutím otevřete nastavení systému</string>
@@ -2542,8 +2547,8 @@
     <string name="dictate__cloud_row_summary_none">Koupit kredit na diktování — bez klíče API</string>
     <string name="dictate__cloud_row_summary_balance">Zbývá {minutes} minut kreditu</string>
     <string name="dictate__cloud_intro_title">Diktování bez klíče API</string>
-    <string name="dictate__cloud_intro_body">Kupte si kredit na diktování přímo tady v aplikaci. Žádný účet u poskytovatele AI, žádný klíč API, žádné předplatné. Kredit nevyprší a spotřebuje se, jen když ho opravdu použijete: minuta diktování stojí minutu, přeformulování asi dvě sekundy.</string>
-    <string name="dictate__cloud_intro_alternative">Je to zcela dobrovolné. Dictate funguje stejně dobře s vaším vlastním klíčem u poskytovatele podle vašeho výběru — několik jich je zdarma — a pak vám zůstává vlastní účet a platíte přímo poskytovateli za jeho ceny.</string>
+    <string name="dictate__cloud_intro_body">Kupte si tady kredit a diktujte hned: bez účtu, bez klíče API, bez předplatného. Nevyprší. Minuta diktování stojí minutu, přeformulování asi 7 sekund.</string>
+    <string name="dictate__cloud_intro_alternative">Stejně dobře to funguje s vaším vlastním klíčem u poskytovatele. Několik jich je zdarma.</string>
     <string name="dictate__cloud_use_own_provider_btn">Raději vlastního poskytovatele</string>
     <string name="dictate__cloud_balance_label">Zbývající kredit</string>
     <string name="dictate__cloud_balance_minutes">{minutes} min</string>
@@ -2577,7 +2582,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">Ponechat účet</string>
     <string name="dictate__cloud_notice_dismiss">OK</string>
     <string name="dictate__cloud_recovery_title">Obnovovací kód</string>
-    <string name="dictate__cloud_recovery_explain">Tento kód si zapište. Google po přeinstalaci spotřebovaný kredit neobnovuje, takže tento kód je jediná cesta, jak dostat zbývající minuty do nového telefonu. Umožní vám také používat stejný kredit na druhém zařízení.</string>
+    <string name="dictate__cloud_recovery_explain">Tento kód si zapište. Jen s ním získáte kredit zpět po přeinstalaci nebo v novém telefonu. Platí i na druhém zařízení.</string>
     <string name="dictate__cloud_recovery_copy">Kopírovat obnovovací kód</string>
     <string name="dictate__cloud_recovery_copied">Obnovovací kód zkopírován</string>
     <string name="dictate__cloud_recovery_restore_btn">Obnovit kredit</string>
@@ -2594,9 +2599,9 @@
     <string name="dictate__cloud_devices_never_used">Zatím nepoužito</string>
     <string name="dictate__cloud_recovery_error">Server je nedostupný. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="dictate__cloud_limits_title">Co Dictate Cloud neumí</string>
-    <string name="dictate__cloud_limits_body">Živý přepis během mluvení s kreditem není — stojí zhruba čtyřikrát víc za minutu a engine přímo v zařízení to zvládne offline a zdarma. Model AI i to, jak dlouho přemýšlí, určuje server, takže volba modelu, míra uvažování a vlastní koncové body zůstávají vypnuté. Všechno ostatní je beze změny: prompty, historie, plovoucí tlačítko, dlouhé diktování i hodinky.</string>
+    <string name="dictate__cloud_limits_body">Živý text během mluvení tu není; rozpoznávání v zařízení to umí zdarma. Model AI a jeho uvažování jsou pevně dané. Všechno ostatní funguje jako obvykle.</string>
     <string name="dictate__cloud_privacy_title">Co se ukládá</string>
-    <string name="dictate__cloud_privacy_body">Vaše nahrávky a texty se pouze předávají dál a nikdy se nezapisují na disk. Ukládají se jen čísla: který účet, kdy, jak dlouho a jestli to vyšlo. Za kreditním účtem není žádné jméno, žádný e-mail ani žádný účet Google — jen náhodný identifikátor.</string>
+    <string name="dictate__cloud_privacy_body">Vaše nahrávky a texty se jen předávají dál a nikdy se neukládají. Ukládá se, kdy jste diktovali, jak dlouho a zda se to povedlo, pod náhodným identifikátorem bez jména, e-mailu a účtu Google.</string>
     <string name="dictate__cloud_other_way_title">Vlastní poskytovatel zůstává možný</string>
     <string name="dictate__cloud_other_way_body">Kdykoli můžete přejít na vlastní klíč API a zase zpátky. Váš kredit zůstane, kde je.</string>
     <string name="dictate__error_out_of_credit">Kredit vyčerpán</string>

@@ -264,10 +264,10 @@ fun DictateCloudScreen() = FlorisScreen {
 
             Spacer(Modifier.height(16.dp))
             SectionTitle(stringRes(R.string.dictate__cloud_recovery_title))
-            Spacer(Modifier.height(4.dp))
-            BodyText(stringRes(R.string.dictate__cloud_recovery_explain))
-
+            // Only with a code to write down: without credit the page asked for "this code" and showed none.
             if (account.walletRecoveryCode.isNotBlank()) {
+                Spacer(Modifier.height(4.dp))
+                BodyText(stringRes(R.string.dictate__cloud_recovery_explain))
                 Spacer(Modifier.height(8.dp))
                 RecoveryCodeCard(code = account.walletRecoveryCode, context = context)
             }

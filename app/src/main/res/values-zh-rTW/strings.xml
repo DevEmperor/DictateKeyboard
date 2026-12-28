@@ -668,6 +668,7 @@
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">例如：游標控制滑動</string>
 
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">鍵盤</string>
+    <string name="pref__keyboard__group_keys__label" comment="Preference group title: number row, symbols on the keys, space bar">按鍵</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">數字列</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">在字元配置上方顯示數字列</string>
     <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">提示型數字列</string>
@@ -729,8 +730,6 @@
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">選取範圍的字數與字元數</string>
     <string name="pref__smartbar__flip_toggles__label" comment="Preference title">翻轉切換按鈕</string>
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">將動作列的切換按鈕翻轉</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">自動展開／收合</string>
-    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">依目前狀態自動展開或收合共用動作列</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">動作列位置</string>
     <string name="settings__smartbar__second_actions__title" comment="Title of the Smartbar second actions screen">第二動作</string>
     <string name="settings__smartbar__second_actions__summary" comment="Preference summary">長按智慧列按鈕即可執行第二動作</string>
@@ -796,14 +795,17 @@
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">查詢使用者字典中的項目</string>
 
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">使用者字典</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">啟用系統使用者字典</string>
-    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">建議儲存在系統使用者字典中的字</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">管理系統使用者字典</string>
-    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">新增、檢視與移除系統使用者字典的項目</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">啟用內建使用者字典</string>
-    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">建議儲存在內建使用者字典中的字</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">管理內建使用者字典</string>
-    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">新增、檢視與移除內建使用者字典的項目</string>
+    <string name="settings__dictionary__summary" comment="Line under the User dictionaries row on the Typing page">你的字詞與已學習的字詞</string>
+    <string name="settings__dictionary__group_dictate" comment="Group heading on the User dictionaries screen: the dictionary that belongs to this app">Dictate 中</string>
+    <string name="settings__dictionary__group_android" comment="Group heading on the User dictionaries screen: the dictionary in Android\'s own settings, which every keyboard can use">Android 中</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">使用 Android 的字典</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">建議其他鍵盤也會使用的字詞</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">編輯 Android 的字典</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">檢視、新增與移除字詞</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">使用 Dictate 的字典</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">建議你新增的字詞</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">編輯 Dictate 的字典</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">檢視、新增與移除字詞</string>
     <string name="pref__dictionary__learn_typed_words__label" comment="Preference title for automatic word learning">輸入時學習字詞</string>
     <string name="pref__dictionary__learn_typed_words__summary" comment="Preference summary for automatic word learning">記住字典不認識的姓名與專有名詞。資料只留在這台裝置上。</string>
     <string name="pref__dictionary__manage_learned_words__label" comment="Preference title">已學習的字詞</string>
@@ -831,8 +833,8 @@
     <string name="settings__learned__how_it_works" comment="Explanation shown at the top of the learned words screen">一個字要確實像是刻意輸入、而不是打錯，才會被記住。第二次輸入時就會開始建議，第三次則會加入你的字典 —— 從那之後自動更正就不會動它。\n\n所有資料都留在這台裝置上。無痕模式、密碼欄位與語音輸入都不會學習 —— 只有你實際打出來的字才會。</string>
     <string name="suggestion__forgot_word" comment="Toast after forgetting a learned word. The placeholder inserts the word.">已忘記「{word}」</string>
 
-    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">內建使用者字典</string>
-    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">系統使用者字典</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Dictate 的字典</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Android 的字典</string>
     <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">這個使用者字典沒有任何字詞。</string>
     <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">出現頻率：{freq}</string>
     <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">出現頻率：{freq} | 快速字：{shortcut}</string>
@@ -1422,10 +1424,10 @@
     <string name="backup_and_restore__back_up__files">選擇要備份的內容</string>
     <string name="backup_and_restore__back_up__files_jetpref_datastore">偏好設定</string>
     <string name="backup_and_restore__back_up__files_provider_credentials">API 金鑰與密碼</string>
-    <string name="backup_and_restore__back_up__credentials_warning">這個壓縮檔以明文包含你的 API 金鑰與密碼，以及你的 Dictate Cloud 點數 —— 任何拿到它的人都能用你的名義進行語音輸入並由你付費。請不要轉交；若你已經轉交，請到服務商那裡更換金鑰。下面勾選的其他內容也會一併包含在內，包括你的轉錄紀錄與剪貼簿。</string>
-    <string name="backup_and_restore__back_up__credentials_excluded_note">這個壓縮檔不含 API 金鑰、密碼或 Dictate Cloud 點數，因此可以轉交 —— 但它也不會還原你的那些內容。下面勾選的其他內容仍在其中，包括你的轉錄紀錄與剪貼簿。</string>
-    <string name="backup_and_restore__back_up__personal_content_note">這個壓縮檔不含 API 金鑰或密碼，但包含下面勾選的內容 —— 你的轉錄紀錄（含保留的錄音）、你的剪貼簿、你的提示，以及鍵盤從你這裡學到的字詞。</string>
-    <string name="backup_and_restore__back_up__encrypted_note">這個壓縮檔已用你的密碼加密，下面勾選的所有內容只能用這個密碼還原。若你忘記密碼，就沒有人能還原這個備份 —— 包括你自己。</string>
+    <string name="backup_and_restore__back_up__credentials_warning">這個壓縮檔以明文包含你的 API 金鑰、密碼與 Dictate Cloud 點數。任何拿到它的人都能花你的錢使用語音輸入。請不要轉交。</string>
+    <string name="backup_and_restore__back_up__credentials_excluded_note">這個壓縮檔不含 API 金鑰、密碼與 Dictate Cloud 點數，但包含下面勾選的所有內容。</string>
+    <string name="backup_and_restore__back_up__personal_content_note">這個壓縮檔不含 API 金鑰與密碼，但包含個人內容：下面勾選的所有內容。</string>
+    <string name="backup_and_restore__back_up__encrypted_note">這個壓縮檔已用你的密碼加密。如果忘記密碼，任何人都無法還原這份備份，包括你自己。</string>
     <string name="backup_and_restore__back_up__password">密碼保護</string>
     <string name="backup_and_restore__back_up__password_enabled">以密碼加密</string>
     <string name="backup_and_restore__back_up__password_too_short">至少 {count} 個字元</string>
@@ -1518,6 +1520,8 @@
     <string name="pref__clipboard__sync_from_system_clipboard__label">從系統剪貼簿同步</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">同步到系統剪貼簿</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">剪貼簿建議</string>
+    <string name="pref__clipboard__group_copy_paste__label" comment="Preference group title: what happens to text while it is copied or pasted">複製與貼上</string>
+    <string name="pref__clipboard__group_internal__label" comment="Preference group title: a clipboard of its own inside this app, apart from Android\'s">Dictate 自己的剪貼簿</string>
     <string name="pref__clipboard__strip_tracking_params__label" comment="Preference title">移除連結中的追蹤參數</string>
     <string name="pref__clipboard__strip_tracking_params__summary" comment="Preference summary">貼上時移除 utm_、si、fbclid 等參數</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">複製時去除空白</string>
@@ -1991,6 +1995,7 @@
     <string name="dictate__floating_button_title" comment="Title of the floating-button settings screen">浮動按鈕</string>
     <string name="dictate__floating_button_enable_title" comment="Master toggle for the floating dictation button">浮動語音輸入按鈕</string>
     <string name="dictate__floating_button_enable_summary" comment="Summary under the floating-button master toggle">顯示浮動按鈕，即使其他鍵盤正在使用，也能把語音輸入到任何應用程式。</string>
+    <string name="dictate__floating_button_off_hint" comment="Shown on the floating-button page below the master toggle while that is off">開啟後，就能在這裡選擇它何時出現以及外觀。</string>
     <string name="dictate__floating_button_permission_group" comment="Group title for the accessibility-permission setup">設定</string>
     <string name="dictate__floating_button_service_title" comment="Row that leads to the system accessibility settings">無障礙服務</string>
     <string name="dictate__floating_button_service_enabled" comment="Status when the accessibility service is on">已啟用 · 點一下開啟系統設定</string>
@@ -2318,8 +2323,8 @@
     <string name="dictate__cloud_row_summary_none" comment="Summary of the Dictate Cloud row when no credit account exists">購買語音輸入點數 —— 不需 API 金鑰</string>
     <string name="dictate__cloud_row_summary_balance" comment="Summary of the Dictate Cloud row when credit exists; {minutes} is a number">剩餘 {minutes} 分鐘點數</string>
     <string name="dictate__cloud_intro_title">不需 API 金鑰也能使用語音輸入</string>
-    <string name="dictate__cloud_intro_body">直接在應用程式內購買語音輸入點數。不需在 AI 服務商註冊帳號、不需 API 金鑰、無須訂閱。點數永不過期，只有實際使用時才會扣減 —— 語音輸入一分鐘扣一分鐘，改寫一次約扣兩秒。</string>
-    <string name="dictate__cloud_intro_alternative">這完全是可選的。你也可以自行向偏好的服務商申請金鑰（有多家提供免費額度），同樣能順利使用 Dictate，且帳號由你自己保有，並依該服務商的費率直接付款。</string>
+    <string name="dictate__cloud_intro_body">在這裡購買點數，立即開始語音輸入：不需帳號、不需 API 金鑰、無須訂閱。點數永不過期。語音輸入一分鐘扣一分鐘，改寫一次約扣 7 秒。</string>
+    <string name="dictate__cloud_intro_alternative">使用你自己在服務商的金鑰也一樣好用，其中有幾家是免費的。</string>
     <string name="dictate__cloud_use_own_provider_btn">改用我自己的服務商</string>
     <string name="dictate__cloud_balance_label">剩餘點數</string>
     <string name="dictate__cloud_balance_minutes" comment="{minutes} is a number">{minutes} 分鐘</string>
@@ -2353,7 +2358,7 @@
     <string name="dictate__cloud_delete_dialog_cancel">保留我的帳號</string>
     <string name="dictate__cloud_notice_dismiss">確定</string>
     <string name="dictate__cloud_recovery_title">復原碼</string>
-    <string name="dictate__cloud_recovery_explain">請記下這組復原碼。重新安裝後 Google 不會還原已使用過的點數，所以這組復原碼是把剩餘分鐘數帶到新手機的唯一方式，也能讓你在第二台裝置上共用同一份點數。</string>
+    <string name="dictate__cloud_recovery_explain">請記下這組復原碼。重新安裝後或換新手機時，只有它能找回你的點數。它也能在第二台裝置上使用。</string>
     <string name="dictate__cloud_recovery_copy">複製復原碼</string>
     <string name="dictate__cloud_recovery_copied">已複製復原碼</string>
     <string name="dictate__cloud_recovery_restore_btn">還原點數</string>
@@ -2370,9 +2375,9 @@
     <string name="dictate__cloud_devices_never_used">從未使用</string>
     <string name="dictate__cloud_recovery_error">無法連上伺服器。請檢查你的網路連線後再試一次。</string>
     <string name="dictate__cloud_limits_title">Dictate Cloud 不支援的功能</string>
-    <string name="dictate__cloud_limits_body">點數模式不提供「邊說邊轉錄」的即時轉錄功能 —— 它的每分鐘成本約為一般轉錄的四倍，而裝置端引擎可免費且離線做到這點。AI 模型與思考深度由伺服器決定，因此模型選擇、推理深度與自訂端點皆會停用。其他功能則完全相同：提示、紀錄、浮動按鈕、長篇語音輸入與手錶端都能照常使用。</string>
+    <string name="dictate__cloud_limits_body">這裡沒有邊說邊顯示的即時文字，裝置端引擎可以免費做到。AI 模型與思考深度是固定的。其他功能都照常使用。</string>
     <string name="dictate__cloud_privacy_title">會儲存哪些資料</string>
-    <string name="dictate__cloud_privacy_body">你的錄音與文字只會直接轉傳，絕不會寫入磁碟。伺服器只會保留統計數字：哪個帳號、何時、時長多久，以及是否成功。點數帳號背後沒有姓名、電子郵件地址或 Google 帳號 —— 只有一組隨機 ID。</string>
+    <string name="dictate__cloud_privacy_body">你的錄音與文字只會被轉送，絕不會儲存。只記錄你何時使用語音輸入、時間長短以及是否成功，使用隨機識別碼，不含姓名、電子郵件或 Google 帳號。</string>
     <string name="dictate__cloud_other_way_title">仍可隨時改用自己的服務商</string>
     <string name="dictate__cloud_other_way_body">你可以隨時切換回你自己的 API 金鑰，也能再切回來。你的點數會一直保留在原處。</string>
 
