@@ -280,7 +280,10 @@ class LocalTranscriptionProvider(
                 }
                 // Same tail padding as the live session: without it the encoder never releases the last
                 // word, so every batch transcription would lose its ending.
-                stream.acceptWaveform(FloatArray(TAIL_PAD_SAMPLES), AudioDecode.TARGET_SAMPLE_RATE)
+                stream.acceptWaveform(
+                    FloatArray(OnlineRecognizerCache.TAIL_PAD_SAMPLES),
+                    AudioDecode.TARGET_SAMPLE_RATE,
+                )
                 stream.inputFinished()
                 while (recognizer.isReady(stream)) recognizer.decode(stream)
                 collect()
@@ -391,10 +394,6 @@ class LocalTranscriptionProvider(
 
         /** Feed size for the streaming batch path (~100 ms), matching what the live session sees. */
         private const val STREAM_CHUNK = AudioDecode.TARGET_SAMPLE_RATE / 10
-
-        /** ~0.4 s of silence flushed at the end so the encoder emits the final word. */
-        private const val TAIL_PAD_SAMPLES = (0.4 * AudioDecode.TARGET_SAMPLE_RATE).toInt()
-
 
         const val MODELS_SUBDIR = "dictate-models"
         const val ENCODER = "encoder.onnx"
