@@ -683,13 +683,16 @@ private fun RowScope.ErrorContent(state: DictateController.UiState.Error) {
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = errorIcon(state.kind, state.action, state.neutral),
-                contentDescription = null,
-                tint = errorColor,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+            // The button in words needs the width: next to an icon the sentence was cut off on a 360 dp phone.
+            if (state.action != DictateController.ErrorAction.SET_UP_REWORDING) {
+                Icon(
+                    imageVector = errorIcon(state.kind, state.action, state.neutral),
+                    contentDescription = null,
+                    tint = errorColor,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+            }
             BarMessage(text = state.message, color = errorColor, fontWeight = FontWeight.Medium)
         }
         if (detailOpen && hasDetail) {
@@ -750,6 +753,21 @@ private fun RowScope.ErrorContent(state: DictateController.UiState.Error) {
             }
             DismissButton()
         }
+        DictateController.ErrorAction.SET_UP_REWORDING -> {
+            // In words and not as an icon: whoever sees this for the first time has no idea yet what a gear or a
+            // key would open.
+            Spacer(modifier = Modifier.width(8.dp))
+            BarActionPill(
+                text = stringRes(R.string.dictate__action_set_up),
+                onClick = { DictateController.openRewordingSetup(context) },
+            )
+            DismissButton(onClick = { DictateController.clearError() })
+            // Nothing is lost with it, the next prompt says it again, so it does not stay in front of the keys.
+            LaunchedEffect(state) {
+                delay(10_000L)
+                DictateController.clearError()
+            }
+        }
         DictateController.ErrorAction.NONE -> {
             // Purely informational: auto-clear, but pause the timer while the detail popup is open.
             LaunchedEffect(state, detailOpen) {
@@ -780,12 +798,30 @@ private fun RowScope.SendButton(onClick: () -> Unit) {
     }
 }
 
-/** Shared dismiss (✗) button for the resend chips: drops the kept audio and returns to idle. */
+/** Filled accent pill: the one thing a message on the bar asks for, in words. */
 @Composable
-private fun RowScope.DismissButton() {
+private fun BarActionPill(text: String, onClick: () -> Unit) {
+    val prefs by FlorisPreferenceStore
+    val accent by prefs.theme.accentColor.collectAsState()
+    Text(
+        text = text,
+        color = Color.White,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        modifier = Modifier
+            .clip(RoundedCornerShape(percent = 50))
+            .background(accent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+    )
+}
+
+/** Shared dismiss (✗) button. For the resend chips, [onClick]'s default drops the kept audio with it. */
+@Composable
+private fun RowScope.DismissButton(onClick: () -> Unit = { DictateController.dismissRetainedAudio() }) {
     SnyggIconButton(
         elementName = FlorisImeUi.SmartbarActionKey.elementName,
-        onClick = { DictateController.dismissRetainedAudio() },
+        onClick = onClick,
         modifier = Modifier.fillMaxHeight().aspectRatio(1f),
     ) {
         SnyggIcon(
@@ -1014,17 +1050,7 @@ private fun PromoContent(kind: DictateController.PromoKind, message: String? = n
         )
         Spacer(modifier = Modifier.width(10.dp))
         // Filled accent pill = primary action (opens Play Store / PayPal / the in-app changelog).
-        Text(
-            text = stringRes(actionRes),
-            color = Color.White,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 14.sp,
-            modifier = Modifier
-                .clip(RoundedCornerShape(percent = 50))
-                .background(accent)
-                .clickable { DictateController.acceptPromo(context) }
-                .padding(horizontal = 14.dp, vertical = 6.dp),
-        )
+        BarActionPill(text = stringRes(actionRes), onClick = { DictateController.acceptPromo(context) })
         Spacer(modifier = Modifier.width(2.dp))
         // Subtle dismiss.
         Box(

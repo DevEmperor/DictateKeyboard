@@ -286,6 +286,9 @@ object DictateController {
          * balance is spent — the one out-of-quota case this app can actually resolve.
          */
         TOP_UP,
+
+        /** Open the page that explains and sets up rewording ([openRewordingSetup]). */
+        SET_UP_REWORDING,
     }
 
     /**
@@ -1210,6 +1213,28 @@ object DictateController {
             )
         }
         clearErrorUnlessResendable()
+    }
+
+    /**
+     * Opens the page that sets rewording up, for someone who dictates without an online service and has just
+     * asked for something that needs one. Same new-task launch as [openProviderSettings].
+     *
+     * CLEAR_TASK on top of it, because without that the navigation library restarts the task itself, and does it
+     * on top of the home screen. The page closes when it is done, and that has to lead back to the text the user
+     * wanted reworded. If that text is in this very app, there is no task to clear: the page opens on top of it.
+     */
+    fun openRewordingSetup(context: Context) {
+        val onTop = FlorisAppActivity.isInFront
+        runCatching {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse("ui://florisboard/settings/dictate/rewording/setup"))
+                    .addCategory(Intent.CATEGORY_BROWSABLE)
+                    .putExtra(FlorisAppActivity.EXTRA_REWORDING_SETUP_ON_TOP, onTop)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .addFlags(if (onTop) 0 else Intent.FLAG_ACTIVITY_CLEAR_TASK),
+            )
+        }
+        clearError()
     }
 
     /** [clearError] for a chip whose button was used, except one that still has a recording to send. */
@@ -2793,15 +2818,10 @@ object DictateController {
         val wantsLive = live || spokenCommand != null
         val blocker = if (wantsLive) currentRewordingBlocker() else null
         val isLive = wantsLive && blocker == null
-        if (blocker != null) {
-            swallowedRewording = DictateApiException(
-                if (blocker == RewordingBlocker.NO_KEY) {
-                    DictateApiException.Kind.INVALID_API_KEY
-                } else {
-                    DictateApiException.Kind.UNKNOWN
-                },
-                rewordingBlockedMessage(appContext, blocker),
-            )
+        when (blocker) {
+            null -> Unit
+            RewordingBlocker.NO_KEY -> swallowedRewording = RewordingNotSetUpException()
+            RewordingBlocker.NO_MODEL -> swallowedRewording = noRewordingModel(appContext)
         }
         val text = TranscriptHandover.continuation(handedOver, rawText)
         val finalText = if (isLive) {
@@ -5216,17 +5236,26 @@ object DictateController {
 
         // Asked of what the provider needs, not of whether a key is stored: a keyless Ollama server or a
         // server of the user's own used to be refused here with "No API key set".
-        currentRewordingBlocker()?.let { blocker ->
-            _state.value = UiState.Error(
-                message = rewordingBlockedMessage(appContext, blocker),
-                kind = if (blocker == RewordingBlocker.NO_KEY) {
-                    DictateApiException.Kind.INVALID_API_KEY
+        when (currentRewordingBlocker()) {
+            null -> Unit
+            RewordingBlocker.NO_KEY -> {
+                val notice = rewordingNotSetUp(appContext)
+                // The floating button has no bar to offer the page on, only a toast, so it opens it outright.
+                if (outputTarget == OutputTarget.OVERLAY && notice.action == ErrorAction.SET_UP_REWORDING) {
+                    openRewordingSetup(appContext)
                 } else {
-                    DictateApiException.Kind.UNKNOWN
-                },
-                action = ErrorAction.OPEN_SETTINGS,
-            )
-            return
+                    _state.value = notice
+                }
+                return
+            }
+            RewordingBlocker.NO_MODEL -> {
+                _state.value = UiState.Error(
+                    message = noRewordingModelMessage(appContext),
+                    kind = DictateApiException.Kind.UNKNOWN,
+                    action = ErrorAction.OPEN_SETTINGS,
+                )
+                return
+            }
         }
 
         _state.value = UiState.Rewording(prompt.name ?: appContext.getString(R.string.dictate__status_rewording))
@@ -5329,6 +5358,10 @@ object DictateController {
         val failure = swallowedRewording ?: return false
         swallowedRewording = null
         if (outputTarget == OutputTarget.RECOGNITION_SERVICE) return false
+        if (failure is RewordingNotSetUpException) {
+            _state.value = rewordingNotSetUp(context).copy(neutral = true)
+            return true
+        }
         _state.value = UiState.Error(
             message = context.getString(R.string.dictate__notice_rewording_failed),
             kind = (failure as? DictateApiException)?.kind,
@@ -5438,7 +5471,7 @@ object DictateController {
                 result += context.transcriptSeparatorBefore(result, snippet) + snippet
                 continue
             }
-            if (!canReword) { noteSkippedRewording(context); continue }
+            if (!canReword) { noteSkippedRewording(context, tapped = true); continue }
             _state.value = UiState.Rewording(p.name ?: context.getString(R.string.dictate__status_rewording))
             result = rewordOrKeep(result) {
                 requestReword(raw, if (p.requiresSelection) result else null, p.reasoning)
@@ -5728,28 +5761,51 @@ object DictateController {
 
     /**
      * Records why an automatic step was skipped, for the notice after the commit ([reportSwallowedRewording]).
-     * Only a missing model is worth it: a missing key has always been silent here, while a server that has
-     * no model chosen otherwise just stops reworking with nothing to say why.
+     * A missing model is always worth it: a server that has no model chosen otherwise just stops reworking with
+     * nothing to say why. A missing key has always been silent here, except for a prompt the user [tapped]
+     * during the recording, which they are now looking for in the text.
      */
-    private fun noteSkippedRewording(context: Context) {
-        val blocker = currentRewordingBlocker() ?: return
-        if (blocker != RewordingBlocker.NO_MODEL || swallowedRewording != null) return
-        swallowedRewording = DictateApiException(
-            DictateApiException.Kind.UNKNOWN, rewordingBlockedMessage(context, blocker),
+    private fun noteSkippedRewording(context: Context, tapped: Boolean = false) {
+        if (swallowedRewording != null) return
+        when (currentRewordingBlocker()) {
+            RewordingBlocker.NO_MODEL -> swallowedRewording = noRewordingModel(context)
+            RewordingBlocker.NO_KEY -> if (tapped) swallowedRewording = RewordingNotSetUpException()
+            null -> Unit
+        }
+    }
+
+    /** Marks a rewording the user asked for that has nothing to run on yet, see [rewordingNotSetUp]. */
+    private class RewordingNotSetUpException : Exception()
+
+    /**
+     * What a prompt answers with while rewording has nothing to run on.
+     *
+     * For someone who set the app up with the model on their phone nothing is wrong: dictation works, and a
+     * prompt is simply the first thing that needs an online service. It used to say "No API key set" in red and
+     * open the list of providers, which means something only to whoever has one already. A credit account that is
+     * gone keeps its own answer: that was set up, and stopped working.
+     */
+    private fun rewordingNotSetUp(context: Context): UiState.Error {
+        val account = rewordingAccount()
+        if (account.providerId == ProviderRegistry.CLOUD.id) return missingCredentialError(context, account)
+        return UiState.Error(
+            message = context.getString(R.string.dictate__rewording_needs_online),
+            action = ErrorAction.SET_UP_REWORDING,
+            neutral = true,
         )
     }
 
-    /** The one-line reason for [blocker], naming the provider when the model is what is missing. */
-    private fun rewordingBlockedMessage(context: Context, blocker: RewordingBlocker): String = when (blocker) {
-        RewordingBlocker.NO_KEY -> context.getString(R.string.dictate__error_no_api_key)
-        RewordingBlocker.NO_MODEL -> {
-            val account = rewordingAccount()
-            context.getString(
-                R.string.dictate__error_no_rewording_model,
-                account.displayName.ifBlank { presetFor(account).displayName },
-            )
-        }
+    /** The one-line message for a rewording provider without a model, naming the provider. */
+    private fun noRewordingModelMessage(context: Context): String {
+        val account = rewordingAccount()
+        return context.getString(
+            R.string.dictate__error_no_rewording_model,
+            account.displayName.ifBlank { presetFor(account).displayName },
+        )
     }
+
+    private fun noRewordingModel(context: Context) =
+        DictateApiException(DictateApiException.Kind.UNKNOWN, noRewordingModelMessage(context))
 
     private fun promptsDb(context: Context) = PromptsDatabaseHelper.getInstance(context)
 

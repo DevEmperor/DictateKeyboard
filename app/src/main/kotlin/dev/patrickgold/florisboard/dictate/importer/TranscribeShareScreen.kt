@@ -372,8 +372,15 @@ fun TranscribeShareScreen(uris: List<Uri>, onClose: () -> Unit) {
                 text = result
             } catch (c: CancellationException) {
                 throw c
+            } catch (_: RewordingNotSetUpException) {
+                openSettings(context, "settings/dictate/rewording/setup")
             } catch (e: Exception) {
-                error = e.message ?: context.getString(R.string.dictate__notice_rewording_failed)
+                // A toast, because [error] is drawn in place of the transcript, and there is one by now.
+                Toast.makeText(
+                    context,
+                    e.message ?: context.getString(R.string.dictate__notice_rewording_failed),
+                    Toast.LENGTH_LONG,
+                ).show()
             } finally {
                 busy = false
                 status = ""
@@ -458,7 +465,7 @@ fun TranscribeShareScreen(uris: List<Uri>, onClose: () -> Unit) {
                         // A missing key is the one error the user can act on from here, and being
                         // told about it without a way out is the definition of a dead end.
                         if (needsKey) {
-                            Button(onClick = { openProviderSettings(context) }) {
+                            Button(onClick = { openSettings(context, "settings/dictate/providers") }) {
                                 Text(stringRes(R.string.dictate__action_settings))
                             }
                         }
@@ -883,6 +890,9 @@ private fun LanguageButton(language: String, onPick: (String) -> Unit) {
     }
 }
 
+/** No provider to reword with yet: answered with the page that sets one up. */
+private class RewordingNotSetUpException : Exception()
+
 /**
  * Runs [prompt] (whose text is [promptBody]) over [transcript] using the configured rewording provider, at
  * the reasoning effort the keyboard would run it at.
@@ -897,7 +907,7 @@ private suspend fun rewordWith(context: Context, prompt: PromptModel, promptBody
     }
     val apiKey = rewordingKeyFor(account, accounts.getOrEmpty(prefs.dictate.transcriptionProviderId.get()))
     when (rewordingBlocker(account, preset, apiKey)) {
-        RewordingBlocker.NO_KEY -> throw IllegalStateException(context.getString(R.string.dictate__error_no_api_key))
+        RewordingBlocker.NO_KEY -> throw RewordingNotSetUpException()
         RewordingBlocker.NO_MODEL -> throw IllegalStateException(
             context.getString(
                 R.string.dictate__error_no_rewording_model,
@@ -939,19 +949,21 @@ private fun formatDuration(seconds: Long): String {
 }
 
 /**
- * Opens the provider settings.
+ * Opens the settings page at [route].
  *
  * Its own copy rather than `DictateController.openProviderSettings`, whose `clearError()` reaches
  * into the keyboard's state — the thing this whole screen exists not to touch.
  */
-private fun openProviderSettings(context: Context) {
+private fun openSettings(context: Context, route: String) {
     runCatching {
         context.startActivity(
-            Intent(Intent.ACTION_VIEW, Uri.parse("ui://florisboard/settings/dictate/providers"))
+            Intent(Intent.ACTION_VIEW, Uri.parse("ui://florisboard/$route"))
                 // BROWSABLE is required, or FlorisAppActivity treats the intent as an extension
                 // import and lands on the wrong screen.
                 .addCategory(Intent.CATEGORY_BROWSABLE)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                // CLEAR_TASK: see DictateController.openRewordingSetup. Without it, closing the settings leads
+                // to the home screen instead of back to this one.
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
         )
     }
 }

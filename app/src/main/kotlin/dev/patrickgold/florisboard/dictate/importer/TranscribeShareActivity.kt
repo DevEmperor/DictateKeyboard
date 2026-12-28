@@ -114,11 +114,14 @@ class TranscribeShareActivity : ComponentActivity() {
 
         val MIME_TYPES = arrayOf("audio/*", "video/*")
 
-        /** Launches the screen for a file the user picked inside the app. */
+        /**
+         * Launches the screen for a file the user picked inside the app. In a task of its own, like every other
+         * way here (see the manifest): on top of the settings, opening them from here would close it.
+         */
         fun intentFor(context: Context, uri: Uri): Intent =
             Intent(context, TranscribeShareActivity::class.java)
                 .putExtra(EXTRA_PICKED_URI, uri)
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
 
         /**
          * Launches the screen with no file yet, for a caller that cannot run a picker of its own: the

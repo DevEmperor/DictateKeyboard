@@ -43,18 +43,31 @@ object DictateCloud {
 
     private val prefs by FlorisPreferenceStore
 
-    /**
-     * True while the credit screen was opened from the setup flow rather than from settings.
-     *
-     * The screen offers a way back to "use my own provider", and where that leads has to differ:
-     * during setup it belongs to the step the user is standing in, afterwards it is the provider
-     * settings. A flag rather than a route argument because the route is also a deep link, and a
-     * deep link carrying an onboarding flag would be a way to reach a half-state from outside.
-     */
-    var openedFromSetup: Boolean = false
+    /** Where the credit screen was opened from. */
+    enum class OpenedFrom {
+        SETTINGS,
+
+        /** The setup wizard. */
+        SETUP,
+
+        /** The page that sets rewording up on its own, for someone who dictates another way. */
+        REWORDING_SETUP,
+    }
 
     /**
-     * Raised when that way back is taken, so the setup step can switch to its own-key branch as the
+     * Where the credit screen was last opened from.
+     *
+     * The screen offers a way back to "use my own provider", and where that leads has to differ:
+     * during a setup it belongs to the page the user is standing in, afterwards it is the provider
+     * settings. A flag rather than a route argument because the route is also a deep link, and a
+     * deep link carrying an onboarding flag would be a way to reach a half-state from outside.
+     *
+     * Whoever opens the screen from a setup says so just before; the screen puts it back as it closes.
+     */
+    var openedFrom: OpenedFrom = OpenedFrom.SETTINGS
+
+    /**
+     * Raised when that way back is taken, so the setup page can switch to its own-key branch as the
      * screen pops. Consumed by the reader.
      */
     val ownKeyRequested = MutableStateFlow(false)
@@ -158,36 +171,23 @@ object DictateCloud {
     /**
      * Makes Dictate Cloud the active provider for both dictation and rewording.
      *
-     * Never done as a side effect of a purchase. Someone may buy credit while happily using their
-     * own key — for a spare, or for the phone where the key is not set up — and silently
-     * redirecting their dictation would be a decision made on their behalf.
+     * Only on the user's word. What a purchase switches by itself is [CreditTakeover]'s to say.
      */
     suspend fun activate() {
         prefs.dictate.transcriptionProviderId.set(ProviderRegistry.CLOUD.id)
         prefs.dictate.rewordingProviderId.set(ProviderRegistry.CLOUD.id)
     }
 
-    /**
-     * Switches over after a purchase, but only when nothing else was set up.
-     *
-     * The rule above — never activate as a side effect — protects someone who already has a working
-     * key. It must not be applied to someone who has none: they chose the credit path during setup,
-     * paid, and would otherwise be left holding a balance in front of a keyboard that refuses to use
-     * it. Nobody buys minutes in order to keep dictating through an unconfigured provider.
-     *
-     * A keyless endpoint (Ollama, on-device) counts as set up and is left alone — same judgement the
-     * onboarding makes when deciding whether dictation works. With one exception: during the setup the
-     * on-device engine is what the wizard put there, not what the user chose, and credit bought from the
-     * wizard's own page is their answer to it.
-     */
-    private suspend fun activateIfNothingElseConfigured() {
-        val currentId = prefs.dictate.transcriptionProviderId.get()
-        if (currentId == ProviderRegistry.CLOUD.id) return
-        if (prefs.dictate.providerAccounts.get().getOrEmpty(currentId).hasKey) return
-        val preset = ProviderRegistry.byId(currentId)
-        val putThereByTheWizard = openedFromSetup && currentId == ProviderRegistry.LOCAL.id
-        if (preset != null && preset.apiKeyUrl == null && !putThereByTheWizard) return
-        activate()
+    /** Puts credit that has just arrived to use where nothing else works yet, see [CreditTakeover]. */
+    private suspend fun activateWhereNothingWorks() {
+        val takeover = CreditTakeover.of(
+            accounts = prefs.dictate.providerAccounts.get(),
+            transcriptionId = prefs.dictate.transcriptionProviderId.get(),
+            rewordingId = prefs.dictate.rewordingProviderId.get(),
+            duringSetup = openedFrom == OpenedFrom.SETUP,
+        )
+        if (takeover.transcription) prefs.dictate.transcriptionProviderId.set(ProviderRegistry.CLOUD.id)
+        if (takeover.rewording) prefs.dictate.rewordingProviderId.set(ProviderRegistry.CLOUD.id)
     }
 
     /** What Play has on offer, with local prices. */
@@ -409,7 +409,7 @@ object DictateCloud {
         // now has minutes and nothing else set up. Whoever types their code during setup expects to
         // carry on from there, not to go back a screen and skip the step they just completed.
         prefs.dictate.cloudLowCreditNudged.set(false)
-        activateIfNothingElseConfigured()
+        activateWhereNothingWorks()
         return restored
     }
 
@@ -448,7 +448,7 @@ object DictateCloud {
         }
 
         if (!store(redeemed)) return Settlement.NeedsRecovery
-        activateIfNothingElseConfigured()
+        activateWhereNothingWorks()
 
         val consumed = billing.consume(purchase.purchaseToken)
         if (consumed != BillingResponseCode.OK) {

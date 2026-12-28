@@ -78,6 +78,19 @@ val LocalNavController = staticCompositionLocalOf<NavController> {
 }
 
 class FlorisAppActivity : ComponentActivity() {
+    companion object {
+        /**
+         * Opens the page that sets rewording up on top of the page that is open here, instead of in its place. For a
+         * prompt tapped in a field of this app, such as the one on the last page of the setup.
+         */
+        const val EXTRA_REWORDING_SETUP_ON_TOP = "dictate.rewordingSetupOnTop"
+
+        /** Whether this app is what the user is looking at. The keyboard and the floating button lie over it. */
+        @Volatile
+        var isInFront = false
+            private set
+    }
+
     private val prefs by FlorisPreferenceStore
     private val appContext by appContext()
     private val cacheManager by cacheManager()
@@ -132,12 +145,20 @@ class FlorisAppActivity : ComponentActivity() {
                     }
                 }
             }
-            onNewIntent(intent)
+            // Only once: after a rotation, or coming back from the browser to a process that was gone, the page is
+            // restored with everything on it, and following the link again would throw that away.
+            if (savedInstanceState == null) onNewIntent(intent)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        isInFront = true
     }
 
     override fun onPause() {
         super.onPause()
+        isInFront = false
 
         // App icon visibility control was restricted in Android 10.
         // See https://developer.android.com/reference/android/content/pm/LauncherApps#getActivityList(java.lang.String,%20android.os.UserHandle)
@@ -243,7 +264,9 @@ class FlorisAppActivity : ComponentActivity() {
         LaunchedEffect(intentToBeHandled) {
             val intent = intentToBeHandled
             if (intent != null) {
-                if (intent.action == Intent.ACTION_VIEW && intent.categories?.contains(Intent.CATEGORY_BROWSABLE) == true) {
+                if (intent.getBooleanExtra(EXTRA_REWORDING_SETUP_ON_TOP, false)) {
+                    navController.navigate(Routes.Settings.DictateRewordingSetup) { launchSingleTop = true }
+                } else if (intent.action == Intent.ACTION_VIEW && intent.categories?.contains(Intent.CATEGORY_BROWSABLE) == true) {
                     navController.handleDeepLink(intent)
                 } else {
                     val data = if (intent.action == Intent.ACTION_VIEW) {

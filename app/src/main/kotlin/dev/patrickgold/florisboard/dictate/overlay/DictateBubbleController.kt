@@ -2240,8 +2240,13 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 // used with another keyboard, so the state would sit there until the next dictation — and
                 // the next tap, seeing something other than Idle, would skip promoting the microphone
                 // foreground service. Since #284 this also covers the notice after a *successful*
-                // dictation whose rewording failed. The RESEND error stays: a tap re-sends it (#160).
-                if (state.action == DictateController.ErrorAction.NONE) DictateController.clearError()
+                // dictation whose rewording failed. The RESEND error stays: a tap re-sends it (#160). The offer
+                // to set rewording up goes too, since its button is on the keyboard's bar.
+                if (state.action == DictateController.ErrorAction.NONE ||
+                    state.action == DictateController.ErrorAction.SET_UP_REWORDING
+                ) {
+                    DictateController.clearError()
+                }
             }
             is DictateController.UiState.Idle -> {
                 val finishedWork = prevState is DictateController.UiState.Transcribing ||

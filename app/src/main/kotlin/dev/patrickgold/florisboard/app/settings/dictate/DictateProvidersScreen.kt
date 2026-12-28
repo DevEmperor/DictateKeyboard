@@ -149,13 +149,19 @@ import org.florisboard.lib.kotlin.curlyFormat
  *
  * Two of the four ways out of the provider step already have a screen here — a server of the user's own
  * and the full on-device model list — and rebuilding either inside the wizard would mean a second editor
- * to keep working. A flag rather than a route argument, for the same reason [DictateCloud.openedFromSetup]
+ * to keep working. A flag rather than a route argument, for the same reason [DictateCloud.openedFrom]
  * is one: the route is also a deep link, and a deep link carrying an onboarding flag would be a way to
  * reach a half-state from outside the app.
  */
 object ProviderSetupHandoff {
     /** Provider id whose editor to open, [ADD_CUSTOM] for a fresh endpoint, or null for nothing. */
     var openEditorFor: String? = null
+
+    /**
+     * The request comes from the page that sets rewording up on its own: what is saved is for rewording and
+     * leaves dictation where it is, and closing the editor goes back to that page.
+     */
+    var forRewording: Boolean = false
 
     /** Sentinel for [openEditorFor]: mint a new custom endpoint instead of editing an existing provider. */
     const val ADD_CUSTOM = "+add-custom"
@@ -204,6 +210,8 @@ fun DictateProvidersScreen() = FlorisScreen {
         // a second model — quietly, on a screen they may not look at again — so then it only happens while
         // nothing else can transcribe (see [LocalModelActivation]).
         var localFromSetup by remember { mutableStateOf(false) }
+        // Set when the page that sets up rewording on its own sent the user here, see [ProviderSetupHandoff].
+        var forRewording by remember { mutableStateOf(false) }
 
         fun writeKeyring(updated: ProviderAccounts) {
             scope.launch { prefs.dictate.providerAccounts.set(updated) }
@@ -223,7 +231,9 @@ fun DictateProvidersScreen() = FlorisScreen {
                     localFromSetup = target == ProviderRegistry.LOCAL.id
                 }
             }
+            forRewording = ProviderSetupHandoff.forRewording
             ProviderSetupHandoff.openEditorFor = null
+            ProviderSetupHandoff.forRewording = false
         }
 
         // All custom endpoints stored in the keyring (built-ins are taken from the registry).
@@ -375,9 +385,21 @@ fun DictateProvidersScreen() = FlorisScreen {
                     editingId = null
                     activateOnSave = false
                     localFromSetup = false
+                    if (forRewording) navController.popBackStack()
                 },
                 onSave = { updated, makeActive ->
                     val keyring = accounts.put(updated)
+                    // In the order written: leaving the screen ends its coroutines, so that comes last.
+                    if (forRewording) {
+                        scope.launch {
+                            prefs.dictate.providerAccounts.set(keyring)
+                            DictateLegacyMigrator.moveTranscriptionOffUnsupportedAccounts(keyring)
+                            prefs.dictate.rewordingProviderId.set(id)
+                            navController.popBackStack()
+                        }
+                        editingId = null
+                        return@ProviderEditorDialog
+                    }
                     writeKeyring(keyring)
                     // Moved to a region without speech-to-text, it cannot stay the transcription provider.
                     scope.launch { DictateLegacyMigrator.moveTranscriptionOffUnsupportedAccounts(keyring) }

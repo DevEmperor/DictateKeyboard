@@ -385,7 +385,6 @@ private fun SetupWizard(modifier: Modifier) {
     // Finishing flips isImeSetUp and leaves for Home; the other flag makes FlorisAppActivity continue to the
     // floating button's settings from there.
     fun leave(toFloatingButton: Boolean) {
-        DictateCloud.openedFromSetup = false
         scope.launch {
             if (toFloatingButton) prefs.internal.openFloatingButtonAfterSetup.set(true)
             prefs.internal.isImeSetUp.set(true)
@@ -420,7 +419,7 @@ private fun SetupWizard(modifier: Modifier) {
     }
 
     fun openCloud() {
-        DictateCloud.openedFromSetup = true
+        DictateCloud.openedFrom = DictateCloud.OpenedFrom.SETUP
         navController.navigate(Routes.Settings.DictateCloud)
     }
 
