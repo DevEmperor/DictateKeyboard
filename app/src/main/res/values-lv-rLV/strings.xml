@@ -344,6 +344,7 @@
     <string name="snygg__property_name__content_scale">Satura mērogs</string>
     <string name="snygg__property_name__border_color">Apmales krāsa</string>
     <string name="snygg__property_name__border_style">Apmales veids</string>
+    <string name="snygg__property_name__background_glow">Fona mirdzums</string>
     <string name="snygg__property_name__background_sheen">Virsmas spīdums</string>
     <string name="snygg__property_name__border_sheen">Malas spīdums</string>
     <string name="snygg__property_name__border_width">Apmales platums</string>

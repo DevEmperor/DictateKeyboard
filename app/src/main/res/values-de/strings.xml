@@ -376,6 +376,7 @@
     <string name="snygg__property_name__background_image">Hintergrundbild</string>
     <string name="snygg__property_name__border_color">Rahmenfarbe</string>
     <string name="snygg__property_name__border_style">Rahmenstil</string>
+    <string name="snygg__property_name__background_glow">Hintergrundleuchten</string>
     <string name="snygg__property_name__background_sheen">Flächenschimmer</string>
     <string name="snygg__property_name__border_sheen">Kantenschimmer</string>
     <string name="snygg__property_name__border_width">Rahmenbreite</string>

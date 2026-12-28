@@ -371,6 +371,7 @@
     <string name="snygg__property_name__content_scale">Размер контента</string>
     <string name="snygg__property_name__border_color">Цвет контура</string>
     <string name="snygg__property_name__border_style">Стиль контура</string>
+    <string name="snygg__property_name__background_glow">Свечение фона</string>
     <string name="snygg__property_name__background_sheen">Блик фона</string>
     <string name="snygg__property_name__border_sheen">Блик края</string>
     <string name="snygg__property_name__border_width">Ширина контура</string>

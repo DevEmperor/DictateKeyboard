@@ -377,6 +377,7 @@
     <string name="snygg__property_name__content_scale">内容规模</string>
     <string name="snygg__property_name__border_color">边框颜色</string>
     <string name="snygg__property_name__border_style">边框样式</string>
+    <string name="snygg__property_name__background_glow">背景光晕</string>
     <string name="snygg__property_name__background_sheen">背景光泽</string>
     <string name="snygg__property_name__border_sheen">边框光泽</string>
     <string name="snygg__property_name__border_width">边框宽度</string>

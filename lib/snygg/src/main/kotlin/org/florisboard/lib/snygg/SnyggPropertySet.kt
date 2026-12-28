@@ -109,6 +109,7 @@ data class SnyggSinglePropertySet internal constructor(
     val foreground = properties[Snygg.Foreground] ?: SnyggUndefinedValue
 
     val backgroundBlur = properties[Snygg.BackgroundBlur] ?: SnyggUndefinedValue
+    val backgroundGlow = properties[Snygg.BackgroundGlow] ?: SnyggUndefinedValue
     val backgroundSheen = properties[Snygg.BackgroundSheen] ?: SnyggUndefinedValue
     val backgroundImage = properties[Snygg.BackgroundImage] ?: SnyggUndefinedValue
     val contentScale = properties[Snygg.ContentScale] ?: SnyggUndefinedValue
@@ -221,6 +222,17 @@ data class SnyggSinglePropertySet internal constructor(
     fun backgroundBlur(default: Dp = 0.dp): Dp {
         return when (backgroundBlur) {
             is SnyggDpSizeValue -> backgroundBlur.dp
+            else -> default
+        }
+    }
+
+    /**
+     * The colour of the light that lies on this element's background. Like the blur it is for elements that are
+     * a ground for others, and drawing it is up to them.
+     */
+    fun backgroundGlow(default: Color = Color.Unspecified): Color {
+        return when (backgroundGlow) {
+            is SnyggStaticColorValue -> backgroundGlow.color
             else -> default
         }
     }

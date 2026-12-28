@@ -163,6 +163,8 @@ fun BoxScope.ImeWindow() {
     val windowSpec by windowController.activeWindowSpec.collectAsState()
     val windowConfig by windowController.activeWindowConfig.collectAsState()
 
+    val isBackdropBlurred by windowController.isBackdropBlurred.collectAsState()
+
     val attributes = remember(windowConfig.mode) {
         mapOf(
             FlorisImeUi.Attr.WindowMode to windowConfig.mode.toString(),
@@ -194,6 +196,10 @@ fun BoxScope.ImeWindow() {
         supportsBackgroundImage = true,
         allowClip = false,
     ) {
+        ImeWindowGlow(
+            style = rememberSnyggThemeQuery(FlorisImeUi.Window.elementName, attributes),
+            isBlurred = isBackdropBlurred,
+        )
         OneHandedPanel()
         ProvideKeyboardRowBaseHeight {
             ImeInnerWindow()

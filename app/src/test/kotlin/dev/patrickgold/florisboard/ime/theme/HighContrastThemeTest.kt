@@ -153,7 +153,7 @@ class HighContrastThemeTest : FunSpec({
             }
             opaque.shouldBeEmpty()
             val translucentTrickery = sheet.rules.entries.flatMap { (rule, props) ->
-                props.keys.filter { it in setOf("background-image", "background-blur", "background-sheen", "border-sheen") }
+                props.keys.filter { it in setOf("background-image", "background-blur", "background-glow", "background-sheen", "border-sheen") }
                     .map { "$rule { $it }" }
             }
             translucentTrickery.shouldBeEmpty()

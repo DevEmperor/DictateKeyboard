@@ -6,13 +6,13 @@
     "--secondary": "#f2994a",
     "--secondary-variant": "#c9752c",
 
-    "--background": "rgba(10, 14, 20, 0.15)",
-    "--background-variant": "rgba(14, 19, 27, 0.38)",
-    "--surface": "rgba(58, 70, 88, 0.94)",
-    "--surface-variant": "rgba(96, 112, 136, 0.96)",
+    "--background": "rgba(14, 19, 29, 0.70)",
+    "--background-variant": "rgba(14, 19, 29, 0.0)",
+    "--surface": "rgba(255, 255, 255, 0.12)",
+    "--surface-variant": "rgba(255, 255, 255, 0.30)",
 
     "--sheet": "rgba(20, 26, 35, 0.94)",
-    "--popup-surface": "rgba(62, 74, 92, 0.94)",
+    "--popup-surface": "rgba(62, 74, 92, 0.98)",
     "--focused-popup-surface": "rgba(124, 142, 166, 0.96)",
 
     "--rim": "rgba(228, 240, 252, 0.26)",
@@ -20,8 +20,8 @@
     "--drag-marker": "#ff6b6b",
     "--spacer-color": "rgba(233, 239, 246, 0.20)",
 
-    "--one-hand-background": "rgba(13, 20, 29, 0.80)",
-    "--one-hand-foreground": "#93a6b9",
+    "--one-hand-background": "rgba(14, 19, 29, 0.0)",
+    "--one-hand-foreground": "#c3cfdc",
 
     "--incognito-icon-color": "#e9eff611",
 
@@ -29,7 +29,7 @@
     "--on-background": "#e9eff6",
     "--on-background-disabled": "rgba(233, 239, 246, 0.30)",
     "--on-surface": "#f5f9fd",
-    "--on-surface-variant": "#93a6b9",
+    "--on-surface-variant": "#c3cfdc",
 
     "--shape": "squircle(10dp, 10dp, 10dp, 10dp)",
     "--shape-variant": "squircle(16dp, 16dp, 16dp, 16dp)",
@@ -38,12 +38,13 @@
 
   "window": {
     "background": "var(--background)",
+    "background-glow": "var(--primary)",
+    "background-blur": "28dp",
     "foreground": "var(--on-background)"
   },
   "window[windowmode=`floating`]": {
     "shadow-elevation": "18dp",
     "shape": "rounded-corner(6%, 6%, 6%, 6%)",
-    "background-blur": "0dp",
     "shadow-color": "rgba(0,6,12,0.85)"
   },
   "window-move-handle[windowmode=`fixed`]": {
@@ -431,7 +432,7 @@
   },
 
   "extracted-landscape-input-layout": {
-    "background": "var(--background)"
+    "background": "rgba(14, 19, 29, 0.85)"
   },
   "extracted-landscape-input-field": {
     "background": "transparent",

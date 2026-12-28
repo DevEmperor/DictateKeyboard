@@ -311,6 +311,7 @@
     <string name="snygg__property_name__content_scale">Inhoudsschaal</string>
     <string name="snygg__property_name__border_color">Rand kleur</string>
     <string name="snygg__property_name__border_style">Randstijl</string>
+    <string name="snygg__property_name__background_glow">Achtergrondgloed</string>
     <string name="snygg__property_name__background_sheen">Achtergrondglans</string>
     <string name="snygg__property_name__border_sheen">Randglans</string>
     <string name="snygg__property_name__border_width">Grensbreedte</string>

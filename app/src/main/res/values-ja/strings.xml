@@ -349,6 +349,7 @@
     <string name="snygg__property_name__content_scale">コンテンツスケール</string>
     <string name="snygg__property_name__border_color">枠線の色</string>
     <string name="snygg__property_name__border_style">枠線のスタイル</string>
+    <string name="snygg__property_name__background_glow">背景の発光</string>
     <string name="snygg__property_name__background_sheen">背景の光沢</string>
     <string name="snygg__property_name__border_sheen">枠線の光沢</string>
     <string name="snygg__property_name__border_width">枠線の幅</string>

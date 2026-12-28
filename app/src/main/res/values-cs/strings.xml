@@ -376,6 +376,7 @@
     <string name="snygg__property_name__content_scale">Škálování obashu</string>
     <string name="snygg__property_name__border_color">Barva okraje</string>
     <string name="snygg__property_name__border_style">Styl okraje</string>
+    <string name="snygg__property_name__background_glow">Záře pozadí</string>
     <string name="snygg__property_name__background_sheen">Lesk plochy</string>
     <string name="snygg__property_name__border_sheen">Lesk okraje</string>
     <string name="snygg__property_name__border_width">Šířka okraje</string>

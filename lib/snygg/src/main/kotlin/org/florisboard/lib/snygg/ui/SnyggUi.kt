@@ -32,11 +32,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.DefaultShadowColor
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.layer.setOutline
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.text.font.FontFamily
@@ -353,7 +360,32 @@ internal fun Modifier.snyggShadow(
     shape: Shape = style.shape(),
     color: Color = style.shadowColor.colorOrDefault(default = DefaultShadowColor),
 ): Modifier {
+    val background = style.background
+    if (elevation > 0.dp && background is SnyggStaticColorValue && background.color.alpha < 1f) {
+        return this.shadowAround(elevation, shape, color)
+    }
     return this.shadow(elevation, shape, clip = false, ambientColor = color, spotColor = color)
+}
+
+/**
+ * A shadow that only falls beside the element. The platform draws a part of it below the element too, where a
+ * translucent one shows it as a dark box with a hole in the middle.
+ */
+private fun Modifier.shadowAround(elevation: Dp, shape: Shape, color: Color): Modifier = drawWithCache {
+    val outline = shape.createOutline(size, layoutDirection, this)
+    val inside = Path().apply { addOutline(outline) }
+    val caster = obtainGraphicsLayer().apply {
+        record { }
+        setOutline(outline)
+        shadowElevation = elevation.toPx()
+        ambientShadowColor = color
+        spotShadowColor = color
+    }
+    onDrawBehind {
+        clipPath(inside, ClipOp.Difference) {
+            drawLayer(caster)
+        }
+    }
 }
 
 @Composable

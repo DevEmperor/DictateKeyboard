@@ -377,6 +377,7 @@
     <string name="snygg__property_name__content_scale">Мащаб на съдържанието</string>
     <string name="snygg__property_name__border_color">Цвят на канта</string>
     <string name="snygg__property_name__border_style">Стил на канта</string>
+    <string name="snygg__property_name__background_glow">Сияние на фона</string>
     <string name="snygg__property_name__background_sheen">Отблясък на фона</string>
     <string name="snygg__property_name__border_sheen">Отблясък на ръба</string>
     <string name="snygg__property_name__border_width">Дебелина на канта</string>

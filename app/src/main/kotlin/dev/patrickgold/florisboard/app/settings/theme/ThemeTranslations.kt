@@ -72,6 +72,7 @@ private val PropertyNameMap = mapOf(
     Snygg.Background to R.string.snygg__property_name__background,
     Snygg.Foreground to R.string.snygg__property_name__foreground,
     Snygg.BackgroundBlur to R.string.snygg__property_name__background_blur,
+    Snygg.BackgroundGlow to R.string.snygg__property_name__background_glow,
     Snygg.BackgroundSheen to R.string.snygg__property_name__background_sheen,
     Snygg.BackgroundImage to R.string.snygg__property_name__background_image,
     Snygg.ContentScale to R.string.snygg__property_name__content_scale,

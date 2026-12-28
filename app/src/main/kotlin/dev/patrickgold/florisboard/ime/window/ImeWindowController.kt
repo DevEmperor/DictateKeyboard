@@ -103,6 +103,15 @@ class ImeWindowController(
     val isWindowShown: StateFlow<Boolean>
         field = MutableStateFlow(false)
 
+    /**
+     * Whether the platform is blurring the app behind the keyboard right now. Changes while the keyboard is up,
+     * for example when battery saver comes on.
+     *
+     * @see ImeWindowBlur
+     */
+    val isBackdropBlurred: StateFlow<Boolean>
+        field = MutableStateFlow(false)
+
     private val updateConfigMutex = Mutex()
 
     init {
@@ -161,6 +170,13 @@ class ImeWindowController(
      */
     fun updateWindowInsets(newInsets: ImeInsets.Window) {
         activeWindowInsets.value = newInsets
+    }
+
+    /**
+     * Updates whether there is a blur behind the keyboard. Should be called exclusively by [ImeWindowBlur].
+     */
+    fun updateBackdropBlurred(isBlurred: Boolean) {
+        isBackdropBlurred.value = isBlurred
     }
 
     /**

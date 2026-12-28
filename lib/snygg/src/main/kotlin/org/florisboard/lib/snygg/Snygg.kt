@@ -56,6 +56,7 @@ object Snygg {
     const val Foreground = "foreground"
 
     const val BackgroundBlur = "background-blur"
+    const val BackgroundGlow = "background-glow"
     const val BackgroundSheen = "background-sheen"
     const val BackgroundImage = "background-image"
     const val ContentScale = "content-scale"
@@ -132,6 +133,11 @@ object SnyggSpec : SnyggSpecDecl({
 
         Snygg.BackgroundBlur {
             add(SnyggDpSizeValue)
+        }
+        Snygg.BackgroundGlow {
+            add(SnyggStaticColorValue)
+            add(SnyggDynamicLightColorValue)
+            add(SnyggDynamicDarkColorValue)
         }
         Snygg.BackgroundSheen {
             add(SnyggSheenValue)

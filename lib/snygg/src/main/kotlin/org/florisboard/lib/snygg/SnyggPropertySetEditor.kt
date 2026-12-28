@@ -146,6 +146,9 @@ class SnyggSinglePropertySetEditor(initProperties: Map<String, SnyggValue>? = nu
     var backgroundBlur: SnyggValue?
         get() =  getProperty(Snygg.BackgroundBlur)
         set(v) = setProperty(Snygg.BackgroundBlur, v)
+    var backgroundGlow: SnyggValue?
+        get() =  getProperty(Snygg.BackgroundGlow)
+        set(v) = setProperty(Snygg.BackgroundGlow, v)
     var backgroundSheen: SnyggValue?
         get() =  getProperty(Snygg.BackgroundSheen)
         set(v) = setProperty(Snygg.BackgroundSheen, v)

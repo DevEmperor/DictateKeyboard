@@ -366,6 +366,7 @@
     <string name="snygg__property_name__content_scale">Escala de conteúdo</string>
     <string name="snygg__property_name__border_color">Cor do contorno</string>
     <string name="snygg__property_name__border_style">Estilo do contorno</string>
+    <string name="snygg__property_name__background_glow">Luz do fundo</string>
     <string name="snygg__property_name__background_sheen">Brilho do fundo</string>
     <string name="snygg__property_name__border_sheen">Brilho da borda</string>
     <string name="snygg__property_name__border_width">Largura do contorno</string>

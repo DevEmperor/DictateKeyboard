@@ -367,6 +367,7 @@
     <string name="snygg__property_name__content_scale">Escala de contenido</string>
     <string name="snygg__property_name__border_color">Color de borde</string>
     <string name="snygg__property_name__border_style">Estilo de borde</string>
+    <string name="snygg__property_name__background_glow">Resplandor del fondo</string>
     <string name="snygg__property_name__background_sheen">Brillo del fondo</string>
     <string name="snygg__property_name__border_sheen">Brillo del borde</string>
     <string name="snygg__property_name__border_width">Ancho de borde</string>

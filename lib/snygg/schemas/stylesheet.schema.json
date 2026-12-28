@@ -400,6 +400,25 @@
             }
           ]
         },
+        "background-glow": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/snygg-inherit-value"
+            },
+            {
+              "$ref": "#/$defs/snygg-defined-var-value"
+            },
+            {
+              "$ref": "#/$defs/snygg-static-color-value"
+            },
+            {
+              "$ref": "#/$defs/snygg-dynamic-light-color-value"
+            },
+            {
+              "$ref": "#/$defs/snygg-dynamic-dark-color-value"
+            }
+          ]
+        },
         "background-sheen": {
           "oneOf": [
             {

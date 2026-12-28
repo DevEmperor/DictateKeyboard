@@ -329,6 +329,7 @@
     <string name="snygg__property_name__content_scale">Échelle de contenu</string>
     <string name="snygg__property_name__border_color">Couleur de la bordure</string>
     <string name="snygg__property_name__border_style">Style de la bordure</string>
+    <string name="snygg__property_name__background_glow">Lueur du fond</string>
     <string name="snygg__property_name__background_sheen">Reflet du fond</string>
     <string name="snygg__property_name__border_sheen">Reflet de la bordure</string>
     <string name="snygg__property_name__border_width">Largeur de la bordure</string>

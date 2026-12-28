@@ -6,13 +6,13 @@
     "--secondary": "#f2994a",
     "--secondary-variant": "#c9752c",
 
-    "--background": "rgba(10, 14, 20, 0.10)",
+    "--background": "rgba(10, 14, 20, 0.40)",
     "--background-variant": "rgba(14, 19, 27, 0.38)",
     "--surface": "rgba(255, 255, 255, 0.13)",
     "--surface-variant": "rgba(255, 255, 255, 0.30)",
 
     "--sheet": "rgba(20, 26, 35, 0.94)",
-    "--popup-surface": "rgba(62, 74, 92, 0.94)",
+    "--popup-surface": "rgba(62, 74, 92, 0.98)",
     "--focused-popup-surface": "rgba(124, 142, 166, 0.96)",
 
     "--rim": "rgba(228, 240, 252, 0.26)",
@@ -38,12 +38,13 @@
 
   "window": {
     "background": "var(--background)",
+    "background-glow": "var(--primary)",
+    "background-blur": "18dp",
     "foreground": "var(--on-background)"
   },
   "window[windowmode=`floating`]": {
     "shadow-elevation": "18dp",
     "shape": "rounded-corner(6%, 6%, 6%, 6%)",
-    "background-blur": "0dp",
     "shadow-color": "rgba(0,6,12,0.85)"
   },
   "window-move-handle[windowmode=`fixed`]": {

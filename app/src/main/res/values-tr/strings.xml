@@ -368,6 +368,7 @@
     <string name="snygg__property_name__content_scale">İçerik ölçeği</string>
     <string name="snygg__property_name__border_color">Kenarlık rengi</string>
     <string name="snygg__property_name__border_style">Kenarlık stili</string>
+    <string name="snygg__property_name__background_glow">Arka plan ışıması</string>
     <string name="snygg__property_name__background_sheen">Arka plan parlaklığı</string>
     <string name="snygg__property_name__border_sheen">Kenar parlaklığı</string>
     <string name="snygg__property_name__border_width">Kenarlık genişliği</string>

@@ -363,6 +363,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="snygg__property_name__content_scale">Skala konten</string>
     <string name="snygg__property_name__border_color">Warna tepian</string>
     <string name="snygg__property_name__border_style">Gaya tepian</string>
+    <string name="snygg__property_name__background_glow">Pendar latar belakang</string>
     <string name="snygg__property_name__background_sheen">Kilau latar belakang</string>
     <string name="snygg__property_name__border_sheen">Kilau tepi</string>
     <string name="snygg__property_name__border_width">Lebar tepian</string>

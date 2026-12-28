@@ -377,6 +377,7 @@
     <string name="snygg__property_name__content_scale">Skala zawartości</string>
     <string name="snygg__property_name__border_color">Kolor obramowania</string>
     <string name="snygg__property_name__border_style">Styl ramki</string>
+    <string name="snygg__property_name__background_glow">Poświata tła</string>
     <string name="snygg__property_name__background_sheen">Połysk tła</string>
     <string name="snygg__property_name__border_sheen">Połysk krawędzi</string>
     <string name="snygg__property_name__border_width">Szerokość obramowania</string>
