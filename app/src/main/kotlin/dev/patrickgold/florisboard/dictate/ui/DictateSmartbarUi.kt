@@ -11,6 +11,18 @@
 package dev.patrickgold.florisboard.dictate.ui
 
 import android.os.SystemClock
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -21,6 +33,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -28,6 +41,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -44,12 +58,13 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.DataUsage
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.animation.core.Animatable
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.material.icons.filled.Favorite
@@ -77,8 +92,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState as collectFlowAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -89,21 +106,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.roundToIntRect
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -111,6 +133,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
@@ -119,13 +142,17 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.dictate.DictateRecordingAnimation
+import dev.patrickgold.florisboard.dictate.DiscardMotion
 import dev.patrickgold.florisboard.dictate.PushToTalkPhase
 import dev.patrickgold.florisboard.dictate.provider.DictateApiException
 import dev.patrickgold.florisboard.dictate.provider.LocalTranscriptionProvider
-import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.sin
 import kotlinx.coroutines.delay
+import org.florisboard.lib.compose.onAccent
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.snygg.ui.OneLineFirstAutoSize
 import org.florisboard.lib.snygg.ui.SnyggIcon
@@ -134,8 +161,17 @@ import org.florisboard.lib.snygg.ui.SnyggRow
 import org.florisboard.lib.snygg.ui.SnyggText
 import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
 
-/** Recording red, shared by the indicator dot and the armed slide-to-cancel bin (#235). */
-private val RecordingRed = Color(0xFFE53935)
+private const val BAR_FADE_IN_MS = 160
+private const val BAR_FADE_OUT_MS = 90
+
+/** Room the slide-to-cancel hint leaves for the swollen mic, which reaches this far into the bar (#235). */
+private val HintClearance = 38.dp
+
+/** How far the hint is pushed along by a finger that goes all the way to the bin (#235). */
+private val HintTravel = 48.dp
+
+/** Narrower than this the words of the hint are only a torn-off syllable, so its arrow stands alone. */
+private val HintMinWidth = 72.dp
 
 /**
  * How far a message on the bar shrinks on one line before it takes a second one, and how far it shrinks
@@ -149,47 +185,166 @@ private const val BAR_MESSAGE_MIN_RATIO = 0.7f
  * sticky mic button) while [DictateController] is recording or transcribing, so the keyboard itself
  * stays fully visible instead of being replaced by a separate panel.
  *
- * - Recording: a cancel button, an audio-reactive cloud orb + an elapsed `m:ss` timer, and a pause/resume
- *   button. The sticky mic (rendered by the Smartbar) stops the recording and starts transcribing.
- * - Transcribing: a spinning icon + label, or a retry indicator while a transient failure is retried.
+ * - Recording: a bin, a red dot + an elapsed `m:ss` timer in the middle, and a pause/resume button. The
+ *   sticky mic (rendered by the Smartbar) stops the recording and starts transcribing.
+ * - Transcribing: a small voice at work + label, or a retry indicator while a transient failure is retried.
  * - Error: the error message, auto-cleared after a few seconds.
+ *
+ * [micOnTheLeft] turns the recording bar around for the layouts that put the mic at the left edge. The bin
+ * belongs at the far end from it: a held mic is slid there to discard, and to the left of a mic at the left
+ * edge there is no way to slide (#235).
  */
 @Composable
-fun DictateSmartbarUi(state: DictateController.UiState, modifier: Modifier = Modifier) {
-    val arrangement = when {
-        state is DictateController.UiState.Recording -> Arrangement.SpaceBetween
-        state is DictateController.UiState.Error &&
-            state.action != DictateController.ErrorAction.NONE -> Arrangement.SpaceBetween
-        // The interrupted-recording chip always carries send/dismiss buttons on the right.
-        state is DictateController.UiState.Interrupted -> Arrangement.SpaceBetween
-        else -> Arrangement.Center
-    }
+fun DictateSmartbarUi(
+    state: DictateController.UiState,
+    modifier: Modifier = Modifier,
+    micOnTheLeft: Boolean = false,
+) {
     SnyggRow(
         elementName = FlorisImeUi.SmartbarSharedActionsRow.elementName,
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 6.dp),
-        horizontalArrangement = arrangement,
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        when (state) {
-            is DictateController.UiState.Recording -> RecordingContent(state)
-            is DictateController.UiState.Transcribing -> TranscribingContent(state)
-            is DictateController.UiState.Rewording -> RewordingContent(state)
-            is DictateController.UiState.Error -> ErrorContent(state)
-            is DictateController.UiState.Interrupted -> InterruptedContent(state)
-            is DictateController.UiState.Promo -> PromoContent(state.kind, state.message)
-            else -> {}
+        // From one state to the next in a short fade: recording, transcribing, reworded and back within a
+        // second or two were four hard cuts in a row. Keyed on the kind of state, so a new timer value or a
+        // pause is no change of scene. The old one goes first; two of them on top of each other are a muddle.
+        AnimatedContent(
+            targetState = state,
+            contentKey = { it::class },
+            transitionSpec = {
+                fadeIn(tween(BAR_FADE_IN_MS, delayMillis = BAR_FADE_OUT_MS / 2)) togetherWith
+                    fadeOut(tween(BAR_FADE_OUT_MS)) using null
+            },
+            label = "dictateBar",
+            modifier = Modifier.fillMaxSize(),
+        ) { shown ->
+            val arrangement = when {
+                shown is DictateController.UiState.Error &&
+                    shown.action != DictateController.ErrorAction.NONE -> Arrangement.SpaceBetween
+                // The interrupted-recording chip always carries send/dismiss buttons on the right.
+                shown is DictateController.UiState.Interrupted -> Arrangement.SpaceBetween
+                else -> Arrangement.Center
+            }
+            val recording = shown is DictateController.UiState.Recording
+            CompositionLocalProvider(
+                LocalLayoutDirection provides
+                    if (micOnTheLeft && recording) LayoutDirection.Rtl else LocalLayoutDirection.current,
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalArrangement = arrangement,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    when (shown) {
+                        is DictateController.UiState.Recording ->
+                            RecordingContent(shown, live = state is DictateController.UiState.Recording)
+                        is DictateController.UiState.Transcribing -> TranscribingContent(shown)
+                        is DictateController.UiState.Rewording -> RewordingContent(shown)
+                        is DictateController.UiState.Error -> ErrorContent(shown)
+                        is DictateController.UiState.Interrupted -> InterruptedContent(shown)
+                        is DictateController.UiState.Promo -> PromoContent(shown.kind, shown.message)
+                        else -> {}
+                    }
+                }
+            }
         }
     }
 }
 
+/**
+ * [value] while [live], and the last live one after that. A bar that is fading out keeps the look it had:
+ * the gesture it showed is over by then, and its buttons would come back for the length of the fade.
+ */
 @Composable
-private fun RowScope.RecordingContent(state: DictateController.UiState.Recording) {
+private fun <T> keptWhile(live: Boolean, value: T): T {
+    val kept = remember { arrayOf<Any?>(value) }
+    if (live) kept[0] = value
+    @Suppress("UNCHECKED_CAST")
+    return kept[0] as T
+}
+
+/**
+ * Puts the parts of the recording bar in their places. The clock stands in the middle of the *bar*, not of
+ * what the buttons leave over, and that is what a Row cannot do: with one button at one end and two at the
+ * other the time stood visibly off centre (Jannis, 2026-12-28).
+ *
+ * [clockAtStart] is for the waveform, which needs everything between the clock and the controls to itself.
+ * [makeRoom] is the held mic: the hint comes out of it and pushes the clock along, into the middle of what
+ * is left between it and the bin. [gone] is how much of a tap on the bin has played, 0..1, read while
+ * placing; the clock then travels to the bin from wherever it stands.
+ */
+@Composable
+private fun RecordingBarLayout(
+    clockAtStart: Boolean,
+    makeRoom: Boolean,
+    gone: () -> Float,
+    bin: @Composable () -> Unit,
+    clock: @Composable () -> Unit,
+    voice: @Composable () -> Unit,
+    hint: @Composable () -> Unit,
+    controls: @Composable () -> Unit,
+) {
+    val pushed = animateFloatAsState(if (makeRoom) 1f else 0f, tween(260), label = "clockPushed")
+    // The hint goes at once, the clock comes back in its own time and has to know where from.
+    val lastHintWidth = remember { intArrayOf(0) }
+    val toBin = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
+    Layout(
+        contents = listOf(bin, clock, voice, hint, controls),
+        modifier = Modifier.fillMaxSize(),
+    ) { (binPart, clockPart, voicePart, hintPart, controlsPart), constraints ->
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val gap = 4.dp.roundToPx()
+        val any = Constraints(maxWidth = width, maxHeight = height)
+        val binBox = binPart.first().measure(any)
+        val controlsBox = controlsPart.firstOrNull()?.measure(any)
+        val controlsStart = width - (controlsBox?.width ?: 0)
+        val clockBox = clockPart.first().measure(any.copy(maxWidth = (width - binBox.width).coerceAtLeast(0)))
+        val hintBox = hintPart.firstOrNull()
+            ?.measure(any.copy(maxWidth = (width - binBox.width - clockBox.width - gap).coerceAtLeast(0)))
+        if (hintBox != null) lastHintWidth[0] = hintBox.width
+        val atStart = binBox.width + gap
+        val voiceStart = atStart + clockBox.width
+        val voiceBox = voicePart.firstOrNull()?.measure(
+            Constraints.fixedWidth((controlsStart - voiceStart).coerceAtLeast(0)).copy(maxHeight = height),
+        )
+        layout(width, height) {
+            fun y(part: Placeable) = (height - part.height) / 2
+            val clockX = if (clockAtStart) {
+                atStart
+            } else {
+                val rightmost = (controlsStart - clockBox.width).coerceAtLeast(atStart)
+                val middle = ((width - clockBox.width) / 2).coerceIn(atStart, rightmost)
+                val beside = (binBox.width + (width - lastHintWidth[0] - binBox.width - clockBox.width) / 2)
+                    .coerceIn(atStart, middle.coerceAtLeast(atStart))
+                lerp(middle, beside, pushed.value)
+            }
+            binBox.placeRelative(0, y(binBox))
+            voiceBox?.placeRelative(voiceStart, y(voiceBox))
+            hintBox?.placeRelative(width - hintBox.width, y(hintBox))
+            controlsBox?.placeRelative(controlsStart, y(controlsBox))
+            clockBox.placeRelativeWithLayer(clockX, y(clockBox)) {
+                val swept = gone()
+                translationX = toBin * swept * (clockX + clockBox.width / 2 - binBox.width / 2)
+                scaleX = 1f - 0.75f * swept
+                scaleY = 1f - 0.75f * swept
+                alpha = 1f - swept * swept
+            }
+        }
+    }
+}
+
+/**
+ * The recording bar: the bin, the red dot and the time, and the controls beside the mic; with the waveform
+ * chosen as the indicator, the voice across the middle. With the finger still on the mic the controls make
+ * room for the hint, and the voice shows around the mic instead.
+ */
+@Composable
+private fun RecordingContent(state: DictateController.UiState.Recording, live: Boolean) {
     val prefs by FlorisPreferenceStore
     val context = LocalContext.current
-    // The indicator mode is needed out here, not just inside the dot: WAVE (#371) is a different *layout*
-    // for this bar, not a different animation of the same dot — the dot gives way to a waveform that
+    // The indicator mode is needed out here, not just inside the dot: in WAVE (#371) it is a waveform that
     // takes whatever width the buttons leave over.
     val animation by prefs.dictate.recordingAnimation.collectAsState()
     // Long-form segmented dictation (#170): whether the "Next segment" button is active and how many cut
@@ -209,134 +364,175 @@ private fun RowScope.RecordingContent(state: DictateController.UiState.Recording
     }
 
     // Push-to-talk (#235): while the finger is still down nothing on this bar can be tapped, so the
-    // buttons give way to the slide affordance — a bin that arms as you slide towards it, and the hint
-    // in place of the controls the finger cannot reach anyway.
-    val ptt by DictateController.pushToTalkVisuals.collectFlowAsState()
-    // The bar must not change back while the discarded mic is still flying towards the bin — the target
-    // it is aiming at is on this bar, and the controls returning underneath it broke the illusion.
-    val holding = ptt.micShown
-    val rawCancelProgress by DictateController.cancelSlideProgress.collectFlowAsState()
-    val cancelProgress = if (ptt.discarding) 1f else rawCancelProgress
+    // buttons give way to the slide affordance — a bin that opens as you slide towards it, and the hint
+    // in place of the controls the finger cannot reach anyway. The same while a discarded recording is on
+    // its way into the bin: the controls returning underneath it broke the illusion.
+    val currentPtt by DictateController.pushToTalkVisuals.collectFlowAsState()
+    val ptt = keptWhile(live, currentPtt)
+    val slide = DictateController.cancelSlideProgress.collectFlowAsState()
+    // Which way things go when they go into the bin: it is at the start of the row, whichever end that is.
+    val toBin = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
 
-    // Cancel button (far left) – discards the recording. In long-form it drops only the current (uncut)
-    // segment and keeps recording, so you can scrap the last utterance without losing the transcript (#183).
-    // While holding it is the discard target: it reddens as the finger approaches, and reaching it drops
-    // the recording immediately (see DictateController.onPushToTalkSlide) rather than on release.
-    SnyggIconButton(
-        elementName = FlorisImeUi.SmartbarActionKey.elementName,
-        onClick = { DictateController.cancelOrDiscardSegment(context) },
-        modifier = Modifier
-            .fillMaxHeight()
-            .aspectRatio(1f)
-            // The swollen mic is drawn by the mic key and has to be thrown *here*; it can only aim at a
-            // position someone measured.
-            .onGloballyPositioned { DictateHoldTargets.reportBinBounds(it.boundsInWindow().roundToIntRect()) },
-    ) {
-        // The red goes behind the icon rather than into it. SnyggIcon takes both its size and its colour
-        // from the keyboard theme, and swapping it for Material's Icon to gain a tint is exactly what
-        // shrank this button before — that one is a fixed 24 dp.
-        Box(contentAlignment = Alignment.Center) {
-            if (holding && cancelProgress > 0f) {
-                Box(
-                    modifier = Modifier
-                        .size(FlorisImeSizing.smartbarHeight * 0.8f)
-                        .background(RecordingRed.copy(alpha = 0.85f * cancelProgress), CircleShape),
-                )
-            }
-            SnyggIcon(
-                imageVector = Icons.Default.Delete,
-                contentDescription = stringRes(R.string.dictate__action_cancel),
-            )
+    // A tap on the bin takes everything that stands on the bar with it: 0 in place, 1 in the bin.
+    val sweep = remember { Animatable(0f) }
+    LaunchedEffect(ptt.discard) {
+        if (ptt.discard == DiscardMotion.SWEPT) {
+            sweep.animateTo(1f, tween(DiscardMotion.SWEEP_MS.toInt(), easing = FastOutLinearInEasing))
+        } else {
+            sweep.snapTo(0f)
         }
     }
+    // Thrown away with the mic in the air: the clock has nothing to say any more, and the eye is up there.
+    val clockAlpha by animateFloatAsState(
+        targetValue = if (ptt.discard == DiscardMotion.THROWN) 0f else 1f,
+        animationSpec = tween(220),
+        label = "clockAlpha",
+    )
 
-    // Center: audio-reactive dot + elapsed timer.
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        var elapsedMs by remember { mutableLongStateOf(state.accumulatedMs) }
-        // Frozen once the recording has been thrown away: nothing is being captured any more, so a timer
-        // still counting up and a dot still pulsing would be showing something that is not happening.
-        LaunchedEffect(state.startedAtMs, state.accumulatedMs, state.paused, ptt.discarding) {
-            if (state.paused || ptt.discarding) {
-                if (state.paused) elapsedMs = state.accumulatedMs
-            } else {
-                while (true) {
-                    elapsedMs = state.accumulatedMs + (SystemClock.elapsedRealtime() - state.startedAtMs)
-                    delay(200L)
+    RecordingBarLayout(
+        clockAtStart = animation == DictateRecordingAnimation.WAVE,
+        makeRoom = ptt.phase == PushToTalkPhase.HOLDING || ptt.discard == DiscardMotion.THROWN,
+        gone = { sweep.value },
+        // Cancel button (far left) – discards the recording. In long-form it drops only the current (uncut)
+        // segment and keeps recording, so you can scrap the last utterance without losing the transcript
+        // (#183). While holding it is the discard target, and reaching it drops the recording immediately
+        // (see DictateController.onPushToTalkSlide) rather than on release.
+        bin = {
+            RecordingBin(
+                slide = slide,
+                discard = ptt.discard,
+                onClick = { DictateController.cancelOrDiscardSegment(context, DiscardMotion.SWEPT) },
+            )
+        },
+        // The indicator dot + elapsed timer.
+        clock = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.graphicsLayer { alpha = clockAlpha },
+            ) {
+                var elapsedMs by remember { mutableLongStateOf(state.accumulatedMs) }
+                // Frozen once the recording has been thrown away: nothing is being captured any more, so a
+                // timer still counting up and a dot still pulsing would show something that is not happening.
+                LaunchedEffect(state.startedAtMs, state.accumulatedMs, state.paused, ptt.discarding) {
+                    if (state.paused || ptt.discarding) {
+                        if (state.paused) elapsedMs = state.accumulatedMs
+                    } else {
+                        while (true) {
+                            elapsedMs = state.accumulatedMs + (SystemClock.elapsedRealtime() - state.startedAtMs)
+                            delay(200L)
+                        }
+                    }
+                }
+                // Always there, red for "recording". In WAVE mode it stands still: two mic-reactive things on
+                // one bar would only compete.
+                RecordingAudioDot(paused = state.paused, frozen = ptt.discarding)
+                Spacer(modifier = Modifier.width(8.dp))
+                // Wide enough for any second of the first ten minutes, so nothing twitches with the digits, and
+                // no wider: the empty rest put what one sees of the clock beside the middle.
+                SnyggText(text = formatElapsed(elapsedMs), modifier = Modifier.widthIn(min = 28.dp))
+                // Segmented mode: how many cut segments are transcribing in the background right now.
+                if (segmentsInFlight > 0) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    SnyggIcon(imageVector = Icons.Default.Sync, modifier = Modifier.size(14.dp))
+                    Spacer(modifier = Modifier.width(2.dp))
+                    SnyggText(text = "$segmentsInFlight")
                 }
             }
-        }
-        // In WAVE mode the waveform *is* the indicator and stands after the timer, so the dot and its
-        // spacer are not drawn at all — two mic-reactive things on one bar would only compete.
-        if (animation != DictateRecordingAnimation.WAVE) {
-            RecordingAudioDot(paused = state.paused, frozen = ptt.discarding)
-            Spacer(modifier = Modifier.width(10.dp))
-        }
-        SnyggText(text = formatElapsed(elapsedMs))
-        // Segmented mode: how many cut segments are transcribing in the background right now.
-        if (segmentsInFlight > 0) {
-            Spacer(modifier = Modifier.width(8.dp))
-            SnyggIcon(imageVector = Icons.Default.Sync, modifier = Modifier.size(14.dp))
-            Spacer(modifier = Modifier.width(2.dp))
-            SnyggText(text = "$segmentsInFlight")
-        }
-    }
-
-    // The waveform takes the whole slack between the timer and the right-hand buttons (#371). Weighted
-    // rather than a fixed size because how much is left over differs by screen, orientation, language
-    // chip and long-form mode; it draws nothing at all once that is down to a stub (see MIN_BARS).
-    if (animation == DictateRecordingAnimation.WAVE) {
-        RecordingWaveform(
-            color = RecordingRed,
-            paused = state.paused,
-            // Same distinction the dot makes: a thrown-away recording stops moving but stays at full
-            // strength, because the bar is only still there for the discard animation.
-            frozen = ptt.discarding,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(0.5f)
-                .padding(start = 10.dp, end = 6.dp),
-        )
-    }
-
-    // Right group: language chip + (in long-form mode) the "Next segment" button, otherwise the
-    // pause/resume button — left of the sticky mic. Long-form replaces pause with Next: pausing is
-    // redundant there (the Next button / auto-split already handle thought-breaks).
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        if (holding) {
-            // Neither the chip nor pause can be reached with the finger still on the mic, so the space
-            // says what the gesture will do instead of showing controls that cannot be used.
-            PushToTalkAffordance(cancelProgress)
-            return@Row
-        }
-        LanguageChip()
-        if (segmented) {
-            SnyggIconButton(
-                elementName = FlorisImeUi.SmartbarActionKey.elementName,
-                onClick = { DictateController.flushSegment(context) },
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .aspectRatio(1f)
-                    .scale(1f + nextFlash.value * 0.35f),
-            ) {
-                Icon(
-                    imageVector = Icons.Default.FastForward,
-                    contentDescription = stringRes(R.string.dictate__action_next_segment),
-                    tint = lerp(LocalContentColor.current, accent, nextFlash.value),
+        },
+        // The voice (#371). Not under the finger, where the mic itself shows it. It draws nothing at all
+        // once the room is down to a stub (see MIN_BARS).
+        voice = {
+            if (animation == DictateRecordingAnimation.WAVE) {
+                val waveAlpha by animateFloatAsState(
+                    targetValue = if (ptt.phase.fingerDown || ptt.discard == DiscardMotion.THROWN) 0f else 1f,
+                    animationSpec = tween(200),
+                    label = "waveAlpha",
+                )
+                RecordingWaveform(
+                    color = LocalContentColor.current,
+                    paused = state.paused,
+                    // Same distinction the dot makes: a thrown-away recording stops moving but stays at full
+                    // strength, because the bar is only still there for the discard animation.
+                    frozen = ptt.discarding,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.5f)
+                        .padding(start = 12.dp, end = 8.dp)
+                        .graphicsLayer {
+                            val gone = sweep.value
+                            translationX = toBin * gone * size.width * 0.6f
+                            scaleX = 1f - 0.85f * gone
+                            scaleY = 1f - 0.6f * gone
+                            transformOrigin = TransformOrigin(if (toBin < 0f) 0f else 1f, 0.5f)
+                            alpha = 0.85f * waveAlpha * (1f - gone * gone)
+                        },
                 )
             }
-        } else {
-            SnyggIconButton(
-                elementName = FlorisImeUi.SmartbarActionKey.elementName,
-                onClick = { DictateController.togglePause() },
-                modifier = Modifier.fillMaxHeight().aspectRatio(1f),
+        },
+        // Only once the press is a hold: on every tap it would be a flash of something to read. It goes at
+        // once and not in a fade: after a throw it is out of sight already, and after a lock the controls
+        // take its place.
+        hint = {
+            if (ptt.phase == PushToTalkPhase.HOLDING) PushToTalkAffordance(slide)
+        },
+        // Language chip + (in long-form mode) the "Next segment" button, otherwise the pause/resume button —
+        // left of the sticky mic. Long-form replaces pause with Next: pausing is redundant there (the Next
+        // button / auto-split already handle thought-breaks).
+        controls = {
+            AnimatedVisibility(
+                visible = !ptt.barBusy,
+                enter = fadeIn(tween(180)),
+                exit = if (ptt.discarding) fadeOut(tween(120)) else ExitTransition.None,
             ) {
-                SnyggIcon(
-                    imageVector = if (state.paused) Icons.Default.PlayArrow else Icons.Default.Pause,
-                    contentDescription = stringRes(
-                        if (state.paused) R.string.dictate__action_resume else R.string.dictate__action_pause,
-                    ),
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Its menu is a list like any other, whichever way round the bar is.
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { LanguageChip() }
+                    if (segmented) {
+                        SnyggIconButton(
+                            elementName = FlorisImeUi.SmartbarActionKey.elementName,
+                            onClick = { DictateController.flushSegment(context) },
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .aspectRatio(1f)
+                                .scale(1f + nextFlash.value * 0.35f),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.FastForward,
+                                contentDescription = stringRes(R.string.dictate__action_next_segment),
+                                tint = lerp(LocalContentColor.current, accent, nextFlash.value),
+                            )
+                        }
+                    } else {
+                        PauseButton(paused = state.paused)
+                    }
+                }
             }
+        },
+    )
+}
+
+/** Pause and resume. The two signs turn into each other, as the answer to the tap. */
+@Composable
+private fun PauseButton(paused: Boolean) {
+    SnyggIconButton(
+        elementName = FlorisImeUi.SmartbarActionKey.elementName,
+        onClick = { DictateController.togglePause() },
+        modifier = Modifier.fillMaxHeight().aspectRatio(1f),
+    ) {
+        AnimatedContent(
+            targetState = paused,
+            transitionSpec = {
+                (fadeIn(tween(140)) + scaleIn(tween(180), initialScale = 0.4f)) togetherWith
+                    (fadeOut(tween(100)) + scaleOut(tween(140), targetScale = 0.4f)) using null
+            },
+            label = "pauseResume",
+        ) { isPaused ->
+            SnyggIcon(
+                imageVector = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+                contentDescription = stringRes(
+                    if (isPaused) R.string.dictate__action_resume else R.string.dictate__action_pause,
+                ),
+            )
         }
     }
 }
@@ -345,65 +541,74 @@ private fun RowScope.RecordingContent(state: DictateController.UiState.Recording
  * What the bar shows while a finger is holding the mic (#235): the slide-to-cancel hint, with a chevron
  * and the sweeping highlight voice-message UIs use to say "this is a gesture, not a label". It fades out
  * as the finger nears the discard target, so it never competes with the bin for attention. The lock is
- * not here — it is a target above the mic that the finger drags into (see QuickActionButton).
+ * not here — it is a target above the mic that the finger drags into (see [DictateHoldOverlay]).
+ *
+ * Everything that moves is read while drawing: the finger and the sweep both change on every frame.
  */
 @Composable
-private fun RowScope.PushToTalkAffordance(cancelProgress: Float) {
-    // The swollen mic reaches leftwards out of the key, so the hint is pushed clear of it — otherwise the
-    // words sit underneath the bubble and cannot be read at the moment they matter.
-    val clearance = FlorisImeSizing.smartbarHeight * 0.6f
-    val hintAlpha = (1f - cancelProgress).coerceIn(0f, 1f)
-    val muted = LocalContentColor.current.copy(alpha = 0.55f * hintAlpha)
-
-    // A chevron pointing the way, nudging left in time with the sweep below it.
-    val bob by rememberInfiniteTransition(label = "pttArrow").animateFloat(
-        initialValue = 0f,
-        targetValue = -3f,
-        animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse),
-        label = "pttArrowBob",
-    )
-    Icon(
-        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-        contentDescription = null,
-        tint = muted,
-        modifier = Modifier
-            .size(16.dp)
-            .graphicsLayer { translationX = bob * density },
-    )
-    Spacer(modifier = Modifier.width(2.dp))
-
-    // The hint text, swept by a moving highlight rather than animated as a whole — the sweep is what
-    // reads as "keep going in this direction".
-    val sweep by rememberInfiniteTransition(label = "pttSweep").animateFloat(
-        initialValue = 1f,
-        targetValue = -1f,
-        animationSpec = infiniteRepeatable(tween(1600), RepeatMode.Restart),
+private fun PushToTalkAffordance(slide: State<Float>) {
+    val ink = LocalContentColor.current
+    val toBin = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
+    val appear = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { appear.animateTo(1f, tween(200)) }
+    val sweep = rememberInfiniteTransition(label = "pttSweep").animateFloat(
+        initialValue = 1.4f,
+        targetValue = -0.6f,
+        animationSpec = infiniteRepeatable(tween(1900, easing = LinearEasing), RepeatMode.Restart),
         label = "pttSweepX",
     )
-    val highlight = LocalContentColor.current.copy(alpha = hintAlpha)
-    Text(
-        text = stringRes(R.string.dictate__push_to_talk_slide_cancel),
-        fontSize = 11.sp,
-        style = LocalTextStyle.current.copy(
-            brush = Brush.horizontalGradient(
-                0f to muted,
-                (sweep - 0.18f).coerceIn(0f, 1f) to muted,
-                sweep.coerceIn(0f, 1f) to highlight,
-                (sweep + 0.18f).coerceIn(0f, 1f) to muted,
-                1f to muted,
-            ),
-        ),
-        maxLines = 1,
-        modifier = Modifier.padding(end = clearance),
-    )
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            // The swollen mic reaches leftwards out of the key, so the hint is kept clear of it —
+            // otherwise the words sit under the bubble and cannot be read at the moment they matter.
+            .padding(start = 8.dp, end = HintClearance)
+            .graphicsLayer {
+                // Comes out of the mic, is pushed along by the finger, and gone before the mic could run over it.
+                translationX = toBin * (slide.value * HintTravel.toPx() - (1f - appear.value) * 24.dp.toPx())
+                alpha = appear.value * (1f - slide.value * 1.7f).coerceIn(0f, 1f)
+                compositingStrategy = CompositingStrategy.Offscreen
+            }
+            // Swept by a moving highlight rather than animated as a whole — the sweep is what reads as
+            // "keep going in this direction".
+            .drawWithContent {
+                drawContent()
+                val at = if (toBin < 0f) sweep.value else 1f - sweep.value
+                drawRect(
+                    brush = Brush.horizontalGradient(
+                        0f to ink.copy(alpha = 0.6f),
+                        0.5f to ink,
+                        1f to ink.copy(alpha = 0.6f),
+                        startX = (at - 0.35f) * size.width,
+                        endX = (at + 0.35f) * size.width,
+                    ),
+                    blendMode = BlendMode.SrcIn,
+                )
+            },
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+            contentDescription = null,
+            tint = ink,
+            modifier = Modifier.size(18.dp),
+        )
+        BoxWithConstraints(modifier = Modifier.weight(1f, fill = false)) {
+            // A floating or one-handed keyboard may have room for the arrow only, and the arrow says it too.
+            if (maxWidth >= HintMinWidth) {
+                BarMessage(
+                    text = stringRes(R.string.dictate__push_to_talk_slide_cancel),
+                    color = ink,
+                    fontSize = 13.sp,
+                )
+            }
+        }
+    }
 }
 
 /**
  * Small recording indicator for the Smartbar: a red dot that, depending on the user's choice
  * ([DictateRecordingAnimation], issue #238), follows the shared 20 Hz microphone level, pulses at a
- * fixed rate like the pre-rewrite app, or simply sits still. The level mode is the default because it
- * doubles as proof that the mic is actually hearing you — without the heavier cloud-orb surface, which
- * stays an opt-in floating-button skin.
+ * fixed rate like the pre-rewrite app, or simply sits still, as it also does beside the waveform.
  *
  * While paused the dot is always still and dimmed, whatever the mode: there is nothing to react to.
  */
@@ -449,7 +654,7 @@ private fun RecordingAudioDot(paused: Boolean, frozen: Boolean = false) {
     }
     Spacer(
         modifier = Modifier
-            .size(12.dp)
+            .size(10.dp)
             .scale(scale)
             .alpha(alpha)
             .clip(CircleShape)
@@ -481,14 +686,27 @@ private fun LanguageChip() {
             onLongClick = { if (selection.size > 1) menuOpen = true },
             modifier = Modifier.fillMaxHeight().aspectRatio(1f),
         ) {
-            if (active.code == DictateLanguages.DETECT) {
-                SnyggIcon(
-                    imageVector = Icons.Default.Language,
-                    contentDescription = stringRes(R.string.dictate__language_detect),
-                    modifier = Modifier.size(20.dp),
-                )
-            } else {
-                SnyggText(text = active.shortCode)
+            // A tap goes on to the next language, and the next one comes up from below like the next day on a
+            // tear-off calendar.
+            AnimatedContent(
+                targetState = active,
+                contentKey = { it.code },
+                contentAlignment = Alignment.Center,
+                transitionSpec = {
+                    (fadeIn(tween(160)) + slideInVertically(tween(200)) { it * 2 / 3 }) togetherWith
+                        (fadeOut(tween(110)) + slideOutVertically(tween(200)) { -it * 2 / 3 }) using null
+                },
+                label = "dictationLanguage",
+            ) { language ->
+                if (language.code == DictateLanguages.DETECT) {
+                    SnyggIcon(
+                        imageVector = Icons.Default.Language,
+                        contentDescription = stringRes(R.string.dictate__language_detect),
+                        modifier = Modifier.size(20.dp),
+                    )
+                } else {
+                    SnyggText(text = language.shortCode)
+                }
             }
         }
         // Not focusable: a focusable menu takes the focus off the field, and the system answers by hiding
@@ -522,20 +740,12 @@ private fun LanguageChip() {
 
 @Composable
 private fun RowScope.TranscribingContent(state: DictateController.UiState.Transcribing) {
-    val transition = rememberInfiniteTransition(label = "transcribing")
-    val rotation by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(900)),
-        label = "spin",
-    )
     val retrying = state.attempt > 1
-    SnyggIcon(
-        imageVector = if (retrying) Icons.Default.CloudOff else Icons.Default.Sync,
-        modifier = Modifier
-            .size(18.dp)
-            .then(if (retrying) Modifier else Modifier.rotate(rotation)),
-    )
+    if (retrying) {
+        SnyggIcon(imageVector = Icons.Default.CloudOff, modifier = Modifier.size(18.dp))
+    } else {
+        VoiceAtWork()
+    }
     Spacer(modifier = Modifier.width(10.dp))
     // Weighted, so the icons and the clock after it are measured first and keep their place when a long
     // translation takes the second line (see [BarMessage]).
@@ -593,6 +803,74 @@ private fun RowScope.TranscribingContent(state: DictateController.UiState.Transc
     TranscribingElapsed(startedAtMs = state.startedAtMs)
 }
 
+/** How long a wave takes through the bars of [VoiceAtWork], and [Sparkle] through one twinkle. */
+private const val WAIT_CYCLE_MS = 1100
+
+private const val VOICE_BARS = 5
+
+/**
+ * The wait for a transcript: what was just spoken, as a handful of bars with a wave running through them.
+ * It was the arrows of a file being synchronised, going round. Read while drawing only, so a wait of
+ * minutes recomposes nothing.
+ */
+@Composable
+private fun VoiceAtWork() {
+    val prefs by FlorisPreferenceStore
+    val accent by prefs.theme.accentColor.collectAsState()
+    val cycle = rememberInfiniteTransition(label = "transcribing").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(WAIT_CYCLE_MS, easing = LinearEasing)),
+        label = "voiceAtWork",
+    )
+    Spacer(
+        modifier = Modifier
+            .size(width = 22.dp, height = 18.dp)
+            .drawBehind {
+                val pitch = size.width / VOICE_BARS
+                val bar = pitch * 0.58f
+                repeat(VOICE_BARS) { i ->
+                    val wave = 0.5f + 0.5f * sin(2f * PI.toFloat() * (cycle.value - i / (VOICE_BARS + 1f)))
+                    // The middle ones reach higher, as a voice does.
+                    val reach = 1f - 0.18f * abs(i - VOICE_BARS / 2)
+                    val height = (size.height * reach * (0.28f + 0.72f * wave)).coerceAtLeast(bar)
+                    drawRoundRect(
+                        color = accent,
+                        topLeft = Offset(pitch * i + (pitch - bar) / 2f, (size.height - height) / 2f),
+                        size = Size(bar, height),
+                        cornerRadius = CornerRadius(bar / 2f),
+                    )
+                }
+            },
+    )
+}
+
+/** The wait for a rewording: the sign of the AI prompts, twinkling. */
+@Composable
+private fun Sparkle() {
+    val prefs by FlorisPreferenceStore
+    val accent by prefs.theme.accentColor.collectAsState()
+    val cycle = rememberInfiniteTransition(label = "rewording").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(WAIT_CYCLE_MS, easing = LinearEasing)),
+        label = "sparkle",
+    )
+    SnyggIcon(
+        imageVector = Icons.Default.AutoAwesome,
+        tint = accent,
+        modifier = Modifier
+            .size(20.dp)
+            .graphicsLayer {
+                val wave = sin(2f * PI.toFloat() * cycle.value)
+                scaleX = 1f + 0.16f * wave
+                scaleY = scaleX
+                rotationZ = 10f * wave
+                alpha = 0.86f + 0.14f * wave
+            },
+    )
+}
+
 /**
  * The seconds a transcription has been running, as `12 s` (issue #355).
  *
@@ -620,24 +898,12 @@ private fun TranscribingElapsed(startedAtMs: Long) {
 }
 
 /**
- * Shown while a rewording/GPT request runs (auto-formatting, auto-apply or live prompt): a spinning
+ * Shown while a rewording/GPT request runs (auto-formatting, auto-apply or live prompt): a twinkling
  * icon plus the active prompt's label. Mirrors [TranscribingContent] visually.
  */
 @Composable
 private fun RowScope.RewordingContent(state: DictateController.UiState.Rewording) {
-    val transition = rememberInfiniteTransition(label = "rewording")
-    val rotation by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(900)),
-        label = "spin",
-    )
-    SnyggIcon(
-        imageVector = Icons.Default.AutoAwesome,
-        modifier = Modifier
-            .size(18.dp)
-            .rotate(rotation),
-    )
+    Sparkle()
     Spacer(modifier = Modifier.width(10.dp))
     // A prompt's label is the user's own and can be a whole phrase, so it may take two lines too.
     SnyggText(
@@ -805,7 +1071,7 @@ private fun BarActionPill(text: String, onClick: () -> Unit) {
     val accent by prefs.theme.accentColor.collectAsState()
     Text(
         text = text,
-        color = Color.White,
+        color = accent.onAccent(),
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         modifier = Modifier

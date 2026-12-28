@@ -18,6 +18,7 @@ import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.ime.input.InputFeedbackController
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickAction
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
+import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.florisboard.lib.devtools.LogTopic
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,7 +42,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 object DictateHoldTouch {
     /** Which way a held mic has committed to travel. It stays committed until the finger comes back. */
-    private enum class Axis { NONE, LEFT, UP }
+    private enum class Axis { NONE, TO_BIN, UP }
 
     private val handler = Handler(Looper.getMainLooper())
 
@@ -62,6 +63,9 @@ object DictateHoldTouch {
     private var originX = 0f
     private var originY = 0f
     private var axis = Axis.NONE
+    /** Settled when the finger lands: the recording bar may put the mic somewhere else under it. */
+    var binToTheRight = false
+        private set
 
     private var cancelSlidePx = 0f
     private var lockSlidePx = 0f
@@ -73,6 +77,8 @@ object DictateHoldTouch {
 
     /** True while the hold in question is push-to-talk; false for a plain long-press shortcut. */
     private var pushToTalk = false
+    /** True when the press has started its recording already, or been told why there is none. */
+    private var answered = false
     /** What a long press runs when this is not push-to-talk, or null when the press can only be a tap. */
     private var onHold: (() -> Unit)? = null
     /** Told when the press ends, however it ends, so the caller can put its key back into its resting look. */
@@ -80,20 +86,16 @@ object DictateHoldTouch {
 
     private val _pressed = MutableStateFlow(false)
 
-    /**
-     * True from the finger landing on the mic until the press is over, however it ends.
-     *
-     * The overlay reads this to put its window on screen early: adding one costs several frames, and
-     * paying them at the moment the hold begins is exactly when they show.
-     */
+    /** True from the finger landing on the mic until the press is over, however it ends. */
     val pressed: StateFlow<Boolean> = _pressed.asStateFlow()
 
     private val holdDue = Runnable { startHold() }
 
     /**
-     * The mic was pressed. If the finger is still there once [holdDelayMs] have passed this becomes a
-     * recording; if it lifts first it stays the ordinary tap it looks like. A recording let go before
-     * [minSendMs] — counted from the landing, not from the hold — is dropped instead of sent (#422).
+     * The mic was pressed. The recording and the growing mic start right here; what [holdDelayMs] decides
+     * is only what the release means. Lifted before it, the press is a tap and the recording runs on by
+     * itself; lifted after it, the recording ends. One let go before [minSendMs] — counted from the
+     * landing, not from the hold — is dropped instead of sent (#422).
      *
      * Returns false when the window never saw this press land, in which case the caller keeps the gesture
      * itself — arming on a press we cannot follow would leave the key held forever.
@@ -117,6 +119,8 @@ object DictateHoldTouch {
         this.lockSlidePx = lockSlidePx
         this.commitPx = commitPx
         this.releasePx = releasePx
+        binToTheRight = DictateHoldTargets.micInLeftHalf == true
+        answered = DictateController.onPushToTalkPress(context)
         handler.postDelayed(holdDue, holdDelayMs)
         return true
     }
@@ -159,6 +163,8 @@ object DictateHoldTouch {
         cancel()
         pendingId = lastDownId
         downAt = lastDownAt
+        originX = lastDownX
+        originY = lastDownY
         this.context = context
         this.action = action
         this.feedback = feedback
@@ -179,8 +185,13 @@ object DictateHoldTouch {
                 lastDownStillDown = true
             }
             MotionEvent.ACTION_MOVE -> {
-                if (trackedId < 0) return
-                val index = event.findPointerIndex(trackedId).takeIf { it >= 0 } ?: return
+                // Followed from the first move on, not only once the press is a hold: a mic that grows at
+                // once but then stands still under a moving finger would be the old delay again.
+                val id = if (pushToTalk && pendingId >= 0) pendingId else trackedId
+                if (id < 0) return
+                // A press whose recording was refused has nothing to slide, but it still ends as a tap.
+                if (id == pendingId && !DictateController.pushToTalkPhase.value.fingerDown) return
+                val index = event.findPointerIndex(id).takeIf { it >= 0 } ?: return
                 onMove(event.getX(index) - originX, event.getY(index) - originY)
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
@@ -205,8 +216,19 @@ object DictateHoldTouch {
                         flogDebug(LogTopic.GESTURES) { "Mic press: ${event.eventTime - downAt} ms, tap" }
                         val ctx = context
                         val act = action
+                        val done = answered
                         cancel()
-                        if (ctx != null && act != null) act.onPointerUp(ctx)
+                        DictateController.onPushToTalkTap()
+                        if (ctx == null || act == null) return
+                        if (done) {
+                            // Its recording is already running, and the key press would stop it again. So
+                            // the key is withdrawn, and only what else a tap does is done here.
+                            act.onPointerCancel(ctx)
+                            val keyboardManager by ctx.keyboardManager()
+                            keyboardManager.activeState.isActionsOverflowVisible = false
+                        } else {
+                            act.onPointerUp(ctx)
+                        }
                     }
                 }
             }
@@ -215,10 +237,12 @@ object DictateHoldTouch {
             MotionEvent.ACTION_CANCEL -> {
                 lastDownStillDown = false
                 val wasHolding = trackedId >= 0
+                val wasPressed = pushToTalk && pendingId >= 0
                 val act = action
                 val ctx = context
                 cancel()
                 if (wasHolding) DictateController.lockPushToTalk() else if (ctx != null) act?.onPointerCancel(ctx)
+                if (wasPressed && ctx != null) DictateController.onPushToTalkAborted(ctx)
             }
         }
     }
@@ -245,29 +269,36 @@ object DictateHoldTouch {
             run?.invoke()
             return
         }
-        DictateController.onPushToTalkDown(ctx)
+        if (!DictateController.onPushToTalkHold(ctx)) {
+            cancel()
+            return
+        }
         trackedId = pendingId
         pendingId = -1
-        originX = lastDownX
-        originY = lastDownY
-        axis = Axis.NONE
     }
 
     private fun onMove(dx: Float, dy: Float) {
-        val left = (-dx).coerceAtLeast(0f)
+        val sideways = (if (binToTheRight) dx else -dx).coerceAtLeast(0f)
         val upward = (-dy).coerceAtLeast(0f)
         axis = when (axis) {
             Axis.NONE -> when {
-                left < commitPx && upward < commitPx -> Axis.NONE
-                left >= upward -> Axis.LEFT
+                sideways < commitPx && upward < commitPx -> Axis.NONE
+                sideways >= upward -> Axis.TO_BIN
                 else -> Axis.UP
             }
             // Committed: only coming back near the start frees it to pick the other way, so a drag up
-            // followed by a drift left cannot snatch the mic onto the bin path mid-gesture.
-            Axis.LEFT -> if (left < releasePx) Axis.NONE else Axis.LEFT
+            // followed by a drift sideways cannot snatch the mic onto the bin path mid-gesture.
+            Axis.TO_BIN -> if (sideways < releasePx) Axis.NONE else Axis.TO_BIN
             Axis.UP -> if (upward < releasePx) Axis.NONE else Axis.UP
         }
         val goingUp = axis == Axis.UP
+        // Reaching a target is a hold however quickly it happened, and no longer a tap.
+        val atTarget = (goingUp && upward > lockSlidePx) || (axis == Axis.TO_BIN && sideways >= cancelSlidePx)
+        if (pendingId >= 0 && atTarget) {
+            handler.removeCallbacks(holdDue)
+            startHold()
+            if (trackedId < 0) return
+        }
         if (goingUp && upward > lockSlidePx) {
             DictateController.lockPushToTalk()
             feedback?.gestureSwipe(TextKeyData.UNSPECIFIED)
@@ -277,7 +308,7 @@ object DictateHoldTouch {
         DictateController.onPushToTalkLockSlide(if (goingUp) upward / lockSlidePx else 0f)
         // Crossing the cancel threshold discards there and then, rather than on release: waiting would
         // leave the user holding a recording they have already thrown away.
-        if (DictateController.onPushToTalkSlide(if (axis == Axis.LEFT) left / cancelSlidePx else 0f)) {
+        if (DictateController.onPushToTalkSlide(if (axis == Axis.TO_BIN) sideways / cancelSlidePx else 0f)) {
             feedback?.gestureSwipe(TextKeyData.UNSPECIFIED)
             cancel()
         }
@@ -294,6 +325,7 @@ object DictateHoldTouch {
         action = null
         onHold = null
         pushToTalk = false
+        answered = false
         // Last, and taken first: the press is over as far as the caller is concerned, and it may well arm a
         // new one from inside this callback.
         val end = onEnd

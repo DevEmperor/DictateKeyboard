@@ -15,22 +15,22 @@ package dev.patrickgold.florisboard.dictate
  * already know from messengers.
  *
  * While the finger is down nothing else on screen can be tapped — not the language chip, not pause,
- * not a prompt. That is what [LOCKED] is for: sliding down into the lock target latches the recording
- * so the ordinary recording bar takes over and everything becomes reachable again. Down rather than up
- * because above the Smartbar is the app behind the keyboard, where nothing of ours can be drawn.
+ * not a prompt. That is what [LOCKED] is for: sliding up into the lock target latches the recording
+ * so the ordinary recording bar takes over and everything becomes reachable again.
  *
  *  - [NONE]: no hold in progress (tap-toggle, or nothing recording).
- *  - [HOLDING]: finger down, releasing will send.
- *  - [CANCEL_ARMED]: slid far enough towards the cancel target; releasing now discards the recording.
- *  - [LOCKED]: slid down into the lock — the recording continues after release and is ended by the
+ *  - [PRESSED]: the finger has just landed. The mic grows and the recording starts at once, but the
+ *    press may still turn out to be a tap, which leaves the recording running on its own.
+ *  - [HOLDING]: finger down long enough to be a hold, releasing will send.
+ *  - [LOCKED]: slid up into the lock — the recording continues after release and is ended by the
  *    stop button.
  */
 enum class PushToTalkPhase {
     NONE,
+    PRESSED,
     HOLDING,
-    CANCEL_ARMED,
     LOCKED;
 
-    /** True while a finger is still on the button, i.e. the slide affordances apply. */
-    val isHolding: Boolean get() = this == HOLDING || this == CANCEL_ARMED
+    /** True while a finger is on the button, whether or not the press has become a hold yet. */
+    val fingerDown: Boolean get() = this == PRESSED || this == HOLDING
 }

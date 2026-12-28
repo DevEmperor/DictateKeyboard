@@ -11,20 +11,23 @@
 package dev.patrickgold.florisboard.dictate
 
 /**
- * How the recording indicator moves while a dictation is running (issue #238) — the Smartbar's red dot
- * and, in the classic layout, the big record button.
+ * How the recording indicator moves while a dictation is running (issue #238) — the Smartbar's recording
+ * bar with the rings around the held mic and, in the classic layout, the big record button.
  *
  * Movement in the corner of the eye is distracting for exactly as long as one is trying to concentrate
  * on speaking, so this is a user choice rather than a fixed style.
  *
  *  - [STATIC]: no movement at all. The dot stays a solid red circle, the record button keeps its size.
- *  - [PULSE]: a steady pulse at a fixed rate, as the pre-rewrite app did.
+ *  - [PULSE], the default: a steady pulse at a fixed rate, as the pre-rewrite app did.
  *  - [LEVEL]: size and opacity follow the live microphone level, so the indicator doubles as feedback
  *    that the mic is actually hearing something.
- *  - [WAVE]: the dot gives way to a scrolling waveform of the last two seconds (issue #371). A single
+ *  - [WAVE]: the dot stands still beside a scrolling waveform of the last two seconds (issue #371). A single
  *    dot is too small to read "I have stopped speaking" off, which is the moment one wants to press
  *    stop; a run of flat dots trailing the last bar says it at a glance. Only the Smartbar has room for
  *    it — the classic layout's record button treats this as [LEVEL].
+ *
+ * The rings around a mic that is being held follow the voice in every one of them but [STATIC]: there the
+ * finger is the indicator, and what one wants to know is whether it is being heard.
  */
 enum class DictateRecordingAnimation {
     STATIC,

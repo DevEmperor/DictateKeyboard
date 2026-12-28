@@ -22,6 +22,8 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,6 +49,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -54,6 +57,8 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isUnspecified
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.contentDescription
@@ -65,6 +70,7 @@ import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.DictatePromptsLayout
+import dev.patrickgold.florisboard.dictate.ui.DictateHoldTargets
 import dev.patrickgold.florisboard.dictate.ui.DictatePromptRow
 import dev.patrickgold.florisboard.dictate.ui.DictatePromptStrip
 import dev.patrickgold.florisboard.dictate.ui.DictateSmartbarUi
@@ -102,6 +108,9 @@ private val HorizontalExitTransition = ExitTransition.horizontalTween(AnimationD
 
 private val NoEnterTransition = EnterTransition.horizontalTween(0)
 private val NoExitTransition = ExitTransition.horizontalTween(0)
+
+private val DictationEnterTransition = fadeIn(tween(140, delayMillis = 30))
+private val DictationExitTransition = fadeOut(tween(70))
 
 private val AnimationTween = tween<Float>(AnimationDuration)
 private val NoAnimationTween = tween<Float>(0)
@@ -292,8 +301,24 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                 .weight(1f)
                 .fillMaxHeight(),
         ) {
-            val enterTransition = if (shouldAnimate) HorizontalEnterTransition else NoEnterTransition
-            val exitTransition = if (shouldAnimate) HorizontalExitTransition else NoExitTransition
+            // Rows that slide open sideways are right for the chevron, which opens and closes them. The
+            // recording bar is not opened, it takes the place of whatever is there, and it does so under a
+            // finger that is waiting for it: the old row goes at once and the bar stands. The answer holds
+            // until the next change, because a transition must not be swapped while it is running.
+            val wasDictating = remember { booleanArrayOf(isDictating) }
+            val dictationSwap = remember(isDictating, expanded, showDictatePromptStrip) {
+                (wasDictating[0] != isDictating).also { wasDictating[0] = isDictating }
+            }
+            val enterTransition = when {
+                !shouldAnimate -> NoEnterTransition
+                dictationSwap -> DictationEnterTransition
+                else -> HorizontalEnterTransition
+            }
+            val exitTransition = when {
+                !shouldAnimate -> NoExitTransition
+                dictationSwap -> DictationExitTransition
+                else -> HorizontalExitTransition
+            }
             this@CenterContent.AnimatedVisibility(
                 visible = !expanded && !isDictating && !showDictatePromptStrip,
                 enter = enterTransition,
@@ -327,7 +352,7 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                 enter = enterTransition,
                 exit = exitTransition,
             ) {
-                DictateSmartbarUi(dictateState)
+                DictateSmartbarUi(dictateState, micOnTheLeft = flipToggles)
             }
         }
     }
@@ -413,7 +438,8 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
 
     /**
      * A running dictation in the two layouts that have no centre part: its bar (bin, timer, level) with the
-     * mic that stops it on the left, where "Actions only" shows the mic anyway.
+     * mic that stops it on the left, where "Actions only" shows the mic anyway — or on the right if that is
+     * the half the user moved it to, so that a held mic stays near the finger that holds it.
      *
      * The bar used to live only in [CenterContent], which just the two mixed layouts have. So with "Actions
      * only" the actions row simply stayed during a dictation, and a failed recording had no bin to drop it
@@ -428,21 +454,27 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
         val evaluator by keyboardManager.activeSmartbarEvaluator.collectAsState()
         val mic = (listOfNotNull(actionArrangement.stickyAction) + actionArrangement.dynamicActions)
             .firstOrNull { it.keyData().code == KeyCode.IME_UI_MODE_DICTATE }
-        if (mic != null) {
-            QuickActionButton(
-                modifier = Modifier.padding(horizontal = 4.dp),
-                action = mic,
-                evaluator = evaluator,
-                secondAction = secondActions.childOf(mic.keyData().code),
-            )
+        // Asked once, while the mic of the row this one replaces is still known.
+        val micOnTheLeft = remember { Snapshot.withoutReadObservation { DictateHoldTargets.micInLeftHalf } != false }
+        val stopButton = @Composable {
+            if (mic != null) {
+                QuickActionButton(
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                    action = mic,
+                    evaluator = evaluator,
+                    secondAction = secondActions.childOf(mic.keyData().code),
+                )
+            }
         }
+        if (micOnTheLeft) stopButton()
         Box(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight(),
         ) {
-            DictateSmartbarUi(dictateState)
+            DictateSmartbarUi(dictateState, micOnTheLeft = micOnTheLeft)
         }
+        if (!micOnTheLeft) stopButton()
     }
 
     SideEffect {
@@ -456,7 +488,8 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
     SnyggRow(
         modifier = modifier
             .fillMaxWidth()
-            .height(FlorisImeSizing.smartbarHeight),
+            .height(FlorisImeSizing.smartbarHeight)
+            .onGloballyPositioned { DictateHoldTargets.barBounds = it.boundsInWindow() },
     ) {
         when (smartbarLayout) {
             SmartbarLayout.SUGGESTIONS_ONLY -> {

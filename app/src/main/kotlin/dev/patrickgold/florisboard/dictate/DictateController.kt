@@ -10,6 +10,7 @@
 
 package dev.patrickgold.florisboard.dictate
 
+import android.animation.ValueAnimator
 import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -481,16 +482,16 @@ object DictateController {
     private fun setPushToTalk(
         phase: PushToTalkPhase = _pushToTalkVisuals.value.phase,
         lockFlash: Boolean = _pushToTalkVisuals.value.lockFlash,
-        discarding: Boolean = _pushToTalkVisuals.value.discarding,
+        discard: DiscardMotion = _pushToTalkVisuals.value.discard,
     ) {
-        _pushToTalkVisuals.value = PushToTalkVisuals(phase, lockFlash, discarding)
+        _pushToTalkVisuals.value = PushToTalkVisuals(phase, lockFlash, discard)
         _pushToTalkPhase.value = phase
     }
 
     private val _pushToTalkPhase = MutableStateFlow(PushToTalkPhase.NONE)
     /**
      * Where a hold-to-record gesture currently stands, so the recording bar can show the matching
-     * affordance ("slide to cancel", the armed-cancel state, or the ordinary bar once locked).
+     * affordance ("slide to cancel" while it is held, the ordinary bar once locked).
      */
     val pushToTalkPhase: StateFlow<PushToTalkPhase> = _pushToTalkPhase.asStateFlow()
 
@@ -501,7 +502,6 @@ object DictateController {
     private val _lockSlideProgress = MutableStateFlow(0f)
     /** How far the finger has slid towards the lock, 0..1 — the lock target fills with it. */
     val lockSlideProgress: StateFlow<Float> = _lockSlideProgress.asStateFlow()
-
 
     /**
      * Set when the finger is lifted before [startRecording]'s job has produced a recorder. Starting is
@@ -876,51 +876,93 @@ object DictateController {
      */
     private const val HELD_STOP_MATCH_CHARS = 64
 
-    /** Cumulative recorded audio (seconds) after which the rate / donate nudges appear (roadmap 9.7/9.8). */
-
-    /** How long the discarded mic takes to reach the bin; the bar outlives the recording by this much. */
-    const val PUSH_TO_TALK_FLIGHT_MS = 950L
-
     /** How long the key shows a lock after latching, before dissolving into its ordinary icon. */
-    const val PUSH_TO_TALK_LOCK_FLASH_MS = 600L
+    private const val PUSH_TO_TALK_LOCK_FLASH_MS = 750L
 
+    // Cumulative recorded audio after which the rate / donate nudges appear (roadmap 9.7/9.8).
     // Jannis, 2026-11-05: 3 and 5 minutes put the two asks a couple of dictations apart in somebody's
     // first days, so they now leave a real stretch of use between them.
     private const val RATE_THRESHOLD_SECONDS = 300L    // 5 min
     private const val DONATE_THRESHOLD_SECONDS = 600L  // 10 min
 
     /**
-     * Single entry point for the mic button: starts recording, or stops and transcribes. [target]
-     * selects where the finished text goes — the keyboard editor for the in-keyboard mic (default), or
-     * the accessibility-injected field for the floating button (issue #88). It is latched when a fresh
-     * recording starts, so the stop tap from the same source uses the same destination.
-     */
-    /**
      * Hold-to-record (issue #235), the walkie-talkie alternative to the tap-toggle [onMicClick]. The
-     * gesture layer calls [onPushToTalkDown] on press, [onPushToTalkSlide] as the finger moves,
-     * [lockPushToTalk] when it is slid far enough up, and [onPushToTalkUp] on release.
+     * gesture layer calls [onPushToTalkPress] when the finger lands, [onPushToTalkHold] once the press is
+     * too long for a tap, [onPushToTalkSlide] as the finger moves, [lockPushToTalk] when it is slid far
+     * enough up, and [onPushToTalkUp] or [onPushToTalkTap] on release.
      *
      * Works for plain and real-time recordings alike — both are a start/stop pair, and real-time even
      * suits it better because text appears while the finger is still down. Long-form segmented is
      * excluded by the caller: holding a finger down for a ten-minute dictation defeats the point.
+     *
+     * The recording starts here and not once the press has proved to be a hold. The mic answers the finger
+     * at once now, and whoever sees it answer begins to speak: waiting out the hold delay lost the first
+     * 300 ms of that. A tap keeps the recording it finds running, so nothing is started twice.
+     *
+     * Returns whether the press has been answered, by a recording or by the message that says why there is
+     * none. If not, a tap still has to be delivered as the ordinary key press.
      */
-    fun onPushToTalkDown(context: Context, target: OutputTarget = OutputTarget.IME) {
+    fun onPushToTalkPress(context: Context): Boolean {
+        endDiscard()
         // Idempotent: the gesture layer can be torn down and restarted mid-press (a recomposition with a
-        // new pointerInput key), and re-entering here would otherwise restart the clock — making a long
-        // hold look like a tap — and start a second recording. The window is widest with real-time on,
-        // where opening the socket keeps the state Idle for longer.
-        if (_pushToTalkPhase.value != PushToTalkPhase.NONE) return
-        if (!canStartRecording()) return
+        // new pointerInput key), and re-entering here would otherwise start a second recording.
+        if (_pushToTalkPhase.value.fingerDown || !canStartRecording()) return false
         pttStopPending = false
-        // A new hold always starts where the key is. Latching ends the gesture through lockPushToTalk,
-        // which never cleared these, so the next mic was drawn at the height the last one was let go at
-        // until the first movement corrected it.
+        clearSlide()
+        setPushToTalk(phase = PushToTalkPhase.PRESSED, lockFlash = false)
+        // Starting a recording gives up the audio an offer on the bar still holds (an interrupted or failed
+        // dictation), and a finger that merely brushed the mic must not do that. There the start waits
+        // until the press is a tap or a hold, as it always did.
+        if (_state.value !is UiState.Idle) return false
+        startHeldRecording(context)
+        return true
+    }
+
+    /**
+     * The press is a hold. Returns false when there is nothing to hold, because the recording was refused
+     * or has already failed, so the gesture layer lets go of the finger.
+     */
+    fun onPushToTalkHold(context: Context): Boolean {
+        if (_pushToTalkPhase.value == PushToTalkPhase.HOLDING) return true
+        if (_pushToTalkPhase.value != PushToTalkPhase.PRESSED) return false
+        if (!isRecordingOrStarting() && !startHeldRecording(context)) return false
+        setPushToTalk(phase = PushToTalkPhase.HOLDING)
+        return true
+    }
+
+    /** Lifted before it became a hold: an ordinary tap, so the recording the press started runs on its own. */
+    fun onPushToTalkTap() {
+        if (!_pushToTalkPhase.value.fingerDown) return
+        setPushToTalk(phase = PushToTalkPhase.NONE)
+        clearSlide()
+    }
+
+    /**
+     * Puts the slide back to where the key is: for every new recording, and for one that runs on without the
+     * finger. Not when the recording ends with the gesture. The bar draws from these directly and is still
+     * being shown out then, and it would be seen with its bin shut and its hint back for one frame.
+     */
+    private fun clearSlide() {
         _cancelSlideProgress.value = 0f
         _lockSlideProgress.value = 0f
-        setPushToTalk(phase = PushToTalkPhase.HOLDING)
-        outputTarget = target
-        startRecording(context)
     }
+
+    /** The system took the press away before it became anything: whatever it started is dropped. */
+    fun onPushToTalkAborted(context: Context) {
+        if (isRecordingOrStarting()) onPushToTalkUp(context, send = false) else onPushToTalkTap()
+    }
+
+    /** Starts the recording under the finger; false when it was refused, which leaves nothing to hold. */
+    private fun startHeldRecording(context: Context): Boolean {
+        outputTarget = OutputTarget.IME
+        startRecording(context)
+        if (isRecordingOrStarting()) return true
+        setPushToTalk(phase = PushToTalkPhase.NONE)
+        return false
+    }
+
+    private fun isRecordingOrStarting(): Boolean =
+        startJob?.isCompleted == false || (_state.value is UiState.Recording && !discardingBar)
 
     /**
      * Reports how far the finger has slid towards the cancel target: [progress] 0..1, where 1 means it
@@ -929,33 +971,27 @@ object DictateController {
      * already thrown away. Returns true once the gesture is over so the caller can stop tracking.
      */
     fun onPushToTalkSlide(progress: Float): Boolean {
-        if (!_pushToTalkPhase.value.isHolding) return _pushToTalkPhase.value != PushToTalkPhase.LOCKED
+        if (!_pushToTalkPhase.value.fingerDown) return _pushToTalkPhase.value != PushToTalkPhase.LOCKED
         _cancelSlideProgress.value = progress.coerceIn(0f, 1f)
         if (progress >= 1f) {
-                        setPushToTalk(phase = PushToTalkPhase.CANCEL_ARMED, discarding = true)
-            cancelRecording(keepBarForMs = PUSH_TO_TALK_FLIGHT_MS + 120L)
+            cancelRecording(DiscardMotion.THROWN)
             return true
         }
         return false
     }
 
-    /** Slide-down progress towards the lock, 0..1 — drives how far the lock target fills. */
+    /** Slide-up progress towards the lock, 0..1 — drives how far the lock target closes. */
     fun onPushToTalkLockSlide(progress: Float) {
-        if (_pushToTalkPhase.value.isHolding) _lockSlideProgress.value = progress.coerceIn(0f, 1f)
+        if (_pushToTalkPhase.value.fingerDown) _lockSlideProgress.value = progress.coerceIn(0f, 1f)
     }
 
-    /** Aborts a held recording outright — the gesture was taken over (bubble drag) or the system cancelled it. */
-    fun cancelPushToTalk() {
-        if (_pushToTalkPhase.value == PushToTalkPhase.NONE) return
-        cancelRecording()
-    }
-
-    /** Latches the recording so it keeps running after the finger lifts (slide down into the lock). */
+    /** Latches the recording so it keeps running after the finger lifts (slide up into the lock). */
     fun lockPushToTalk() {
         if (_pushToTalkPhase.value == PushToTalkPhase.HOLDING) {
             // Latched *and* flashing in the same emission: as two flows the key was drawn once with
             // its ordinary icon in between, which is exactly the frame this replaces.
             setPushToTalk(phase = PushToTalkPhase.LOCKED, lockFlash = true)
+            clearSlide()
             scope.launch {
                 delay(PUSH_TO_TALK_LOCK_FLASH_MS)
                 setPushToTalk(lockFlash = false)
@@ -972,19 +1008,9 @@ object DictateController {
      * silently drop it. The gesture layer decides which, since only it knows when the finger landed.
      */
     fun onPushToTalkUp(context: Context, send: Boolean) {
-        val phase = _pushToTalkPhase.value
         // Locked: the recording carries on and is ended by the stop button, exactly like tap-toggle.
-        if (phase == PushToTalkPhase.LOCKED || phase == PushToTalkPhase.NONE) return
-        // Released on the discard target: go straight there without passing through NONE, which would be
-        // one emission in which the mic is neither held nor flying — and therefore not on screen.
-        if (phase == PushToTalkPhase.CANCEL_ARMED) {
-            setPushToTalk(phase = PushToTalkPhase.CANCEL_ARMED, discarding = true)
-            cancelRecording(keepBarForMs = PUSH_TO_TALK_FLIGHT_MS + 120L)
-            return
-        }
+        if (!_pushToTalkPhase.value.fingerDown) return
         setPushToTalk(phase = PushToTalkPhase.NONE)
-        _cancelSlideProgress.value = 0f
-        _lockSlideProgress.value = 0f
         // Still starting up — let the start job end it the moment the recorder exists, whichever way it is
         // to end. Cancelling the job part way instead would be taken by its own catch for a recording that
         // failed, and a release just past the tap window lands in exactly that stretch.
@@ -1019,9 +1045,10 @@ object DictateController {
      * on a plain idle keyboard, which it did not while this was an `is UiState.Idle` check.
      */
     fun canStartRecording(): Boolean = when {
-        discardingBar -> false
         // A start still under way already owns the next recording; see [startRecording] (#147).
         startJob?.isCompleted == false -> false
+        // Only a bar that is being shown out; see [endDiscard].
+        discardingBar -> true
         else -> when (_state.value) {
             is UiState.Recording, is UiState.Transcribing, is UiState.Rewording -> false
             else -> true
@@ -1029,16 +1056,36 @@ object DictateController {
     }
 
     /**
-     * True while the recording bar is only still on screen so a discarded mic has somewhere to land.
-     * Nothing is being captured any more, so every entry point has to step aside rather than act on a
-     * state that looks like a live recording but is not one.
+     * True while the recording bar is only still on screen so a discarded recording has a bin to land in.
+     * Nothing is being captured any more, so every entry point has to call [endDiscard] first rather than
+     * act on a state that looks like a live recording but is not one.
      */
     @Volatile private var discardingBar = false
 
+    /** Takes that bar away once its [DiscardMotion] has played. */
+    private var discardJob: Job? = null
+
+    /**
+     * Ends the farewell of a discarded recording right now. Whoever throws one away and presses the mic
+     * again wants the next recording, not the rest of an animation; that press used to do nothing at all.
+     */
+    private fun endDiscard() {
+        if (!discardingBar) return
+        discardJob?.cancel()
+        discardJob = null
+        discardingBar = false
+        setPushToTalk(discard = DiscardMotion.NONE)
+        if (_state.value is UiState.Recording) _state.value = UiState.Idle
+    }
+
+    /**
+     * Single entry point for the mic button: starts recording, or stops and transcribes. [target]
+     * selects where the finished text goes — the keyboard editor for the in-keyboard mic (default), or
+     * the accessibility-injected field for the floating button (issue #88). It is latched when a fresh
+     * recording starts, so the stop tap from the same source uses the same destination.
+     */
     fun onMicClick(context: Context, target: OutputTarget = OutputTarget.IME) {
-        // The bar is a leftover from a discard that is still animating — acting on it would stop a
-        // recording that no longer exists.
-        if (discardingBar) return
+        endDiscard()
         when (_state.value) {
             is UiState.Recording -> stopAndTranscribe(context)
             // Tapping the mic while transcribing or rewording aborts it (the button shows a stop icon,
@@ -1507,7 +1554,7 @@ object DictateController {
      * cannot have it: recording, being sent or reworded, or still starting (audio focus, Bluetooth).
      */
     fun isBusyForRecognition(): Boolean =
-        _state.value is UiState.Recording ||
+        (_state.value is UiState.Recording && !discardingBar) ||
             _state.value is UiState.Transcribing ||
             _state.value is UiState.Rewording ||
             startJob?.isCompleted == false
@@ -1674,17 +1721,23 @@ object DictateController {
         return true
     }
 
-    /** Aborts an in-progress recording and returns to idle (cancel button / leaving the keyboard). */
-    fun cancelRecording(keepBarForMs: Long = 0L) {
+    /**
+     * Aborts an in-progress recording and returns to idle (cancel button / leaving the keyboard).
+     * [discard] is how the recording bar shows it, for the discards the user made there.
+     */
+    fun cancelRecording(discard: DiscardMotion = DiscardMotion.NONE) {
         pttStopPending = false
-        // A discard in flight keeps its flag; any other teardown clears everything.
-        setPushToTalk(
-            phase = PushToTalkPhase.NONE,
-            lockFlash = false,
-            discarding = keepBarForMs > 0L,
-        )
-        _cancelSlideProgress.value = 0f
-        _lockSlideProgress.value = 0f
+        // The bar has to be there for something to land in it, and with the system's animations off it would
+        // just stand still for that long.
+        val motion = discard.takeIf {
+            _state.value is UiState.Recording && !discardingBar && ValueAnimator.areAnimatorsEnabled()
+        } ?: DiscardMotion.NONE
+        discardJob?.cancel()
+        discardJob = null
+        // One emission from held to thrown: a state in between, neither held nor flying, would be a frame
+        // without the mic on screen.
+        // The slide stays where the finger took it, see [clearSlide].
+        setPushToTalk(phase = PushToTalkPhase.NONE, lockFlash = false, discard = motion)
         // Cancelled, not forgotten: until the job has finished unwinding it still counts as a start under
         // way, and [startRecording] waits for it (#147).
         startJob?.cancel()
@@ -1718,19 +1771,16 @@ object DictateController {
         // Cancelling a continued recording also throws away the carried-over interrupted segment.
         discardCarryOver()
         if (_state.value is UiState.Recording) {
-            if (keepBarForMs > 0L) {
+            if (motion != DiscardMotion.NONE) {
                 // Capture has already stopped; only the bar stays, so the mic being thrown has a bin to
                 // land in. Dropping straight to Idle made the target vanish mid-flight.
                 discardingBar = true
-                scope.launch {
-                    delay(keepBarForMs)
-                    discardingBar = false
-                    setPushToTalk(discarding = false)
-                    if (_state.value is UiState.Recording) _state.value = UiState.Idle
+                discardJob = scope.launch {
+                    delay(motion.barMs)
+                    endDiscard()
                 }
             } else {
                 discardingBar = false
-                setPushToTalk(discarding = false)
                 _state.value = UiState.Idle
             }
         }
@@ -1886,6 +1936,8 @@ object DictateController {
      * total; it is 0 for a normal recording.
      */
     private fun startRecording(context: Context, seedAccumulatedMs: Long = 0L) {
+        endDiscard()
+        if (!_pushToTalkPhase.value.fingerDown) clearSlide()
         if (_state.value is UiState.Recording) return
         // The state only turns to Recording at the very end of [startJob], after audio focus, Bluetooth SCO
         // and the realtime socket. A second start inside that window (a second tap on a mic that has not
@@ -2002,6 +2054,8 @@ object DictateController {
                 // Cancelled by [cancelRecording] rather than failed: the user ended the start, and that is
                 // not a failure to report back to them.
                 if (!isActive) return@launch
+                // The finger may still be on the mic, but there is nothing under it any more.
+                onPushToTalkTap()
                 _state.value = UiState.Error(
                     // Most common cause is the missing RECORD_AUDIO permission (granted in onboarding).
                     appContext.getString(R.string.dictate__error_recording_failed, t.message ?: ""),
@@ -3582,11 +3636,11 @@ object DictateController {
      * Outside long-form it aborts the whole recording ([cancelRecording]). Used by the Smartbar, the legacy
      * layout and the floating button's × (#460), so every cancel button behaves the same.
      */
-    fun cancelOrDiscardSegment(context: Context) {
+    fun cancelOrDiscardSegment(context: Context, discard: DiscardMotion = DiscardMotion.NONE) {
         if (segmentedActive && _state.value is UiState.Recording) {
             stopSegmentedAndFinalize(context, discardFinal = true)
-        } else {
-            cancelRecording()
+        } else if (!discardingBar) {
+            cancelRecording(discard)
         }
     }
 

@@ -65,6 +65,7 @@ import dev.patrickgold.florisboard.dictate.gif.GifPanel
 import dev.patrickgold.florisboard.dictate.scan.ScanPanel
 import dev.patrickgold.florisboard.dictate.sticker.StickerPanel
 import dev.patrickgold.florisboard.dictate.ui.DictateHistoryLayout
+import dev.patrickgold.florisboard.dictate.ui.DictateHoldOverlay
 import dev.patrickgold.florisboard.dictate.ui.DictateInputLayout
 import dev.patrickgold.florisboard.dictate.ui.LegacyDictateLayout
 import dev.patrickgold.florisboard.dictate.ui.LegacyLayoutState
@@ -135,6 +136,7 @@ fun ImeRootWindow() {
     ) {
         DevtoolsOverlay()
         ImeWindow()
+        DictateHoldOverlay()
         BottomSheetWindow()
         ImeSystemUi()
         ImeWindowBlur()
