@@ -95,6 +95,7 @@ import dev.patrickgold.florisboard.ime.editor.EditorInstance
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard.PanelHeaderButton
+import dev.patrickgold.florisboard.ime.keyboard.PanelNotice
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.keyboardManager
@@ -102,6 +103,7 @@ import dev.patrickgold.jetpref.datastore.model.collectAsState as collectPrefAsSt
 import kotlinx.coroutines.launch
 import org.florisboard.lib.android.showLongToast
 import org.florisboard.lib.android.showShortToast
+import org.florisboard.lib.compose.icons.Sticker
 import org.florisboard.lib.compose.onAccent
 import org.florisboard.lib.compose.panelScrollbar
 import org.florisboard.lib.compose.stringRes
@@ -959,25 +961,10 @@ private fun StickerCentered(content: @Composable () -> Unit) {
 
 @Composable
 private fun StickerNotice(message: String, action: String, onAction: () -> Unit) {
-    SnyggBox(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            SnyggText(FlorisImeUi.MediaEmojiSubheader.elementName, text = message)
-            SnyggText(
-                elementName = FlorisImeUi.SmartbarCandidateWordText.elementName,
-                text = action,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .clickable { onAction() }
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-            )
-        }
-    }
+    PanelNotice(
+        icon = Icons.Outlined.Sticker,
+        title = message,
+        action = action,
+        onAction = onAction,
+    )
 }

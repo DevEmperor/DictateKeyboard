@@ -24,6 +24,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -37,19 +40,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
+import dev.patrickgold.florisboard.ime.keyboard.PanelHeaderButton
+import dev.patrickgold.florisboard.ime.keyboard.PanelNotice
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.keyboardManager
 import org.florisboard.lib.compose.stringRes
-import org.florisboard.lib.snygg.ui.SnyggBox
 import org.florisboard.lib.snygg.ui.SnyggColumn
 import org.florisboard.lib.snygg.ui.SnyggIcon
-import org.florisboard.lib.snygg.ui.SnyggIconButton
 import org.florisboard.lib.snygg.ui.SnyggRow
 import org.florisboard.lib.snygg.ui.SnyggText
 
@@ -83,30 +87,42 @@ fun DictateInputLayout(
         elementName = FlorisImeUi.Media.elementName,
         modifier = modifier
             .fillMaxWidth()
-            .height(FlorisImeSizing.imeUiHeight()),
+            // As high as the other panels, the prompt row included: opening it does not move the app behind.
+            .height(FlorisImeSizing.panelUiHeight()),
     ) {
-        // Header: back to the typing keyboard + panel title.
+        // Header: back to the typing keyboard + panel title + the page the prompts are managed on, the
+        // same as in the history panel next to it.
         SnyggRow(
-            elementName = FlorisImeUi.MediaBottomRow.elementName,
+            elementName = FlorisImeUi.ClipboardHeader.elementName,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(FlorisImeSizing.smartbarHeight),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SnyggIconButton(
-                elementName = FlorisImeUi.MediaBottomRowButton.elementName,
+            PanelHeaderButton(
                 onClick = { keyboardManager.activeState.imeUiMode = ImeUiMode.TEXT },
                 modifier = Modifier.size(FlorisImeSizing.smartbarHeight),
             ) {
-                SnyggIcon(imageVector = Icons.AutoMirrored.Filled.ArrowBack)
+                SnyggIcon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    modifier = Modifier.size(FlorisImeSizing.mediaHeaderIconSize),
+                )
             }
             SnyggText(
-                elementName = FlorisImeUi.MediaEmojiSubheader.elementName,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 4.dp),
+                elementName = FlorisImeUi.ClipboardHeaderText.elementName,
+                modifier = Modifier.weight(1f),
                 text = stringRes(R.string.dictate__panel_title),
             )
+            PanelHeaderButton(
+                onClick = { FlorisImeService.launchSettings("settings/dictate/prompts") },
+                modifier = Modifier.size(FlorisImeSizing.smartbarHeight),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = null,
+                    modifier = Modifier.size(FlorisImeSizing.mediaHeaderIconSize),
+                )
+            }
         }
 
         // Body: the live-prompt chip plus all saved prompts, flowing from the top-left to the right and
@@ -115,7 +131,7 @@ fun DictateInputLayout(
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
+                .then(if (prompts.isEmpty()) Modifier else Modifier.weight(1f))
                 .verticalScroll(scrollState)
                 // Persistent, theme-independent scrollbar pinned to the right edge. Uses the same
                 // geometry as the shared florisScrollbar (the modifier sits inside the scroll, so
@@ -160,17 +176,13 @@ fun DictateInputLayout(
             }
         }
         if (prompts.isEmpty()) {
-            SnyggBox(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 8.dp),
-            ) {
-                SnyggText(
-                    elementName = FlorisImeUi.MediaEmojiSubheader.elementName,
-                    text = stringRes(R.string.dictate__panel_no_prompts),
-                )
-            }
+            PanelNotice(
+                icon = Icons.Default.AutoAwesome,
+                title = stringRes(R.string.dictate__panel_no_prompts),
+                modifier = Modifier.weight(1f),
+                action = stringRes(R.string.dictate__action_settings),
+                onAction = { FlorisImeService.launchSettings("settings/dictate/prompts") },
+            )
         }
     }
 }

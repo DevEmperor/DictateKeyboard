@@ -12,7 +12,9 @@ package dev.patrickgold.florisboard.dictate.ui
 
 import android.text.format.DateUtils
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardReturn
 import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.lazy.LazyColumn
@@ -34,8 +37,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -49,6 +54,7 @@ import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard.PanelHeaderButton
+import dev.patrickgold.florisboard.ime.keyboard.PanelNotice
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.keyboardManager
@@ -139,7 +145,7 @@ fun DictateHistoryLayout(
         }
 
         val loadedEntries = entries
-        if (loadedEntries == null || loadedEntries.isEmpty()) {
+        if (loadedEntries == null) {
             SnyggBox(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -147,17 +153,16 @@ fun DictateHistoryLayout(
                     .weight(1f)
                     .padding(horizontal = 24.dp),
             ) {
-                if (loadedEntries == null) {
-                    // Still loading from disk — the same centered accent spinner as the GIF panel. It
-                    // animates properly now that opening the panel no longer blocks the UI thread.
-                    CircularProgressIndicator(color = accent)
-                } else {
-                    SnyggText(
-                        elementName = FlorisImeUi.MediaEmojiSubheader.elementName,
-                        text = stringRes(R.string.dictate__history_empty),
-                    )
-                }
+                // Still loading from disk — the same centered accent spinner as the GIF panel. It
+                // animates properly now that opening the panel no longer blocks the UI thread.
+                CircularProgressIndicator(color = accent)
             }
+        } else if (loadedEntries.isEmpty()) {
+            PanelNotice(
+                icon = Icons.Default.History,
+                title = stringRes(R.string.dictate__history_empty),
+                modifier = Modifier.weight(1f),
+            )
         } else {
             // Lazy on purpose: a full history is up to several hundred entries, and composing them all
             // eagerly blocked the UI thread for well over a second — which is what froze the loading
@@ -168,9 +173,11 @@ fun DictateHistoryLayout(
                     .fillMaxWidth()
                     .weight(1f)
                     .dictateLazyPanelScrollbar(listState, accent),
+                contentPadding = PaddingValues(horizontal = 4.dp),
             ) {
                 items(loadedEntries, key = { it.id }) { entry ->
                     HistoryPanelRow(
+                        modifier = Modifier.animateItem(),
                         entry = entry,
                         accent = accent,
                         onInsert = {
@@ -201,20 +208,19 @@ private fun HistoryPanelRow(
     onInsert: () -> Unit,
     onInsertOriginal: () -> Unit,
     onRetranscribe: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val inputFeedbackController = LocalInputFeedbackController.current
     // Both versions exist only when a prompt actually rewrote the dictation (issue #240).
     val hasOriginal = entry.originalText.isNotEmpty() && entry.originalText != entry.text
-    // Compact text, large tap targets: the transcript uses the candidate-word text size and the meta line
-    // the (much smaller) secondary-candidate size, so the metadata clearly reads as a subordinate line;
-    // the insert / re-transcribe buttons are generous and easy to hit.
-    val buttonSize = 56.dp
-    val iconSize = 32.dp
+    // A dictation is a card, drawn as the clipboard draws an entry of its own: the two panels list the same
+    // kind of thing. The transcript leads and the meta line stands back; the insert / re-transcribe buttons
+    // are easy to hit without being the loudest thing in the row.
+    val buttonSize = 48.dp
+    val iconSize = 24.dp
     SnyggRow(
-        elementName = FlorisImeUi.MediaBottomRow.elementName,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 1.dp),
+        elementName = FlorisImeUi.ClipboardItem.elementName,
+        modifier = modifier.fillMaxWidth(),
         // A failed entry has no committed text yet — inserting is disabled until it's re-transcribed.
         clickAndSemanticsModifier = Modifier.combinedClickable(
             enabled = !entry.failed,
@@ -238,7 +244,7 @@ private fun HistoryPanelRow(
                 imageVector = Icons.Default.PushPin,
                 contentDescription = null,
                 modifier = Modifier
-                    .padding(start = 6.dp)
+                    .padding(start = 10.dp)
                     .size(16.dp),
                 tint = accent,
             )
@@ -246,7 +252,8 @@ private fun HistoryPanelRow(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = 8.dp, vertical = 3.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             SnyggText(
                 elementName = FlorisImeUi.SmartbarCandidateWordText.elementName,
@@ -256,7 +263,11 @@ private fun HistoryPanelRow(
                 text = historyPreview(entry.text),
             )
             SnyggText(
-                elementName = FlorisImeUi.KeyHint.elementName,
+                // The clipboard's second line. It was the hint on a key, which is set in a typewriter face.
+                elementName = FlorisImeUi.ClipboardItemDescription.elementName,
+                modifier = Modifier.alpha(0.72f),
+                fontStyle = FontStyle.Normal,
+                maxLines = 2,
                 // The hint makes the long-press discoverable; without it the second version would exist
                 // but nobody would know to reach for it (issue #240).
                 text = if (hasOriginal) {

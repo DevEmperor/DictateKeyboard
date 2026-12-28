@@ -39,9 +39,11 @@ import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridS
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.Gif
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -75,6 +77,7 @@ import dev.patrickgold.florisboard.ime.editor.EditorInstance
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard.PanelHeaderButton
+import dev.patrickgold.florisboard.ime.keyboard.PanelNotice
 import dev.patrickgold.florisboard.ime.keyboard.PrivateSession
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
@@ -291,9 +294,10 @@ fun GifPanel(
                         FlorisImeService.launchSettings("settings/media")
                     }
                     initialLoading -> GifCentered { CircularProgressIndicator(color = accent) }
-                    loadError -> GifCentered {
-                        SnyggText(FlorisImeUi.MediaEmojiSubheader.elementName, text = stringRes(R.string.gif__error))
-                    }
+                    loadError -> PanelNotice(
+                        icon = Icons.Default.CloudOff,
+                        title = stringRes(R.string.gif__error),
+                    )
                     else -> {
                         Column(modifier = Modifier.fillMaxSize()) {
                             // Home view: a row of recently used GIFs above trending. (Hidden while showing results.)
@@ -324,9 +328,10 @@ fun GifPanel(
                                 }
                             }
                             if (gifs.isEmpty()) {
-                                GifCentered {
-                                    SnyggText(FlorisImeUi.MediaEmojiSubheader.elementName, text = stringRes(R.string.gif__no_results))
-                                }
+                                PanelNotice(
+                                    icon = Icons.Default.Search,
+                                    title = stringRes(R.string.gif__no_results),
+                                )
                             } else {
                                 // Staggered so GIFs keep their own aspect ratio and pack tightly (no fixed
                                 // cell height leaving gaps under shorter GIFs). More pages load on scroll.
@@ -451,25 +456,12 @@ private fun GifCentered(content: @Composable () -> Unit) {
 
 @Composable
 private fun GifSetupNeeded(@StringRes headline: Int, onSetup: () -> Unit) {
-    SnyggBox(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            SnyggText(FlorisImeUi.MediaEmojiSubheader.elementName, text = stringRes(headline))
-            SnyggText(
-                elementName = FlorisImeUi.SmartbarCandidateWordText.elementName,
-                text = stringRes(R.string.gif__setup_needed_action),
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .clickable { onSetup() }
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-            )
-        }
-    }
+    PanelNotice(
+        icon = Icons.Outlined.Gif,
+        title = stringRes(headline),
+        action = stringRes(R.string.gif__setup_needed_action),
+        // Small lettering inside a lot of room, like everywhere this glyph is drawn.
+        iconSize = 42.dp,
+        onAction = onSetup,
+    )
 }

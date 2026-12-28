@@ -75,6 +75,7 @@ import dev.patrickgold.florisboard.ime.clipboard.ClipboardInputLayout
 import dev.patrickgold.florisboard.ime.editor.EditingPanel
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
 import dev.patrickgold.florisboard.ime.keyboard.ProvideKeyboardRowBaseHeight
+import dev.patrickgold.florisboard.ime.keyboard.panelEntrance
 import dev.patrickgold.florisboard.ime.media.MediaInputLayout
 import dev.patrickgold.florisboard.ime.sheet.BottomSheetWindow
 import dev.patrickgold.florisboard.ime.text.TextInputLayout
@@ -289,23 +290,31 @@ private fun ImeInnerWindow() {
                     }
                     else -> TextInputLayout()
                 }
-                ImeUiMode.MEDIA -> ProvideActualLayoutDirection { MediaInputLayout() }
-                ImeUiMode.CLIPBOARD -> ProvideActualLayoutDirection { ClipboardInputLayout() }
-                ImeUiMode.DICTATE -> ProvideActualLayoutDirection { DictateInputLayout() }
-                ImeUiMode.HISTORY -> ProvideActualLayoutDirection { DictateHistoryLayout() }
-                ImeUiMode.GIF -> ProvideActualLayoutDirection { GifPanel() }
-                ImeUiMode.STICKER -> ProvideActualLayoutDirection { StickerPanel() }
+                ImeUiMode.MEDIA -> PanelSlot { MediaInputLayout() }
+                ImeUiMode.CLIPBOARD -> PanelSlot { ClipboardInputLayout() }
+                ImeUiMode.DICTATE -> PanelSlot { DictateInputLayout() }
+                ImeUiMode.HISTORY -> PanelSlot { DictateHistoryLayout() }
+                ImeUiMode.GIF -> PanelSlot { GifPanel() }
+                ImeUiMode.STICKER -> PanelSlot { StickerPanel() }
                 // The cursor pad keeps the *actual* layout direction like every other panel: its arrows
                 // are auto-mirrored icons, so a right-to-left script gets a pad that points the way its
                 // text runs (issue #386).
-                ImeUiMode.EDITING -> ProvideActualLayoutDirection { EditingPanel() }
+                ImeUiMode.EDITING -> PanelSlot { EditingPanel() }
                 // The scan panel shows a photograph, and a photograph has no reading direction to
                 // mirror — the actual one keeps the header's back arrow pointing the way out.
-                ImeUiMode.SCAN -> ProvideActualLayoutDirection { ScanPanel() }
+                ImeUiMode.SCAN -> PanelSlot { ScanPanel() }
             }
             ImeSystemUiFloating()
         }
         ImeWindowResizeHandlesFixed()
+    }
+}
+
+/** A panel in the place of the keys: in the layout direction of the app's language, and coming up over them. */
+@Composable
+private fun PanelSlot(content: @Composable () -> Unit) {
+    ProvideActualLayoutDirection {
+        Box(modifier = Modifier.panelEntrance()) { content() }
     }
 }
 

@@ -10,7 +10,13 @@
 
 package dev.patrickgold.florisboard.dictate.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -31,16 +37,26 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShortText
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
@@ -85,6 +101,7 @@ fun DictatePromptStrip(
         elementName = FlorisImeUi.SmartbarSharedActionsRow.elementName,
         modifier = modifier
             .fillMaxSize()
+            .fadeWhereItGoesOn(scrollState)
             .horizontalScroll(scrollState)
             .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -170,6 +187,7 @@ fun DictatePromptRow(
         Column(
             modifier = modifier
                 .fillMaxWidth()
+                .fadeWhereItGoesOn(scrollState)
                 .horizontalScroll(scrollState)
                 .padding(horizontal = 4.dp),
         ) {
@@ -187,6 +205,7 @@ fun DictatePromptRow(
             modifier = modifier
                 .fillMaxWidth()
                 .height(FlorisImeSizing.smartbarHeight * 1.25f)
+                .fadeWhereItGoesOn(scrollState)
                 .horizontalScroll(scrollState)
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -196,6 +215,40 @@ fun DictatePromptRow(
         }
     }
 }
+
+/** How long the row takes to dissolve at an edge it goes on behind. */
+private val EdgeFade = 22.dp
+
+/**
+ * Lets the chips dissolve at whichever edge there are more of them behind, instead of cutting one of them
+ * off. A cut chip looked like a mistake, and on the floating keyboard it stuck out of the rounded corner.
+ */
+private fun Modifier.fadeWhereItGoesOn(state: ScrollState): Modifier = this
+    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        val fade = EdgeFade.toPx()
+        val ltr = layoutDirection == LayoutDirection.Ltr
+        // Grows with the first bit of scrolling, so a chip at rest at the edge is not half gone.
+        val left = (if (ltr) state.value else state.maxValue - state.value).coerceAtMost(fade.toInt()).toFloat()
+        val right = (if (ltr) state.maxValue - state.value else state.value).coerceAtMost(fade.toInt()).toFloat()
+        if (left > 0f) {
+            drawRect(
+                brush = Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), startX = 0f, endX = left),
+                size = Size(left, size.height),
+                blendMode = BlendMode.DstIn,
+            )
+        }
+        if (right > 0f) {
+            val from = size.width - right
+            drawRect(
+                brush = Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = from, endX = size.width),
+                topLeft = Offset(from, 0f),
+                size = Size(right, size.height),
+                blendMode = BlendMode.DstIn,
+            )
+        }
+    }
 
 /**
  * Long-pressing a saved prompt chip jumps straight to that prompt's editor in the settings app by
@@ -208,9 +261,10 @@ internal fun editPromptInSettings(prompt: PromptModel) {
 
 /**
  * A single rewording prompt chip: a themed rounded pill (reusing the Smartbar action-tile element so
- * it inherits the active theme) with a small leading icon, a gap, the label and some trailing room.
+ * it inherits the active theme) with a small leading icon where it has one, and the label.
  * Shared by the contextual strip, the always-on row and the prompt panel so the styling stays in sync.
  *
+ * @param icon null for the ordinary kind of prompt, see [dictatePromptIcon].
  * @param iconSize leading-icon size (the panel uses a larger one than the compact row).
  * @param tapPadding extra padding inside the pill to enlarge the touch target (panel only).
  * @param highlighted draws an accent tint + ring, used to mark a queued/pending prompt.
@@ -219,7 +273,7 @@ internal fun editPromptInSettings(prompt: PromptModel) {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun DictatePromptChip(
-    icon: ImageVector,
+    icon: ImageVector?,
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -233,17 +287,32 @@ internal fun DictatePromptChip(
 ) {
     val prefs by FlorisPreferenceStore
     val accent by prefs.theme.accentColor.collectAsState() // follows the user's keyboard accent.
+    // Being queued is the whole answer to the tap while a recording runs, so the chip says it: the mark
+    // comes in instead of being there, and the chip gives a small jump.
+    val mark by animateFloatAsState(if (highlighted) 1f else 0f, tween(160), label = "promptChipMark")
+    val jump = remember { Animatable(1f) }
+    LaunchedEffect(highlighted) {
+        if (highlighted) {
+            jump.animateTo(1.09f, tween(90))
+            jump.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMedium))
+        } else {
+            jump.snapTo(1f)
+        }
+    }
     SnyggRow(
         elementName = FlorisImeUi.SmartbarActionTile.elementName,
-        modifier = modifier,
+        modifier = modifier.graphicsLayer {
+            scaleX = jump.value
+            scaleY = jump.value
+        },
         // Applied between the themed background and the themed padding: the accent fill/ring paint on
         // top of the tile background (and are clipped to the tile shape by it), the ripple stays on top.
         clickAndSemanticsModifier = Modifier
             .then(
-                if (highlighted) {
+                if (mark > 0f) {
                     Modifier
-                        .background(accent.copy(alpha = HIGHLIGHT_WASH_ALPHA))
-                        .border(1.5.dp, accent, ChipShape)
+                        .background(accent.copy(alpha = HIGHLIGHT_WASH_ALPHA * mark))
+                        .border(1.5.dp, accent.copy(alpha = mark), ChipShape)
                 } else {
                     Modifier
                 },
@@ -252,19 +321,33 @@ internal fun DictatePromptChip(
             .padding(tapPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SnyggIcon(
-            elementName = "${FlorisImeUi.SmartbarActionTile.elementName}-icon",
-            imageVector = icon,
-            // Icon-only chips hide the label, so the icon carries the accessibility name instead.
-            contentDescription = if (iconOnly) text else null,
-            // Slightly smaller than the theme default so the icon reads as a hint, not the focus. When
-            // there's no label, a little horizontal padding keeps the pill from collapsing to a tiny square.
-            modifier = Modifier
-                .then(if (iconOnly) Modifier.padding(horizontal = 7.dp) else Modifier)
-                .size(iconSize),
-        )
+        if (icon != null) {
+            SnyggIcon(
+                elementName = "${FlorisImeUi.SmartbarActionTile.elementName}-icon",
+                imageVector = icon,
+                // Icon-only chips hide the label, so the icon carries the accessibility name instead.
+                contentDescription = if (iconOnly) text else null,
+                // Slightly smaller than the theme default so the icon reads as a hint, not the focus. When
+                // there's no label, a little horizontal padding keeps the pill from collapsing to a tiny square.
+                modifier = Modifier
+                    .then(if (iconOnly) Modifier.padding(horizontal = 7.dp) else Modifier)
+                    .size(iconSize),
+            )
+        } else {
+            // An icon is higher than a line of text, by as much as the theme pads it. This is that height
+            // and nothing else, so that a chip without one is not lower than its neighbours.
+            SnyggIcon(
+                elementName = "${FlorisImeUi.SmartbarActionTile.elementName}-icon",
+                imageVector = Icons.Default.RecordVoiceOver,
+                modifier = Modifier
+                    .layout { measurable, constraints ->
+                        layout(0, measurable.measure(constraints).height) {}
+                    }
+                    .size(iconSize),
+            )
+        }
         if (!iconOnly) {
-            // Clear gap between the icon and the label.
+            // Clear gap between the icon and the label; without an icon, the same room as on the other side.
             Spacer(modifier = Modifier.width(6.dp))
             SnyggText(
                 elementName = "${FlorisImeUi.SmartbarActionTile.elementName}-text",
@@ -306,13 +389,16 @@ internal fun DictateLivePromptChip(
 /**
  * Distinct icon per prompt type, matching the management screen so users learn one set:
  *  - `[snippet]` (inserted literally, no API call) → short-text glyph
- *  - "requires selection" (rewrites the highlighted/whole text) → select-all glyph
+ *  - "requires selection" (rewrites the highlighted/whole text) → none here
  *  - free prompt (generates from the instruction) → sparkle glyph
+ *
+ * The middle one is what nearly every prompt is, so its glyph told nobody anything: the same one stood in
+ * front of chip after chip, and took the width of a fourth one out of a row that shows three.
  */
-internal fun dictatePromptIcon(prompt: PromptModel): ImageVector {
+internal fun dictatePromptIcon(prompt: PromptModel): ImageVector? {
     return when {
         prompt.snippetBody() != null -> Icons.AutoMirrored.Filled.ShortText
-        prompt.requiresSelection -> Icons.Default.SelectAll
+        prompt.requiresSelection -> null
         else -> Icons.Default.AutoAwesome
     }
 }

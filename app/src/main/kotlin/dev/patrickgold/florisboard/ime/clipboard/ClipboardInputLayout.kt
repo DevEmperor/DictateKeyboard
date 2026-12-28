@@ -75,8 +75,10 @@ import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.ToggleOff
 import androidx.compose.material.icons.filled.ToggleOn
 import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.ContentPasteGo
 import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ripple
@@ -117,6 +119,7 @@ import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard.PanelHeaderButton
+import dev.patrickgold.florisboard.ime.keyboard.PanelNotice
 import dev.patrickgold.florisboard.ime.media.KeyboardLikeButton
 import dev.patrickgold.florisboard.ime.smartbar.AnimationDuration
 import dev.patrickgold.florisboard.ime.smartbar.VerticalEnterTransition
@@ -637,59 +640,31 @@ fun ClipboardInputLayout(
 
     @Composable
     fun HistoryEmptyView() {
-        SnyggColumn(FlorisImeUi.ClipboardContent.elementName,
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            SnyggText(
-                text = stringRes(R.string.clipboard__empty__title),
-            )
-            SnyggText(
-                text = stringRes(R.string.clipboard__empty__message),
-            )
-        }
+        PanelNotice(
+            icon = Icons.Outlined.ContentPaste,
+            title = stringRes(R.string.clipboard__empty__title),
+            message = stringRes(R.string.clipboard__empty__message),
+        )
     }
 
     @Composable
     fun HistoryDisabledView() {
-        SnyggColumn(FlorisImeUi.ClipboardContent.elementName,
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            SnyggText(
-                elementName = FlorisImeUi.ClipboardHistoryDisabledTitle.elementName,
-                modifier = Modifier.padding(bottom = 8.dp),
-                text = stringRes(R.string.clipboard__disabled__title),
-            )
-            SnyggText(
-                elementName = FlorisImeUi.ClipboardHistoryDisabledMessage.elementName,
-                text = stringRes(R.string.clipboard__disabled__message),
-            )
-            SnyggButton(FlorisImeUi.ClipboardHistoryDisabledButton.elementName,
-                onClick = { scope.launch { prefs.clipboard.historyEnabled.set(true) } },
-                modifier = Modifier.align(Alignment.End),
-            ) {
-                SnyggText(
-                    text = stringRes(R.string.clipboard__disabled__enable_button),
-                )
-            }
-        }
+        PanelNotice(
+            icon = Icons.Outlined.ContentPaste,
+            title = stringRes(R.string.clipboard__disabled__title),
+            message = stringRes(R.string.clipboard__disabled__message),
+            action = stringRes(R.string.clipboard__disabled__enable_button),
+            onAction = { scope.launch { prefs.clipboard.historyEnabled.set(true) } },
+        )
     }
 
     @Composable
     fun HistoryLockedView() {
-        SnyggColumn(FlorisImeUi.ClipboardContent.elementName,
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            SnyggText(
-                elementName = FlorisImeUi.ClipboardHistoryLockedTitle.elementName,
-                text = stringRes(R.string.clipboard__locked__title),
-            )
-            SnyggText(
-                elementName = FlorisImeUi.ClipboardHistoryLockedMessage.elementName,
-                text = stringRes(R.string.clipboard__locked__message),
-            )
-        }
+        PanelNotice(
+            icon = Icons.Outlined.Lock,
+            title = stringRes(R.string.clipboard__locked__title),
+            message = stringRes(R.string.clipboard__locked__message),
+        )
     }
 
     SnyggColumn(

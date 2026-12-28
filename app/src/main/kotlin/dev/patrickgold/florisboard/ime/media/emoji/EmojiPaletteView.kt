@@ -20,6 +20,11 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.util.TypedValue
 import android.widget.TextView
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -53,8 +58,9 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -69,14 +75,17 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
@@ -91,6 +100,7 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.editorInstance
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
+import dev.patrickgold.florisboard.ime.keyboard.PanelNotice
 import dev.patrickgold.florisboard.ime.keyboard.PrivateSession
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
@@ -101,6 +111,7 @@ import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.showShortToast
 import org.florisboard.lib.android.systemService
 import org.florisboard.lib.compose.florisScrollbar
+import org.florisboard.lib.compose.onAccent
 import org.florisboard.lib.compose.panelScrollbar
 import org.florisboard.lib.compose.header
 import org.florisboard.lib.compose.stringRes
@@ -117,6 +128,9 @@ private val EmojiCategoryValues = EmojiCategory.entries
 // Tighter cells + a larger glyph so emojis look bigger with less gap between them (issue #148).
 internal val EmojiBaseWidth = 38.dp
 private val EmojiDefaultFontSize = 26.sp
+
+/** With fewer recent emojis than this, about a row of them, the palette opens on the smileys. */
+private const val EmojiHistoryWorthOpening = 8
 
 private val VariantsTriangleShapeLtr = GenericShape { size, _ ->
     moveTo(x = size.width, y = 0f)
@@ -213,13 +227,19 @@ fun EmojiPaletteView(
     val emojiHistoryEnabled by prefs.emoji.historyEnabled.collectAsState()
     val accentColor by prefs.theme.accentColor.collectAsState()
 
-    var activeCategory by remember(emojiHistoryEnabled) {
-        if (emojiHistoryEnabled) {
-            mutableStateOf(EmojiCategory.RECENTLY_USED)
+    // Opens on the history, but on the smileys while that has next to nothing to show: whoever opened the
+    // emojis for the very first time was looking at two sentences on an empty panel, and after that at one
+    // emoji on it.
+    val startCategory = remember(emojiHistoryEnabled) {
+        val history = prefs.emoji.historyData.get()
+        val hasHistory = history.pinned.isNotEmpty() || history.recent.size >= EmojiHistoryWorthOpening
+        if (emojiHistoryEnabled && hasHistory && !deviceLocked) {
+            EmojiCategory.RECENTLY_USED
         } else {
-            mutableStateOf(EmojiCategory.SMILEYS_EMOTION)
+            EmojiCategory.SMILEYS_EMOTION
         }
     }
+    var activeCategory by remember(emojiHistoryEnabled) { mutableStateOf(startCategory) }
     var recentlyUsedVersion by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
 
@@ -292,7 +312,9 @@ fun EmojiPaletteView(
      * keyboard user looks for search.
      *
      * The selected category is marked by a filled circle in the accent colour rather than an
-     * underline — the same thing the sticker panel's tab pill says, in the same language.
+     * underline — the same thing the sticker panel's tab pill says, in the same language. It is one
+     * circle that rolls from category to category, drawn behind the row at wherever the row has its
+     * tabs, so it stays with them while the row is scrolled.
      */
     @Composable
     fun EmojiCategoriesTabRow(
@@ -315,11 +337,29 @@ fun EmojiPaletteView(
                 tabRowState.animateScrollToItem(target)
             }
         }
+        val marker = animateFloatAsState(
+            targetValue = shownCategories.indexOf(activeCategory).toFloat(),
+            animationSpec = spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow),
+            label = "emojiCategoryMarker",
+        )
         LazyRow(
             state = tabRowState,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(FlorisImeSizing.smartbarHeight),
+                .height(FlorisImeSizing.smartbarHeight)
+                .clipToBounds()
+                .drawBehind {
+                    val info = tabRowState.layoutInfo
+                    // Any tab in view will do: they are all the same size, one after the other.
+                    val tab = info.visibleItemsInfo.firstOrNull { it.index > 0 } ?: return@drawBehind
+                    val along = info.beforeContentPadding + tab.offset + tab.size / 2f +
+                        (marker.value - (tab.index - 1)) * tab.size
+                    drawCircle(
+                        color = accent,
+                        radius = tab.size / 2f - 2.dp.toPx(),
+                        center = Offset(if (layoutDirection == LayoutDirection.Rtl) size.width - along else along, center.y),
+                    )
+                },
             // The fixed tab row used to give each tab a ninth of the width, which left the first icon
             // looking inset. A scrolling row starts where it is told to, so the margin has to be said
             // out loud or the pill and the last category sit flush against the panel's edges.
@@ -366,7 +406,6 @@ fun EmojiPaletteView(
                     modifier = Modifier
                         .padding(horizontal = 2.dp)
                         .clip(CircleShape)
-                        .background(if (selected) accent.copy(alpha = 0.28f) else Color.Transparent)
                         .clickable {
                             inputFeedbackController.keyPress(TextKeyData.UNSPECIFIED)
                             onCategoryChange(category)
@@ -377,6 +416,7 @@ fun EmojiPaletteView(
                         // shrunken (#317).
                         .size(FlorisImeSizing.mediaHeaderIconSize),
                     imageVector = category.icon(),
+                    tint = if (selected) accent.onAccent() else null,
                 )
             }
         }
@@ -386,12 +426,13 @@ fun EmojiPaletteView(
         modifier = modifier
     ) {
         val pagerState = rememberPagerState(
+            initialPage = categoryToPageNumber(startCategory),
             pageCount = { calculatePageNumbers() }
         )
 
-        // Reset the pager to the first page when emojiHistory is enabled
+        // Back to the start when the history is switched on or off: the pages have moved by one.
         LaunchedEffect(emojiHistoryEnabled) {
-            pagerState.animateScrollToPage(0)
+            pagerState.scrollToPage(categoryToPageNumber(startCategory))
         }
 
         // The tab row follows the pager — once, here. It used to be collected inside every composed page,
@@ -454,33 +495,15 @@ fun EmojiPaletteView(
 
             val isEmojiHistoryEmpty = emojiMapping.pinned.isEmpty() && emojiMapping.recent.isEmpty()
             when (category) {
-                EmojiCategory.RECENTLY_USED if deviceLocked -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(all = 8.dp),
-                    ) {
-                        Text(
-                            text = stringRes(R.string.emoji__history__phone_locked_message),
-                        )
-                    }
-                }
-                EmojiCategory.RECENTLY_USED if isEmojiHistoryEmpty -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(all = 8.dp),
-                    ) {
-                        Text(
-                            text = stringRes(R.string.emoji__history__empty_message),
-                        )
-                        Text(
-                            modifier = Modifier.padding(top = 8.dp),
-                            text = stringRes(R.string.emoji__history__usage_tip),
-                            fontStyle = FontStyle.Italic,
-                        )
-                    }
-                }
+                EmojiCategory.RECENTLY_USED if deviceLocked -> PanelNotice(
+                    icon = Icons.Outlined.Lock,
+                    title = stringRes(R.string.emoji__history__phone_locked_message),
+                )
+                EmojiCategory.RECENTLY_USED if isEmojiHistoryEmpty -> PanelNotice(
+                    icon = Icons.Outlined.Schedule,
+                    title = stringRes(R.string.emoji__history__empty_message),
+                    message = stringRes(R.string.emoji__history__usage_tip),
+                )
                 else -> key(emojiMapping) {
                     LazyVerticalGrid(
                         modifier = Modifier
@@ -544,6 +567,16 @@ internal fun EmojiKey(
     val base = emojiSet.base(withSkinTone = preferredSkinTone)
     val variations = emojiSet.variations(withoutSkinTone = preferredSkinTone)
     var showVariantsBox by remember { mutableStateOf(false) }
+    // The tapped emoji jumps. What that takes is made by the first tap: there are hundreds of these cells,
+    // and all but one of them are only ever looked at.
+    var taps by remember { mutableIntStateOf(0) }
+    val jump = if (taps > 0) remember { Animatable(1f) } else null
+    if (jump != null) {
+        LaunchedEffect(taps) {
+            jump.animateTo(1.35f, tween(70))
+            jump.animateTo(1f, spring(dampingRatio = 0.4f, stiffness = Spring.StiffnessMedium))
+        }
+    }
 
     SnyggBox(FlorisImeUi.MediaEmojiKey.elementName,
         modifier = modifier
@@ -554,6 +587,7 @@ internal fun EmojiKey(
                     // every emoji buzz while the user was merely scrolling the list past it.
                     onTap = {
                         inputFeedbackController.keyPress(TextKeyData.UNSPECIFIED)
+                        taps++
                         onEmojiInput(base)
                     },
                     onLongPress = {
@@ -566,7 +600,18 @@ internal fun EmojiKey(
             },
     ) {
         EmojiText(
-            modifier = Modifier.align(Alignment.Center),
+            modifier = Modifier
+                .align(Alignment.Center)
+                .then(
+                    if (jump == null) {
+                        Modifier
+                    } else {
+                        Modifier.graphicsLayer {
+                            scaleX = jump.value
+                            scaleY = jump.value
+                        }
+                    },
+                ),
             text = base.value,
             emojiCompatInstance = emojiCompatInstance,
             fontSize = fontSize,
