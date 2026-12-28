@@ -43,6 +43,10 @@ class DictateLanguageMatchTest : FunSpec({
             Locale("en", "US") to "en",
             Locale("fr", "FR") to "fr",
             Locale("pt", "BR") to "pt",
+            // Android's own spelling of these three is not the catalog's, or has not always been.
+            Locale("in", "ID") to "id",
+            Locale("iw", "IL") to "he",
+            Locale("nb", "NO") to "no",
         ) { (locale, expected) ->
             DictateLanguages.matchDevice(locale)?.code shouldBe expected
         }
@@ -53,6 +57,9 @@ class DictateLanguageMatchTest : FunSpec({
             nameFn = { "${it.first.toLanguageTag()} -> ${it.second}" },
             Locale.forLanguageTag("zh-CN") to "zh-CN",
             Locale.forLanguageTag("zh-TW") to "zh-TW",
+            // What a phone really says: the script stands between the two.
+            Locale.forLanguageTag("zh-Hans-CN") to "zh-CN",
+            Locale.forLanguageTag("zh-Hant-TW") to "zh-TW",
         ) { (locale, expected) ->
             DictateLanguages.matchDevice(locale)?.code shouldBe expected
         }
