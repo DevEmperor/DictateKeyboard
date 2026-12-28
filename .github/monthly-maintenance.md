@@ -13,6 +13,16 @@ Monthly upkeep for {{MONTH}}, opened automatically on the 1st. Nothing here runs
 - [ ] Look for new speech models that could run on a phone (sherpa-onnx releases, Hugging Face, new Whisper, Parakeet, Canary or SenseVoice builds): size, languages, speed, licence
 - [ ] Anything worth testing is listed here with a link
 
+### What new users are offered first
+
+The setup wizard and the page "Set up rewording" name models, a provider, prices and steps. All of that goes out of date without anything breaking.
+
+- [ ] Offline models in the setup: is the one suggested for each language still the best we have, or did one of the models above beat it? Do the sizes shown still match the downloads? (`LocalModelCatalog.forSetup`)
+- [ ] The recommended provider (Groq): still free up to a daily limit, still a good first choice, and does its default model still exist? (`RECOMMENDED_PROVIDER_ID` in `SetupPages.kt`)
+- [ ] Click through the way to a key once, as a new user would: the link, the sign-in, the name of the button and the way the key starts must match the steps on the page
+- [ ] What the cards promise: "about two minutes", what Dictate Cloud costs, which providers are named
+- [ ] Wiki, store and website say and show the same as the app
+
 ### Outcome
 
 <!-- What was added, changed or retired this month, with links to the commits. -->
