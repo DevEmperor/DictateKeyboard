@@ -165,7 +165,7 @@ private const val BAR_FADE_IN_MS = 160
 private const val BAR_FADE_OUT_MS = 90
 
 /** Room the slide-to-cancel hint leaves for the swollen mic, which reaches this far into the bar (#235). */
-private val HintClearance = 38.dp
+private val HintClearance = 46.dp
 
 /** How far the hint is pushed along by a finger that goes all the way to the bin (#235). */
 private val HintTravel = 48.dp
@@ -285,7 +285,7 @@ private fun RecordingBarLayout(
     hint: @Composable () -> Unit,
     controls: @Composable () -> Unit,
 ) {
-    val pushed = animateFloatAsState(if (makeRoom) 1f else 0f, tween(260), label = "clockPushed")
+    val pushed = animateFloatAsState(if (makeRoom) 1f else 0f, tween(190), label = "clockPushed")
     // The hint goes at once, the clock comes back in its own time and has to know where from.
     val lastHintWidth = remember { intArrayOf(0) }
     val toBin = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
@@ -481,7 +481,7 @@ private fun RecordingContent(state: DictateController.UiState.Recording, live: B
         controls = {
             AnimatedVisibility(
                 visible = !ptt.barBusy,
-                enter = fadeIn(tween(180)),
+                enter = fadeIn(tween(130)),
                 exit = if (ptt.discarding) fadeOut(tween(120)) else ExitTransition.None,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -550,7 +550,7 @@ private fun PushToTalkAffordance(slide: State<Float>) {
     val ink = LocalContentColor.current
     val toBin = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
     val appear = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { appear.animateTo(1f, tween(200)) }
+    LaunchedEffect(Unit) { appear.animateTo(1f, tween(140)) }
     val sweep = rememberInfiniteTransition(label = "pttSweep").animateFloat(
         initialValue = 1.4f,
         targetValue = -0.6f,

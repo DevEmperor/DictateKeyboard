@@ -32,7 +32,7 @@ enum class DiscardMotion {
 
     companion object {
         /** From leaving the finger to landing in the bin. */
-        const val FLIGHT_MS = 620L
+        const val FLIGHT_MS = 500L
 
         /** From the tap on the bin until the bar's content has disappeared in it. */
         const val SWEEP_MS = 260L

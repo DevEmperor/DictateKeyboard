@@ -63,6 +63,12 @@ object DictateHoldTouch {
     private var originX = 0f
     private var originY = 0f
     private var axis = Axis.NONE
+    /**
+     * Counts up whenever [axis] changes. That is the only moment the reported slide jumps without the finger
+     * having done so, and whoever draws it has to tell the one from the other.
+     */
+    var axisChanges = 0
+        private set
     /** Settled when the finger lands: the recording bar may put the mic somewhere else under it. */
     var binToTheRight = false
         private set
@@ -280,6 +286,7 @@ object DictateHoldTouch {
     private fun onMove(dx: Float, dy: Float) {
         val sideways = (if (binToTheRight) dx else -dx).coerceAtLeast(0f)
         val upward = (-dy).coerceAtLeast(0f)
+        val before = axis
         axis = when (axis) {
             Axis.NONE -> when {
                 sideways < commitPx && upward < commitPx -> Axis.NONE
@@ -291,6 +298,7 @@ object DictateHoldTouch {
             Axis.TO_BIN -> if (sideways < releasePx) Axis.NONE else Axis.TO_BIN
             Axis.UP -> if (upward < releasePx) Axis.NONE else Axis.UP
         }
+        if (axis != before) axisChanges++
         val goingUp = axis == Axis.UP
         // Reaching a target is a hold however quickly it happened, and no longer a tap.
         val atTarget = (goingUp && upward > lockSlidePx) || (axis == Axis.TO_BIN && sideways >= cancelSlidePx)
@@ -305,10 +313,12 @@ object DictateHoldTouch {
             cancel()
             return
         }
-        DictateController.onPushToTalkLockSlide(if (goingUp) upward / lockSlidePx else 0f)
+        // Until it has committed the mic follows the finger both ways. It used to stand still for that long
+        // and then catch up, which is one of the things that made it trail behind the finger.
+        DictateController.onPushToTalkLockSlide(if (axis != Axis.TO_BIN) upward / lockSlidePx else 0f)
         // Crossing the cancel threshold discards there and then, rather than on release: waiting would
         // leave the user holding a recording they have already thrown away.
-        if (DictateController.onPushToTalkSlide(if (axis == Axis.TO_BIN) sideways / cancelSlidePx else 0f)) {
+        if (DictateController.onPushToTalkSlide(if (!goingUp) sideways / cancelSlidePx else 0f)) {
             feedback?.gestureSwipe(TextKeyData.UNSPECIFIED)
             cancel()
         }

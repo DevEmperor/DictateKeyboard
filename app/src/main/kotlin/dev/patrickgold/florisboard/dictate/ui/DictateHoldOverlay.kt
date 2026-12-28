@@ -88,15 +88,13 @@ internal val HoldCancelTravel = 105.dp
 /** How far the finger must slide up to latch a held recording (#235). */
 internal val HoldLockTravel = 70.dp
 
-private val BubbleRadius = 38.dp
-private val BubbleGlyph = 30.dp
+private val BubbleRadius = 46.dp
+private val BubbleGlyph = 36.dp
 
-/** The mic follows the finger up by this share only, so that it docks under the lock instead of covering it. */
-private const val LIFT_SHARE = 0.55f
-
+/** Where the lock waits above the mic. It gives way upwards when the mic comes, see [lockPillRect]. */
 private val LockPillWidth = 40.dp
-private val LockPillTop = 118.dp
-private val LockPillBottom = 52.dp
+private val LockPillTop = 128.dp
+private val LockPillBottom = 60.dp
 
 /** Peak of the throw above the straight line to the bin. */
 private val ThrowHeight = 64.dp
@@ -137,6 +135,11 @@ private class HoldBubble {
     var toBin by mutableFloatStateOf(-1f)
     var slide by mutableFloatStateOf(0f)
     var lift by mutableFloatStateOf(0f)
+
+    /** How far [slide] and [lift] are still from the finger after a jump, see [followFinger]. */
+    private var slideGap = 0f
+    private var liftGap = 0f
+
     var level by mutableFloatStateOf(0f)
     var seconds by mutableFloatStateOf(0f)
 
@@ -151,27 +154,29 @@ private class HoldBubble {
                 trip.snapTo(0f)
                 slide = 0f
                 lift = 0f
+                slideGap = 0f
+                liftGap = 0f
                 level = 0f
                 stage = next
                 onScreen = true
                 DictateHoldTargets.micKeyAlpha = 0f
-                followFinger { swell.animateTo(1f, tween(240, easing = GrowEasing)) }
+                followFinger { swell.animateTo(1f, tween(170, easing = GrowEasing)) }
             }
             Stage.HELD -> {
                 if (!onScreen) return
                 stage = next
                 followFinger {
-                    launch { swell.animateTo(1f, tween(120)) }
-                    lock.animateTo(1f, tween(240, easing = GrowEasing))
+                    launch { swell.animateTo(1f, tween(80)) }
+                    lock.animateTo(1f, tween(170, easing = GrowEasing))
                 }
             }
-            Stage.LOCKED -> leave(next, durationMs = 380)
+            Stage.LOCKED -> leave(next, durationMs = 300)
             Stage.THROWN -> leave(next, durationMs = DiscardMotion.FLIGHT_MS.toInt())
             Stage.HOME -> when {
                 !onScreen -> stage = next
                 // The recording was stopped while the lock was still falling into the key.
                 before == Stage.LOCKED || before == Stage.THROWN -> finish()
-                else -> leave(next, durationMs = 220)
+                else -> leave(next, durationMs = 170)
             }
         }
     }
@@ -191,23 +196,34 @@ private class HoldBubble {
     }
 
     /**
-     * Keeps the bubble under the finger and in time with the voice while [grow] runs. The slide arrives in
-     * whatever steps the touch stream has, and with one jump when it commits to a direction; eased over a
-     * few frames it is one movement. Both stop at the release, where the controller resets its own values:
-     * the way home starts from where the bubble was last seen.
+     * Keeps the bubble under the finger and in time with the voice while [grow] runs. It is where the finger
+     * is, in the same frame: easing its way there left it a finger's width behind a quick one. Only when the
+     * slide commits to a direction, or gives it up again, does what the finger did the other way go at once,
+     * and that jump is eased over a few frames. Both stop at the release, where the controller resets its own
+     * values: the way home starts from where the bubble was last seen.
      */
     private suspend fun followFinger(grow: suspend CoroutineScope.() -> Unit) = coroutineScope {
         launch { grow() }
         val animate = ValueAnimator.areAnimatorsEnabled()
         var last = 0L
+        var axisChanges = DictateHoldTouch.axisChanges
         while (true) {
             withFrameNanos { now ->
                 val dt = if (last == 0L) 0f else ((now - last) / 1_000_000_000f).coerceAtMost(0.05f)
                 last = now
                 if (!DictateController.pushToTalkPhase.value.fingerDown) return@withFrameNanos
-                val hand = if (animate) 1f - exp(-dt / 0.03f) else 1f
-                slide += (DictateController.cancelSlideProgress.value - slide) * hand
-                lift += (DictateController.lockSlideProgress.value - lift) * hand
+                val slideNow = DictateController.cancelSlideProgress.value
+                val liftNow = DictateController.lockSlideProgress.value
+                if (axisChanges != DictateHoldTouch.axisChanges) {
+                    axisChanges = DictateHoldTouch.axisChanges
+                    slideGap = slide - slideNow
+                    liftGap = lift - liftNow
+                }
+                val left = if (animate) exp(-dt / 0.04f) else 0f
+                slideGap *= left
+                liftGap *= left
+                slide = slideNow + slideGap
+                lift = liftNow + liftGap
                 if (animate) {
                     level += (DictateController.audioLevel.value - level) * (1f - exp(-dt / 0.07f))
                     seconds += dt
@@ -322,7 +338,7 @@ private fun DrawScope.heldPose(bubble: HoldBubble): Pair<Offset, Float> {
     val full = BubbleRadius.toPx() * (1f - 0.3f * bubble.slide) * (1f - 0.3f * bubble.lift)
     val center = bubble.from.center + Offset(
         x = bubble.toBin * bubble.slide * HoldCancelTravel.toPx(),
-        y = -bubble.lift * HoldLockTravel.toPx() * LIFT_SHARE,
+        y = -bubble.lift * HoldLockTravel.toPx(),
     )
     return center to lerp(rest, full, bubble.swell.value)
 }
@@ -401,7 +417,8 @@ private fun DrawScope.drawHomecoming(
 
 /** The lock above the mic: closes its shackle and gathers itself around it as the finger comes up. */
 private fun DrawScope.drawLockPill(bubble: HoldBubble, colors: HoldColors, bubbleTop: Float) {
-    val presence = bubble.lock.value * (1f - bubble.slide * 2.5f).coerceIn(0f, 1f)
+    // Not yet for the little a finger moves sideways on its way up, before it has committed to either.
+    val presence = bubble.lock.value * (1f - smooth(bubble.slide, 0.12f, 0.45f))
     if (presence <= 0.01f) return
     val rect = lockPillRect(bubble, bubbleTop).translate(0f, (1f - bubble.lock.value) * 26.dp.toPx())
     val near = smooth(bubble.lift, 0.35f, 1f)
@@ -436,7 +453,8 @@ private fun DrawScope.drawLockPill(bubble: HoldBubble, colors: HoldColors, bubbl
 private fun DrawScope.lockPillRect(bubble: HoldBubble, bubbleTop: Float): Rect {
     val anchor = bubble.from.center
     val width = LockPillWidth.toPx()
-    val bottom = minOf(anchor.y - LockPillBottom.toPx(), bubbleTop - 5.dp.toPx())
+    // Clear of the mic by as much as its ring takes up in silence.
+    val bottom = minOf(anchor.y - LockPillBottom.toPx(), bubbleTop - 8.dp.toPx())
     val top = minOf(anchor.y - LockPillTop.toPx(), bottom - width)
     return Rect(anchor.x - width / 2f, top, anchor.x + width / 2f, bottom)
 }
