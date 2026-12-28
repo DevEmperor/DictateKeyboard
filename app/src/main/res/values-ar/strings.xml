@@ -112,7 +112,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">المهام المثبتة ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">مهام متكيفة ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">مهام مخفية ({n})</string>
-    <string name="select_subtype_panel__header">حدد النوع الفرعي</string>
+    <string name="select_subtype_panel__header">اختر اللغة</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">وضع التصفح المتخفي ممكن الآن\n\n{app_name} لن يتعلم الكلمات من مدخلاتك أثناء تنشيط هذا الوضع</string>
     <string name="incognito_mode__toast_after_disabled">الوضع الخاص هو الان معطل افتراضيا</string>
@@ -148,13 +148,15 @@
     <string name="settings__search__keywords__floating_side_buttons">تراجع إلغاء إيقاف مؤقت استئناف ميكروفون سماعة bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">اللغات و التخطيطات</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">عرض أسم اللغة المفعلة</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">أنواع الإدخال الفرعية</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">إضافة نوع فرعي</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language">تسميات المفاتيح بلغة لوحة المفاتيح</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">لغات لوحة المفاتيح</string>
+    <string name="settings__localization__group_options__label">خيارات أخرى</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">إضافة لغة</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">أدارة حزم اللغات المثبتة</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">إضافات تضيف طريقة إدخال: البينيين الصيني والطرق القائمة على الشكل.</string>
     <string name="settings__localization__subtype_download_title">بيانات اللغة</string>
     <string name="settings__localization__subtype_download_message">تؤدي إضافة {language_name} إلى تنزيل {size} من قوائم الكلمات وبيانات السياق. الاقتراحات والتصحيح التلقائي تحتاج إليها. يبدأ التنزيل فورًا وقد يستخدم بيانات الهاتف.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">تعديل النوع الفرعي</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">تعديل اللغة</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">اللغة الأساسية</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">تخصيص المنبثقة</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">تخطيط المحارف</string>
@@ -173,22 +175,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">تعذر العثور على لغة مطابقة\"{search_term}\".</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; اختيار &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">الإعدادات المسبقة المقترحة للنوع الفرعي</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">لا توجد إعدادات مسبقة مقترحة متاحة. استخدم الزر أدناه لعرض جميع الإعدادات المسبقة للنوع الفرعي.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">الأنواع الفرعية المسبقة</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">اللغات المقترحة</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">لا توجد اقتراحات. يعرض الزر أدناه جميع اللغات.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">جميع اللغات</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">عرض الكل</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">يبدو أنك لم تقم بإختيار أية أنواع إدخال فرعية. كبديل، سيتم استخدام النوع الفرعي English / QWERTY!</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">هذا النوع الفرعي موجود مسبقا!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">لم تُضِف أي لغة بعد. حتى ذلك الحين ستكتب بالإنجليزية (QWERTY).</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">هذه اللغة موجودة بالفعل بالتخطيط نفسه.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">حقل واحد على الأقل ليس له قيمة محددة. الرجاء اختيار قيمة للحقل (الحقول).</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (غير مثبت)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">قاموس مطلوب</string>
     <string name="settings__localization__subtype_missing_language_pack_message">تحتاج طريقة الإدخال هذه إلى جدول قابل للتنزيل لتحويل ما تكتبه إلى أحرف. إلى أن يتم تثبيته، تعمل المفاتيح لكن لا يُحوَّل شيء.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">الجدول يُنزَّل تلقائيًا</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">تحوّل طريقة الإدخال هذه ما تكتبه إلى أحرف باستخدام جدول بحجم 3 ميغابايت تقريبًا. يُنزَّل مرة واحدة، مباشرة بعد حفظ هذا النوع الفرعي.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">تحوّل طريقة الإدخال هذه ما تكتبه إلى أحرف باستخدام جدول بحجم 3 ميغابايت تقريبًا. يُنزَّل مرة واحدة، بعد الحفظ مباشرة.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">تنزيل القاموس</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">التخطيطات</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">تأكيد الحذف</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">هل أنت متيقِّن أنك تريد حذف النوع الفرعي؟</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">هل تريد إزالة هذه اللغة من لوحة المفاتيح؟</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">المظهر</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">تباين عالٍ</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">مفاتيح محدَّدة بإطار، وكل نص مقاس بنسبة 7:1. يضبط النهار والليل.</string>
@@ -264,6 +266,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip">مرشح مقطع الشريط الذكي</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">زر تجاهل مقترح الحافظة في الشريط الذكي</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">مرشح فاصل الشريط الذكي</string>
+    <string name="snygg__rule_element__subtype_panel">اختيار اللغة</string>
+    <string name="snygg__rule_element__subtype_panel_header">اختيار اللغة: العنوان</string>
+    <string name="snygg__rule_element__subtype_panel_list">اختيار اللغة: القائمة</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">اختيار اللغة: العنصر</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">اختيار اللغة: الأيقونة قبل العنصر</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">اختيار اللغة: نص العنصر</string>
     <string name="snygg__rule_selector__pressed">مضغوط</string>
     <string name="snygg__rule_selector__focus">تركيز</string>
     <string name="snygg__rule_selector__disabled">معطّل</string>
@@ -997,7 +1005,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">اللغة الحالية</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">استخدام لغات النظام</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">استخدم الأنواع الفرعية للوحة المفاتيح</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">استخدام لغات لوحة المفاتيح</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">بلا إجراء</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">التبديل إلى لوحة المفاتيح السابقة</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">التبديل الى لوحة المفاتيح التالية</string>
@@ -1024,8 +1032,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">تحديد الكلمات بدقة</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">إظهار مبدل طريقة الإدخال</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">التبديل إلى لوحة المفاتيح السابقة</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">التبديل إلى النوع الفرعي السابق</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">التبديل إلى النوع الفرعي التالي</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">التبديل إلى اللغة السابقة</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">التبديل إلى اللغة التالية</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">تفعيل رؤية الشريط الذكي</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">دائما نهاري</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">دائما ليلي</string>

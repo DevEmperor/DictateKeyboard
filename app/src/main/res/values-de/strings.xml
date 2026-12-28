@@ -119,7 +119,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">Fixierte Aktion ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">Dynamische Aktionen ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">Versteckte Aktionen ({n})</string>
-    <string name="select_subtype_panel__header"></string>
+    <string name="select_subtype_panel__header">Sprache auswählen</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">Inkognito-Modus ist nun aktiviert \n\n{app_name} wird während dieses Modus keine neuen Wörter lernen</string>
     <string name="incognito_mode__toast_after_disabled">Inkognito-Modus ist nun standardmäßig deaktiviert</string>
@@ -155,14 +155,15 @@
     <string name="settings__search__keywords__floating_side_buttons">rückgängig abbrechen pause pausieren fortsetzen verwerfen mikrofon headset bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Sprachen &amp; Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Sprachnamen anzeigen in</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language">Tastenbeschriftungen in der Sprache des Untertyps anzeigen</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Untertypen</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Stil hinzufügen</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language">Tastenbeschriftung in der Sprache der Tastatur</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Tastatursprachen</string>
+    <string name="settings__localization__group_options__label">Weitere Optionen</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Sprache hinzufügen</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Installierte Sprachpakete verwalten</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Erweiterungen, die eine Eingabemethode hinzufügen: chinesisches Pinyin und die strichbasierten Methoden.</string>
     <string name="settings__localization__subtype_download_title">Sprachdaten</string>
     <string name="settings__localization__subtype_download_message">{language_name} hinzuzufügen lädt {size} an Wortlisten und Wortkontextdaten. Vorschläge und Autokorrektur brauchen sie. Der Download startet sofort und kann Mobilfunkdaten verbrauchen.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Benutzerdefinierten Eingabestil bearbeiten</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Sprache bearbeiten</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Primäre Sprache</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Pop-up-Anordnung</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Zeichenanordnung</string>
@@ -181,22 +182,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Es konnte keine Sprache gefunden werden, die mit „{search_term}“ übereinstimmt.</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; wählen &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Vorgeschlagene Eingabestile</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Keine vorgeschlagenen Voreinstellungen verfügbar. Verwende die Schaltfläche unten, um alle Untertyp-Voreinstellungen anzuzeigen.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Vorkonfigurierte Eingabestile</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Vorgeschlagene Sprachen</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Keine Vorschläge vorhanden. Der Button darunter zeigt alle Sprachen.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Alle Sprachen</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Alle anzeigen</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Es scheinen keine benutzerdefinierten Eingabestile konfiguriert zu sein. Als Ausweichlösung wird daher der Eingabestil English/QWERTY benutzt!</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Dieser Eingabestil ist bereits vorhanden!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Du hast noch keine Sprache hinzugefügt. Bis dahin tippst du auf Englisch (QWERTY).</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Diese Sprache gibt es schon mit demselben Layout.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">In mindestens einem Feld ist kein Wert ausgewählt. Bitte wähle einen Wert für das Feld / die Felder.</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (nicht installiert)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">Wörterbuch erforderlich</string>
     <string name="settings__localization__subtype_missing_language_pack_message">Diese Eingabemethode braucht eine herunterladbare Tabelle, um Getipptes in Schriftzeichen umzuwandeln. Bis sie installiert ist, funktionieren die Tasten, aber es wird nichts umgewandelt.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">Tabelle lädt von selbst</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">Diese Eingabemethode wandelt Getipptes mit einer rund 3 MB großen Tabelle in Schriftzeichen um. Sie wird einmal geladen, direkt nach dem Speichern dieses Subtyps.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">Diese Eingabemethode wandelt Getipptes mit einer rund 3 MB großen Tabelle in Schriftzeichen um. Sie wird einmal geladen, direkt nach dem Speichern.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">Wörterbuch herunterladen</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Layouts</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Löschen bestätigen</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Bist du sicher, dass du diesen Untertyp löschen willst?</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Diese Tastatursprache entfernen?</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">Design</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Hoher Kontrast</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Umrandete Tasten, jedes Zeichen auf 7:1 gemessen. Setzt Tag und Nacht.</string>
@@ -344,12 +345,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip_text">Smartbar Kandidatenclip: Text</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Verwerfen-Schaltfläche des Smartbar-Zwischenablage-Vorschlags</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Smartbar Kandidaten-Abstandshalter</string>
-    <string name="snygg__rule_element__subtype_panel">Untertyp-Auswahl</string>
-    <string name="snygg__rule_element__subtype_panel_header">Untertyp-Auswahl: Kopfzeile</string>
-    <string name="snygg__rule_element__subtype_panel_list">Untertyp-Auswahl: Liste</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">Untertyp-Auswahl: Eintrag</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Untertyp-Auswahl: Symbol vor dem Eintrag</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">Untertyp-Auswahl: Text des Eintrags</string>
+    <string name="snygg__rule_element__subtype_panel">Sprachauswahl</string>
+    <string name="snygg__rule_element__subtype_panel_header">Sprachauswahl: Kopfzeile</string>
+    <string name="snygg__rule_element__subtype_panel_list">Sprachauswahl: Liste</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Sprachauswahl: Eintrag</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Sprachauswahl: Symbol vor dem Eintrag</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Sprachauswahl: Text des Eintrags</string>
     <string name="snygg__rule_selector__pressed">Gedrückt</string>
     <string name="snygg__rule_selector__focus">Fokussiert</string>
     <string name="snygg__rule_selector__hover">Schweben</string>
@@ -1208,7 +1209,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">Aktuelle Sprache</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Systemsprache verwenden</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Tastatur-Subtypen verwenden</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Tastatursprachen verwenden</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">Keine Aktion</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Wechsle zum vorherigen Tastaturmodus</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Wechsle zum nächsten Tastaturmodus</string>
@@ -1236,8 +1237,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Wörter präzise auswählen</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Auswahl der Eingabemethode anzeigen</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Wechsle zur vorherigen Tastatur</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Wechsle zum vorherigen Subtyp</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Wechsle zum nächsten Subtyp</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Zur vorherigen Sprache wechseln</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Zur nächsten Sprache wechseln</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Smartbar ein- oder ausblenden</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Immer Tag</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Immer Nacht</string>

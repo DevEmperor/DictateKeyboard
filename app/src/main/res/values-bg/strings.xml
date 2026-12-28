@@ -119,7 +119,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">Винаги видимо действие ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">Динамично показвани действия ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">Скрити действия ({n})</string>
-    <string name="select_subtype_panel__header">Изберете подвид</string>
+    <string name="select_subtype_panel__header">Изберете език</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">Режимът инкогнито е включен\n\n{app_name} няма да запомня нещата, които въвеждате докато този режим е включен</string>
     <string name="incognito_mode__toast_after_disabled">Режимът инкогнито е изключен по подразбиране</string>
@@ -155,14 +155,15 @@
     <string name="settings__search__keywords__floating_side_buttons">отмяна отказ пауза спиране продължаване микрофон слушалки bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Езици и подредби</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Изписване на езиците на</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Етикети на клавиатурата на езика на подредбата</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Подредби</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Добавяне на подредба</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Надписи на клавишите на езика на клавиатурата</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Езици на клавиатурата</string>
+    <string name="settings__localization__group_options__label">Още опции</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Добавяне на език</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Управление на инсталираните езикови пакети</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Разширения, добавящи метод на въвеждане: китайски пинин и методите по форма.</string>
     <string name="settings__localization__subtype_download_title">Езикови данни</string>
     <string name="settings__localization__subtype_download_message">Добавянето на {language_name} изтегля {size} списъци с думи и контекстни данни. Предложенията и автокоригирането се нуждаят от тях. Изтеглянето започва веднага и може да използва мобилни данни.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Променяне на подредба</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Редактиране на език</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Основен език</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Подсказки</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Подредба на клавишите</string>
@@ -181,22 +182,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Език, съдържащ „{search_term}“ не е намерен.</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; изберете &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Предложени предварителни настройки на подредба</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Няма предварителни предложени настройки на подредбата. За да видите всички ппредварителни настройки използвайте бутона отдолу.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Предварителни настройки на подредба</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Предложени езици</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Няма предложения. Бутонът по-долу показва всички езици.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Всички езици</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Показване на всички</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Изглежда не сте настроили подредба. По подразбиране ще се използва English/QWERTY!</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Тази подредба вече съществува!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Още не сте добавили език. Дотогава пишете на английски (QWERTY).</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Този език вече е добавен със същата подредба.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">Има поле е без стойност. Изберете стойност за всички полета.</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (не е инсталирано)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">Изисква се речник</string>
     <string name="settings__localization__subtype_missing_language_pack_message">Този метод на въвеждане се нуждае от таблица за изтегляне, за да превръща написаното в йероглифи. Докато не бъде инсталирана, клавишите работят, но нищо не се преобразува.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">Таблицата се изтегля сама</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">Този метод на въвеждане превръща написаното в йероглифи с помощта на таблица от около 3 MB. Тя се изтегля веднъж, веднага след като запазите този подтип.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">Този метод на въвеждане превръща написаното в йероглифи с помощта на таблица от около 3 MB. Тя се изтегля веднъж, веднага след запазването.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">Изтегляне на речник</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Подредби</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Потвърждение при премахване</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Желаете ли да премахнете този подвид?</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Премахване на този език на клавиатурата?</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">Тема</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Висок контраст</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Очертани клавиши, всеки надпис измерен при 7:1. Задава деня и нощта.</string>
@@ -344,12 +345,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip_text">Интелигентна лента, текст на контейнер с кандидати</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Бутон за отхвърляне на кандидата от клипборда в интелигентната лента</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Интелигентна лента, разделител на кандидати</string>
-    <string name="snygg__rule_element__subtype_panel">Панел с подвидове</string>
-    <string name="snygg__rule_element__subtype_panel_header">Заглавие на панела с подвидове</string>
-    <string name="snygg__rule_element__subtype_panel_list">Панел на списъка с подвидове</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">Елемент на панела със списъка с подвидове</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Пиктограма на елемент на панела със списъка с подвидове (водеща)</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">Текст на елемент на панела със списъка с подвидове</string>
+    <string name="snygg__rule_element__subtype_panel">Избор на език</string>
+    <string name="snygg__rule_element__subtype_panel_header">Избор на език: заглавие</string>
+    <string name="snygg__rule_element__subtype_panel_list">Избор на език: списък</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Избор на език: елемент</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Избор на език: икона пред елемента</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Избор на език: текст на елемента</string>
     <string name="snygg__rule_selector__pressed">Натиснат</string>
     <string name="snygg__rule_selector__focus">На фокус</string>
     <string name="snygg__rule_selector__hover">При посочване</string>
@@ -1166,7 +1167,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">Текущият език</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Използване на системните езици</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Използване на клавиатурни подредби</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Използване на езиците на клавиатурата</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">Без действие</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Предишен режим на клавиатура</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Следващ режим на клавиатура</string>
@@ -1194,8 +1195,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Прецизно се избират думи</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Показват се методите за въвеждане</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Превключва се предишна клавиатура</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Превключва се предишна подредба</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Превключва се следваща подредба</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Превключване към предишния език</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Превключване към следващия език</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Превключване видимостта на интелигентната лента</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Винаги ден</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Винаги нощ</string>

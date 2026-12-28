@@ -79,4 +79,4 @@ To prevent static translation drift when `values/strings.xml` changes, you can a
 | Dictation / Transcription | 語音輸入 / 轉錄 | 听写 / 转写 |
 | Rewording / Provider / Prompt | 改寫 / 服務商 / 提示 | 重写 / 提供商 / 提示词 |
 | Floating button | 浮動按鈕 | 悬浮按钮 |
-| Custom words / Subtype | 自訂詞彙 / 子類型 | 自定义词汇 / 子类型 |
+| Custom words / Keyboard language | 自訂詞彙 / 鍵盤語言 | 自定义词汇 / 键盘语言 |

@@ -114,7 +114,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">Ação adesiva ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">Ações dinâmicas ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">Ações ocultas ({n})</string>
-    <string name="select_subtype_panel__header">Selecionar subtipo</string>
+    <string name="select_subtype_panel__header">Selecionar idioma</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">O modo anónimo está agora ativado\n\nO {app_name} não aprenderá palavras com base na sua introdução enquanto este modo estiver ativo</string>
     <string name="incognito_mode__toast_after_disabled">O modo anónimo está desativado por padrão</string>
@@ -150,14 +150,15 @@
     <string name="settings__search__keywords__floating_side_buttons">anular cancelar pausa retomar descartar microfone auscultadores headset bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Idiomas e esquemas</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Mostrar nome dos idiomas em</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Mostrar as etiquetas do teclado no mesmo idioma</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Subtipos</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Adicionar subtipo</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Etiquetas das teclas no idioma do teclado</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Idiomas do teclado</string>
+    <string name="settings__localization__group_options__label">Mais opções</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Adicionar idioma</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Gerir pacotes de linguagem instalados</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Extensões que adicionam um método de escrita: pinyin chinês e os métodos baseados em formas.</string>
     <string name="settings__localization__subtype_download_title">Dados de idioma</string>
     <string name="settings__localization__subtype_download_message">Adicionar {language_name} transfere {size} de listas de palavras e dados de contexto. As sugestões e a correção automática precisam deles. A transferência começa de imediato e pode usar dados móveis.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Editar subtipo</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Editar idioma</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Idioma principal</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Mapeamento de popups</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Disposição de caracteres</string>
@@ -176,22 +177,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Não foi possível encontrar o idioma \"{search_term}\".</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; selecionar &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Subtipos sugeridos</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Não existem subtipos sugeridos. Utilize o botão abaixo para ver as predefinições de subtipos.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Predefinições de subtipos.</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Idiomas sugeridos</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Sem sugestões. O botão abaixo mostra todos os idiomas.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Todos os idiomas</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Mostrar tudo</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Parece que ainda não configurou quaisquer subtipos. Como recurso será utilizado o subtipo Inglês/QWERTY!</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Este subtipo já existe!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Ainda não adicionou nenhum idioma. Até lá, escreve em inglês (QWERTY).</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Este idioma já existe com o mesmo esquema.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">Existe, pelo menos, um campo que não tem valor. Deve escolher um valor para o(s) campo(s).</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (não instalado)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">Dicionário necessário</string>
     <string name="settings__localization__subtype_missing_language_pack_message">Este método de escrita precisa de uma tabela transferível para converter o que escreve em caracteres. Até estar instalada, as teclas funcionam mas nada é convertido.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">A tabela transfere-se sozinha</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">Este método de escrita converte o que escreve em caracteres com uma tabela de cerca de 3 MB. É transferida uma única vez, logo após guardar este subtipo.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">Este método de escrita converte o que escreve em caracteres com uma tabela de cerca de 3 MB. É transferida uma única vez, logo após guardar.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">Transferir dicionário</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Esquemas</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Confirmação de eliminação</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Tem a certeza de que quer eliminar este subtipo?</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Remover este idioma do teclado?</string>
     <string name="settings__theme__title" comment="Title of the Theme screen"> Tema</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Alto contraste</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Teclas contornadas, cada texto medido em 7:1. Define dia e noite.</string>
@@ -333,12 +334,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip_text">Texto de candidato fixado da barra inteligente</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Botão de dispensar do candidato da área de transferência da barra inteligente</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Espaçador candidato de barra inteligente</string>
-    <string name="snygg__rule_element__subtype_panel">Painel de subtipo</string>
-    <string name="snygg__rule_element__subtype_panel_header">Cabeçalho do painel de subtipos</string>
-    <string name="snygg__rule_element__subtype_panel_list">Lista de painél de subtipos</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">Item da lista de painél de subtipos</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Ícone do Item da lista de painél de subtipos (à esquerda)</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">Texto de ítem da lista de painél de subtipos</string>
+    <string name="snygg__rule_element__subtype_panel">Seleção de idioma</string>
+    <string name="snygg__rule_element__subtype_panel_header">Seleção de idioma: cabeçalho</string>
+    <string name="snygg__rule_element__subtype_panel_list">Seleção de idioma: lista</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Seleção de idioma: item</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Seleção de idioma: ícone antes do item</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Seleção de idioma: texto do item</string>
     <string name="snygg__rule_selector__pressed">Premido</string>
     <string name="snygg__rule_selector__focus">Focado</string>
     <string name="snygg__rule_selector__hover">Pairar</string>
@@ -1145,7 +1146,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">Idioma atual</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Utilizar idiomas do sistema</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Utilizar subtipos de teclado</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Utilizar os idiomas do teclado</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">Sem ação</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Mudar para o anterior modo de teclado</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Mudar para o próximo modo de teclado</string>
@@ -1173,8 +1174,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Selecionar palavras com precisão</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Mostrar seletor do método de introdução</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Mudar para o teclado anterior</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Mudar para o subtipo anterior</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Mudar para o subtipo seguinte</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Mudar para o idioma anterior</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Mudar para o idioma seguinte</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Comutar visibilidade da barra inteligente</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Sempre dia</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Sempre noite</string>

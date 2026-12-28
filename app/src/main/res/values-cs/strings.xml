@@ -118,7 +118,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">Připnutá akce ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">Dynamické akce ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">Skrýt akce ({n})</string>
-    <string name="select_subtype_panel__header">Vyberte podtyp</string>
+    <string name="select_subtype_panel__header">Vyberte jazyk</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">Anonymní režim je nyní povolen\n\nV tomto režimu se {app_name} nebude učit slova z vašeho zadávání</string>
     <string name="incognito_mode__toast_after_disabled">Anonymní režim je nyní ve výchozím nastavení zakázán</string>
@@ -154,14 +154,15 @@
     <string name="settings__search__keywords__floating_side_buttons">zpět zrušit pauza pozastavit pokračovat zahodit mikrofon sluchátka bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Jazyky a rozložení</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Zobrazovat názvy jazyků v</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Zobrazit popisky kláves v jazyce podtypu</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Podtypy</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Přidat podtyp</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Popisky kláves v jazyce klávesnice</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Jazyky klávesnice</string>
+    <string name="settings__localization__group_options__label">Další možnosti</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Přidat jazyk</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Spravovat nainstalované jazykové balíčky</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Rozšíření přidávající vstupní metodu: čínský pinyin a metody podle tvarů.</string>
     <string name="settings__localization__subtype_download_title">Jazyková data</string>
     <string name="settings__localization__subtype_download_message">Přidáním jazyka {language_name} se stáhne {size} seznamů slov a kontextových dat. Návrhy a automatické opravy je potřebují. Stahování začne ihned a může využít mobilní data.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Upravit podtyp</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Upravit jazyk</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Hlavní jazyk</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Mapování vyskakovacích nabídek</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Rozložení znaků</string>
@@ -180,22 +181,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Nebyl nalezen žádný jazyk pro \"{search_term}\".</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; vybrat &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Doporučená přednastavení podtypů</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Nejsou dostupné žádná doporučená přednastavení. Pro zobrazení všech přednastavení podtypů použijte tlačítko níže.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Přednastavení podtypů</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Navrhované jazyky</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Žádné návrhy. Tlačítko níže zobrazí všechny jazyky.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Všechny jazyky</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Zobrazit všechny</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Zdá se, že jste nenakonfigurovali žádné podtypy. Jako fallback bude použit podtyp angličtina/QWERTY!</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Tento podtyp již existuje!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Zatím jste nepřidali žádný jazyk. Do té doby píšete anglicky (QWERTY).</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Tento jazyk už existuje se stejným rozložením.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">Minimálně jedno pole nemá vybranou hodnotu. Vyberte ji prosím.</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (nenainstalováno)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">Vyžadován slovník</string>
     <string name="settings__localization__subtype_missing_language_pack_message">Tato vstupní metoda potřebuje stažitelnou tabulku, aby psaný text převedla na znaky. Dokud není nainstalována, klávesy fungují, ale nic se nepřevádí.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">Tabulka se stáhne sama</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">Tato vstupní metoda převádí psaný text na znaky pomocí tabulky o velikosti asi 3 MB. Stáhne se jednou, hned po uložení tohoto podtypu.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">Tato vstupní metoda převádí psaný text na znaky pomocí tabulky o velikosti asi 3 MB. Stáhne se jednou, hned po uložení.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">Stáhnout slovník</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Rozložení</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Potvrzení odstranění</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Opravdu chcete odstranit tento podtyp?</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Odebrat tento jazyk klávesnice?</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">Motiv</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Vysoký kontrast</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Orámované klávesy, každý popisek změřen na 7:1. Nastaví den i noc.</string>
@@ -343,12 +344,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip_text">Text navržené položky v chytré liště</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Tlačítko zavření navržené položky ve chytré liště</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Odsazení návrhu v chytré liště</string>
-    <string name="snygg__rule_element__subtype_panel">Panel podtypu</string>
-    <string name="snygg__rule_element__subtype_panel_header">Záhlaví panelu podtypu</string>
-    <string name="snygg__rule_element__subtype_panel_list">Seznam panelu podtypů</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">Položka seznamu panelu podtypů</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Ikona položky seznamu panelu podtypů (první)</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">Text položky seznamu panelu podtypů</string>
+    <string name="snygg__rule_element__subtype_panel">Výběr jazyka</string>
+    <string name="snygg__rule_element__subtype_panel_header">Výběr jazyka: záhlaví</string>
+    <string name="snygg__rule_element__subtype_panel_list">Výběr jazyka: seznam</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Výběr jazyka: položka</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Výběr jazyka: ikona před položkou</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Výběr jazyka: text položky</string>
     <string name="snygg__rule_selector__pressed">Stisknuto</string>
     <string name="snygg__rule_selector__focus">Zaměřeno</string>
     <string name="snygg__rule_selector__hover">Přejetí</string>
@@ -1166,7 +1167,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">Aktuální jazyk</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Použít systémové jazyky</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Použít klávesnicové podtypy</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Použít jazyky klávesnice</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">Žádná akce</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Mód přechodu k předchozí klávesnici</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Mód přechodu k další klávesnici</string>
@@ -1194,8 +1195,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Precizně vybrat slova</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Zobrazit výběr metody zadávání</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Přepnout na předchozí klávesnici</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Přepnout na předchozí podtyp</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Přepnout na další podtyp</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Přepnout na předchozí jazyk</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Přepnout na další jazyk</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Přepnout viditelnost chytré lišty</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Vždy denní</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Vždy noční</string>

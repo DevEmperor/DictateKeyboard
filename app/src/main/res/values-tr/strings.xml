@@ -116,7 +116,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">Sabit eylem ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">Dinamik eylemler ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">Gizli eylemler ({n})</string>
-    <string name="select_subtype_panel__header">Alt türü seçin</string>
+    <string name="select_subtype_panel__header">Dil seçin</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">Gizli mod şimdi etkin\n\nBu mod aktifken {app_name} girdilerinizden kelime öğrenmeyecektir</string>
     <string name="incognito_mode__toast_after_disabled">Gizli mod şimdi varsayılan olarak devre dışı</string>
@@ -152,14 +152,15 @@
     <string name="settings__search__keywords__floating_side_buttons">geri al iptal duraklat devam vazgeç mikrofon kulaklık bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Diller &amp; Düzenler</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Dil adlarını şu dilde göster</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Klavye etiketlerini alt tür dilinde göster</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Alt türler</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Alt tür ekle</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tuş etiketleri klavyenin dilinde</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Klavye dilleri</string>
+    <string name="settings__localization__group_options__label">Diğer seçenekler</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Dil ekle</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Yüklü dil paketlerini yönet</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Bir giriş yöntemi ekleyen uzantılar: Çince pinyin ve şekil tabanlı yöntemler.</string>
     <string name="settings__localization__subtype_download_title">Dil verileri</string>
     <string name="settings__localization__subtype_download_message">{language_name} eklemek {size} kelime listesi ve bağlam verisi indirir. Öneriler ve otomatik düzeltme bunlara ihtiyaç duyar. İndirme hemen başlar ve mobil veri kullanabilir.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Alt türü düzenle</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Dili düzenle</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Birincil dil</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Açılır pencere eşlemesi</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Karakter düzeni</string>
@@ -178,22 +179,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">\"{search_term}\" ile eşleşen bir dil bulunamadı.</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; seçin &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Önerilen alt tür ön ayarları</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Önerilen ön ayar bulunamadı. Tüm alt tür ön ayarlarını görüntülemek için aşağıdaki düğmeyi kullanın.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Alt tür ön ayarları</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Önerilen diller</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Öneri yok. Aşağıdaki düğme tüm dilleri gösterir.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Tüm diller</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Tümünü göster</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Herhangi bir alt tür yapılandırmamışsınız gibi görünüyor. Yedek olarak İngilizce/QWERTY alt türü kullanılacaktır!</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Bu alt tür zaten mevcut!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Henüz bir dil eklemediniz. O zamana kadar İngilizce (QWERTY) yazarsınız.</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Bu dil aynı düzenle zaten var.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">En az bir alan için değer seçilmemiş. Lütfen alan(lar) için bir değer seçin.</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (yüklü değil)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">Sözlük gerekli</string>
     <string name="settings__localization__subtype_missing_language_pack_message">Bu giriş yöntemi, yazdıklarınızı karakterlere dönüştürmek için indirilebilir bir tabloya ihtiyaç duyar. Yüklenene kadar tuşlar çalışır ama hiçbir şey dönüştürülmez.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">Tablo kendiliğinden iniyor</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">Bu giriş yöntemi, yazdıklarınızı yaklaşık 3 MB\'lık bir tabloyla karakterlere dönüştürür. Tablo, bu alt türü kaydettikten hemen sonra bir kez indirilir.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">Bu giriş yöntemi, yazdıklarınızı yaklaşık 3 MB’lık bir tabloyla karakterlere dönüştürür. Tablo, kaydettikten hemen sonra bir kez indirilir.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">Sözlük indir</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Düzenler</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Silme Onayı</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Bu alt türü silmek istediğinizden emin misiniz?</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Bu klavye dili kaldırılsın mı?</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">Tema</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Yüksek kontrast</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Çerçeveli tuşlar, her etiket 7:1 ölçüldü. Gündüz ve geceyi ayarlar.</string>
@@ -335,12 +336,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip_text">Akıllı Çubuk aday klip metni</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Akıllı çubuk pano önerisini kapatma düğmesi</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Akıllı Çubuk aday ayırıcı</string>
-    <string name="snygg__rule_element__subtype_panel">Alt tür paneli</string>
-    <string name="snygg__rule_element__subtype_panel_header">Alt tür panel başlığı</string>
-    <string name="snygg__rule_element__subtype_panel_list">Alt tür panel listesi</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">Alt tür panel liste ögesi</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Alt tür panel liste ögesi simgesi (başta)</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">Alt tür panel liste ögesi metni</string>
+    <string name="snygg__rule_element__subtype_panel">Dil seçimi</string>
+    <string name="snygg__rule_element__subtype_panel_header">Dil seçimi: başlık</string>
+    <string name="snygg__rule_element__subtype_panel_list">Dil seçimi: liste</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Dil seçimi: öğe</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Dil seçimi: öğenin önündeki simge</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Dil seçimi: öğe metni</string>
     <string name="snygg__rule_selector__pressed">Basılı</string>
     <string name="snygg__rule_selector__focus">Odaklanmış</string>
     <string name="snygg__rule_selector__hover">Üzerinde</string>
@@ -1146,7 +1147,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">Mevcut dil</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Sistem dillerini kullan</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Klavye alt türlerini kullan</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Klavye dillerini kullan</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">Eylem yok</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Önceki klavye moduna geç</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Sonraki klavye moduna geç</string>
@@ -1174,8 +1175,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Kelimeleri hassas bir şekilde seç</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Giriş yöntemi seçiciyi göster</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Önceki klavyeye geç</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Önceki alt türe geç</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Sonraki alt türe geç</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Önceki dile geç</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Sonraki dile geç</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Akıllı Çubuk görünürlüğünü değiştir</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Her zaman gündüz</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Her zaman gece</string>

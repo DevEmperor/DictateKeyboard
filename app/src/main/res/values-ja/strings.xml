@@ -112,7 +112,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">固定アクション ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">動的アクション ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">非表示のアクション ({n})</string>
-    <string name="select_subtype_panel__header">サブタイプを選択</string>
+    <string name="select_subtype_panel__header">言語を選択</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">シークレットモードが有効になりました\n\nこのモードがアクティブな間、{app_name} は入力から単語を学習しません</string>
     <string name="incognito_mode__toast_after_disabled">シークレットモードはデフォルトで無効になりました</string>
@@ -148,14 +148,15 @@
     <string name="settings__search__keywords__floating_side_buttons">元に戻す キャンセル 一時停止 再開 取り消し マイク ヘッドセット bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">言語と入力</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">言語名の表示形式</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">サブタイプの言語でキーボードラベルを表示</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">サブタイプ</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">サブタイプを追加</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">キーのラベルをキーボードの言語で表示</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">キーボードの言語</string>
+    <string name="settings__localization__group_options__label">その他のオプション</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">言語を追加</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">インストール済み言語パックの管理</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">入力方式を追加する拡張機能：中国語ピンインと形状ベースの方式。</string>
     <string name="settings__localization__subtype_download_title">言語データ</string>
     <string name="settings__localization__subtype_download_message">{language_name} を追加すると、単語リストと文脈データを {size} ダウンロードします。予測変換と自動修正にはこれが必要です。ダウンロードはすぐに始まり、モバイルデータを使うことがあります。</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">サブタイプを編集</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">言語を編集</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">ロケール</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">ポップアップマッピング</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">文字レイアウト</string>
@@ -174,22 +175,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">「{search_term}」に一致する言語が見つかりませんでした。</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; 選択してください &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">推奨サブタイププリセット</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">利用可能な推奨プリセットはありません。下のボタンを使用して、すべてのサブタイププリセットを表示します。</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">サブタイププリセット</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">おすすめの言語</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">おすすめはありません。下のボタンですべての言語を表示できます。</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">すべての言語</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">すべて表示</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">サブタイプが設定されていません。フォールバックとして英語/QWERTYサブタイプが使用されます。</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">このサブタイプは既に存在します！</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">まだ言語が追加されていません。追加するまでは英語（QWERTY）で入力します。</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">この言語は同じ配列ですでに追加されています。</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">少なくとも1つのフィールドで値が選択されていません。フィールドの値を選択してください。</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (未インストール)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">辞書が必要です</string>
     <string name="settings__localization__subtype_missing_language_pack_message">この入力方式では、入力した文字を漢字に変換するためにダウンロード可能な変換表が必要です。インストールされるまでは、キーは使えますが変換は行われません。</string>
     <string name="settings__localization__subtype_language_pack_auto_title">変換表は自動で入手されます</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">この入力方式は約 3 MB の変換表を使って、入力した文字を漢字に変換します。このサブタイプを保存した直後に一度だけダウンロードされます。</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">この入力方式は約 3 MB の変換表を使って、入力した文字を漢字に変換します。保存した直後に一度だけダウンロードされます。</string>
     <string name="settings__localization__subtype_missing_language_pack_action">辞書をダウンロード</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">レイアウト</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">削除の確認</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">このサブタイプを削除してもよろしいですか？</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">このキーボードの言語を削除しますか？</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">テーマ</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">ハイコントラスト</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">枠線付きのキー、すべての文字を 7:1 で測定。昼と夜のテーマを設定します。</string>
@@ -316,12 +317,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip_text">スマートバー候補クリップテキスト</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">スマートバー候補クリップの閉じるボタン</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">スマートバー候補スペーサー</string>
-    <string name="snygg__rule_element__subtype_panel">サブタイプパネル</string>
-    <string name="snygg__rule_element__subtype_panel_header">サブタイプパネルヘッダー</string>
-    <string name="snygg__rule_element__subtype_panel_list">サブタイプパネルリスト</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">サブタイプパネルリストアイテム</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">サブタイプパネルリストアイテムアイコン（先頭）</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">サブタイプパネルリストアイテムテキスト</string>
+    <string name="snygg__rule_element__subtype_panel">言語の選択</string>
+    <string name="snygg__rule_element__subtype_panel_header">言語の選択：ヘッダー</string>
+    <string name="snygg__rule_element__subtype_panel_list">言語の選択：リスト</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">言語の選択：項目</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">言語の選択：項目の前のアイコン</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">言語の選択：項目のテキスト</string>
     <string name="snygg__rule_selector__pressed">押下状態</string>
     <string name="snygg__rule_selector__focus">フォーカス状態</string>
     <string name="snygg__rule_selector__hover">ホバー</string>
@@ -1108,7 +1109,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">現在の言語</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">システム言語を使用</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">キーボードサブタイプを使用</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">キーボードの言語を使用</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">アクションなし</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">前のキーボードモードに切り替える</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">次のキーボードモードに切り替える</string>
@@ -1135,8 +1136,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">単語を正確に選択</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">入力方法ピッカーを表示</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">前のキーボードに切り替える</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">前のサブタイプに切り替える</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">次のサブタイプに切り替える</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">前の言語に切り替える</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">次の言語に切り替える</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">スマートバーの表示/非表示を切り替える</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">常に昼</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">常に夜</string>

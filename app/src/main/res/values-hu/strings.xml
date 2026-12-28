@@ -119,7 +119,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">Hozzápasszintás ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">Dinamikus műveletek ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">Elrejtett műveletek ({n})</string>
-    <string name="select_subtype_panel__header">Altípus kiválasztása</string>
+    <string name="select_subtype_panel__header">Nyelv kiválasztása</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">Az inkognitó mód bekapcsolva\n\nA {app_name} nem fog tanulni a beírt szavakból, amíg ez a mód aktív</string>
     <string name="incognito_mode__toast_after_disabled">Az inkognitó mód mostantól alapértelmezés szerint ki van kapcsolva</string>
@@ -155,14 +155,15 @@
     <string name="settings__search__keywords__floating_side_buttons">visszavonás mégse szünet szüneteltetés folytatás elvetés mikrofon headset bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Nyelvek és elrendezések</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Nyelvek neveinek megjelenítése ebben</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Billentyűzetcímkék megjelenítése altípusok nyelvén</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Altípusok</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Altípus hozzáadása</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Billentyűfeliratok a billentyűzet nyelvén</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Billentyűzetnyelvek</string>
+    <string name="settings__localization__group_options__label">További beállítások</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Nyelv hozzáadása</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Telepített nyelvi csomagok kezelése</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Kiegészítők, amelyek beviteli módot adnak hozzá: kínai pinjin és a forma-alapú módok.</string>
     <string name="settings__localization__subtype_download_title">Nyelvi adatok</string>
     <string name="settings__localization__subtype_download_message">A(z) {language_name} hozzáadása {size} szólistát és szövegkörnyezeti adatot tölt le. A javaslatoknak és az automatikus javításnak szüksége van rájuk. A letöltés azonnal indul, és mobiladatot is használhat.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Altípus szerkesztése</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Nyelv szerkesztése</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Elsődleges nyelv</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Felugró társítás</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Karakterelrendezés</string>
@@ -181,22 +182,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Nem található ennek megfelelő nyelv: „{search_term}”.</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; válasszon &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Javasolt altípussémák</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Nem elérhető javasolt séma. Használja a lentebbi gombot az összes altípusséma megtekintéséhez.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Altípussémák</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Javasolt nyelvek</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Nincs javaslat. Az alábbi gomb az összes nyelvet megjeleníti.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Összes nyelv</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Összes megjelenítése</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Úgy tűnik, hogy nem állított be altípusokat. Tartalékként az angol/QWERTY altípus lesz használva.</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Ez az altípus már létezik!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Még nem adott hozzá nyelvet. Addig angolul (QWERTY) gépel.</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Ez a nyelv már létezik ugyanezzel a kiosztással.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">Legalább egy mezőnek nincs érték kiválasztva. Kérjük válasszon értéket az összes mezőnek.</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (nincs telepítve)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">Szótár szükséges</string>
     <string name="settings__localization__subtype_missing_language_pack_message">Ehhez a beviteli módhoz letölthető táblázat szükséges, hogy a leírtakat írásjegyekké alakítsa. Amíg nincs telepítve, a billentyűk működnek, de semmi sem alakul át.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">A táblázat magától letöltődik</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">Ez a beviteli mód egy körülbelül 3 MB-os táblázattal alakítja írásjegyekké a leírtakat. Egyszer töltődik le, közvetlenül az altípus mentése után.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">Ez a beviteli mód egy körülbelül 3 MB-os táblázattal alakítja írásjegyekké a leírtakat. Egyszer töltődik le, közvetlenül a mentés után.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">Szótár letöltése</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Kiosztások</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Törlés megerősítése</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Biztosan törli ezt az altípust?</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Eltávolítja ezt a billentyűzetnyelvet?</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">Téma</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Magas kontraszt</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Körvonalazott gombok, minden felirat 7:1-re mérve. Nappal és éjszaka.</string>
@@ -343,12 +344,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip_text">Okossáv megjelölt kapocs szövege</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Okossáv vágólap-javaslat elvetés gombja</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Okossáv javaslat elválasztó</string>
-    <string name="snygg__rule_element__subtype_panel">Altípuspanel</string>
-    <string name="snygg__rule_element__subtype_panel_header">Altípuspanel-fejléc</string>
-    <string name="snygg__rule_element__subtype_panel_list">Altípus panellista</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">Altípus panellista-elem</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Altípus panellista-elem ikonja (vezető)</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">Altípus panellista-elem szövege</string>
+    <string name="snygg__rule_element__subtype_panel">Nyelvválasztó</string>
+    <string name="snygg__rule_element__subtype_panel_header">Nyelvválasztó: fejléc</string>
+    <string name="snygg__rule_element__subtype_panel_list">Nyelvválasztó: lista</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Nyelvválasztó: elem</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Nyelvválasztó: ikon az elem előtt</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Nyelvválasztó: az elem szövege</string>
     <string name="snygg__rule_selector__pressed">Lenyomott</string>
     <string name="snygg__rule_selector__focus">Fókuszált</string>
     <string name="snygg__rule_selector__hover">Rámutatás</string>
@@ -1162,7 +1163,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">Jelenlegi nyelv</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Rendszernyelvek használata</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Billentyűzet-altípusok használata</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Billentyűzetnyelvek használata</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">Nincs művelet</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Váltás az előző billentyűzetmódra</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Váltás a következő billentyűzetmódra</string>
@@ -1190,8 +1191,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Szavak pontos kiválasztása</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Bevitelválasztó megnyitása</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Váltás az előző billentyűzetre</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Váltás az előző altípusra</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Váltás a következő altípusra</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Váltás az előző nyelvre</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Váltás a következő nyelvre</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Okossáv láthatóságának váltása</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Mindig nappali</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Mindig éjszakai</string>

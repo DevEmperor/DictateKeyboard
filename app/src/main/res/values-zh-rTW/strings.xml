@@ -281,7 +281,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">常駐動作（{n}）</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">動態動作（{n}）</string>
     <string name="quick_actions_editor__subheader_hidden_actions">隱藏的動作（{n}）</string>
-    <string name="select_subtype_panel__header">選擇子類型</string>
+    <string name="select_subtype_panel__header">選擇語言</string>
 
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">無痕模式已啟用\n\n在此模式啟用期間，{app_name} 不會從你的輸入中學習詞語</string>
@@ -322,14 +322,15 @@
 
     <string name="settings__localization__title" comment="Title of languages and Layout screen">語言與配置</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">語言名稱的顯示語言</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">鍵盤標籤的顯示子類型語言</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">子類型</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">新增子類型</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">按鍵標籤使用鍵盤的語言</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">鍵盤語言</string>
+    <string name="settings__localization__group_options__label" comment="Heading of the remaining rows below the list of keyboard languages">更多選項</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">新增語言</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">管理已安裝的語言套件</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">新增輸入法的擴充功能：中文拼音與筆畫輸入法。</string>
     <string name="settings__localization__subtype_download_title" comment="Title of the dialog shown before adding a language, asking whether its data may be downloaded">語言資料</string>
     <string name="settings__localization__subtype_download_message" comment="Body of that dialog. {language_name} is a language name such as German (Germany), {size} a download size such as 4.5 MB">新增 {language_name} 會下載 {size} 的詞庫與詞語上下文資料。建議與自動更正都需要這些資料。下載會立即開始，可能會使用行動數據。</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">編輯子類型</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">編輯語言</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">主要語言</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">彈出視窗對應</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">字元配置</string>
@@ -352,22 +353,22 @@
     <string name="settings__localization__subtype_no_word_list_title" comment="Title of the card shown when the chosen subtype language has no word list at all (issue #265)">這個語言沒有詞庫</string>
     <string name="settings__localization__subtype_no_word_list_message" comment="Explains that suggestions are absent rather than broken for a language without a word list">在這個語言有詞庫之前，文字建議、自動更正與滑行輸入都會保持關閉。輸入、語音輸入與改寫不受影響。</string>
     <string name="settings__localization__subtype_status_context" comment="Compact label next to a status icon (✓/⤓/✕) for the autocorrect context (bigram) data on a subtype">上下文</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">建議的子類型預設組合</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">沒有可用的建議預設組合。使用下方按鈕查看所有子類型預設組合。</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">子類型預設組合</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">建議的語言</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">沒有建議。點選下方按鈕可查看所有語言。</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">所有語言</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">顯示全部</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">看起來你還沒有設定任何子類型。將使用 English/QWERTY 作為備援！</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">這個子類型已經存在！</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">你還沒有新增語言。在此之前，會以英文 (QWERTY) 輸入。</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">這個語言已經以相同的配置新增。</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">至少有一個欄位尚未選擇值。請為該欄位選擇一個值。</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id}（未安裝）</string>
     <string name="settings__localization__subtype_missing_language_pack_title" comment="Title of a warning banner in the subtype editor when the required dictionary is not installed">需要字典</string>
     <string name="settings__localization__subtype_missing_language_pack_message" comment="Body of the missing-dictionary warning; explains why conversion appears to do nothing">這個輸入法需要可下載的對照表，才能把你輸入的內容轉換成文字。在安裝之前，按鍵可以正常使用，但不會有任何轉換。</string>
     <string name="settings__localization__subtype_language_pack_auto_title" comment="Title of a neutral note in the subtype editor for an input method whose table the app fetches by itself">對照表會自動下載</string>
-    <string name="settings__localization__subtype_language_pack_auto_message" comment="Body of that note: nothing for the user to do, it explains what will happen after saving">這個輸入法使用約 3 MB 的對照表把你輸入的內容轉換成文字。儲存這個子類型後會立即下載一次。</string>
+    <string name="settings__localization__subtype_language_pack_auto_message" comment="Body of that note: nothing for the user to do, it explains what will happen after saving">這個輸入法使用約 3 MB 的對照表把你輸入的內容轉換成文字。儲存後會立即下載一次。</string>
     <string name="settings__localization__subtype_missing_language_pack_action" comment="Button that opens the language-pack download screen">下載字典</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">配置</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">刪除確認</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">你確定要刪除這個子類型嗎？</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">要移除這個鍵盤語言嗎？</string>
 
     <string name="settings__theme__title" comment="Title of the Theme screen">佈景主題</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">高對比</string>
@@ -536,12 +537,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">智慧列候選剪貼關閉按鈕</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">智慧列候選間隔</string>
 
-    <string name="snygg__rule_element__subtype_panel">子類型面板</string>
-    <string name="snygg__rule_element__subtype_panel_header">子類型面板標頭</string>
-    <string name="snygg__rule_element__subtype_panel_list">子類型面板清單</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">子類型面板清單項目</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">子類型面板清單項目圖示（前導）</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">子類型面板清單項目文字</string>
+    <string name="snygg__rule_element__subtype_panel">語言選擇</string>
+    <string name="snygg__rule_element__subtype_panel_header">語言選擇：標題</string>
+    <string name="snygg__rule_element__subtype_panel_list">語言選擇：清單</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">語言選擇：項目</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">語言選擇：項目前的圖示</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">語言選擇：項目文字</string>
 
     <string name="snygg__rule_selector__pressed">按下</string>
     <string name="snygg__rule_selector__focus">取得焦點</string>
@@ -1879,7 +1880,7 @@
     <string name="enum__space_bar_mode__transcription_provider" comment="Enum value label: the space bar shows the name of the active transcription provider, e.g. Groq">轉錄服務</string>
 
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">使用系統語言</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">使用鍵盤子類型</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">使用鍵盤語言</string>
 
     <string name="enum__swipe_action__no_action" comment="Enum value label">不執行動作</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">切換到上一個鍵盤模式</string>
@@ -1908,8 +1909,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">精確選取字</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">顯示輸入法選擇器</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">切換到上一個鍵盤</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">切換到上一個子類型</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">切換到下一個子類型</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">切換到上一個語言</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">切換到下一個語言</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">切換智慧列顯示</string>
     <string name="enum__swipe_action__toggle_compact_layout" comment="Enum value label">切換緊湊版面</string>
 

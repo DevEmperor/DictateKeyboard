@@ -114,7 +114,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">Tindakan menempel ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">Tindakan dinamis ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">Tindakan tersembunyi ({n})</string>
-    <string name="select_subtype_panel__header">Pilih subtipe</string>
+    <string name="select_subtype_panel__header">Pilih bahasa</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">Mode samaran diaktifkan\n\n{app_name} tidak akan mempelajari kata-kata dari masukan Anda ketika mode ini aktif</string>
     <string name="incognito_mode__toast_after_disabled">Mode samaran dinonaktifkan secara bawaan</string>
@@ -151,14 +151,15 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="settings__search__keywords__floating_side_buttons">urungkan batal jeda lanjutkan buang mikrofon headset bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Tata letak Bahasa &amp;</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Tampilkan nama-nama bahasa di</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tampilkan label keyboard dalam bahasa subtipe</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Subtipe</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Tambah subtipe</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Label tombol dalam bahasa keyboard</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Bahasa keyboard</string>
+    <string name="settings__localization__group_options__label">Opsi lainnya</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Tambah bahasa</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Atur paket bahasa yang terinstal</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Ekstensi yang menambahkan metode masukan: pinyin Tionghoa dan metode berbasis bentuk.</string>
     <string name="settings__localization__subtype_download_title">Data bahasa</string>
     <string name="settings__localization__subtype_download_message">Menambahkan {language_name} akan mengunduh {size} daftar kata dan data konteks. Saran dan koreksi otomatis membutuhkannya. Unduhan dimulai segera dan bisa memakai data seluler.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Edit subtipe</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Edit bahasa</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Bahasa utama</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Pemetaan munculan</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Tata letak karakter</string>
@@ -177,22 +178,22 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Tidak dapat menemukan bahasa yang cocok dengan \"{search_term}\".</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; pilih &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Preset subtipe yang disarankan</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Tidak ada preset yang disarankan. Gunakan tombol di bawah untuk menampilkan semua preset subtipe.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Preset subtipe</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Bahasa yang disarankan</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Tidak ada saran. Tombol di bawah menampilkan semua bahasa.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Semua bahasa</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Tampilkan semua</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Sepertinya Anda belum mengkonfigurasi subtipe apa pun. Sebagai penggantinya subtipe Inggris/QWERTY akan digunakan!</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Subtipe ini sudah ada!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Anda belum menambahkan bahasa. Sampai saat itu, Anda mengetik dalam bahasa Inggris (QWERTY).</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Bahasa ini sudah ada dengan tata letak yang sama.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">Setidaknya satu bidang tidak memiliki nilai yang dipilih. Harap pilih sebuah nilai untuk bidangnya.</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (tidak terpasang)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">Kamus diperlukan</string>
     <string name="settings__localization__subtype_missing_language_pack_message">Metode masukan ini memerlukan tabel yang dapat diunduh untuk mengubah ketikan Anda menjadi aksara. Sampai terpasang, tombol berfungsi tetapi tidak ada yang diubah.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">Tabel diunduh sendiri</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">Metode masukan ini mengubah ketikan Anda menjadi aksara dengan tabel sekitar 3 MB. Tabel diunduh sekali, tepat setelah Anda menyimpan subjenis ini.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">Metode masukan ini mengubah ketikan Anda menjadi aksara dengan tabel sekitar 3 MB. Tabel diunduh sekali, tepat setelah Anda menyimpan.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">Unduh kamus</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Tata Letak</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Konfirmasi Hapus</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Yakin, mau hapus tipe ketikan ini?</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Hapus bahasa keyboard ini?</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">Tema</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Kontras tinggi</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Tombol bergaris, setiap label diukur pada 7:1. Mengatur siang dan malam.</string>
@@ -330,12 +331,12 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_text">Teks kandidat klip smartbar</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Tombol tutup kandidat klip smartbar</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Calon pembelah smartbar</string>
-    <string name="snygg__rule_element__subtype_panel">Panel subtipe</string>
-    <string name="snygg__rule_element__subtype_panel_header">Judul panel subtipe</string>
-    <string name="snygg__rule_element__subtype_panel_list">Daftar panel subtipe</string>
-    <string name="snygg__rule_element__subtype_panel_list_item">Item daftar panel subtipe</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Ikon item daftar panel subtipe (di bagian atas)</string>
-    <string name="snygg__rule_element__subtype_panel_list_item_text">Teks item daftar panel subtipe</string>
+    <string name="snygg__rule_element__subtype_panel">Pemilihan bahasa</string>
+    <string name="snygg__rule_element__subtype_panel_header">Pemilihan bahasa: judul</string>
+    <string name="snygg__rule_element__subtype_panel_list">Pemilihan bahasa: daftar</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Pemilihan bahasa: item</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Pemilihan bahasa: ikon di depan item</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Pemilihan bahasa: teks item</string>
     <string name="snygg__rule_selector__pressed">Ditekan</string>
     <string name="snygg__rule_selector__focus">Difokus</string>
     <string name="snygg__rule_selector__hover">Melayang</string>
@@ -1128,7 +1129,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">Bahasa saat ini</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Gunakan bahasa sistem</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Gunakan subtipe keyboard</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Gunakan bahasa keyboard</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">Tidak ada aksi</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Ubah ke mode keyboard sebelumnya</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Ubah ke mode keyboard selanjutnya</string>
@@ -1155,8 +1156,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Pilih kata secara tepat</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Tampilkan pemilih metode masukan</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Beralih ke papan ketik sebelumnya</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Beralih ke subtipe sebelumnya</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Beralih ke subtipe selanjutnya</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Beralih ke bahasa sebelumnya</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Beralih ke bahasa berikutnya</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Alih visibilitas Smartbar</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Selalu siang</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Selalu malam</string>

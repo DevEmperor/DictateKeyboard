@@ -111,7 +111,7 @@
     <string name="quick_actions_editor__subheader_sticky_action">Закріплена дія ({n})</string>
     <string name="quick_actions_editor__subheader_dynamic_actions">Динамічні дії ({n})</string>
     <string name="quick_actions_editor__subheader_hidden_actions">Приховані дії ({n})</string>
-    <string name="select_subtype_panel__header">Вибрати підвид</string>
+    <string name="select_subtype_panel__header">Виберіть мову</string>
     <!-- Incognito mode strings -->
     <string name="incognito_mode__toast_after_enabled">Режим анонімного перегляду увімкнено\n\n{app_name} не перевірятиме слова, поки цей режим активовано</string>
     <string name="incognito_mode__toast_after_disabled">Режим анонімного перегляду вимкнено за замовчуванням</string>
@@ -147,13 +147,15 @@
     <string name="settings__search__keywords__floating_side_buttons">скасувати пауза призупинити продовжити відкинути мікрофон гарнітура навушники bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Мови &amp; Розкладки</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Показувати назви мов у</string>
-    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Підтипи</string>
-    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Додати підтип</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language">Написи на клавішах мовою клавіатури</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Мови клавіатури</string>
+    <string name="settings__localization__group_options__label">Інші параметри</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Додати мову</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Керування встановленими мовними пакетами</string>
     <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Розширення, що додають метод введення: китайський піньїнь і методи за формою.</string>
     <string name="settings__localization__subtype_download_title">Мовні дані</string>
     <string name="settings__localization__subtype_download_message">Додавання мови {language_name} завантажить {size} списків слів і контекстних даних. Вони потрібні підказкам і автовиправленню. Завантаження почнеться одразу й може використати мобільний інтернет.</string>
-    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Редагувати підтип</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Редагувати мову</string>
     <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Основна мова</string>
     <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Показ спливаючих вікон</string>
     <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Символьні розкладки</string>
@@ -172,22 +174,22 @@
     <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Не вдалося знайти відповідну мову \"{search_term}\".</string>
     <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; виберіть &#8210;</string>
     <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
-    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Пропоновані шаблони</string>
-    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Немає запропонованих шаблонів. Скористайтеся кнопкою нижче, щоб переглянути попередні шаблони.</string>
-    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Шаблони</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Пропоновані мови</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Пропозицій немає. Кнопка нижче показує всі мови.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Усі мови</string>
     <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Показати все</string>
-    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Здається, ви не налаштували ні один підтип. Як запасний варіант буде використано підтип English/QWERTY!</string>
-    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Цей підтип вже існує!</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Ви ще не додали мову. До того часу ви друкуєте англійською (QWERTY).</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Ця мова вже є з такою самою розкладкою.</string>
     <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">Принаймні одне поле не має вибраного значення. Виберіть значення для поля або полів.</string>
     <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (не встановлено)</string>
     <string name="settings__localization__subtype_missing_language_pack_title">Потрібен словник</string>
     <string name="settings__localization__subtype_missing_language_pack_message">Цьому методу введення потрібна завантажувана таблиця, щоб перетворювати набране на ієрогліфи. Поки її не встановлено, клавіші працюють, але нічого не перетворюється.</string>
     <string name="settings__localization__subtype_language_pack_auto_title">Таблиця завантажиться сама</string>
-    <string name="settings__localization__subtype_language_pack_auto_message">Цей метод введення перетворює набране на ієрогліфи за допомогою таблиці розміром близько 3 МБ. Вона завантажується один раз, одразу після збереження цього підтипу.</string>
+    <string name="settings__localization__subtype_language_pack_auto_message">Цей метод введення перетворює набране на ієрогліфи за допомогою таблиці розміром близько 3 МБ. Вона завантажується один раз, одразу після збереження.</string>
     <string name="settings__localization__subtype_missing_language_pack_action">Завантажити словник</string>
     <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Розкладки</string>
     <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Підтвердження видалення</string>
-    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Ви впевнені, що хочете видалити цей підтип?</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Вилучити цю мову клавіатури?</string>
     <string name="settings__theme__title" comment="Title of the Theme screen">Тема</string>
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Висока контрастність</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Обведені клавіші, кожен напис виміряно на 7:1. Задає день і ніч.</string>
@@ -263,6 +265,12 @@
     <string name="snygg__rule_element__smartbar_candidate_clip">Запис-кандидат розумної панелі</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Кнопка закриття пропозиції з буфера обміну на Smartbar</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Роздільник-кандидат розумної панелі</string>
+    <string name="snygg__rule_element__subtype_panel">Вибір мови</string>
+    <string name="snygg__rule_element__subtype_panel_header">Вибір мови: заголовок</string>
+    <string name="snygg__rule_element__subtype_panel_list">Вибір мови: список</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Вибір мови: елемент</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Вибір мови: значок перед елементом</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Вибір мови: текст елемента</string>
     <string name="snygg__rule_selector__pressed">Натиснуто</string>
     <string name="snygg__rule_selector__focus">У фокусі</string>
     <string name="snygg__rule_selector__disabled">Вимкнено</string>
@@ -997,7 +1005,7 @@
     <string name="enum__space_bar_mode__current_language" comment="Enum value label">Поточна мова</string>
     <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
     <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Використовувати мови системи</string>
-    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Використовувати розкладки клавіатури</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Використовувати мови клавіатури</string>
     <string name="enum__swipe_action__no_action" comment="Enum value label">Немає дії</string>
     <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Перейти до попереднього режиму клавіатури</string>
     <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Перейти до наступного режиму клавіатури</string>
@@ -1024,8 +1032,8 @@
     <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Точне виділення слів</string>
     <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Показати вибір методу вводу</string>
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Перемикнутись на попередню клавіатуру</string>
-    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Перемкнутись на попередню розкладку</string>
-    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Перемкнутись на наступну розкладку</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Перемкнутись на попередню мову</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Перемкнутись на наступну мову</string>
     <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Перемикання видимості розумної панелі</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Завжди день</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Завжди ніч</string>
