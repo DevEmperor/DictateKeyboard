@@ -650,7 +650,7 @@
     <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">        Barva nastavení
     </string>
     <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Jazyk nastavení</string>
-    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Zobrazit ikonu aplikace na domovské obrazovce</string>
+    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Ikona na domovské obrazovce</string>
     <string name="pref__other__clear_cache__label">Vymazat mezipaměť</string>
     <string name="pref__other__clear_cache__summary">Dočasné soubory: {size}</string>
     <string name="pref__other__clear_cache__confirm">Vymazat</string>
@@ -1332,7 +1332,7 @@
     <string name="dictate__overlay_notification_working">Přepis…</string>
     <string name="dictate__floating_button_title">Plovoucí tlačítko</string>
     <string name="dictate__floating_button_enable_title">Plovoucí tlačítko diktování</string>
-    <string name="dictate__floating_button_enable_summary">Zobrazit plovoucí tlačítko pro diktování do libovolné aplikace, i když je aktivní jiná klávesnice.</string>
+    <string name="dictate__floating_button_enable_summary">Plovoucí tlačítko pro diktování v každé aplikaci, s jakoukoli klávesnicí.</string>
     <string name="dictate__floating_button_off_hint">Zapněte ho a zvolte, kdy se zobrazí a jak vypadá.</string>
     <string name="dictate__floating_button_permission_group">Nastavení</string>
     <string name="dictate__floating_button_service_title">Služba přístupnosti</string>
@@ -1914,7 +1914,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Uložené prompty pro přeformulování</string>
     <string name="dictate__floating_button_undo_failed">Nelze vrátit zpět — text se možná změnil.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Kopírovat každé diktování do schránky</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Každé diktování se také zkopíruje do schránky, takže je můžeš vložit ručně, pokud vložení selže. Na některých telefonech může zobrazit upozornění schránky.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Uchová kopii, kdyby vložení selhalo. Některé telefony zobrazí upozornění.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Diktování se pouze vkládají, nekopírují se do schránky.</string>
     <string name="dictate__floating_button_menu_group">Nabídka při podržení</string>
     <string name="dictate__floating_button_menu_settings_title">Nastavení Dictate</string>
@@ -1955,7 +1955,7 @@
     <string name="emoji__search__hint">Hledat emoji</string>
     <string name="emoji__row__open_panel">Otevřít všechna emodži</string>
     <string name="emoji__search__no_results">Žádné odpovídající emoji</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Návrhy automatického vyplňování systému</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Systémové automatické vyplňování</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Zabraňuje navrhování potenciálně urážlivých slov při psaní</string>
     <string name="quick_action__dictate_reinsert">Historie</string>
     <string name="quick_action__dictate_reinsert__tooltip">Otevřít historii diktování</string>
@@ -1968,8 +1968,8 @@
     <string name="dictate__wear_summary">Možnosti diktování ze spárovaných hodinek</string>
     <string name="dictate__wear_install_title">Nainstalovat Dictate do hodinek</string>
     <string name="dictate__wear_install_summary">Otevře Play Store — na spárovaných hodinkách Wear OS 3+ vyberte jako cíl své hodinky.</string>
-    <string name="dictate__wear_auto_rewording_title">Automaticky přeformulovat diktování z hodinek</string>
-    <string name="dictate__wear_auto_rewording_summary">Přeformulujte diktování z hodinek, jako v telefonu.</string>
+    <string name="dictate__wear_auto_rewording_title">Přeformulovat diktáty z hodinek</string>
+    <string name="dictate__wear_auto_rewording_summary">Stejně jako na telefonu.</string>
     <string name="quick_action__system_prev_input_method">Přepnout klávesnici</string>
     <string name="quick_action__system_prev_input_method__tooltip">Přepnout zpět na předchozí klávesnici</string>
     <string name="quick_action__system_input_method_picker">Vybrat klávesnici</string>
@@ -1983,7 +1983,7 @@
     <string name="dictate__audio_source_unprocessed">Nezpracováno (surové)</string>
     <string name="dictate__audio_source_unprocessed_summary">Žádné zpracování; když to telefon nepodporuje, použije se Rozpoznávání řeči</string>
     <string name="dictate__trust_user_certs_title">Důvěřovat uživatelským certifikátům</string>
-    <string name="dictate__trust_user_certs_summary">Důvěřovat CA certifikátům, které jste sami nainstalovali – pro vlastní koncové body za soukromou CA.</string>
+    <string name="dictate__trust_user_certs_summary">Pro vlastní servery s privátní CA: přijme certifikáty, které jste nainstalovali.</string>
     <string name="dictate__client_cert_title">Klientský certifikát</string>
     <string name="dictate__stats_title">Statistiky</string>
     <string name="dictate__stats_menu_summary">Slova, ušetřený čas, série a další</string>
@@ -2636,7 +2636,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Velikost samolepek</string>
     <string name="prefs__media__sticker_history_recent_max_size">Počet uchovaných naposledy použitých samolepek</string>
     <string name="prefs__media__sticker_confirm_before_insert">Potvrdit před odesláním</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Klepnutím na samolepku ji vyberete, dalším klepnutím ji odešlete. Rychlé dvojité klepnutí ji odešle hned</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">První klepnutí samolepku vybere, druhé ji odešle</string>
     <string name="prefs__media__sticker_pinned_reset">Vymazat oblíbené samolepky</string>
     <string name="prefs__media__sticker_history_reset">Vymazat naposledy použité samolepky</string>
     <string name="sticker__title">Samolepky</string>

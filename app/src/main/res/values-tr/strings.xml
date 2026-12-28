@@ -538,9 +538,9 @@
     <string name="pref__correction__title" comment="Preference group title">Düzeltmeler</string>
     <string name="pref__correction__auto_capitalization__label" comment="Preference title">Otomatik büyük harf</string>
     <string name="pref__correction__auto_capitalization__summary" comment="Preference summary">Mevcut giriş bağlamına göre kelimeleri büyük harfle yaz</string>
-    <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Noktalama işaretlerinden sonra otomatik boşluk</string>
+    <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Noktalamadan sonra otomatik boşluk</string>
     <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Bir noktalama işaretinden sonra otomatik olarak boşluk ekler</string>
-    <string name="pref__correction__tighten_punctuation_spacing__label" comment="Preference title">Noktalama işaretlerinden önceki boşluğu sil</string>
+    <string name="pref__correction__tighten_punctuation_spacing__label" comment="Preference title">Noktalamadan önceki boşluğu sil</string>
     <string name="pref__correction__tighten_punctuation_spacing__summary" comment="Preference summary">Bir . , ? ! işaretinden önce yazılan boşluğu kaldırır</string>
     <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Caps lock durumunu hatırla</string>
     <string name="pref__correction__remember_caps_lock_state__summary" comment="Preference summary">Başka bir metin alanına geçerken caps lock açık kalır</string>
@@ -1298,7 +1298,7 @@
     <string name="dictate__overlay_notification_working">Yazıya dökülüyor…</string>
     <string name="dictate__floating_button_title">Kayan düğme</string>
     <string name="dictate__floating_button_enable_title">Kayan dikte düğmesi</string>
-    <string name="dictate__floating_button_enable_summary">Başka bir klavye etkin olsa bile herhangi bir uygulamaya dikte etmek için kayan bir düğme göster.</string>
+    <string name="dictate__floating_button_enable_summary">Her uygulamada, her klavyeyle dikte etmek için kayan bir düğme.</string>
     <string name="dictate__floating_button_off_hint">Ne zaman görüneceğini ve nasıl görüneceğini seçmek için açın.</string>
     <string name="dictate__floating_button_permission_group">Kurulum</string>
     <string name="dictate__floating_button_service_title">Erişilebilirlik hizmeti</string>
@@ -1872,7 +1872,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Kaydedilen yeniden ifade istemleri</string>
     <string name="dictate__floating_button_undo_failed">Geri alınamadı — metin değişmiş olabilir.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Her dikteyi panoya kopyala</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Her dikte panoya da kopyalanır; böylece ekleme başarısız olursa metni elle yapıştırabilirsin. Bazı telefonlarda pano bildirimi gösterebilir.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Ekleme başarısız olursa diye bir kopya tutar. Bazı telefonlar bildirim gösterir.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Dikteler yalnızca eklenir, panoya kopyalanmaz.</string>
     <string name="dictate__floating_button_menu_group">Basılı tutma menüsü</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate ayarları</string>
@@ -1904,7 +1904,7 @@
     <string name="dictate__mappings_opt_substring">Herhangi bir yerde</string>
     <string name="dictate__mappings_opt_wholeword">Tam kelime</string>
     <string name="dictate__mappings_title">Özel eşlemeler</string>
-    <string name="dictate__mappings_wholeword_summary">Yalnızca tek başına duran kelimeleri değiştir, daha uzun kelimelerin içindeki eşleşmeleri değil.</string>
+    <string name="dictate__mappings_wholeword_summary">Yalnızca tek başına duran kelimeleri değiştirir, kelime içlerini değil.</string>
     <string name="dictate__mappings_wholeword_title">Yalnızca tam kelime</string>
     <string name="dictate__wear_standalone_summary">API anahtarını saate gönder; telefon yokken de dikte edebilsin.</string>
     <string name="dictate__wear_tether_notif_channel_name">Saatten dikte</string>
@@ -1927,7 +1927,7 @@
     <string name="dictate__wear_install_title">Dictate\'i saatinize yükleyin</string>
     <string name="dictate__wear_install_summary">Play Store\'u açar — eşleşmiş Wear OS 3+ saatte saatinizi hedef olarak seçin.</string>
     <string name="dictate__wear_auto_rewording_title">Saat diktelerini otomatik yeniden ifade et</string>
-    <string name="dictate__wear_auto_rewording_summary">Saat diktelerini telefondaki gibi yeniden ifade et.</string>
+    <string name="dictate__wear_auto_rewording_summary">Telefondaki gibi.</string>
     <string name="quick_action__system_prev_input_method">Klavye değiştir</string>
     <string name="quick_action__system_prev_input_method__tooltip">Önceki klavyene geri dön</string>
     <string name="quick_action__system_input_method_picker">Klavye seç</string>
@@ -2594,7 +2594,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Çıkartma boyutu</string>
     <string name="prefs__media__sticker_history_recent_max_size">Saklanacak son kullanılan çıkartma sayısı</string>
     <string name="prefs__media__sticker_confirm_before_insert">Göndermeden önce onayla</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Çıkartmaya bir kez dokunarak seçin, tekrar dokunarak gönderin. Hızlı çift dokunuş hemen gönderir</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">İlk dokunuş çıkartmayı seçer, ikincisi gönderir</string>
     <string name="prefs__media__sticker_pinned_reset">Favori çıkartmaları temizle</string>
     <string name="prefs__media__sticker_history_reset">Son kullanılan çıkartmaları temizle</string>
     <string name="sticker__title">Çıkartmalar</string>

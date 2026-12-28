@@ -442,7 +442,7 @@
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Hangok és rezgés</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Hangvisszajelzés / hangok</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Hangvisszajelzés engedélyezése</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Sose játsszon le hangot beviteli események hatására, bármi is legyen a rendszerbeállítás</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Sosem ad hangot, bármi is a rendszerbeállítás</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Beviteli események hangereje</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Gombnyomás hangja</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Hosszú gombnyomás hangja</string>
@@ -509,7 +509,7 @@
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Gombnyomás</string>
     <string name="pref__keyboard__popup_enabled__label" comment="Preference title">Felugró gomb megjelenítése</string>
     <string name="pref__keyboard__popup_enabled__summary" comment="Preference summary">Felugró gomb megjelenítése gombnyomáskor</string>
-    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Szimbólumok megjenelítése az ékezeteknél</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Szimbólumok az ékezeteknél</string>
     <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Szimbólumok hozzáadása az alapértelmezett kiosztás ékezeteihez</string>
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Hosszú gombnyomás késleltetése</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Szóköz visszavált betűkre</string>
@@ -567,7 +567,7 @@
     <string name="pref__spelling__language_mode__label" comment="Label of Language mode pref">Nyelvek</string>
     <string name="pref__spelling__use_contacts__label" comment="Label of Use contact list pref">Névjegyekben lévő nevek használata</string>
     <string name="pref__spelling__use_contacts__summary" comment="Summary of Use contact list pref">Nevek kikeresése a névjegyekből</string>
-    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Felhasználói szótárbejegyzések használata</string>
+    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Felhasználói szótár használata</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Bejegyzések kikeresése a felhasználói szótárakból</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Felhasználói szótárak</string>
     <string name="settings__dictionary__summary">Saját és megtanult szavak</string>
@@ -618,7 +618,7 @@
     <string name="pref__glide__show_trail__summary" comment="Preference summary">Minden szó után eltűnik</string>
     <string name="pref__glide_trail_fade_duration">Nyomvonal elhalványulási ideje</string>
     <string name="pref__glide_preview_refresh_delay">Frissítési késleltetés megtekintése</string>
-    <string name="pref__glide__show_preview">Előnézet megjelenítése csúsztatott gépelés közben</string>
+    <string name="pref__glide__show_preview">Előnézet csúsztatott gépeléskor</string>
     <string name="pref__glide__show_preview__summary">A legjobb szó megjelenítése a javaslatsávban csúsztatás közben</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Mindig szót töröljön</string>
     <string name="pref__glide__immediate_backspace_deletes_word__summary">A csúsztatás után egyből megnyomott törlés gomb az egész szót törli</string>
@@ -635,7 +635,7 @@
     <string name="pref__gestures__space_bar_swipe_right__label" comment="Preference title">Szóköz jobbra húzása</string>
     <string name="pref__gestures__space_bar_long_press__label" comment="Preference title">Szóköz hosszú lenyomása</string>
     <string name="pref__gestures__momentary_layer__label" comment="Preference title, keep short">Nyomva tartva belenézhet egy rétegbe</string>
-    <string name="pref__gestures__momentary_layer__summary" comment="Preference summary, keep short (one line)">Tartsa nyomva a ?123 gombot, húzza egy karakterre, majd engedje el — bekerül, és visszajönnek a betűk</string>
+    <string name="pref__gestures__momentary_layer__summary" comment="Preference summary, keep short (one line)">Tartsa nyomva a ?123 gombot, húzza egy karakterre, engedje el: a betűk visszajönnek</string>
     <string name="pref__gestures__delete_key_swipe_left__label" comment="Preference title">Törlés gomb balra húzása</string>
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Törlés gomb hosszan nyomása</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Húzási sebesség küszöbe</string>
@@ -650,7 +650,7 @@
     <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">        Beállítások kiemelőszíne
     </string>
     <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Beállítások nyelve</string>
-    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Alkalmazás ikonjának megjelenítése az indítóban</string>
+    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Ikon megjelenítése az indítóban</string>
     <string name="pref__other__clear_cache__label">Gyorsítótár ürítése</string>
     <string name="pref__other__clear_cache__summary">Ideiglenes fájlok: {size}</string>
     <string name="pref__other__clear_cache__confirm">Ürítés</string>
@@ -864,11 +864,11 @@
     <string name="pref__clipboard__clean_up_old__label">Régi elemek törlése</string>
     <string name="pref__clipboard__clean_up_after__label">Régi elemek törlése ezután:</string>
     <string name="pref__clipboard__auto_clean_sensitive__label">Érzékeny elemek automatikus törlése</string>
-    <string name="pref__clipboard__auto_clean_sensitive_after__label">Érzékeny elemek automatikus törlése ennyi idő után</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Érzékeny elemek törlése ennyi idő után</string>
     <string name="pref__clipboard__limit_history_size__label">Előzmények méretének korlátozása</string>
     <string name="pref__clipboard__max_history_size__label">Maximum előzményméret</string>
     <string name="pref__clipboard__history_hide_on_paste__label">Előzmények elrejtése beillesztéskor</string>
-    <string name="pref__clipboard__history_hide_on_next_text_field__label">Előzmények elrejtése a következő mezőnél</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Előzmények elrejtése mezőváltáskor</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">A clip törlése érinti az előzményeket</string>
     <string name="send_to_clipboard__unknown_error">Ismeretlen hiba történt. Próbálja meg újra!</string>
     <string name="send_to_clipboard__type_not_supported_error">Ez a médiatípus nem támogatott.</string>
@@ -1265,7 +1265,7 @@
     <string name="quick_action__dictate_prompts">MI-utasítások</string>
     <string name="quick_action__dictate_prompts__tooltip">Az MI átfogalmazási utasításainak megnyitása</string>
     <string name="about__based_on_floris__title">A FlorisBoard alapján</string>
-    <string name="about__based_on_floris__summary">A FlorisBoard elágazása Patrick Goldingertől és közreműködőktől, Apache 2.0. Koppintson a megnyitáshoz.</string>
+    <string name="about__based_on_floris__summary">FlorisBoard-elágazás, Patrick Goldinger és közreműködők, Apache 2.0. Koppintson a megnyitáshoz.</string>
     <string name="about__made_by">Készítette ❤️-vel DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Visszajelzés és támogatás</string>
     <string name="about__feedback__summary">Küldjön e-mailt kérdésekkel, hibákkal vagy ötletekkel</string>
@@ -1314,7 +1314,7 @@
     <string name="dictate__overlay_notification_working">Átírás…</string>
     <string name="dictate__floating_button_title">Lebegő gomb</string>
     <string name="dictate__floating_button_enable_title">Lebegő diktálógomb</string>
-    <string name="dictate__floating_button_enable_summary">Lebegő gomb megjelenítése, hogy bármely alkalmazásba diktálhass, akkor is, ha másik billentyűzet aktív.</string>
+    <string name="dictate__floating_button_enable_summary">Lebegő gomb a diktáláshoz bármely alkalmazásban, bármely billentyűzettel.</string>
     <string name="dictate__floating_button_off_hint">Kapcsolja be, és válassza ki, mikor jelenjen meg és hogyan nézzen ki.</string>
     <string name="dictate__floating_button_permission_group">Beállítás</string>
     <string name="dictate__floating_button_service_title">Kisegítő szolgáltatás</string>
@@ -1888,14 +1888,14 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Mentett átfogalmazási utasítások</string>
     <string name="dictate__floating_button_undo_failed">A visszavonás nem sikerült — a szöveg időközben megváltozhatott.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Minden diktálás másolása a vágólapra</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Minden diktálás a vágólapra is másolódik, így kézzel beillesztheted, ha a beszúrás sikertelen. Egyes telefonokon vágólap-értesítést jeleníthet meg.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Másolatot tart meg, ha a beszúrás nem sikerül. Egyes telefonok értesítést mutatnak.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">A diktálások csak beszúrásra kerülnek, a vágólapra nem másolódnak.</string>
     <string name="dictate__floating_button_menu_group">Nyomva tartás menü</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate beállításai</string>
     <string name="dictate__floating_button_side_buttons_title">További gombok</string>
     <string name="dictate__mappings_add">Hozzárendelés hozzáadása</string>
     <string name="dictate__mappings_editor_title">Hozzárendelés</string>
-    <string name="dictate__mappings_empty_summary">Adj hozzá szabályt, amely minden átiratban automatikusan lecseréli a szavakat vagy kifejezéseket — pontosan, MI-tokenek nélkül.</string>
+    <string name="dictate__mappings_empty_summary">Adj hozzá szabályt, amely minden átiratban lecseréli a szavakat: pontosan, MI-tokenek nélkül.</string>
     <string name="dictate__mappings_empty_title">Még nincsenek hozzárendelések</string>
     <string name="dictate__mappings_entry_summary">Az átiratra alkalmazott keresés és csere szabályok</string>
     <string name="dictate__mappings_field_from">Erre</string>
@@ -1942,8 +1942,8 @@
     <string name="dictate__wear_summary">Diktálási beállítások párosított órához</string>
     <string name="dictate__wear_install_title">A Dictate telepítése az órájára</string>
     <string name="dictate__wear_install_summary">Megnyitja a Play Store-t — párosított Wear OS 3+ órán válaszd az órát célként.</string>
-    <string name="dictate__wear_auto_rewording_title">Óradiktálások automatikus újrafogalmazása</string>
-    <string name="dictate__wear_auto_rewording_summary">Fogalmazd újra az óradiktálásokat, mint a telefonon.</string>
+    <string name="dictate__wear_auto_rewording_title">Óradiktálások újrafogalmazása</string>
+    <string name="dictate__wear_auto_rewording_summary">Ugyanúgy, mint a telefonon.</string>
     <string name="quick_action__system_prev_input_method">Billentyűzetváltás</string>
     <string name="quick_action__system_prev_input_method__tooltip">Visszaváltás az előző billentyűzetre</string>
     <string name="quick_action__system_input_method_picker">Billentyűzet választása</string>
@@ -1957,7 +1957,7 @@
     <string name="dictate__audio_source_unprocessed">Feldolgozatlan (nyers)</string>
     <string name="dictate__audio_source_unprocessed_summary">Egyáltalán nincs feldolgozás; ha a telefonod nem támogatja, visszavált Beszédfelismerésre</string>
     <string name="dictate__trust_user_certs_title">Felhasználói tanúsítványok megbízása</string>
-    <string name="dictate__trust_user_certs_summary">Megbízik a telepített CA-tanúsítványokban, saját üzemeltetésű végpontokhoz privát CA mögött.</string>
+    <string name="dictate__trust_user_certs_summary">Saját szerverekhez privát CA-val: elfogadja a telepített tanúsítványokat.</string>
     <string name="dictate__client_cert_title">Ügyféltanúsítvány</string>
     <string name="dictate__stats_title">Statisztika</string>
     <string name="dictate__stats_menu_summary">Szavak, megspórolt idő, sorozat és több</string>
@@ -2080,7 +2080,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Szavak elfogadása az összes billentyűzetnyelvedből</string>
     <string name="pref__suggestion__next_word_prediction__label">Következő szó javaslatok</string>
     <string name="pref__suggestion__next_word_prediction__summary">Valószínű következő szavakat javasol, ha befejezett egy szót</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">A javaslatokat kikapcsoló alkalmazások figyelmen kívül hagyása</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Javaslatok tiltásának mellőzése</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Jelenjenek meg mégis, a jelszómezők kivételével</string>
     <string name="suggestion__added_to_dictionary">A(z) \"{word}\" hozzáadva a szótárhoz</string>
     <string name="suggestion__already_in_dictionary">A(z) \"{word}\" már a szótárban van</string>
@@ -2610,7 +2610,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Matricák mérete</string>
     <string name="prefs__media__sticker_history_recent_max_size">Megőrzött nemrég használt matricák száma</string>
     <string name="prefs__media__sticker_confirm_before_insert">Megerősítés küldés előtt</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Koppints egyszer a matricára a kiválasztásához, majd újra a küldéshez. A gyors dupla koppintás azonnal elküldi</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">Az első koppintás kiválasztja a matricát, a második elküldi</string>
     <string name="prefs__media__sticker_pinned_reset">Kedvenc matricák törlése</string>
     <string name="prefs__media__sticker_history_reset">Nemrég használt matricák törlése</string>
     <string name="sticker__title">Matricák</string>

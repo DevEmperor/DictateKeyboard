@@ -445,8 +445,8 @@
     <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Modo de vibração</string>
     <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Duração da vibração</string>
     <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Intensidade da vibração</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Essa funcionalidade exige um motor de vibração no hardware, que parece não estar presente nesse dispositivo</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Esta funcionalidade necessita do suporte a controlo de amplitude do hardware, que não está disponível no seu dispositivo</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Este dispositivo parece não ter motor de vibração</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Este dispositivo não consegue regular a intensidade da vibração</string>
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Vibrar ao premir as teclas</string>
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibrar ao premir longamente as teclas</string>
     <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibrar na repetição das teclas</string>
@@ -531,7 +531,7 @@
     <string name="pref__suggestion__enabled__summary" comment="Preference summary">Mostrar sugestões de emoji ao digitar</string>
     <string name="pref__suggestion__display_mode__label" comment="Preference title">Modo de exibição das sugestões</string>
     <string name="pref__suggestion__block_possibly_offensive__label" comment="Preference title">Bloqueie palavras possivelmente ofensivas</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__summary" comment="Preference summary">Mostrar sugestões disponibilizadas pelos serviços de preenchimento automático (gestor de palavras-passe</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__summary" comment="Preference summary">Mostrar sugestões dos serviços de preenchimento automático</string>
     <string name="pref__suggestion__incognito_mode__label" comment="Label of Incognito mode preference in Typing">Modo Anónimo</string>
     <string name="pref__correction__title" comment="Preference group title">Correções</string>
     <string name="pref__correction__auto_capitalization__label" comment="Preference title">Maiúsculas automáticas</string>
@@ -557,7 +557,7 @@
     <string name="pref__spelling__language_mode__label" comment="Label of Language mode pref">Idiomas</string>
     <string name="pref__spelling__use_contacts__label" comment="Label of Use contact list pref">Usar nomes de contatos</string>
     <string name="pref__spelling__use_contacts__summary" comment="Summary of Use contact list pref">Procure nomes da sua lista de contatos</string>
-    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Utilizar entradas do dicionário de utilizador</string>
+    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Usar o dicionário do utilizador</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Procurar entradas nos dicionários do utilizador</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Dicionários do utilizador</string>
     <string name="settings__dictionary__summary">As suas palavras e as aprendidas</string>
@@ -608,7 +608,7 @@
     <string name="pref__glide__show_trail__summary" comment="Preference summary">O rasto desaparece no final de cada palavra</string>
     <string name="pref__glide_trail_fade_duration">Tempo para mostrar o rasto</string>
     <string name="pref__glide_preview_refresh_delay">Atraso de pré-visualização</string>
-    <string name="pref__glide__show_preview">Mostrar pré-visualização ao escrever com gestos</string>
+    <string name="pref__glide__show_preview">Pré-visualizar ao escrever com gestos</string>
     <string name="pref__glide__show_preview__summary">Mostrar a melhor palavra na barra de sugestões ao deslizar</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Eliminar palavra sempre</string>
     <string name="pref__glide__immediate_backspace_deletes_word__summary">Pressionar \"eliminar\" de seguida ao deslizar, apaga a palavra inteira</string>
@@ -839,7 +839,7 @@
     <string name="pref__clipboard__group_clipboard_suggestion__label">Sugestões da área de transferência</string>
     <string name="pref__clipboard__group_copy_paste__label">Copiar e colar</string>
     <string name="pref__clipboard__group_internal__label">Área de transferência própria do Dictate</string>
-    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Sugestões de conteúdo da área de transferência</string>
+    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Sugestões da área de transferência</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Cortar ao copiar</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Remove espaços e quebras de linha nas extremidades</string>
     <string name="pref__clipboard__suggestion_enabled__summary" comment="Preference summary">Sugerir conteúdo da área de transferência copiado anteriormente</string>
@@ -853,11 +853,11 @@
     <string name="pref__clipboard__clean_up_old__label">Remover itens antigos</string>
     <string name="pref__clipboard__clean_up_after__label">Remover itens antigos após</string>
     <string name="pref__clipboard__auto_clean_sensitive__label">Auto apagar itens sensíveis</string>
-    <string name="pref__clipboard__auto_clean_sensitive_after__label">Apagar a área de transferência após o uso automaticamente</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Apagar itens sensíveis após</string>
     <string name="pref__clipboard__limit_history_size__label">Limitar histórico</string>
     <string name="pref__clipboard__max_history_size__label">Tamanho máximo do histórico</string>
     <string name="pref__clipboard__history_hide_on_paste__label">Ocultar o histórico ao colar</string>
-    <string name="pref__clipboard__history_hide_on_next_text_field__label">Ocultar histórico no campo de texto seguinte</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Ocultar histórico ao mudar de campo</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Limpar o clip afeta o histórico</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Apagar o clipe principal também o remove do histórico, caso não esteja fixado</string>
     <string name="send_to_clipboard__unknown_error">Ocorreu um erro desconhecido. Por favor, tente novamente!</string>
@@ -1297,7 +1297,7 @@
     <string name="dictate__overlay_notification_working">A transcrever…</string>
     <string name="dictate__floating_button_title">Botão flutuante</string>
     <string name="dictate__floating_button_enable_title">Botão de ditado flutuante</string>
-    <string name="dictate__floating_button_enable_summary">Mostra um botão flutuante para ditar em qualquer app, mesmo quando outro teclado está ativo.</string>
+    <string name="dictate__floating_button_enable_summary">Um botão flutuante para ditar em qualquer app, com qualquer teclado.</string>
     <string name="dictate__floating_button_off_hint">Ative-o para escolher quando aparece e que aspeto tem.</string>
     <string name="dictate__floating_button_permission_group">Configuração</string>
     <string name="dictate__floating_button_service_title">Serviço de acessibilidade</string>
@@ -1870,8 +1870,8 @@
     <string name="dictate__providers_transcription_with_fallback">{provider} · Alternativa: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Prompts de reformulação guardados</string>
     <string name="dictate__floating_button_undo_failed">Não foi possível anular — o texto pode ter mudado.</string>
-    <string name="dictate__floating_button_copy_to_clipboard_title">Copiar cada ditado para a área de transferência</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Cada ditado também é copiado para a área de transferência, para que possa colá-lo manualmente se a inserção falhar. Pode mostrar um aviso da área de transferência em alguns telemóveis.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_title">Copiar para a área de transferência</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Guarda uma cópia para o caso de a inserção falhar. Alguns telemóveis mostram um aviso.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Os ditados são apenas inseridos, não copiados para a área de transferência.</string>
     <string name="dictate__floating_button_menu_group">Menu ao manter premido</string>
     <string name="dictate__floating_button_menu_settings_title">Definições do Dictate</string>
@@ -1912,7 +1912,7 @@
     <string name="emoji__search__hint">Pesquisar emoji</string>
     <string name="emoji__row__open_panel">Abrir todos os emojis</string>
     <string name="emoji__search__no_results">Nenhum emoji correspondente</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Sugestões de preenchimento automático do sistema</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Preenchimento automático do sistema</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Impede que palavras possivelmente ofensivas sejam sugeridas enquanto escreve</string>
     <string name="quick_action__dictate_reinsert">Histórico</string>
     <string name="quick_action__dictate_reinsert__tooltip">Abrir o seu histórico de ditado</string>
@@ -1925,8 +1925,8 @@
     <string name="dictate__wear_summary">Opções para ditar a partir de um relógio emparelhado</string>
     <string name="dictate__wear_install_title">Instalar o Dictate no seu relógio</string>
     <string name="dictate__wear_install_summary">Abre a Play Store — num relógio Wear OS 3+ emparelhado, escolha o seu relógio como destino.</string>
-    <string name="dictate__wear_auto_rewording_title">Reformular automaticamente os ditados do relógio</string>
-    <string name="dictate__wear_auto_rewording_summary">Reformula os ditados feitos no relógio, como no telemóvel.</string>
+    <string name="dictate__wear_auto_rewording_title">Reformular os ditados do relógio</string>
+    <string name="dictate__wear_auto_rewording_summary">Tal como no telemóvel.</string>
     <string name="quick_action__system_prev_input_method">Mudar teclado</string>
     <string name="quick_action__system_prev_input_method__tooltip">Voltar ao teclado anterior</string>
     <string name="quick_action__system_input_method_picker">Escolher teclado</string>
@@ -1940,7 +1940,7 @@
     <string name="dictate__audio_source_unprocessed">Sem processamento (bruto)</string>
     <string name="dictate__audio_source_unprocessed_summary">Sem qualquer processamento; recorre ao Reconhecimento de voz se o telemóvel não o suportar</string>
     <string name="dictate__trust_user_certs_title">Confiar em certificados do utilizador</string>
-    <string name="dictate__trust_user_certs_summary">Confia em certificados de AC que instalou, para endpoints auto-hospedados atrás de uma AC privada.</string>
+    <string name="dictate__trust_user_certs_summary">Para servidores próprios com uma AC privada: aceita os certificados que instalou.</string>
     <string name="dictate__client_cert_title">Certificado de cliente</string>
     <string name="dictate__stats_title">Estatísticas</string>
     <string name="dictate__stats_menu_summary">Palavras, tempo poupado, sequência e mais</string>
@@ -2063,7 +2063,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Aceitar palavras de todos os idiomas do teclado</string>
     <string name="pref__suggestion__next_word_prediction__label">Sugestões da palavra seguinte</string>
     <string name="pref__suggestion__next_word_prediction__summary">Sugere palavras prováveis depois de terminar uma palavra</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignorar as aplicações que desativam as sugestões</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignorar o bloqueio de sugestões</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Mostrá-las mesmo assim, exceto em campos de palavra-passe</string>
     <string name="suggestion__added_to_dictionary">\"{word}\" adicionada ao seu dicionário</string>
     <string name="suggestion__already_in_dictionary">\"{word}\" já está no seu dicionário</string>
@@ -2593,7 +2593,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Tamanho dos autocolantes</string>
     <string name="prefs__media__sticker_history_recent_max_size">Autocolantes recentes a guardar</string>
     <string name="prefs__media__sticker_confirm_before_insert">Confirmar antes de enviar</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Toque uma vez num autocolante para o selecionar e outra para o enviar. Um toque duplo rápido envia logo</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">O primeiro toque seleciona o autocolante, o segundo envia-o</string>
     <string name="prefs__media__sticker_pinned_reset">Limpar autocolantes favoritos</string>
     <string name="prefs__media__sticker_history_reset">Limpar autocolantes usados recentemente</string>
     <string name="sticker__title">Autocolantes</string>
@@ -2622,7 +2622,7 @@
     <string name="quick_action__ime_ui_mode_sticker">Autocol.</string>
     <string name="quick_action__ime_ui_mode_sticker__tooltip">Inserir os seus autocolantes</string>
     <string name="prefs__media__sticker_add">Adicionar autocolantes</string>
-    <string name="prefs__media__sticker_add__summary">Copie imagens para a pasta. Também pode partilhar uma imagem com o Dictate a partir de qualquer aplicação.</string>
+    <string name="prefs__media__sticker_add__summary">Copie imagens para a pasta ou partilhe-as com o Dictate a partir de outra aplicação.</string>
     <string name="prefs__media__sticker_import_whatsapp">Trazer do WhatsApp</string>
     <string name="prefs__media__sticker_import_whatsapp__summary">Abre o seletor de ficheiros na pasta de autocolantes do WhatsApp. Teclados como o da Samsung guardam os seus onde nenhuma outra aplicação pode ler — esses, partilhe-os com o Dictate.</string>
     <string name="sticker__import_share_label">Guardar como autocolante</string>

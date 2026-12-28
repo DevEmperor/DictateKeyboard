@@ -1773,7 +1773,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">مطالبات إعادة الصياغة المحفوظة</string>
     <string name="dictate__floating_button_undo_failed">تعذّر التراجع — ربما تغيّر النص.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">نسخ كل إملاء إلى الحافظة</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">يُنسخ كل إملاء أيضًا إلى الحافظة، حتى تتمكن من لصقه يدويًا إذا فشل الإدراج. قد يُظهر إشعار الحافظة على بعض الهواتف.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">تبقى نسخة للصقها إذا فشل الإدراج. قد تعرض بعض الهواتف إشعارًا.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">يتم إدراج الإملاءات فقط، دون نسخها إلى الحافظة.</string>
     <string name="dictate__floating_button_menu_group">قائمة الضغط المطوّل</string>
     <string name="dictate__floating_button_menu_settings_title">إعدادات Dictate</string>
@@ -1828,7 +1828,7 @@
     <string name="dictate__wear_install_title">تثبيت Dictate على ساعتك</string>
     <string name="dictate__wear_install_summary">يفتح Play Store — على ساعة Wear OS 3+ مقترنة، اختر ساعتك كوجهة.</string>
     <string name="dictate__wear_auto_rewording_title">إعادة صياغة إملاءات الساعة تلقائيًا</string>
-    <string name="dictate__wear_auto_rewording_summary">أعد صياغة الإملاءات من الساعة، كما في الهاتف.</string>
+    <string name="dictate__wear_auto_rewording_summary">تمامًا كما على الهاتف.</string>
     <string name="quick_action__system_prev_input_method">تبديل لوحة المفاتيح</string>
     <string name="quick_action__system_prev_input_method__tooltip">العودة إلى لوحة المفاتيح السابقة</string>
     <string name="quick_action__system_input_method_picker">اختيار لوحة المفاتيح</string>

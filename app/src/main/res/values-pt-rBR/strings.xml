@@ -344,7 +344,7 @@
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Sons ao pressionar e segurar a tecla</string>
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Sons de ação repetida</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Sons do gesto de deslizar</string>
-    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Sons de movimento de deslizar com gestos</string>
+    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Sons ao mover com gestos</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Resposta Tátil / Vibração</string>
     <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Ativar resposta tátil</string>
     <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nunca vibrar para eventos de entrada, independente das configurações do sistema</string>
@@ -357,7 +357,7 @@
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibração ao pressionar e segurar tecla</string>
     <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibração de ação repetida da tecla</string>
     <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Vibração do gesto de deslizar</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Vibração do movimento de deslizar com gestos</string>
+    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Vibração ao mover com gestos</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">p. ex. teclas, botões, abas de emoji</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">p. ex. menu popup</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">p. ex. tecla excluir</string>
@@ -513,9 +513,9 @@
     <string name="pref__glide__enabled__summary" comment="Preference summary">Digitar uma palavra deslizando o dedo através de suas letras</string>
     <string name="pref__glide__show_trail__label" comment="Preference title">Mostrar trilha de deslizamento</string>
     <string name="pref__glide__show_trail__summary" comment="Preference summary">Desaparecerá após cada palavra</string>
-    <string name="pref__glide_trail_fade_duration">Tempo de desaparecimento da trilha de deslizamento</string>
+    <string name="pref__glide_trail_fade_duration">Tempo de desaparecimento da trilha</string>
     <string name="pref__glide_preview_refresh_delay">Atraso de atualização da pré-visualização</string>
-    <string name="pref__glide__show_preview">Mostrar pré-visualização durante a digitação deslizante</string>
+    <string name="pref__glide__show_preview">Prévia durante a digitação deslizante</string>
     <string name="pref__glide__show_preview__summary">Mostrar a melhor palavra na barra de sugestões ao deslizar</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Sempre excluir palavra</string>
     <string name="pref__glide__immediate_backspace_deletes_word__summary">Pressionar excluir logo após um deslize exclui a palavra inteira</string>
@@ -732,8 +732,8 @@
     <string name="settings__clipboard__title">Área de transferência</string>
     <string name="pref__clipboard__use_internal_clipboard__label">Usar área de transferência interna</string>
     <string name="pref__clipboard__use_internal_clipboard__summary">Use uma área de transferência interna em vez da área de transferência do sistema</string>
-    <string name="pref__clipboard__sync_from_system_clipboard__label">Sincronizar a partir da área de transferência do sistema</string>
-    <string name="pref__clipboard__sync_to_system_clipboard__label">Sincronizar com a área de transferência do sistema</string>
+    <string name="pref__clipboard__sync_from_system_clipboard__label">Receber da área de transferência do sistema</string>
+    <string name="pref__clipboard__sync_to_system_clipboard__label">Enviar à área de transferência do sistema</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Sugestões da área de transf.</string>
     <string name="pref__clipboard__group_copy_paste__label">Copiar e colar</string>
     <string name="pref__clipboard__group_internal__label">Área de transferência própria do Dictate</string>
@@ -750,7 +750,7 @@
     <string name="pref__clipboard__clean_up_old__label">Limpar itens antigos</string>
     <string name="pref__clipboard__clean_up_after__label">Limpar itens antigos depois</string>
     <string name="pref__clipboard__auto_clean_sensitive__label">Auto excluir itens sensíveis</string>
-    <string name="pref__clipboard__auto_clean_sensitive_after__label">Limpar a área de transferência após o uso automaticamente</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Excluir itens sensíveis após</string>
     <string name="pref__clipboard__limit_history_size__label">Limitar o tamanho do histórico</string>
     <string name="pref__clipboard__max_history_size__label">Tamanho máximo do histórico</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Limpar o clipe afeta o histórico</string>
@@ -1128,7 +1128,7 @@
     <string name="dictate__overlay_notification_working">Transcrevendo…</string>
     <string name="dictate__floating_button_title">Botão flutuante</string>
     <string name="dictate__floating_button_enable_title">Botão de ditado flutuante</string>
-    <string name="dictate__floating_button_enable_summary">Mostra um botão flutuante para ditar em qualquer app, mesmo quando outro teclado está ativo.</string>
+    <string name="dictate__floating_button_enable_summary">Um botão flutuante para ditar em qualquer app, com qualquer teclado.</string>
     <string name="dictate__floating_button_off_hint">Ative-o para escolher quando ele aparece e como é.</string>
     <string name="dictate__floating_button_permission_group">Configuração</string>
     <string name="dictate__floating_button_service_title">Serviço de acessibilidade</string>
@@ -1424,7 +1424,7 @@
     <string name="dictate__speed_up_value">{rate}×</string>
     <string name="dictate__speed_up_summary_off">Enviado na velocidade em que você falou</string>
     <string name="dictate__speed_up_summary">As mesmas palavras e o mesmo tom — cerca de {percent} % menos áudio para pagar</string>
-    <string name="dictate__speed_up_summary_caution">Cerca de {percent} % menos áudio para pagar, mas nessa velocidade as palavras ficam mais difíceis de reconhecer</string>
+    <string name="dictate__speed_up_summary_caution">Cerca de {percent} % menos áudio a pagar, mas fica mais difícil reconhecer as palavras</string>
     <string name="dictate__paragraph_split_title">Dividir em parágrafos</string>
     <string name="dictate__paragraph_split_off">Desligado</string>
     <string name="dictate__paragraph_split_value">Após {n} palavras</string>
@@ -1701,8 +1701,8 @@
     <string name="dictate__providers_transcription_with_fallback">{provider} · Alternativa: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Prompts de reformulação salvos</string>
     <string name="dictate__floating_button_undo_failed">Não foi possível desfazer — o texto pode ter mudado.</string>
-    <string name="dictate__floating_button_copy_to_clipboard_title">Copiar cada ditado para a área de transferência</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Cada ditado também é copiado para a área de transferência, para você poder colá-lo manualmente se a inserção falhar. Pode mostrar um aviso da área de transferência em alguns celulares.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_title">Copiar para a área de transferência</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Guarda uma cópia caso a inserção falhe. Alguns celulares mostram um aviso.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Os ditados são apenas inseridos, não copiados para a área de transferência.</string>
     <string name="dictate__floating_button_menu_group">Menu ao manter pressionado</string>
     <string name="dictate__floating_button_menu_settings_title">Configurações do Dictate</string>
@@ -1743,7 +1743,7 @@
     <string name="emoji__search__hint">Pesquisar emoji</string>
     <string name="emoji__row__open_panel">Abrir todos os emojis</string>
     <string name="emoji__search__no_results">Nenhum emoji correspondente</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Sugestões de preenchimento automático do sistema</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Preenchimento automático do sistema</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Impede que palavras possivelmente ofensivas sejam sugeridas enquanto você digita</string>
     <string name="quick_action__dictate_reinsert">Histórico</string>
     <string name="quick_action__dictate_reinsert__tooltip">Abra seu histórico de ditado</string>
@@ -1756,8 +1756,8 @@
     <string name="dictate__wear_summary">Opções para ditar de um relógio pareado</string>
     <string name="dictate__wear_install_title">Instale o Dictate no seu relógio</string>
     <string name="dictate__wear_install_summary">Abre a Play Store — em um relógio Wear OS 3+ pareado, escolha seu relógio como destino.</string>
-    <string name="dictate__wear_auto_rewording_title">Reformular automaticamente os ditados do relógio</string>
-    <string name="dictate__wear_auto_rewording_summary">Reformule os ditados feitos no relógio, como no celular.</string>
+    <string name="dictate__wear_auto_rewording_title">Reformular os ditados do relógio</string>
+    <string name="dictate__wear_auto_rewording_summary">Assim como no celular.</string>
     <string name="quick_action__system_prev_input_method">Trocar teclado</string>
     <string name="quick_action__system_prev_input_method__tooltip">Voltar ao teclado anterior</string>
     <string name="quick_action__system_input_method_picker">Escolher teclado</string>
@@ -1771,7 +1771,7 @@
     <string name="dictate__audio_source_unprocessed">Sem processamento (bruto)</string>
     <string name="dictate__audio_source_unprocessed_summary">Sem nenhum processamento; volta para Reconhecimento de voz se o celular não suportar</string>
     <string name="dictate__trust_user_certs_title">Confiar em certificados do usuário</string>
-    <string name="dictate__trust_user_certs_summary">Confia em certificados de AC que você instalou, para endpoints auto-hospedados atrás de uma AC privada.</string>
+    <string name="dictate__trust_user_certs_summary">Para servidores próprios com uma AC privada: aceita os certificados que você instalou.</string>
     <string name="dictate__client_cert_title">Certificado de cliente</string>
     <string name="dictate__stats_title">Estatísticas</string>
     <string name="dictate__stats_menu_summary">Palavras, tempo economizado, sequência e mais</string>
@@ -2424,7 +2424,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Tamanho das figurinhas</string>
     <string name="prefs__media__sticker_history_recent_max_size">Figurinhas recentes a manter</string>
     <string name="prefs__media__sticker_confirm_before_insert">Confirmar antes de enviar</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Toque uma vez em um sticker para selecioná-lo e outra para enviá-lo. Um toque duplo rápido envia direto</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">O primeiro toque seleciona o sticker, o segundo o envia</string>
     <string name="prefs__media__sticker_pinned_reset">Limpar figurinhas favoritas</string>
     <string name="prefs__media__sticker_history_reset">Limpar figurinhas usadas recentemente</string>
     <string name="sticker__title">Figurinhas</string>
@@ -2453,7 +2453,7 @@
     <string name="quick_action__ime_ui_mode_sticker">Figurinha</string>
     <string name="quick_action__ime_ui_mode_sticker__tooltip">Inserir suas próprias figurinhas</string>
     <string name="prefs__media__sticker_add">Adicionar figurinhas</string>
-    <string name="prefs__media__sticker_add__summary">Copie imagens para a pasta. Você também pode compartilhar uma imagem com o Dictate de qualquer app.</string>
+    <string name="prefs__media__sticker_add__summary">Copie imagens para a pasta ou compartilhe-as com o Dictate de outro app.</string>
     <string name="prefs__media__sticker_import_whatsapp">Trazer do WhatsApp</string>
     <string name="prefs__media__sticker_import_whatsapp__summary">Abre o seletor de arquivos na pasta de figurinhas do WhatsApp. Teclados como o da Samsung guardam as suas onde nenhum outro app pode ler — essas, compartilhe com o Dictate.</string>
     <string name="sticker__import_share_label">Salvar como figurinha</string>

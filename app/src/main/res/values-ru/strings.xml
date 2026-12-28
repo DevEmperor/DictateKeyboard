@@ -19,10 +19,10 @@
     <string name="prefs__media__emoji_history_enabled" comment="Preference title">Включить историю эмодзи</string>
     <string name="prefs__media__emoji_history_enabled__summary" comment="Preference summary">Сохраняйте недавно использованные эмодзи для быстрого доступа</string>
     <string name="prefs__media__emoji_row_enabled">Ряд эмодзи</string>
-    <string name="prefs__media__emoji_row_enabled__summary">Показывать над клавиатурой ряд закреплённых и недавно использованных эмодзи</string>
+    <string name="prefs__media__emoji_row_enabled__summary">Ряд закреплённых и недавних эмодзи над клавиатурой</string>
     <string name="prefs__media__emoji_history_pinned_update_strategy" comment="Preference title">Обновление истории (закрепленного)</string>
     <string name="prefs__media__emoji_history_recent_update_strategy" comment="Preference title">Обновление истории (недавнего)</string>
-    <string name="prefs__media__emoji_history_max_size">Максимум элементов, которые можно сохранить</string>
+    <string name="prefs__media__emoji_history_max_size">Максимум сохраняемых элементов</string>
     <string name="prefs__media__emoji_history_pinned_reset">Сбросить закрепленные эмодзи</string>
     <string name="prefs__media__emoji_history_reset">Сбросить последние эмодзи</string>
     <string name="prefs__media__emoji_suggestion__title" comment="Preference group title">Подсказки эмодзи</string>
@@ -168,7 +168,7 @@
     <string name="settings__search__keywords__floating_side_buttons">отменить отмена пауза приостановить продолжить сбросить микрофон гарнитура наушники bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Языки и раскладки</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Подписи к языкам</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Надписи на клавишах на языке клавиатуры</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Клавиши на языке клавиатуры</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Языки клавиатуры</string>
     <string name="settings__localization__group_options__label">Другие параметры</string>
     <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Добавить язык</string>
@@ -451,7 +451,7 @@
     <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Продолжительность вибрации</string>
     <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Сила вибрации</string>
     <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Для этой функции требуется вибромотор, который, по-видимому, отсутствует на данном устройстве</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Эта функция требует аппаратной поддержки управления амплитудой, которая отсутствует на вашем устройстве</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Это устройство не может регулировать силу вибрации</string>
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Вибрация нажатия кнопки</string>
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Вибрация долгого нажатия кнопки</string>
     <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Вибрация автоповтора ввода кнопки</string>
@@ -504,7 +504,7 @@
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Нажатие клавиши</string>
     <string name="pref__keyboard__popup_enabled__label" comment="Preference title">Превью символов</string>
     <string name="pref__keyboard__popup_enabled__summary" comment="Preference summary">Показывать всплывающую подсказку при нажатии кнопки</string>
-    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Акценты включают всплывающие окна с символами</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Символы в окнах акцентов</string>
     <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Добавление всплывающих окон символов к акцентам макета по умолчанию</string>
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Длительность долгого нажатия</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Пробел возвращает к буквам</string>
@@ -519,7 +519,7 @@
     <string name="pref__smartbar__enabled__summary" comment="Preference summary">Будет показано над клавиатурой</string>
     <string name="pref__smartbar__layout__label" comment="Preference title">Раскладка</string>
     <string name="pref__smartbar__group_layout_specific__label" comment="Preference group title">Параметры, специфичные для раскладки</string>
-    <string name="pref__smartbar__flip_toggles__label" comment="Preference title">Поменять местами кнопки переключения</string>
+    <string name="pref__smartbar__flip_toggles__label" comment="Preference title">Поменять кнопки местами</string>
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Поменять местами переключатели строки действий</string>
     <string name="pref__smartbar__selection_metrics__label" comment="Preference title, keep short">Счётчик выделения</string>
     <string name="pref__smartbar__selection_metrics__summary" comment="Preference summary, keep short (one line)">Слова и символы в выделении</string>
@@ -536,14 +536,14 @@
     <string name="pref__suggestion__enabled__summary" comment="Preference summary">Предлагать подсказки при наборе текста</string>
     <string name="pref__suggestion__display_mode__label" comment="Preference title">Режим отображения предложений</string>
     <string name="pref__suggestion__block_possibly_offensive__label" comment="Preference title">Блокировать возможные оскорбительные слова</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__summary" comment="Preference summary">Показывать встроенные предложения, предоставляемые службами автозаполнения</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__summary" comment="Preference summary">Показывать подсказки служб автозаполнения</string>
     <string name="pref__suggestion__incognito_mode__label" comment="Label of Incognito mode preference in Typing">Режим инкогнито</string>
     <string name="pref__correction__title" comment="Preference group title">Исправления</string>
     <string name="pref__correction__auto_capitalization__label" comment="Preference title">Заглавные автоматически</string>
     <string name="pref__correction__auto_capitalization__summary" comment="Preference summary">Использовать заглавные буквы в зависимости от текущего контекста ввода</string>
     <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Пробел после знаков препинания</string>
     <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Автоматически вставлять пробел после знака препинания</string>
-    <string name="pref__correction__tighten_punctuation_spacing__label" comment="Preference title">Без пробела перед знаками препинания</string>
+    <string name="pref__correction__tighten_punctuation_spacing__label" comment="Preference title">Без пробела перед знаками</string>
     <string name="pref__correction__tighten_punctuation_spacing__summary" comment="Preference summary">Удалять пробел, набранный перед . , ? !</string>
     <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Запоминать состояние Caps Lock</string>
     <string name="pref__correction__remember_caps_lock_state__summary" comment="Preference summary">Caps Lock будет оставаться при переходе на другое текстовое поле</string>
@@ -562,7 +562,7 @@
     <string name="pref__spelling__language_mode__label" comment="Label of Language mode pref">Язык</string>
     <string name="pref__spelling__use_contacts__label" comment="Label of Use contact list pref">Использовать имена из контактов</string>
     <string name="pref__spelling__use_contacts__summary" comment="Summary of Use contact list pref">Поиск имен в списке контактов</string>
-    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Использовать записи из словаря пользователя</string>
+    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Использовать свой словарь</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Поиск записей в пользовательских словарях</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Пользовательские словари</string>
     <string name="settings__dictionary__summary">Ваши и выученные слова</string>
@@ -612,11 +612,11 @@
     <string name="pref__glide__show_trail__label" comment="Preference title">Показывать непрерывный след</string>
     <string name="pref__glide__show_trail__summary" comment="Preference summary">Исчезает после каждого слова</string>
     <string name="pref__glide_trail_fade_duration">Время исчезания непрерывного следа</string>
-    <string name="pref__glide_preview_refresh_delay">Задержка обновления предварительного просмотра</string>
-    <string name="pref__glide__show_preview">Предварительный просмотр при непрерывном вводе</string>
+    <string name="pref__glide_preview_refresh_delay">Задержка обновления просмотра</string>
+    <string name="pref__glide__show_preview">Просмотр при непрерывном вводе</string>
     <string name="pref__glide__show_preview__summary">Показывать лучшее слово на панели подсказок во время свайпа</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Всегда удалять слово</string>
-    <string name="pref__glide__immediate_backspace_deletes_word__summary">Нажатие кнопки \"Удалить\" после непрерывного ввода удаляет слово целиком</string>
+    <string name="pref__glide__immediate_backspace_deletes_word__summary">Удаление сразу после непрерывного ввода стирает слово целиком</string>
     <string name="pref__gestures__general_title" comment="Preference group title">Общие жесты</string>
     <string name="pref__gestures__space_bar_title" comment="Preference group title">Жесты пробела</string>
     <string name="pref__gestures__other_title" comment="Preference group title">Другие жесты</string>
@@ -645,7 +645,7 @@
     <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">        Настройки цвета акцента
     </string>
     <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Настройки языка</string>
-    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Показывать значок приложения в лаунчере</string>
+    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Показывать значок в лаунчере</string>
     <string name="pref__other__clear_cache__label">Очистить кэш</string>
     <string name="pref__other__clear_cache__summary">Временные файлы: {size}</string>
     <string name="pref__other__clear_cache__confirm">Очистить</string>
@@ -838,14 +838,14 @@
     <string name="clipboard__confirm_clear_unfiltered_history__message">Вы уверены, что хотите очистить всю историю буфера обмена? Это затронет все элементы, кроме закреплённых.</string>
     <string name="clipboard__confirm_clear_filtered_history__message">Вы уверены, что хотите очистить историю буфера обмена? Это затронет все отфильтрованные элементы, кроме закреплённых.</string>
     <string name="settings__clipboard__title">Буфер обмена</string>
-    <string name="pref__clipboard__use_internal_clipboard__label">Использовать внутренний буфер обмена</string>
+    <string name="pref__clipboard__use_internal_clipboard__label">Внутренний буфер обмена</string>
     <string name="pref__clipboard__use_internal_clipboard__summary">Использовать внутренний буфер обмена вместо системного</string>
-    <string name="pref__clipboard__sync_from_system_clipboard__label">Единый буфер обмена</string>
-    <string name="pref__clipboard__sync_to_system_clipboard__label">Синхронизировать с системным буфером обмена</string>
+    <string name="pref__clipboard__sync_from_system_clipboard__label">Копировать из системного буфера обмена</string>
+    <string name="pref__clipboard__sync_to_system_clipboard__label">Копировать в системный буфер обмена</string>
     <string name="pref__clipboard__group_clipboard_suggestion__label">Подсказки буфера обмена</string>
     <string name="pref__clipboard__group_copy_paste__label">Копирование и вставка</string>
     <string name="pref__clipboard__group_internal__label">Собственный буфер обмена Dictate</string>
-    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Предлагать содержимое буфера обмена</string>
+    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Предложения из буфера обмена</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Обрезать при копировании</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Убирает пробелы и переносы по краям</string>
     <string name="pref__clipboard__suggestion_enabled__summary" comment="Preference summary">Предлагать ранее скопированное содержимое буфера обмена</string>
@@ -858,12 +858,12 @@
     <string name="pref__clipboard__enable_clipboard_history__summary">Сохранение записей буфера обмена для быстрого доступа</string>
     <string name="pref__clipboard__clean_up_old__label">Очистить старые элементы</string>
     <string name="pref__clipboard__clean_up_after__label">Очистить старые элементы через</string>
-    <string name="pref__clipboard__auto_clean_sensitive__label">Автоматическая очистка чувствительных элементов</string>
-    <string name="pref__clipboard__auto_clean_sensitive_after__label">Автоматическая очистка чувствительных элементов спустя</string>
+    <string name="pref__clipboard__auto_clean_sensitive__label">Очищать чувствительные элементы</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Очищать чувствительные элементы через</string>
     <string name="pref__clipboard__limit_history_size__label">Ограничить размер истории</string>
     <string name="pref__clipboard__max_history_size__label">Максимальный размер истории</string>
     <string name="pref__clipboard__history_hide_on_paste__label">Скрыть историю при вставке</string>
-    <string name="pref__clipboard__history_hide_on_next_text_field__label">Скрыть историю в следующем текстовом поле</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Скрывать историю в новом поле</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Очистка клипа влияет на историю</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Очистка основного клипа также удаляет его из истории, если он не закреплен</string>
     <string name="send_to_clipboard__unknown_error">Неизвестная ошибка. Попробуйте еще раз!</string>
@@ -946,7 +946,7 @@
     <string name="ext__editor__create_component__from_existing">Из существующей</string>
     <string name="ext__editor__create_component__from_empty_warning">Создание и настройка пустого компонента может быть сложной задачей, если вы новичок в {app_name} или не знакомы со спецификой. В таком случае лучше скопируйте существующий компонент и измените его по своему вкусу.</string>
     <string name="ext__editor__edit_component__title">Редактировать компонент</string>
-    <string name="ext__editor__edit_component__title_theme">Редактировать компонент темы</string>
+    <string name="ext__editor__edit_component__title_theme">Редактировать компонент</string>
     <string name="ext__export__success">Расширение успешно экспортировано!</string>
     <string name="ext__export__failure">Ошибка экспорта расширения: {error_message}</string>
     <string name="ext__import__success">Расширение успешно импортировано!</string>
@@ -1322,7 +1322,7 @@
     <string name="dictate__overlay_notification_working">Расшифровка…</string>
     <string name="dictate__floating_button_title">Плавающая кнопка</string>
     <string name="dictate__floating_button_enable_title">Плавающая кнопка диктовки</string>
-    <string name="dictate__floating_button_enable_summary">Показывать плавающую кнопку для диктовки в любом приложении, даже когда активна другая клавиатура.</string>
+    <string name="dictate__floating_button_enable_summary">Плавающая кнопка для диктовки в любом приложении, с любой клавиатурой.</string>
     <string name="dictate__floating_button_off_hint">Включите её, чтобы выбрать, когда она появляется и как выглядит.</string>
     <string name="dictate__floating_button_permission_group">Настройка</string>
     <string name="dictate__floating_button_service_title">Служба специальных возможностей</string>
@@ -1345,7 +1345,7 @@
     <string name="smartbar__a11y_show_more_actions">Показать больше действий</string>
     <string name="smartbar__a11y_hide_more_actions">Скрыть дополнительные действия</string>
     <string name="dictate__floating_button_auto_dim_summary_off">Всегда полностью виден.</string>
-    <string name="dictate__floating_button_auto_dim_summary_on">Через несколько секунд сжимается в маленькую точку; коснитесь, чтобы восстановить.</string>
+    <string name="dictate__floating_button_auto_dim_summary_on">Через несколько секунд сжимается в точку; коснитесь, чтобы вернуть.</string>
     <string name="dictate__floating_button_auto_dim_title">Затухать при бездействии</string>
     <string name="dictate__floating_button_color_title">Цвет кнопки</string>
     <string name="dictate__floating_button_design_orb">Сфера</string>
@@ -1375,7 +1375,7 @@
     <string name="dictate__floating_button_no_prompts">Пока нет подсказок для переформулирования — добавьте их в настройках Dictate.</string>
     <string name="dictate__floating_button_remember_position_summary_off">Одна общая позиция для всех приложений.</string>
     <string name="dictate__floating_button_remember_position_summary_on">Каждое приложение хранит собственную позицию кнопки.</string>
-    <string name="dictate__floating_button_remember_position_title">Запоминать позицию для каждого приложения</string>
+    <string name="dictate__floating_button_remember_position_title">Своя позиция для приложений</string>
     <string name="dictate__floating_button_size_large">Большой</string>
     <string name="dictate__floating_button_size_medium">Средний</string>
     <string name="dictate__floating_button_size_small">Маленький</string>
@@ -1502,7 +1502,7 @@
     <string name="dictate__providers_cap_stt">Транскрибирование</string>
     <string name="dictate__providers_cap_chat">Переформулирование</string>
     <string name="dictate__providers_add_custom">Добавить свой сервер</string>
-    <string name="dictate__providers_add_custom_summary">Собственный хостинг или любая конечная точка, совместимая с OpenAI — для распознавания речи и переформулирования</string>
+    <string name="dictate__providers_add_custom_summary">Свой сервер или совместимый с OpenAI адрес — для распознавания и переформулирования</string>
     <string name="dictate__providers_add">Добавить поставщика</string>
     <string name="dictate__providers_search">Поиск поставщиков</string>
     <string name="dictate__providers_filter_eu">ЕС</string>
@@ -1631,7 +1631,7 @@
     <string name="dictate__drop_final_full_stop_title">Без точки в конце</string>
     <string name="dictate__seam_case_title">Первая буква по смыслу предложения</string>
     <string name="dictate__seam_case_summary">Строчная в середине предложения, заглавная после его конца</string>
-    <string name="dictate__drop_final_full_stop_summary">Только если диктовка — одно предложение; в нескольких предложениях остаются все знаки</string>
+    <string name="dictate__drop_final_full_stop_summary">Только для одного предложения; в нескольких остаются все знаки</string>
     <string name="dictate__realtime_title">Транскрипция в реальном времени</string>
     <string name="dictate__realtime_summary">Расшифровывает уже во время речи, а не после остановки, для поддерживающих это провайдеров</string>
     <string name="dictate__realtime_mode_off">Выключено</string>
@@ -1653,7 +1653,7 @@
     <string name="dictate__longform_mode_manual">Следующий сегмент</string>
     <string name="dictate__longform_mode_manual_summary">Отправляйте каждую часть кнопкой «Следующий сегмент» во время записи.</string>
     <string name="dictate__providers_field_realtime_model">Модель реального времени</string>
-    <string name="dictate__providers_custom_realtime">Потоковая передача в реальном времени</string>
+    <string name="dictate__providers_custom_realtime">Передача в реальном времени</string>
     <string name="dictate__providers_custom_realtime_summary">Этот сервер поддерживает протокол OpenAI realtime по адресу /v1/realtime</string>
     <string name="dictate__providers_custom_warm_up">Будить заранее</string>
     <string name="dictate__providers_custom_warm_up_summary">Заранее обращается к серверу, чтобы спящая машина успела запуститься</string>
@@ -1670,7 +1670,7 @@
     <string name="dictate__output_speed_title">Скорость ввода</string>
     <string name="dictate__output_speed_value">{v}</string>
     <string name="dictate__resend_button_title">Кнопка повторной отправки</string>
-    <string name="dictate__resend_button_summary">Если транскрибирование не удалось, показывать кнопку для повтора с той же записью</string>
+    <string name="dictate__resend_button_summary">При ошибке показывает кнопку для повтора с той же записью</string>
     <string name="dictate__transcription_group">Транскрибирование (речь → текст)</string>
     <string name="dictate__formatting_title">Форматирование &amp; словарь</string>
     <string name="dictate__formatting_menu_summary">Промпт стиля, свои слова, замены</string>
@@ -1744,7 +1744,7 @@
     <string name="dictate__command_word_info_title">О командном слове</string>
     <string name="dictate__command_word_info_description">Обычно Dictate записывает то, что вы говорите. Если задано командное слово, диктовка, начинающаяся с него, становится инструкцией: слово убирается, а остальное отправляется ИИ вместе с выделенным текстом, если он есть.\n\n«Джарвис, сделай это официальнее» перепишет выделение. «Джарвис, какая столица Японии» впишет ответ в поле. Это та же кнопка голосовой инструкции, только вызванная словом, а не нажатием.\n\nСлово считается только в самом начале диктовки и только как целое слово — выберите то, с чего вы редко начинаете фразу.</string>
     <string name="dictate__auto_formatting_title">Автоформатирование</string>
-    <string name="dictate__auto_formatting_summary">Преобразовывать произнесённые указания по форматированию в Markdown (заголовки, списки, …)</string>
+    <string name="dictate__auto_formatting_summary">Превращает произнесённые указания в Markdown (заголовки, списки, …)</string>
     <string name="dictate__system_prompt_title">Инструкция переформулирования</string>
     <string name="dictate__system_prompt_custom_title">Пользовательский системный промпт</string>
     <string name="dictate__system_prompt_custom_placeholder">Указание, добавляемое к каждому запросу переформулирования</string>
@@ -1903,8 +1903,8 @@
     <string name="dictate__providers_transcription_with_fallback">{provider} · Резерв: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Сохранённые промпты переформулирования</string>
     <string name="dictate__floating_button_undo_failed">Не удалось отменить — возможно, текст изменился.</string>
-    <string name="dictate__floating_button_copy_to_clipboard_title">Копировать каждую диктовку в буфер обмена</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Каждая диктовка также копируется в буфер обмена, чтобы вы могли вставить её вручную, если вставка не удалась. На некоторых телефонах может показываться уведомление буфера обмена.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_title">Копировать в буфер обмена</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Копия на случай сбоя вставки. Некоторые телефоны показывают уведомление.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Диктовки только вставляются, но не копируются в буфер обмена.</string>
     <string name="dictate__floating_button_menu_group">Меню при удержании</string>
     <string name="dictate__floating_button_menu_settings_title">Настройки Dictate</string>
@@ -1952,14 +1952,14 @@
 
     <string name="dictate__providers_field_transcription_rewording_model">Модель транскрипции и переформулирования</string>
     <string name="dictate__providers_single_call_title">Один мультимодальный запрос</string>
-    <string name="dictate__providers_single_call_summary">Одна модель с поддержкой аудио расшифровывает и форматирует за один запрос.</string>
+    <string name="dictate__providers_single_call_summary">Одна аудиомодель расшифровывает и форматирует за один запрос.</string>
     <string name="dictate__providers_rewording_single_call_note">Сейчас не используется — ваш провайдер транскрипции выполняет переформулирование в своём едином запросе.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Параметры диктовки с сопряжённых часов</string>
     <string name="dictate__wear_install_title">Установите Dictate на часы</string>
     <string name="dictate__wear_install_summary">Открывает Play Store — на сопряжённых часах Wear OS 3+ выберите часы как цель.</string>
-    <string name="dictate__wear_auto_rewording_title">Авто-переформулирование диктовок с часов</string>
-    <string name="dictate__wear_auto_rewording_summary">Переформулируйте диктовки с часов, как на телефоне.</string>
+    <string name="dictate__wear_auto_rewording_title">Переформулировать с часов</string>
+    <string name="dictate__wear_auto_rewording_summary">Так же, как на телефоне.</string>
     <string name="quick_action__system_prev_input_method">Сменить клавиатуру</string>
     <string name="quick_action__system_prev_input_method__tooltip">Вернуться к предыдущей клавиатуре</string>
     <string name="quick_action__system_input_method_picker">Выбрать клавиатуру</string>
@@ -1973,7 +1973,7 @@
     <string name="dictate__audio_source_unprocessed">Без обработки (сырой)</string>
     <string name="dictate__audio_source_unprocessed_summary">Совсем без обработки; возвращается к Распознаванию речи, если телефон не поддерживает</string>
     <string name="dictate__trust_user_certs_title">Доверять сертификатам пользователя</string>
-    <string name="dictate__trust_user_certs_summary">Доверять установленным вами сертификатам ЦС для своих эндпоинтов за частным ЦС.</string>
+    <string name="dictate__trust_user_certs_summary">Для своих серверов с частным ЦС: принимает установленные сертификаты.</string>
     <string name="dictate__client_cert_title">Сертификат клиента</string>
     <string name="dictate__stats_title">Статистика</string>
     <string name="dictate__stats_menu_summary">Слова, сэкономленное время, серия и другое</string>
@@ -2096,7 +2096,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Принимать слова из всех языков клавиатуры</string>
     <string name="pref__suggestion__next_word_prediction__label">Подсказки следующего слова</string>
     <string name="pref__suggestion__next_word_prediction__summary">Предлагает вероятные следующие слова после завершения слова</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">Игнорировать приложения, отключающие подсказки</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Игнорировать запрет подсказок</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Показывать их всё равно, кроме полей пароля</string>
     <string name="suggestion__added_to_dictionary">\"{word}\" добавлено в ваш словарь</string>
     <string name="suggestion__already_in_dictionary">\"{word}\" уже есть в вашем словаре</string>
@@ -2118,7 +2118,7 @@
     <string name="dictate__legacy_select_all">Выделить всё</string>
     <string name="dictate__floating_button_retry_hint">%1$s — нажмите, чтобы повторить</string>
     <string name="dictate__haptic_feedback_title">Виброотклик</string>
-    <string name="dictate__haptic_feedback_summary">Вибрация при старте/остановке записи, готовности транскрипции и переформулировке.</string>
+    <string name="dictate__haptic_feedback_summary">Вибрация при старте и остановке, готовом тексте и переформулировке.</string>
     <string name="dictate__audio_source_voice_communication">Голосовая связь</string>
     <string name="dictate__audio_source_voice_communication_summary">Высший приоритет микрофона — работает, когда микрофон занят другим приложением, но точность может снизиться.</string>
     <string name="about__whats_new__title">Что нового</string>
@@ -2626,7 +2626,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Размер стикеров</string>
     <string name="prefs__media__sticker_history_recent_max_size">Сколько недавних стикеров хранить</string>
     <string name="prefs__media__sticker_confirm_before_insert">Подтверждать перед отправкой</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Нажмите на стикер один раз, чтобы выбрать его, и ещё раз, чтобы отправить. Быстрое двойное нажатие отправляет сразу</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">Первое нажатие выбирает стикер, второе отправляет его</string>
     <string name="prefs__media__sticker_pinned_reset">Очистить избранные стикеры</string>
     <string name="prefs__media__sticker_history_reset">Очистить недавние стикеры</string>
     <string name="sticker__title">Стикеры</string>
@@ -2655,7 +2655,7 @@
     <string name="quick_action__ime_ui_mode_sticker">Стикер</string>
     <string name="quick_action__ime_ui_mode_sticker__tooltip">Вставить свои стикеры</string>
     <string name="prefs__media__sticker_add">Добавить стикеры</string>
-    <string name="prefs__media__sticker_add__summary">Скопируйте изображения в папку. Изображение также можно отправить в Dictate через «Поделиться» из любого приложения.</string>
+    <string name="prefs__media__sticker_add__summary">Скопируйте изображения в папку или отправьте их в Dictate из другого приложения.</string>
     <string name="prefs__media__sticker_import_whatsapp">Забрать из WhatsApp</string>
     <string name="prefs__media__sticker_import_whatsapp__summary">Открывает выбор файлов в папке стикеров WhatsApp. Клавиатуры вроде самсунговской хранят свои стикеры там, куда другим приложениям читать нельзя — такие отправляйте в Dictate через «Поделиться».</string>
     <string name="sticker__import_share_label">Сохранить как стикер</string>

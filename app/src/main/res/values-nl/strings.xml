@@ -385,7 +385,7 @@
     <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Trillingsduur</string>
     <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Trilsterkte</string>
     <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Deze functie vereist een hardwarevibrator, die op dit apparaat lijkt te ontbreken</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Deze functie vereist hardwarematige besturing van de trillingssterkte, en wordt niet ondersteund door uw apparaat</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Dit apparaat kan de sterkte van de trilling niet regelen</string>
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Trillen bij toetsaanslag</string>
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Trilling voor langdurige toetsaanslag</string>
     <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Trilling voor herhaalde toetsaanslagen</string>
@@ -496,7 +496,7 @@
     <string name="pref__spelling__language_mode__label" comment="Label of Language mode pref">Talen</string>
     <string name="pref__spelling__use_contacts__label" comment="Label of Use contact list pref">Gebruik namen van contacten</string>
     <string name="pref__spelling__use_contacts__summary" comment="Summary of Use contact list pref">Namen opzoeken in je contactenlijst</string>
-    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Gebruik gebruikerswoordenboekvermeldingen</string>
+    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Gebruikerswoordenboek gebruiken</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Items uit de gebruikerswoordenboeken opzoeken</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Gebruikerswoordenboeken</string>
     <string name="settings__dictionary__summary">Je eigen en geleerde woorden</string>
@@ -564,7 +564,7 @@
     <string name="pref__gestures__space_bar_swipe_right__label" comment="Preference title">Naar rechts vegen op de spatiebalk</string>
     <string name="pref__gestures__space_bar_long_press__label" comment="Preference title">Spatiebalk lang indrukken</string>
     <string name="pref__gestures__momentary_layer__label" comment="Preference title, keep short">Ingedrukt houden om een laag te openen</string>
-    <string name="pref__gestures__momentary_layer__summary" comment="Preference summary, keep short (one line)">Houd ?123 vast, schuif naar een teken en laat los — het wordt ingevoegd en de letters zijn terug</string>
+    <string name="pref__gestures__momentary_layer__summary" comment="Preference summary, keep short (one line)">Houd ?123 vast, schuif naar een teken, laat los: daarna zijn de letters terug</string>
     <string name="pref__gestures__delete_key_swipe_left__label" comment="Preference title">Naar links vegen op de verwijdertoets</string>
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Verwijdertoets lang indrukken</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Drempelwaarde voor veegsnelheid</string>
@@ -794,7 +794,7 @@
     <string name="pref__clipboard__limit_history_size__label">Beperk geschiedenisgrootte</string>
     <string name="pref__clipboard__max_history_size__label">Maximale grootte geschiedenis</string>
     <string name="pref__clipboard__history_hide_on_paste__label">Geschiedenis verbergen bij plakken</string>
-    <string name="pref__clipboard__history_hide_on_next_text_field__label">Geschiedenis verbergen bij volgende tekstveld</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Verberg geschiedenis bij nieuw veld</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Clip wissen beïnvloedt geschiedenis</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Het wissen van de clip verwijdert het ook uit de geschiedenis, indien niet vastgepind</string>
     <string name="send_to_clipboard__unknown_error">Een onbekende fout is opgetreden. Probeer het alstublieft opnieuw!</string>
@@ -1225,7 +1225,7 @@
     <string name="dictate__overlay_notification_working">Bezig met transcriberen…</string>
     <string name="dictate__floating_button_title">Zwevende knop</string>
     <string name="dictate__floating_button_enable_title">Zwevende dicteerknop</string>
-    <string name="dictate__floating_button_enable_summary">Toon een zwevende knop om in elke app te dicteren, zelfs wanneer een ander toetsenbord actief is.</string>
+    <string name="dictate__floating_button_enable_summary">Een zwevende knop om in elke app te dicteren, met elk toetsenbord.</string>
     <string name="dictate__floating_button_off_hint">Zet hem aan om te kiezen wanneer hij verschijnt en hoe hij eruitziet.</string>
     <string name="dictate__floating_button_permission_group">Instellen</string>
     <string name="dictate__floating_button_service_title">Toegankelijkheidsservice</string>
@@ -1501,7 +1501,7 @@
     <string name="dictate__keep_screen_awake_summary">Voorkomen dat het scherm uitgaat tijdens het opnemen</string>
     <string name="dictate__push_to_talk_title">Ingedrukt houden om op te nemen</string>
     <string name="dictate__push_to_talk_summary">Houd de microfoon ingedrukt, laat los om te verzenden</string>
-    <string name="dictate__push_to_talk_summary_off">Uit — de microfoon ingedrukt houden transcribeert in plaats daarvan een audiobestand</string>
+    <string name="dictate__push_to_talk_summary_off">Uit — de microfoon ingedrukt houden transcribeert een audiobestand</string>
     <string name="dictate__push_to_talk_slide_cancel">Veeg om te annuleren</string>
     <string name="dictate__recording_animation_title">Opname-indicator</string>
     <string name="dictate__recording_animation_static_label">Geen animatie</string>
@@ -1799,14 +1799,14 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Opgeslagen herformuleerprompts</string>
     <string name="dictate__floating_button_undo_failed">Ongedaan maken mislukt — de tekst is mogelijk gewijzigd.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Elk dictaat naar klembord kopiëren</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Elk dictaat wordt ook naar het klembord gekopieerd, zodat je het handmatig kunt plakken als invoegen mislukt. Kan op sommige telefoons een klembordmelding tonen.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Bewaart een kopie voor als invoegen mislukt. Sommige telefoons tonen een melding.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Dictaten worden alleen ingevoegd, niet naar het klembord gekopieerd.</string>
     <string name="dictate__floating_button_menu_group">Menu bij ingedrukt houden</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate-instellingen</string>
     <string name="dictate__floating_button_side_buttons_title">Extra knoppen</string>
     <string name="dictate__mappings_add">Toewijzing toevoegen</string>
     <string name="dictate__mappings_editor_title">Toewijzing</string>
-    <string name="dictate__mappings_empty_summary">Voeg een regel toe om woorden of zinnen in elk transcript automatisch te vervangen — exact, zonder AI-tokens.</string>
+    <string name="dictate__mappings_empty_summary">Voeg een regel toe die woorden in elk transcript vervangt: exact, zonder AI-tokens.</string>
     <string name="dictate__mappings_empty_title">Nog geen toewijzingen</string>
     <string name="dictate__mappings_entry_summary">Zoek-en-vervangregels toegepast op het transcript</string>
     <string name="dictate__mappings_field_from">Vervang</string>
@@ -1840,7 +1840,7 @@
     <string name="emoji__search__hint">Emoji zoeken</string>
     <string name="emoji__row__open_panel">Alle emoji openen</string>
     <string name="emoji__search__no_results">Geen overeenkomende emoji</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Suggesties voor automatisch invullen van systeem</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Automatisch invullen van systeem</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Voorkomt dat mogelijk aanstootgevende woorden worden voorgesteld terwijl je typt</string>
     <string name="quick_action__dictate_reinsert">Geschiedenis</string>
     <string name="quick_action__dictate_reinsert__tooltip">Open je dicteergeschiedenis</string>
@@ -1853,8 +1853,8 @@
     <string name="dictate__wear_summary">Opties voor dicteren vanaf een gekoppeld horloge</string>
     <string name="dictate__wear_install_title">Dictate op je horloge installeren</string>
     <string name="dictate__wear_install_summary">Opent de Play Store — kies op een gekoppeld Wear OS 3+-horloge je horloge als doel.</string>
-    <string name="dictate__wear_auto_rewording_title">Horlogedictaten automatisch herformuleren</string>
-    <string name="dictate__wear_auto_rewording_summary">Herformuleer dictaten vanaf het horloge, net als op de telefoon.</string>
+    <string name="dictate__wear_auto_rewording_title">Horlogedictaten herformuleren</string>
+    <string name="dictate__wear_auto_rewording_summary">Net als op de telefoon.</string>
     <string name="quick_action__system_prev_input_method">Toetsenbord wisselen</string>
     <string name="quick_action__system_prev_input_method__tooltip">Terug naar je vorige toetsenbord</string>
     <string name="quick_action__system_input_method_picker">Toetsenbord kiezen</string>
@@ -1868,7 +1868,7 @@
     <string name="dictate__audio_source_unprocessed">Onverwerkt (ruw)</string>
     <string name="dictate__audio_source_unprocessed_summary">Helemaal geen verwerking; valt terug op Spraakherkenning als je telefoon het niet ondersteunt</string>
     <string name="dictate__trust_user_certs_title">Gebruikerscertificaten vertrouwen</string>
-    <string name="dictate__trust_user_certs_summary">Vertrouw CA-certificaten die je hebt geïnstalleerd, voor zelf-gehoste eindpunten achter een privé-CA.</string>
+    <string name="dictate__trust_user_certs_summary">Voor eigen servers met een privé-CA: accepteert je geïnstalleerde certificaten.</string>
     <string name="dictate__client_cert_title">Clientcertificaat</string>
     <string name="dictate__stats_title">Statistieken</string>
     <string name="dictate__stats_menu_summary">Woorden, bespaarde tijd, reeks en meer</string>
@@ -2521,7 +2521,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Stickergrootte</string>
     <string name="prefs__media__sticker_history_recent_max_size">Aantal bewaarde onlangs gebruikte stickers</string>
     <string name="prefs__media__sticker_confirm_before_insert">Bevestigen voor verzenden</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Tik één keer op een sticker om hem te kiezen en nog een keer om hem te versturen. Twee keer snel tikken verstuurt hem meteen</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">De eerste tik kiest de sticker, de tweede verstuurt hem</string>
     <string name="prefs__media__sticker_pinned_reset">Favoriete stickers wissen</string>
     <string name="prefs__media__sticker_history_reset">Onlangs gebruikte stickers wissen</string>
     <string name="sticker__title">Stickers</string>

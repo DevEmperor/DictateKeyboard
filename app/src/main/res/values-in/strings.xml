@@ -429,7 +429,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Suara &amp; Getaran</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Feedback audio / Suara</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Aktifkan feedback audio</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Jangan mainkan suara untuk peristiwa masukan, tidak tergantung pada setelan sistem</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Jangan pernah mainkan suara, apa pun setelan sistemnya</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Volume suara untuk peristiwa masukan</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Suara tekanan tombol</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Suara tekanan lama tombol</string>
@@ -622,7 +622,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__gestures__space_bar_swipe_right__label" comment="Preference title">Geser batang spasi ke kanan</string>
     <string name="pref__gestures__space_bar_long_press__label" comment="Preference title">Tekan lama bilah spasi</string>
     <string name="pref__gestures__momentary_layer__label" comment="Preference title, keep short">Tahan untuk mengintip lapisan</string>
-    <string name="pref__gestures__momentary_layer__summary" comment="Preference summary, keep short (one line)">Tahan ?123, geser ke sebuah karakter lalu lepaskan — karakter disisipkan dan huruf kembali</string>
+    <string name="pref__gestures__momentary_layer__summary" comment="Preference summary, keep short (one line)">Tahan ?123, geser ke karakter, lepaskan: karakter disisipkan, huruf kembali</string>
     <string name="pref__gestures__delete_key_swipe_left__label" comment="Preference title">Tombol hapus geser ke kiri</string>
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Tekanan lama tombol hapus</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Ambang batas kecepatan geser</string>
@@ -1272,7 +1272,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__overlay_notification_working">Mentranskripsi…</string>
     <string name="dictate__floating_button_title">Tombol mengambang</string>
     <string name="dictate__floating_button_enable_title">Tombol dikte mengambang</string>
-    <string name="dictate__floating_button_enable_summary">Tampilkan tombol mengambang untuk mendikte ke aplikasi mana pun, bahkan saat keyboard lain aktif.</string>
+    <string name="dictate__floating_button_enable_summary">Tombol mengambang untuk mendikte di aplikasi apa pun, dengan keyboard apa pun.</string>
     <string name="dictate__floating_button_off_hint">Aktifkan untuk memilih kapan tombol muncul dan seperti apa tampilannya.</string>
     <string name="dictate__floating_button_permission_group">Penyiapan</string>
     <string name="dictate__floating_button_service_title">Layanan aksesibilitas</string>
@@ -1452,7 +1452,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__providers_cap_stt">Transkripsi</string>
     <string name="dictate__providers_cap_chat">Penyusunan ulang</string>
     <string name="dictate__providers_add_custom">Tambah server milikmu sendiri</string>
-    <string name="dictate__providers_add_custom_summary">Dihosting sendiri atau endpoint apa pun yang kompatibel dengan OpenAI — untuk pengenalan suara dan penulisan ulang</string>
+    <string name="dictate__providers_add_custom_summary">Server sendiri atau yang kompatibel dengan OpenAI — untuk ucapan dan penulisan ulang</string>
     <string name="dictate__providers_add">Tambah penyedia</string>
     <string name="dictate__providers_search">Cari penyedia</string>
     <string name="dictate__providers_filter_eu">UE</string>
@@ -1842,7 +1842,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Prompt penataan ulang yang tersimpan</string>
     <string name="dictate__floating_button_undo_failed">Tidak dapat membatalkan — teks mungkin telah berubah.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Salin setiap dikte ke papan klip</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Setiap dikte juga disalin ke papan klip, sehingga kamu bisa menempelkannya secara manual jika penyisipan gagal. Dapat menampilkan pemberitahuan papan klip di beberapa ponsel.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Menyimpan salinan jika penyisipan gagal. Di beberapa ponsel muncul notifikasi.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Dikte hanya disisipkan, tidak disalin ke papan klip.</string>
     <string name="dictate__floating_button_menu_group">Menu saat ditahan</string>
     <string name="dictate__floating_button_menu_settings_title">Pengaturan Dictate</string>
@@ -1890,14 +1890,14 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
 
     <string name="dictate__providers_field_transcription_rewording_model">Model transkripsi &amp; penyusunan ulang</string>
     <string name="dictate__providers_single_call_title">Panggilan tunggal multimodal</string>
-    <string name="dictate__providers_single_call_summary">Satu model berkemampuan audio mentranskripsi dan memformat dalam satu permintaan.</string>
+    <string name="dictate__providers_single_call_summary">Satu model audio mentranskripsi dan memformat dalam satu permintaan.</string>
     <string name="dictate__providers_rewording_single_call_note">Sedang tidak digunakan — penyedia transkripsi Anda melakukan penyusunan ulang dalam panggilan tunggalnya.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Opsi untuk mendikte dari jam tangan yang dipasangkan</string>
     <string name="dictate__wear_install_title">Instal Dictate di jam tangan Anda</string>
     <string name="dictate__wear_install_summary">Membuka Play Store — pada jam tangan Wear OS 3+ yang dipasangkan, pilih jam tangan Anda sebagai tujuan.</string>
-    <string name="dictate__wear_auto_rewording_title">Susun ulang otomatis dikte dari jam tangan</string>
-    <string name="dictate__wear_auto_rewording_summary">Susun ulang dikte dari jam tangan, seperti di ponsel.</string>
+    <string name="dictate__wear_auto_rewording_title">Susun ulang dikte dari jam</string>
+    <string name="dictate__wear_auto_rewording_summary">Sama seperti di ponsel.</string>
     <string name="quick_action__system_prev_input_method">Ganti keyboard</string>
     <string name="quick_action__system_prev_input_method__tooltip">Kembali ke keyboard sebelumnya</string>
     <string name="quick_action__system_input_method_picker">Pilih keyboard</string>
@@ -2564,7 +2564,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="prefs__media__sticker_thumbnail_size">Ukuran stiker</string>
     <string name="prefs__media__sticker_history_recent_max_size">Jumlah stiker terbaru yang disimpan</string>
     <string name="prefs__media__sticker_confirm_before_insert">Konfirmasi sebelum mengirim</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Ketuk stiker sekali untuk memilihnya, ketuk lagi untuk mengirim. Ketuk dua kali dengan cepat untuk langsung mengirim</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">Ketukan pertama memilih stiker, ketukan kedua mengirimnya</string>
     <string name="prefs__media__sticker_pinned_reset">Hapus stiker favorit</string>
     <string name="prefs__media__sticker_history_reset">Hapus stiker yang baru digunakan</string>
     <string name="sticker__title">Stiker</string>

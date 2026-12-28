@@ -2050,7 +2050,7 @@
     <string name="dictate__floating_button_side_buttons_title" comment="Setting and dialog title: which small buttons appear beside the floating button (cancel, pause, undo), ticked in a dialog">額外按鈕</string>
     <string name="dictate__floating_button_undo_failed" comment="Toast when the undo button could not remove the last text (field changed)">無法復原 —— 文字可能已被修改。</string>
     <string name="dictate__floating_button_copy_to_clipboard_title" comment="Toggle: copy every floating-button dictation to the clipboard">每次語音輸入都複製到剪貼簿</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on" comment="Summary when copy-every-dictation is enabled">每次語音輸入都會同時複製到剪貼簿，萬一插入文字失敗時方便手動貼上。部分手機可能會顯示剪貼簿存取提示。</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on" comment="Summary when copy-every-dictation is enabled">保留一份副本，插入失敗時可手動貼上。部分手機會顯示提示。</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off" comment="Summary when copy-every-dictation is disabled">只插入語音輸入內容，不複製到剪貼簿。</string>
     <string name="dictate__floating_button_menu_group" comment="Header above the switches that add entries to the menu opened by holding the floating button">長按選單</string>
     <string name="dictate__floating_button_menu_settings_title" comment="Menu entry and switch that opens the Dictate settings from the floating button">Dictate 設定</string>
@@ -2393,7 +2393,7 @@
     <string name="dictate__wear_install_title" comment="Title of the button that opens the Play Store to install the Wear OS app">在手錶上安裝 Dictate</string>
     <string name="dictate__wear_install_summary" comment="Summary explaining the install button opens the Play Store listing where a paired watch can be chosen">開啟 Play 商店 —— 在已配對的 Wear OS 3 以上手錶時，可將手錶選為安裝目標。</string>
     <string name="dictate__wear_auto_rewording_title" comment="Title of the toggle that auto-rewords watch dictations">自動改寫手錶語音輸入</string>
-    <string name="dictate__wear_auto_rewording_summary" comment="Short summary for the auto-rewording-on-watch toggle">像在手機上一樣，自動改寫從手錶發出的語音輸入。</string>
+    <string name="dictate__wear_auto_rewording_summary" comment="Short summary for the auto-rewording-on-watch toggle">與手機上相同。</string>
     <string name="dictate__wear_standalone_title" comment="Title of the toggle that lets a paired Wear OS watch transcribe on its own">同步金鑰至手錶</string>
     <string name="dictate__wear_standalone_summary" comment="Short summary for the Wear OS standalone transcription toggle">將你的 API 金鑰傳送到手錶，讓手錶在手機不在身邊時也能獨立語音輸入。</string>
     <string name="dictate__wear_tether_notif_channel_name" comment="Notification channel name for the short notice shown while the phone transcribes a watch dictation">手錶語音輸入</string>

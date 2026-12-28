@@ -67,7 +67,7 @@
     <string name="prefs__media__sticker_thumbnail_size" comment="Preference title, slider for the grid cell size">Sticker size</string>
     <string name="prefs__media__sticker_history_recent_max_size" comment="Preference title, slider for how many recents to keep">Recently used stickers to keep</string>
     <string name="prefs__media__sticker_confirm_before_insert" comment="Preference title">Confirm before sending</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary" comment="Preference summary">Tap a sticker once to select it, again to send. A quick double tap sends straight away</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary" comment="Preference summary">The first tap selects a sticker, the second one sends it</string>
     <string name="prefs__media__sticker_pinned_reset" comment="Preference title">Clear favourite stickers</string>
     <string name="prefs__media__sticker_history_reset" comment="Preference title">Clear recently used stickers</string>
     <string name="sticker__title" comment="Name of the sticker panel, shown on the legacy layout's action">Stickers</string>
@@ -2002,7 +2002,7 @@
     <string name="dictate__overlay_notification_working" comment="Text shown in the notification while the floating-button dictation is being transcribed">Transcribing…</string>
     <string name="dictate__floating_button_title" comment="Title of the floating-button settings screen">Floating button</string>
     <string name="dictate__floating_button_enable_title" comment="Master toggle for the floating dictation button">Floating dictation button</string>
-    <string name="dictate__floating_button_enable_summary" comment="Summary under the floating-button master toggle">Show a floating button to dictate into any app, even when another keyboard is active.</string>
+    <string name="dictate__floating_button_enable_summary" comment="Summary under the floating-button master toggle">A floating button to dictate into any app, with any keyboard.</string>
     <string name="dictate__floating_button_off_hint" comment="Shown on the floating-button page below the master toggle while that is off">Switch it on to choose when it appears and what it looks like.</string>
     <string name="dictate__floating_button_permission_group" comment="Group title for the accessibility-permission setup">Setup</string>
     <string name="dictate__floating_button_service_title" comment="Row that leads to the system accessibility settings">Accessibility service</string>
@@ -2058,7 +2058,7 @@
     <string name="dictate__floating_button_side_buttons_title" comment="Setting and dialog title: which small buttons appear beside the floating button (cancel, pause, undo), ticked in a dialog">Extra buttons</string>
     <string name="dictate__floating_button_undo_failed" comment="Toast when the undo button could not remove the last text (field changed)">Couldn\'t undo — the text may have changed.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title" comment="Toggle: copy every floating-button dictation to the clipboard">Copy every dictation to clipboard</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on" comment="Summary when copy-every-dictation is enabled">Each dictation is also copied to the clipboard, so you can paste it manually if inserting ever fails. May show a clipboard notice on some phones.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on" comment="Summary when copy-every-dictation is enabled">Keeps a copy to paste if inserting fails. Some phones show a notice.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off" comment="Summary when copy-every-dictation is disabled">Dictations are only inserted, not copied to the clipboard.</string>
     <string name="dictate__floating_button_menu_group" comment="Header above the switches that add entries to the menu opened by holding the floating button">Hold menu</string>
     <string name="dictate__floating_button_menu_settings_title" comment="Menu entry and switch that opens the Dictate settings from the floating button">Dictate settings</string>
@@ -2401,7 +2401,7 @@
     <string name="dictate__wear_install_title" comment="Title of the button that opens the Play Store to install the Wear OS app">Install Dictate on your watch</string>
     <string name="dictate__wear_install_summary" comment="Summary explaining the install button opens the Play Store listing where a paired watch can be chosen">Opens the Play Store — on a paired Wear OS 3+ watch, pick your watch as the target.</string>
     <string name="dictate__wear_auto_rewording_title" comment="Title of the toggle that auto-rewords watch dictations">Auto-reword watch dictations</string>
-    <string name="dictate__wear_auto_rewording_summary" comment="Short summary for the auto-rewording-on-watch toggle">Reword dictations made from the watch, like on the phone.</string>
+    <string name="dictate__wear_auto_rewording_summary" comment="Short summary for the auto-rewording-on-watch toggle">Just like on the phone.</string>
     <string name="dictate__wear_standalone_title" comment="Title of the toggle that lets a paired Wear OS watch transcribe on its own">Sync key to watch</string>
     <string name="dictate__wear_standalone_summary" comment="Short summary for the Wear OS standalone transcription toggle">Send your API key to the watch so it can dictate without the phone nearby.</string>
     <string name="dictate__wear_tether_notif_channel_name" comment="Notification channel name for the short notice shown while the phone transcribes a watch dictation">Watch dictation</string>

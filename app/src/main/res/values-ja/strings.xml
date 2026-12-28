@@ -421,7 +421,7 @@
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">キー長押し時のサウンド</string>
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">キーリピート時のサウンド</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">ジェスチャースワイプ時のサウンド</string>
-    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">ジェスチャームービングスワイプ時のサウンド</string>
+    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">ジェスチャー移動時のサウンド</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">触覚フィードバック（バイブレーション）</string>
     <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">触覚フィードバックを有効にする</string>
     <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">システム設定に関わらず、入力イベントで振動しない</string>
@@ -433,8 +433,8 @@
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">キー押下時のバイブレーション</string>
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">キー長押し時のバイブレーション</string>
     <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">キーリピート時のバイブレーション</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">ジェスチャースワイプ時のバイブレーション</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">ジェスチャームービングスワイプ時のバイブレーション</string>
+    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">スワイプ時のバイブレーション</string>
+    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">ジェスチャー移動時のバイブレーション</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">例：キー、ボタン、絵文字タブ</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">例：ポップアップメニュー</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">例：削除キー</string>
@@ -1252,7 +1252,7 @@
     <string name="dictate__overlay_notification_working">文字起こし中…</string>
     <string name="dictate__floating_button_title">フローティングボタン</string>
     <string name="dictate__floating_button_enable_title">フローティング音声入力ボタン</string>
-    <string name="dictate__floating_button_enable_summary">別のキーボードが有効なときでも、任意のアプリに音声入力するためのフローティングボタンを表示します。</string>
+    <string name="dictate__floating_button_enable_summary">どのアプリでも、どのキーボードでも音声入力できるフローティングボタンです。</string>
     <string name="dictate__floating_button_off_hint">オンにすると、表示するタイミングや見た目をここで選べます。</string>
     <string name="dictate__floating_button_permission_group">セットアップ</string>
     <string name="dictate__floating_button_service_title">ユーザー補助サービス</string>
@@ -1822,7 +1822,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">保存された言い換えプロンプト</string>
     <string name="dictate__floating_button_undo_failed">元に戻せませんでした。テキストが変更された可能性があります。</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">口述をすべてクリップボードにコピー</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">各口述はクリップボードにもコピーされ、挿入が失敗しても手動で貼り付けられます。一部の端末ではクリップボードの通知が表示される場合があります。</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">挿入に失敗しても貼り付けられるようコピーを残します。一部の端末では通知が出ます。</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">口述は挿入されるだけで、クリップボードにはコピーされません。</string>
     <string name="dictate__floating_button_menu_group">長押しメニュー</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate の設定</string>
@@ -1877,7 +1877,7 @@
     <string name="dictate__wear_install_title">時計に Dictate をインストール</string>
     <string name="dictate__wear_install_summary">Play Store を開きます — ペアリングした Wear OS 3+ の時計で、時計をインストール先に選びます。</string>
     <string name="dictate__wear_auto_rewording_title">時計の音声入力を自動で書き換える</string>
-    <string name="dictate__wear_auto_rewording_summary">時計からの音声入力を、スマートフォンと同じように書き換えます。</string>
+    <string name="dictate__wear_auto_rewording_summary">スマートフォンと同じように書き換えます。</string>
     <string name="quick_action__system_prev_input_method">キーボード切替</string>
     <string name="quick_action__system_prev_input_method__tooltip">前のキーボードに戻す</string>
     <string name="quick_action__system_input_method_picker">キーボード選択</string>
@@ -1891,7 +1891,7 @@
     <string name="dictate__audio_source_unprocessed">未処理（生）</string>
     <string name="dictate__audio_source_unprocessed_summary">処理は一切なし。スマートフォンが非対応の場合は音声認識に戻ります</string>
     <string name="dictate__trust_user_certs_title">ユーザー証明書を信頼</string>
-    <string name="dictate__trust_user_certs_summary">自分でインストールした CA 証明書を信頼します（プライベート CA 配下の自己ホスト型エンドポイント用）。</string>
+    <string name="dictate__trust_user_certs_summary">プライベート CA を使う自前サーバー向けに、インストール済みの証明書を信頼します。</string>
     <string name="dictate__client_cert_title">クライアント証明書</string>
     <string name="dictate__stats_title">統計</string>
     <string name="dictate__stats_menu_summary">単語数・節約時間・連続日数など</string>
@@ -2544,7 +2544,7 @@
     <string name="prefs__media__sticker_thumbnail_size">ステッカーの大きさ</string>
     <string name="prefs__media__sticker_history_recent_max_size">保存する最近使ったステッカーの数</string>
     <string name="prefs__media__sticker_confirm_before_insert">送信前に確認</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">ステッカーを1回タップして選択し、もう一度タップして送信します。すばやく2回タップするとすぐに送信されます</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">1回目のタップで選択し、2回目のタップで送信します</string>
     <string name="prefs__media__sticker_pinned_reset">お気に入りのステッカーを消去</string>
     <string name="prefs__media__sticker_history_reset">最近使ったステッカーを消去</string>
     <string name="sticker__title">ステッカー</string>

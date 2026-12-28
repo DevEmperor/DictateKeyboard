@@ -163,7 +163,7 @@
     <string name="settings__search__keywords__floating_side_buttons">desfer cancel·lar pausa reprendre descartar micròfon auriculars bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Llengües &amp; Disposicions</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Mostra els noms de les llengües en</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Etiquetes de les tecles en la llengua del teclat</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tecles en la llengua del teclat</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Llengües del teclat</string>
     <string name="settings__localization__group_options__label">Més opcions</string>
     <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Afegeix una llengua</string>
@@ -346,7 +346,7 @@
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sons &amp; vibracions</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Retroacció hàptica / Sons</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Habilita la retroacció hàptica</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Sense so per als esdeveniments d\'entrada, independentment de la configuració del sistema</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Mai no reprodueix sons, sigui quina sigui la configuració del sistema</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Volum per als esdeveniments d\'entrada</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Sons en pitjar la tecla</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Sons de toc llarg de la tecla</string>
@@ -355,12 +355,12 @@
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Sons en fer el gest d\'arrossegar</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Resposta tàctil / Vibració</string>
     <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Habilita la resposta tàctil</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Sense vibració per als esdeveniments d\'entrada, independentment de la configuració del sistema</string>
+    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Mai no vibra, sigui quina sigui la configuració del sistema</string>
     <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Mode de vibració</string>
     <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Durada de la vibració</string>
     <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Intensitat de la vibració</string>
     <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">A aquesta funció li cal un maquinari de vibració, però sembla que el vostre dispositiu no en té cap</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">A aquesta funció li cal un maquinari de suport de control d\'amplificació, però sembla que el vostre dispositiu no en té cap</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Aquest dispositiu no pot regular la força de la vibració</string>
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Vibració en pitjar la tecla</string>
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibració de toc llarg de la tecla</string>
     <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibració d\'acció repetida de la tecla</string>
@@ -413,7 +413,7 @@
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Tecla premuda</string>
     <string name="pref__keyboard__popup_enabled__label" comment="Preference title">Visibilitat de les tecles emergents</string>
     <string name="pref__keyboard__popup_enabled__summary" comment="Preference summary">Mostra una finestra emergent quan premeu una tecla</string>
-    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Els accents inclouen emergents de símbols</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Accents amb símbols emergents</string>
     <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Afegeix emergents de símbols als accents per defecte del teclat</string>
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Retard de la premuda de tecla llarga</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">L\'espai torna a les lletres</string>
@@ -454,7 +454,7 @@
     <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Insereix automàticament un espai després de posar un punt</string>
     <string name="pref__correction__tighten_punctuation_spacing__label" comment="Preference title">Sense espai abans de la puntuació</string>
     <string name="pref__correction__tighten_punctuation_spacing__summary" comment="Preference summary">Elimina l\'espai escrit abans de . , ? !</string>
-    <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Recorda l\'estat de bloqueig de les majúscules</string>
+    <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Recorda el bloqueig de majúscules</string>
     <string name="pref__correction__remember_caps_lock_state__summary" comment="Preference summary">Es mantindrà el bloqueig de les majúscules en moure\'s a un altre camp de text</string>
     <string name="pref__correction__double_space_period__label" comment="Preference title">Doble pulsació a la barra espaiadora</string>
     <string name="enum__double_space_action__punctuation" comment="Enum value label">Final de frase</string>
@@ -522,7 +522,7 @@
     <string name="pref__glide__show_trail__summary" comment="Preference summary">Desapareixerà després de cada paraula</string>
     <string name="pref__glide_trail_fade_duration">Temps d\'esvaniment del recorregut del gest</string>
     <string name="pref__glide_preview_refresh_delay">Retard de l\'actualització de la vista prèvia</string>
-    <string name="pref__glide__show_preview">Mostra la vista prèvia mentre escrius lliscant</string>
+    <string name="pref__glide__show_preview">Vista prèvia mentre llisques</string>
     <string name="pref__glide__show_preview__summary">Mostra la millor paraula a la barra de suggeriments mentre llisces</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Suprimeix sempre la paraula</string>
     <string name="pref__glide__immediate_backspace_deletes_word__summary">En prémer \"suprimeix\" just després d\'un lliscament s\'esborra tota la paraula</string>
@@ -747,7 +747,7 @@
     <string name="pref__clipboard__group_clipboard_suggestion__label">Suggeriments del porta-retalls</string>
     <string name="pref__clipboard__group_copy_paste__label">Copiar i enganxar</string>
     <string name="pref__clipboard__group_internal__label">Porta-retalls propi de Dictate</string>
-    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Suggeriments del contingut del porta-retalls</string>
+    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Suggeriments del porta-retalls</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Retalla en copiar</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Elimina espais i salts de línia dels extrems</string>
     <string name="pref__clipboard__suggestion_enabled__summary" comment="Preference summary">Suggereix continguts copiats prèviament al porta-retalls</string>
@@ -760,8 +760,8 @@
     <string name="pref__clipboard__enable_clipboard_history__summary">Conserva les entrades del porta-retalls per accedir ràpidament</string>
     <string name="pref__clipboard__clean_up_old__label">Suprimeix les entrades antigues</string>
     <string name="pref__clipboard__clean_up_after__label">Suprimeix les entrades antigues després de</string>
-    <string name="pref__clipboard__auto_clean_sensitive__label">Suprimeix automàticament les entrades sensibles</string>
-    <string name="pref__clipboard__auto_clean_sensitive_after__label">Suprimeix automàticament les entrades sensibles després de</string>
+    <string name="pref__clipboard__auto_clean_sensitive__label">Suprimeix les entrades sensibles</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Suprimeix les entrades sensibles després de</string>
     <string name="pref__clipboard__limit_history_size__label">Límit de la mida de l\'historial</string>
     <string name="pref__clipboard__max_history_size__label">Mida màxima de l\'historial</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Esborrar el clip afecta l\'historial</string>
@@ -1023,7 +1023,7 @@
     <string name="enum__incognito_mode__dynamic_on_off" comment="Enum value label">Habilitació/Inhabililitació dinàmica</string>
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Opció recomanada. El mode incògnit s\'habilitarà o inhabilitarà dinàmicament a través de les opcions anteriors de l\'aplicació de destí o commutant-lo manualment amb l\'acció ràpida d\'incògnit a la barra intel·ligent.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Reproducció dinàmica dels sons per als esdeveniments d\'entrada, segons la configuració del sistema</string>
-    <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Reprodueix sempre els sons per als esdeveniments d\'entrada, independentment de la configuració del sistema</string>
+    <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Reprodueix sempre els sons, sigui quina sigui la configuració del sistema</string>
     <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Vibració dinàmica per als esdeveniments d\'entrada, segons la configuració del sistema</string>
     <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Vibra sempre en els esdeveniments d\'entrada, independentment de la configuració del sistema</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Sense desplaçament</string>
@@ -1193,7 +1193,7 @@
     <string name="dictate__overlay_notification_working">Transcrivint…</string>
     <string name="dictate__floating_button_title">Botó flotant</string>
     <string name="dictate__floating_button_enable_title">Botó de dictat flotant</string>
-    <string name="dictate__floating_button_enable_summary">Mostra un botó flotant per dictar a qualsevol aplicació, fins i tot quan hi ha un altre teclat actiu.</string>
+    <string name="dictate__floating_button_enable_summary">Un botó flotant per dictar a qualsevol aplicació, amb qualsevol teclat.</string>
     <string name="dictate__floating_button_off_hint">Activa’l per triar quan apareix i quin aspecte té.</string>
     <string name="dictate__floating_button_permission_group">Configuració</string>
     <string name="dictate__floating_button_service_title">Servei d’accessibilitat</string>
@@ -1767,14 +1767,14 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Indicacions de reformulació desades</string>
     <string name="dictate__floating_button_undo_failed">No s\'ha pogut desfer — pot ser que el text hagi canviat.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Copia cada dictat al porta-retalls</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Cada dictat també es copia al porta-retalls, perquè el puguis enganxar manualment si la inserció falla. Pot mostrar un avís del porta-retalls en alguns telèfons.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Desa una còpia per si la inserció falla. Alguns telèfons mostren un avís.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Els dictats només s\'insereixen, no es copien al porta-retalls.</string>
     <string name="dictate__floating_button_menu_group">Menú en mantenir premut</string>
     <string name="dictate__floating_button_menu_settings_title">Configuració de Dictate</string>
     <string name="dictate__floating_button_side_buttons_title">Botons addicionals</string>
     <string name="dictate__mappings_add">Afegeix una assignació</string>
     <string name="dictate__mappings_editor_title">Assignació</string>
-    <string name="dictate__mappings_empty_summary">Afegeix una regla per substituir automàticament paraules o frases a cada transcripció — exacta, sense tokens d\'IA.</string>
+    <string name="dictate__mappings_empty_summary">Afegeix una regla que substitueixi paraules a cada transcripció: exacta, sense tokens d\'IA.</string>
     <string name="dictate__mappings_empty_title">Encara no hi ha cap assignació</string>
     <string name="dictate__mappings_entry_summary">Regles de cerca i substitució aplicades a la transcripció</string>
     <string name="dictate__mappings_field_from">Substitueix</string>
@@ -1808,7 +1808,7 @@
     <string name="emoji__search__hint">Cerca emojis</string>
     <string name="emoji__row__open_panel">Obre tots els emojis</string>
     <string name="emoji__search__no_results">No hi ha cap emoji coincident</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Suggeriments d\'emplenament automàtic del sistema</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Emplenament automàtic del sistema</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Evita que es suggereixin paraules possiblement ofensives mentre escrius</string>
     <string name="quick_action__dictate_reinsert">Historial</string>
     <string name="quick_action__dictate_reinsert__tooltip">Obre l\'historial de dictats</string>
@@ -1821,8 +1821,8 @@
     <string name="dictate__wear_summary">Opcions per dictar des d\'un rellotge vinculat</string>
     <string name="dictate__wear_install_title">Instal\'la Dictate al teu rellotge</string>
     <string name="dictate__wear_install_summary">Obre la Play Store — en un rellotge Wear OS 3+ vinculat, tria el teu rellotge com a destinació.</string>
-    <string name="dictate__wear_auto_rewording_title">Reformula automàticament els dictats del rellotge</string>
-    <string name="dictate__wear_auto_rewording_summary">Reformula els dictats fets des del rellotge, com al telèfon.</string>
+    <string name="dictate__wear_auto_rewording_title">Reformula els dictats del rellotge</string>
+    <string name="dictate__wear_auto_rewording_summary">Igual que al telèfon.</string>
     <string name="quick_action__system_prev_input_method">Canvia el teclat</string>
     <string name="quick_action__system_prev_input_method__tooltip">Torna al teclat anterior</string>
     <string name="quick_action__system_input_method_picker">Tria el teclat</string>
@@ -1836,7 +1836,7 @@
     <string name="dictate__audio_source_unprocessed">Sense processar (cru)</string>
     <string name="dictate__audio_source_unprocessed_summary">Sense cap processament; recorre al reconeixement de veu si el teu telèfon no ho admet</string>
     <string name="dictate__trust_user_certs_title">Confia en els certificats d\'usuari</string>
-    <string name="dictate__trust_user_certs_summary">Confia en certificats de CA que has instal·lat tu mateix, per a punts auto-allotjats darrere d\'una CA privada.</string>
+    <string name="dictate__trust_user_certs_summary">Per a servidors propis amb una CA privada: accepta els certificats que has instal·lat.</string>
     <string name="dictate__client_cert_title">Certificat de client</string>
     <string name="dictate__stats_title">Estadístiques</string>
     <string name="dictate__stats_menu_summary">Paraules, temps estalviat, ratxa i més</string>
@@ -1959,7 +1959,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Accepta paraules de tots els idiomes del teclat</string>
     <string name="pref__suggestion__next_word_prediction__label">Suggeriments de paraula següent</string>
     <string name="pref__suggestion__next_word_prediction__summary">Suggereix paraules probables quan hàgiu acabat una paraula</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignora les aplicacions que desactiven els suggeriments</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignora el bloqueig de suggeriments</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Mostra\'ls igualment, excepte als camps de contrasenya</string>
     <string name="suggestion__added_to_dictionary">S\'ha afegit \"{word}\" al vostre diccionari</string>
     <string name="suggestion__already_in_dictionary">\"{word}\" ja és al vostre diccionari</string>
@@ -2489,7 +2489,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Mida dels adhesius</string>
     <string name="prefs__media__sticker_history_recent_max_size">Adhesius recents que cal conservar</string>
     <string name="prefs__media__sticker_confirm_before_insert">Confirma abans d\'enviar</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Toca un adhesiu una vegada per seleccionar-lo i una altra per enviar-lo. Un doble toc ràpid l\'envia directament</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">El primer toc selecciona l’adhesiu, el segon l’envia</string>
     <string name="prefs__media__sticker_pinned_reset">Esborra els adhesius preferits</string>
     <string name="prefs__media__sticker_history_reset">Esborra els adhesius utilitzats recentment</string>
     <string name="sticker__title">Adhesius</string>

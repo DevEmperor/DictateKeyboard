@@ -163,7 +163,7 @@
     <string name="settings__search__keywords__floating_side_buttons">annulla pausa riprendi interrompi scarta microfono auricolare cuffie bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Lingue &amp; Layout</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Visualizza i nomi delle lingue in</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Etichette dei tasti nella lingua della tastiera</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tasti nella lingua della tastiera</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Lingue della tastiera</string>
     <string name="settings__localization__group_options__label">Altre opzioni</string>
     <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Aggiungi lingua</string>
@@ -349,7 +349,7 @@
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Suoni &amp; Vibrazione</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Feedback audio / Suoni</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Attiva feedback audio</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nessuna riproduzione del suono alla battitura, indipendentemente dalle impostazioni di sistema</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nessun suono, qualunque sia l’impostazione di sistema</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Volume dei suoni di immissione</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Suoni pressione tasti</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Suoni pressione prolungata tasti</string>
@@ -358,12 +358,12 @@
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Riproduci suono allo swipe</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Feedback aptico / vibrazione</string>
     <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Abilita il feedback aptico</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nessuna riproduzione della vibrazione alla battitura, indipendentemente dalle impostazioni di sistema</string>
+    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nessuna vibrazione, qualunque sia l’impostazione di sistema</string>
     <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Modalità vibrazione</string>
     <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Durata della vibrazione</string>
     <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Resistenza alle vibrazioni</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Questa funzione richiede una componente hardware in grado di generare vibrazioni, che sembra assente nel dispositivo</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Questa funzione richiede il supporto del controllo dell\'ampiezza dell\'hardware, che manca sul tuo dispositivo</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Questo dispositivo sembra non avere un motore di vibrazione</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Questo dispositivo non può regolare l’intensità della vibrazione</string>
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Vibrazione dei tasti</string>
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibrazione dei tasti premuti a lungo</string>
     <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibrazione dell\'azione ripetuta del tasto</string>
@@ -453,7 +453,7 @@
     <string name="pref__correction__title" comment="Preference group title">Correzioni</string>
     <string name="pref__correction__auto_capitalization__label" comment="Preference title">Auto-maiuscolo</string>
     <string name="pref__correction__auto_capitalization__summary" comment="Preference summary">Rendi maiuscole le parole in base al contesto attuale</string>
-    <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Spaziatura automatica dopo la punteggiatura</string>
+    <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Spazio dopo la punteggiatura</string>
     <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Inserisci automaticamente uno spazio dopo un segno di punteggiatura</string>
     <string name="pref__correction__tighten_punctuation_spacing__label" comment="Preference title">Nessuno spazio prima della punteggiatura</string>
     <string name="pref__correction__tighten_punctuation_spacing__summary" comment="Preference summary">Rimuovi lo spazio digitato prima di . , ? !</string>
@@ -525,7 +525,7 @@
     <string name="pref__glide__show_trail__summary" comment="Preference summary">Scomparirà dopo ogni parola</string>
     <string name="pref__glide_trail_fade_duration">Tempo di dissolvenza del percorso di scorrimento</string>
     <string name="pref__glide_preview_refresh_delay">Ritardo di aggiornamento dell\'anteprima</string>
-    <string name="pref__glide__show_preview">Mostra l\'anteprima durante la digitazione a scorrimento</string>
+    <string name="pref__glide__show_preview">Anteprima durante lo scorrimento</string>
     <string name="pref__glide__show_preview__summary">Mostra la parola migliore nella barra dei suggerimenti mentre scorri</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Elimina sempre la parola</string>
     <string name="pref__glide__immediate_backspace_deletes_word__summary">Premendo Elimina subito dopo uno scorrimento si elimina l\'intera parola</string>
@@ -753,8 +753,8 @@
     <string name="pref__clipboard__limit_history_size__label">Limita le dimensioni della cronologia</string>
     <string name="pref__clipboard__max_history_size__label">Dimensione massima della cronologia</string>
     <string name="pref__clipboard__history_hide_on_paste__label">Nascondi dallo storico le parole incollate</string>
-    <string name="pref__clipboard__history_hide_on_next_text_field__label">Non mostrare lo storico quando scrivi nel campo di testo</string>
-    <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Cancellare la clip influisce sulla cronologia</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Nascondi cronologia al cambio campo</string>
+    <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Cancella anche dalla cronologia</string>
     <!-- Devtools strings -->
     <string name="devtools__title" comment="Title of Devtools screen. Translators: treat this string as 'Developer tools' for translation, except a similar short term is available for your language.">Strumenti da sviluppatore</string>
     <string name="devtools__enabled__label" comment="Label of Enable developer tools in Devtools">Abilita strumenti da sviluppatore</string>
@@ -1113,7 +1113,7 @@
     <string name="dictate__overlay_notification_working">Trascrizione…</string>
     <string name="dictate__floating_button_title">Pulsante flottante</string>
     <string name="dictate__floating_button_enable_title">Pulsante di dettatura flottante</string>
-    <string name="dictate__floating_button_enable_summary">Mostra un pulsante flottante per dettare in qualsiasi app, anche quando è attiva un’altra tastiera.</string>
+    <string name="dictate__floating_button_enable_summary">Un pulsante flottante per dettare in qualsiasi app, con qualsiasi tastiera.</string>
     <string name="dictate__floating_button_off_hint">Attivalo per scegliere quando appare e che aspetto ha.</string>
     <string name="dictate__floating_button_permission_group">Configurazione</string>
     <string name="dictate__floating_button_service_title">Servizio di accessibilità</string>
@@ -1455,7 +1455,7 @@
     <string name="dictate__output_speed_title">Velocità di digitazione</string>
     <string name="dictate__output_speed_value">{v}</string>
     <string name="dictate__resend_button_title">Pulsante reinvia</string>
-    <string name="dictate__resend_button_summary">Se la trascrizione non riesce, mostra un pulsante per riprovare con la stessa registrazione</string>
+    <string name="dictate__resend_button_summary">Se non riesce, mostra un pulsante per riprovare con la stessa registrazione</string>
     <string name="dictate__transcription_group">Trascrizione (voce → testo)</string>
     <string name="dictate__formatting_title">Formattazione &amp; vocabolario</string>
     <string name="dictate__formatting_menu_summary">Prompt di stile, parole personalizzate, sostituzioni</string>
@@ -1687,7 +1687,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Prompt di riformulazione salvati</string>
     <string name="dictate__floating_button_undo_failed">Impossibile annullare — il testo potrebbe essere cambiato.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Copia ogni dettatura negli appunti</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Ogni dettatura viene anche copiata negli appunti, così puoi incollarla manualmente se l\'inserimento non riesce. Su alcuni telefoni può mostrare un avviso degli appunti.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Tiene una copia se l’inserimento non riesce. Alcuni telefoni mostrano un avviso.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Le dettature vengono solo inserite, non copiate negli appunti.</string>
     <string name="dictate__floating_button_menu_group">Menu a pressione prolungata</string>
     <string name="dictate__floating_button_menu_settings_title">Impostazioni di Dictate</string>
@@ -1728,7 +1728,7 @@
     <string name="emoji__search__hint">Cerca emoji</string>
     <string name="emoji__row__open_panel">Apri tutte le emoji</string>
     <string name="emoji__search__no_results">Nessun emoji corrispondente</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Suggerimenti di compilazione automatica del sistema</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Compilazione automatica di sistema</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Impedisce che parole potenzialmente offensive vengano suggerite mentre digiti</string>
     <string name="quick_action__dictate_reinsert">Cronologia</string>
     <string name="quick_action__dictate_reinsert__tooltip">Apri la cronologia delle dettature</string>
@@ -1741,8 +1741,8 @@
     <string name="dictate__wear_summary">Opzioni per dettare da un orologio abbinato</string>
     <string name="dictate__wear_install_title">Installa Dictate sul tuo orologio</string>
     <string name="dictate__wear_install_summary">Apre il Play Store — su un orologio Wear OS 3+ abbinato, scegli il tuo orologio come destinazione.</string>
-    <string name="dictate__wear_auto_rewording_title">Riformula automaticamente le dettature dall\'orologio</string>
-    <string name="dictate__wear_auto_rewording_summary">Riformula le dettature dall\'orologio, come sul telefono.</string>
+    <string name="dictate__wear_auto_rewording_title">Riformula le dettature dell’orologio</string>
+    <string name="dictate__wear_auto_rewording_summary">Proprio come sul telefono.</string>
     <string name="quick_action__system_prev_input_method">Cambia tastiera</string>
     <string name="quick_action__system_prev_input_method__tooltip">Torna alla tastiera precedente</string>
     <string name="quick_action__system_input_method_picker">Scegli tastiera</string>
@@ -1879,7 +1879,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Accetta parole da tutte le lingue della tastiera</string>
     <string name="pref__suggestion__next_word_prediction__label">Suggerimenti parola successiva</string>
     <string name="pref__suggestion__next_word_prediction__summary">Suggerisce le parole probabili dopo aver completato una parola</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignora le app che disattivano i suggerimenti</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignora il blocco dei suggerimenti</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Mostrali comunque, tranne nei campi password</string>
     <string name="suggestion__added_to_dictionary">\"{word}\" aggiunto al tuo dizionario</string>
     <string name="suggestion__already_in_dictionary">\"{word}\" è già nel tuo dizionario</string>
@@ -1901,7 +1901,7 @@
     <string name="dictate__legacy_select_all">Seleziona tutto</string>
     <string name="dictate__floating_button_retry_hint">%1$s — tocca per riprovare</string>
     <string name="dictate__haptic_feedback_title">Feedback aptico</string>
-    <string name="dictate__haptic_feedback_summary">Vibra all\'avvio e all\'arresto della registrazione, quando la trascrizione è pronta e alla riscrittura.</string>
+    <string name="dictate__haptic_feedback_summary">Vibra all’avvio, all’arresto, a trascrizione pronta e alla riscrittura.</string>
     <string name="dictate__audio_source_voice_communication">Comunicazione vocale</string>
     <string name="dictate__audio_source_voice_communication_summary">Priorità massima del microfono — funziona anche se un\'altra app usa il microfono, ma può ridurre la precisione.</string>
     <string name="about__whats_new__title">Novità</string>
@@ -2409,7 +2409,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Dimensione degli adesivi</string>
     <string name="prefs__media__sticker_history_recent_max_size">Adesivi recenti da conservare</string>
     <string name="prefs__media__sticker_confirm_before_insert">Conferma prima di inviare</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Tocca uno sticker una volta per selezionarlo e di nuovo per inviarlo. Un doppio tocco rapido lo invia subito</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">Il primo tocco seleziona lo sticker, il secondo lo invia</string>
     <string name="prefs__media__sticker_pinned_reset">Cancella gli adesivi preferiti</string>
     <string name="prefs__media__sticker_history_reset">Cancella gli adesivi usati di recente</string>
     <string name="sticker__title">Adesivi</string>

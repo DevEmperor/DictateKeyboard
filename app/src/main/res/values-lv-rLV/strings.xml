@@ -397,13 +397,13 @@
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Skaņas un vibrācija</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Dzirdamā atgriezeniskā saite / Skaņas</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Iespējot dzirdamo atgriezenisko saiti</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nekad neatskaņot ievades notikumu skaņas neatkarīgi no tā, kādi ir sistēmas uzstādījumi</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nekad neatskaņot skaņas, lai kādi būtu sistēmas iestatījumi</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Ievades notikumu skaņu skaļums</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Taustiņu nospiešanas skaņas</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Ilgas taustiņu nospiešanas skaņas</string>
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Taustiņa atkārtošanās skaņas</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Pavilkšanas kustību skaņas</string>
-    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Pavilkšanas pārvietošanās kustības skaņas</string>
+    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Pārvietošanas žesta skaņas</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Taustes efekti / Vibrācija</string>
     <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Iespējot sajūtu atgriezenisko saiti</string>
     <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Izslēgt vibrāciju neatkarīgi no sistēmas iestatījumiem</string>
@@ -464,7 +464,7 @@
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Taustiņa piespiešana</string>
     <string name="pref__keyboard__popup_enabled__label" comment="Preference title">Uznirstošā lodziņa redzamība</string>
     <string name="pref__keyboard__popup_enabled__summary" comment="Preference summary">Rādīt uznirstošo lodziņu, kad tiek nospiests taustiņš</string>
-    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Uzsvara zīmes ietver zīmju uznirstošos lodziņus</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Simboli uzsvara zīmju lodziņos</string>
     <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Pievieno zīmju uznirstošos lodziņus noklusējuma izkārtojuma uzsvara zīmēm</string>
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Ilgas taustiņa piespiešanas aizture</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Atstarpes taustiņš atgriežas pie burtiem</string>
@@ -573,7 +573,7 @@
     <string name="pref__glide__show_trail__summary" comment="Preference summary">Izzudīs pēc katra vārda</string>
     <string name="pref__glide_trail_fade_duration">Slīdēšanas pēdu izzušanas laiks</string>
     <string name="pref__glide_preview_refresh_delay">Priekšskatīt atsvaidzināšanas aizkavi</string>
-    <string name="pref__glide__show_preview">Rādīt priekšskatījumu slīdošās rakstīšanas laikā</string>
+    <string name="pref__glide__show_preview">Priekšskatījums slīdošajā rakstīšanā</string>
     <string name="pref__glide__show_preview__summary">Slīdēšanas laikā rādīt labāko vārdu ieteikumu joslā</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Vienmēr izdzēst vārdu</string>
     <string name="pref__glide__immediate_backspace_deletes_word__summary">Dzēšanas taustiņa nospiešana uzreiz pēc slidināšanas izdzēš visu vārdu</string>
@@ -823,7 +823,7 @@
     <string name="pref__clipboard__limit_history_size__label">Ierobežot vēstures lielumu</string>
     <string name="pref__clipboard__max_history_size__label">Lielākais pieļaujamais vēstures lielums</string>
     <string name="pref__clipboard__history_hide_on_paste__label">Paslēpt vēsturi pēc ielīmēšanas</string>
-    <string name="pref__clipboard__history_hide_on_next_text_field__label">Paslēpt vēsturi pēc pāriešanas uz nākamo teksta lauku</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Paslēpt vēsturi, mainot teksta lauku</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Vienuma notīrīšana ietekmē vēsturi</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Galvenā vienuma notīrīšana noņem to arī no vēstures, ja tas nav piesprausts</string>
     <string name="send_to_clipboard__unknown_error">Radusies nezināma kļūda. Lūgums vēlāk mēģināt vēlreiz.</string>
@@ -1508,7 +1508,7 @@
     <string name="dictate__proxy_title">Starpniekserveris</string>
     <string name="dictate__proxy_summary_off">Izslēgts · tiešs savienojums</string>
     <string name="dictate__proxy_enabled_title">Izmantot starpniekserveri</string>
-    <string name="dictate__proxy_enabled_summary">Novirzīt visus API savienojumus ar pakalpojumu sniedzējiem caur starpniekserveri</string>
+    <string name="dictate__proxy_enabled_summary">Visi savienojumi ar pakalpojumu sniedzējiem iet caur starpniekserveri</string>
     <string name="dictate__proxy_server_group">Starpniekserveris</string>
     <string name="dictate__proxy_type_title">Veids</string>
     <string name="dictate__proxy_type_http">HTTP</string>
@@ -1842,7 +1842,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Saglabātie pārformulēšanas norādījumi</string>
     <string name="dictate__floating_button_undo_failed">Neizdevās atsaukt — teksts, iespējams, ir mainījies.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Kopēt katru diktātu starpliktuvē</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Katrs diktāts tiek arī kopēts starpliktuvē, lai to varētu ielīmēt manuāli, ja ievietošana neizdodas. Dažos tālruņos var parādīt starpliktuves paziņojumu.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Saglabā kopiju, ja ievietošana neizdodas. Daži tālruņi parāda paziņojumu.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Diktāti tiek tikai ievietoti, nevis kopēti starpliktuvē.</string>
     <string name="dictate__floating_button_menu_group">Turēšanas izvēlne</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate iestatījumi</string>
@@ -1883,7 +1883,7 @@
     <string name="emoji__search__hint">Meklēt emocijzīmes</string>
     <string name="emoji__row__open_panel">Atvērt visas emocijzīmes</string>
     <string name="emoji__search__no_results">Nav atbilstošu emocijzīmju</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Sistēmas automātiskās aizpildes ieteikumi</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Sistēmas automātiskā aizpilde</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Neļauj rakstīšanas laikā ieteikt iespējami aizskarošus vārdus</string>
     <string name="quick_action__dictate_reinsert">Vēsture</string>
     <string name="quick_action__dictate_reinsert__tooltip">Atvērt diktēšanas vēsturi</string>
@@ -1896,8 +1896,8 @@
     <string name="dictate__wear_summary">Diktēšanas opcijas no savienota pulksteņa</string>
     <string name="dictate__wear_install_title">Instalēt Dictate savā pulkstenī</string>
     <string name="dictate__wear_install_summary">Atver Play Store — savienotā Wear OS 3+ pulkstenī izvēlies pulksteni kā mērķi.</string>
-    <string name="dictate__wear_auto_rewording_title">Automātiski pārformulēt pulksteņa diktātus</string>
-    <string name="dictate__wear_auto_rewording_summary">Pārformulējiet pulksteņa diktātus, tāpat kā tālrunī.</string>
+    <string name="dictate__wear_auto_rewording_title">Pārformulēt pulksteņa diktātus</string>
+    <string name="dictate__wear_auto_rewording_summary">Tāpat kā tālrunī.</string>
     <string name="quick_action__system_prev_input_method">Mainīt tastatūru</string>
     <string name="quick_action__system_prev_input_method__tooltip">Pārslēgties atpakaļ uz iepriekšējo tastatūru</string>
     <string name="quick_action__system_input_method_picker">Izvēlēties tastatūru</string>
@@ -2056,7 +2056,7 @@
     <string name="dictate__legacy_select_all">Atlasīt visu</string>
     <string name="dictate__floating_button_retry_hint">%1$s — pieskaries, lai mēģinātu vēlreiz</string>
     <string name="dictate__haptic_feedback_title">Haptiskā atsauce</string>
-    <string name="dictate__haptic_feedback_summary">Vibrē, sākot vai apturot ierakstu, kad transkripcija ir gatava un veicot pārformulēšanu.</string>
+    <string name="dictate__haptic_feedback_summary">Vibrē sākumā un beigās, kad transkripcija ir gatava, un pārformulējot.</string>
     <string name="dictate__audio_source_voice_communication">Balss saziņa</string>
     <string name="dictate__audio_source_voice_communication_summary">Augstākā mikrofona prioritāte — darbojas, kad citā lietotnē tiek izmantots mikrofons, taču var samazināt precizitāti.</string>
     <string name="about__whats_new__title">Jaunumi</string>
@@ -2564,7 +2564,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Uzlīmju izmērs</string>
     <string name="prefs__media__sticker_history_recent_max_size">Saglabājamo nesen lietoto uzlīmju skaits</string>
     <string name="prefs__media__sticker_confirm_before_insert">Apstiprināt pirms nosūtīšanas</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Pieskarieties uzlīmei vienreiz, lai to atlasītu, un vēlreiz, lai nosūtītu. Ātrs dubultskāriens nosūta uzreiz</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">Pirmais pieskāriens atlasa uzlīmi, otrais to nosūta</string>
     <string name="prefs__media__sticker_pinned_reset">Notīrīt izlases uzlīmes</string>
     <string name="prefs__media__sticker_history_reset">Notīrīt nesen lietotās uzlīmes</string>
     <string name="sticker__title">Uzlīmes</string>

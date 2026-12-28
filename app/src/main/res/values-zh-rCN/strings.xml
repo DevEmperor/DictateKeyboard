@@ -1881,7 +1881,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">已保存的改写提示词</string>
     <string name="dictate__floating_button_undo_failed">无法撤销——文本可能已更改。</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">将每次听写复制到剪贴板</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">每次听写也会复制到剪贴板，这样即使插入失败也能手动粘贴。在某些手机上可能会显示剪贴板提示。</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">保留一份副本，插入失败时可手动粘贴。部分手机会显示提示。</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">听写仅插入，不复制到剪贴板。</string>
     <string name="dictate__floating_button_menu_group">长按菜单</string>
     <string name="dictate__floating_button_menu_settings_title">Dictate 设置</string>
@@ -1935,7 +1935,7 @@
     <string name="dictate__wear_install_title">在手表上安装 Dictate</string>
     <string name="dictate__wear_install_summary">打开 Play Store——在已配对的 Wear OS 3+ 手表上，选择手表作为安装目标。</string>
     <string name="dictate__wear_auto_rewording_title">自动改写手表听写</string>
-    <string name="dictate__wear_auto_rewording_summary">像在手机上一样改写手表听写。</string>
+    <string name="dictate__wear_auto_rewording_summary">与手机上相同。</string>
     <string name="quick_action__system_prev_input_method">切换键盘</string>
     <string name="quick_action__system_prev_input_method__tooltip">切换回上一个键盘</string>
     <string name="quick_action__system_input_method_picker">选择键盘</string>

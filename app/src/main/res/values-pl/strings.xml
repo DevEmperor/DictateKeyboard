@@ -443,11 +443,11 @@
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Dźwięki &amp; Wibracje</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Feedback audio / Dźwięki</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Włącz feedback audio</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nigdy nie odtwarzaj dźwięku dla zdarzeń wejściowych, niezależnie od ustawień systemowych</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nigdy nie odtwarzaj dźwięków, niezależnie od ustawień systemu</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Głośność dźwięku dla zdarzeń wejściowych</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Dźwięki naciskania klawiszy</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Dźwięki długiego naciśnięcia klawisza</string>
-    <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Dźwięki powtórzonego wciśnięcia klawisza</string>
+    <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Dźwięki powtarzania klawisza</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Dźwięki przesuwania gestami</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Dźwięk przesuwania gestami</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Feedback dotyku / Wibracje</string>
@@ -460,7 +460,7 @@
     <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Ta funkcja wymaga obsługi sprzętowej kontroli amplitudy, której brakuje na Twoim urządzeniu</string>
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Wibracja po naciśnięciu klawisza</string>
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Wibracje przy długim naciśnięciu klawisza</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Wibracja powtórzonego wciśnięcia klawisza</string>
+    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Wibracja powtarzania klawisza</string>
     <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Wibracja machnięcia gestem</string>
     <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Wibracja machnięcia gestem</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">np. klawisze, przyciski, zakładki emoji</string>
@@ -619,7 +619,7 @@
     <string name="pref__glide__show_trail__summary" comment="Preference summary">Zniknie po każdym słowie</string>
     <string name="pref__glide_trail_fade_duration">Czas zaniku śladów gestów pisania</string>
     <string name="pref__glide_preview_refresh_delay">Opóźnienie odświeżania podglądu</string>
-    <string name="pref__glide__show_preview">Pokaż podgląd podczas wykonywania gestów pisania</string>
+    <string name="pref__glide__show_preview">Podgląd podczas pisania gestami</string>
     <string name="pref__glide__show_preview__summary">Pokazuj najlepsze słowo na pasku sugestii podczas przesuwania</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Zawsze usuwaj słowo</string>
     <string name="pref__glide__immediate_backspace_deletes_word__summary">Naciśnięcie klawisza delete zaraz po przesunięciu usuwa całe słowo</string>
@@ -864,12 +864,12 @@
     <string name="pref__clipboard__enable_clipboard_history__summary">Zachowaj elementy schowka, aby mieć do nich szybki dostęp</string>
     <string name="pref__clipboard__clean_up_old__label">Posprzątaj stare elementy</string>
     <string name="pref__clipboard__clean_up_after__label">Posprzątaj stare elementy po</string>
-    <string name="pref__clipboard__auto_clean_sensitive__label">Automatyczne czyszczenie wrażliwych elementów</string>
-    <string name="pref__clipboard__auto_clean_sensitive_after__label">Automatyczne czyszczenie wrażliwych elementów po</string>
+    <string name="pref__clipboard__auto_clean_sensitive__label">Czyść wrażliwe elementy</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Czyść wrażliwe elementy po</string>
     <string name="pref__clipboard__limit_history_size__label">Ograniczenie rozmiaru historii</string>
     <string name="pref__clipboard__max_history_size__label">Maksymalny rozmiar historii</string>
     <string name="pref__clipboard__history_hide_on_paste__label">Ukryj historię wklejania</string>
-    <string name="pref__clipboard__history_hide_on_next_text_field__label">Ukryj historię w następnym polu tekstowym</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Ukryj historię w następnym polu</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Czyszczenie klipu wpływa na historię</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Usunięcie głównego klipu powoduje również usunięcie go z historii, jeśli nie został przypięty</string>
     <string name="send_to_clipboard__unknown_error">Wystąpił nieoczekiwany błąd. Proszę spróbować ponownie!</string>
@@ -1333,7 +1333,7 @@
     <string name="dictate__overlay_notification_working">Przepisywanie…</string>
     <string name="dictate__floating_button_title">Pływający przycisk</string>
     <string name="dictate__floating_button_enable_title">Pływający przycisk dyktowania</string>
-    <string name="dictate__floating_button_enable_summary">Pokazuj pływający przycisk do dyktowania w dowolnej aplikacji, nawet gdy aktywna jest inna klawiatura.</string>
+    <string name="dictate__floating_button_enable_summary">Pływający przycisk do dyktowania w każdej aplikacji, z każdą klawiaturą.</string>
     <string name="dictate__floating_button_off_hint">Włącz go, aby wybrać, kiedy się pojawia i jak wygląda.</string>
     <string name="dictate__floating_button_permission_group">Konfiguracja</string>
     <string name="dictate__floating_button_service_title">Usługa ułatwień dostępu</string>
@@ -1681,7 +1681,7 @@
     <string name="dictate__output_speed_title">Szybkość pisania</string>
     <string name="dictate__output_speed_value">{v}</string>
     <string name="dictate__resend_button_title">Przycisk ponownego wysłania</string>
-    <string name="dictate__resend_button_summary">Jeśli transkrypcja się nie powiedzie, pokaż przycisk do ponowienia z tym samym nagraniem</string>
+    <string name="dictate__resend_button_summary">Po błędzie pokazuje przycisk do ponowienia z tym samym nagraniem</string>
     <string name="dictate__transcription_group">Transkrypcja (mowa → tekst)</string>
     <string name="dictate__formatting_title">Formatowanie &amp; słownictwo</string>
     <string name="dictate__formatting_menu_summary">Monit stylu, własne słowa, zamiany</string>
@@ -1915,7 +1915,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Zapisane polecenia przeformułowania</string>
     <string name="dictate__floating_button_undo_failed">Nie można cofnąć — tekst mógł się zmienić.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Kopiuj każde dyktowanie do schowka</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Każde dyktowanie jest też kopiowane do schowka, więc możesz wkleić je ręcznie, jeśli wstawianie się nie powiedzie. Na niektórych telefonach może pokazać powiadomienie schowka.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Kopia na wypadek błędu wstawiania. Niektóre telefony pokazują powiadomienie.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Dyktowania są tylko wstawiane, nie kopiowane do schowka.</string>
     <string name="dictate__floating_button_menu_group">Menu po przytrzymaniu</string>
     <string name="dictate__floating_button_menu_settings_title">Ustawienia Dictate</string>
@@ -1956,7 +1956,7 @@
     <string name="emoji__search__hint">Szukaj emoji</string>
     <string name="emoji__row__open_panel">Otwórz wszystkie emoji</string>
     <string name="emoji__search__no_results">Brak pasujących emoji</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Systemowe podpowiedzi autouzupełniania</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Systemowe autouzupełnianie</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Zapobiega podpowiadaniu potencjalnie obraźliwych słów podczas pisania</string>
     <string name="quick_action__dictate_reinsert">Historia</string>
     <string name="quick_action__dictate_reinsert__tooltip">Otwórz historię dyktowania</string>
@@ -1969,8 +1969,8 @@
     <string name="dictate__wear_summary">Opcje dyktowania ze sparowanego zegarka</string>
     <string name="dictate__wear_install_title">Zainstaluj Dictate na zegarku</string>
     <string name="dictate__wear_install_summary">Otwiera Play Store — na sparowanym zegarku Wear OS 3+ wybierz zegarek jako cel.</string>
-    <string name="dictate__wear_auto_rewording_title">Automatyczne przeredagowanie dyktowań z zegarka</string>
-    <string name="dictate__wear_auto_rewording_summary">Przeredaguj dyktowania z zegarka, tak jak w telefonie.</string>
+    <string name="dictate__wear_auto_rewording_title">Przeredaguj dyktowania z zegarka</string>
+    <string name="dictate__wear_auto_rewording_summary">Tak samo jak na telefonie.</string>
     <string name="quick_action__system_prev_input_method">Zmień klawiaturę</string>
     <string name="quick_action__system_prev_input_method__tooltip">Wróć do poprzedniej klawiatury</string>
     <string name="quick_action__system_input_method_picker">Wybierz klawiaturę</string>
@@ -2107,7 +2107,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Akceptuj słowa ze wszystkich języków klawiatury</string>
     <string name="pref__suggestion__next_word_prediction__label">Podpowiedzi następnego słowa</string>
     <string name="pref__suggestion__next_word_prediction__summary">Proponuje prawdopodobne następne słowa po zakończeniu słowa</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignoruj aplikacje wyłączające podpowiedzi</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignoruj blokadę podpowiedzi</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Pokazuj je mimo to, poza polami haseł</string>
     <string name="suggestion__added_to_dictionary">Dodano \"{word}\" do słownika</string>
     <string name="suggestion__already_in_dictionary">\"{word}\" jest już w słowniku</string>
@@ -2129,7 +2129,7 @@
     <string name="dictate__legacy_select_all">Zaznacz wszystko</string>
     <string name="dictate__floating_button_retry_hint">%1$s — dotknij, aby ponowić</string>
     <string name="dictate__haptic_feedback_title">Wibracje</string>
-    <string name="dictate__haptic_feedback_summary">Wibruje przy starcie/stopie nagrywania, gdy transkrypcja jest gotowa i przy przeredagowaniu.</string>
+    <string name="dictate__haptic_feedback_summary">Wibruje na początku i końcu, po transkrypcji i przy przeredagowaniu.</string>
     <string name="dictate__audio_source_voice_communication">Komunikacja głosowa</string>
     <string name="dictate__audio_source_voice_communication_summary">Najwyższy priorytet mikrofonu — działa, gdy inna aplikacja używa mikrofonu, ale może obniżyć dokładność.</string>
     <string name="about__whats_new__title">Nowości</string>
@@ -2635,9 +2635,9 @@
     <string name="prefs__media__sticker_rescan">Wczytaj folder ponownie</string>
     <string name="prefs__media__sticker_rescan__summary">Użyj po dodaniu lub usunięciu plików</string>
     <string name="prefs__media__sticker_thumbnail_size">Rozmiar naklejek</string>
-    <string name="prefs__media__sticker_history_recent_max_size">Liczba zapamiętanych ostatnio używanych naklejek</string>
+    <string name="prefs__media__sticker_history_recent_max_size">Zapamiętane ostatnio używane naklejki</string>
     <string name="prefs__media__sticker_confirm_before_insert">Potwierdzaj przed wysłaniem</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Dotknij naklejki raz, aby ją wybrać, i ponownie, aby wysłać. Szybkie dwukrotne dotknięcie wysyła od razu</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">Pierwsze dotknięcie wybiera naklejkę, drugie ją wysyła</string>
     <string name="prefs__media__sticker_pinned_reset">Wyczyść ulubione naklejki</string>
     <string name="prefs__media__sticker_history_reset">Wyczyść ostatnio używane naklejki</string>
     <string name="sticker__title">Naklejki</string>

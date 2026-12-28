@@ -26,7 +26,7 @@
     <string name="prefs__media__emoji_history_pinned_reset">Нулиране на закачените емоции</string>
     <string name="prefs__media__emoji_history_reset">Нулиране на последните емоции</string>
     <string name="prefs__media__emoji_suggestion__title" comment="Preference group title">Предложения за емоции</string>
-    <string name="prefs__media__emoji_suggestion_enabled" comment="Preference title">Включване на предложенията за емоции</string>
+    <string name="prefs__media__emoji_suggestion_enabled" comment="Preference title">Предложения за емоции</string>
     <string name="prefs__media__emoji_suggestion_enabled__summary" comment="Preference summary">Показва предложения за емоции докато въвеждате</string>
     <string name="prefs__media__emoji_suggestion_type" comment="Preference title">Вид на задействането</string>
     <string name="prefs__media__emoji_suggestion_update_history" comment="Preference title">Обновяване на историята на емоциите</string>
@@ -170,7 +170,7 @@
     <string name="settings__search__keywords__floating_side_buttons">отмяна отказ пауза спиране продължаване микрофон слушалки bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Езици и подредби</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Изписване на езиците на</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Надписи на клавишите на езика на клавиатурата</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Клавиши на езика на клавиатурата</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Езици на клавиатурата</string>
     <string name="settings__localization__group_options__label">Още опции</string>
     <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Добавяне на език</string>
@@ -443,24 +443,24 @@
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Звук и вибрация</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Звукова обратна връзка / звуци</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Звукова обратна връзка</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Не се изпълняват звуци при събития на въвеждане, независимо от системните настройки</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Никога не пуска звуци, независимо от системните настройки</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Сила на звука при събития на въвеждане</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Звук при докосване на клавиш</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Звук при задържане на клавиш</string>
-    <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Звук при продължително задържане на клавиш</string>
+    <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Звук при повтаряне на клавиш</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Звук при жестове</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Звук при движение на жест</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Тактилна обратна връзка / вибрация</string>
     <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Тактилна обратна връзка</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Без вибриране при събития на въвеждане, независимо от системните настройки</string>
+    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Никога не вибрира, независимо от системните настройки</string>
     <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Режим на вибриране</string>
     <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Продължителност на вибрацията</string>
     <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Сила на вибрацията</string>
     <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Тази възможност изисква модул за вибрации, какъвто изглежда липсва на устройството</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Тази възможност изисква поддръжка на апаратен контрол на амплитудата, каквато липсва на устройството</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Това устройство не може да регулира силата на вибрацията</string>
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Вибрация при докосване на клавиш</string>
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Вибрация при задържане на клавиш</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Вибрация при продължително задържане на клавиш</string>
+    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Вибрация при повтаряне на клавиш</string>
     <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Вибриране при жестове</string>
     <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Вибриране при движение на жест</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">пример: клавиши, бутони, раздели на емоции</string>
@@ -514,7 +514,7 @@
     <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Добавят се подсказки със символи към подразбираната подредба</string>
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Закъснение при задържане на клавиш</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Интервалът връща към буквите</string>
-    <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">В подредбата със символи/цифри интервалът връща към буквената клавиатура.</string>
+    <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">При символи и цифри интервалът връща към буквите.</string>
     <string name="pref__keyboard__enter_sends_key_press__label">Enter като натискане на клавиш</string>
     <string name="pref__keyboard__enter_sends_key_press__summary">За терминали: Enter изпълнява реда. Задръжте за нов ред.</string>
     <string name="settings__search__keywords__enter_key_press">терминал Termius Termux SSH команден ред конзола клавиш Enter Return изпълнение изпращане</string>
@@ -545,13 +545,13 @@
     <string name="pref__suggestion__api30_inline_suggestions_enabled__summary" comment="Preference summary">Показване на предложения от услугите за автоматично попълване</string>
     <string name="pref__suggestion__incognito_mode__label" comment="Label of Incognito mode preference in Typing">Поверителен режим</string>
     <string name="pref__correction__title" comment="Preference group title">Корекции</string>
-    <string name="pref__correction__auto_capitalization__label" comment="Preference title">Автоматично въвеждане на главни букви</string>
+    <string name="pref__correction__auto_capitalization__label" comment="Preference title">Автоматични главни букви</string>
     <string name="pref__correction__auto_capitalization__summary" comment="Preference summary">Използват се главни букви въз основа на контекста на въвеждане</string>
-    <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Автом. поставяне на интервал след пунктуац. знак</string>
+    <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Интервал след пунктуация</string>
     <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Автоматично се поставят интервали след пунктуационните знаци</string>
-    <string name="pref__correction__tighten_punctuation_spacing__label" comment="Preference title">Премахване на интервал пред пунктуацията</string>
+    <string name="pref__correction__tighten_punctuation_spacing__label" comment="Preference title">Без интервал пред пунктуация</string>
     <string name="pref__correction__tighten_punctuation_spacing__summary" comment="Preference summary">Премахва се интервалът, въведен пред . , ? !</string>
-    <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Запомняне на състоянието на клавиш Caps Lock</string>
+    <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Запомняне на Caps Lock</string>
     <string name="pref__correction__remember_caps_lock_state__summary" comment="Preference summary">Клавишът Caps Lock се оставя включен при преместване в друго текстово поле</string>
     <string name="pref__correction__double_space_period__label" comment="Preference title">Двукратно натискане на интервала</string>
     <string name="enum__double_space_action__punctuation" comment="Enum value label">Край на изречение</string>
@@ -611,7 +611,7 @@
     <string name="settings__udm__dialog__shortcut_error_invalid">Прекият път е една дума — без интервали, запетаи и точка и запетая.</string>
     <string name="settings__udm__dialog__locale_label" comment="Label for the language code in the user dictionary add/edit dialog">Код на езика (по избор)</string>
     <string name="settings__udm__dialog__locale_error_invalid" comment="Error label for the language code in the user dictionary add/edit dialog">Кодът на езика не отговаря на синтаксиса. Трябва да бъде или само език (bg), или език и държава (bg_BG), или език, държава и азбука (bg_BG-cyrillic).</string>
-    <string name="settings__gestures__title" comment="Title of Gestures screen">Жестове и въвеждане чрез плъзгане</string>
+    <string name="settings__gestures__title" comment="Title of Gestures screen">Жестове</string>
     <string name="pref__glide__title" comment="Preference group title">Въвеждане чрез плъзгане</string>
     <string name="pref__glide__enabled__label" comment="Preference title">Въвеждане чрез плъзгане</string>
     <string name="pref__glide__enabled__summary" comment="Preference summary">Думите се въвеждат чрез плъзгане на пръст върху буквите ѝ</string>
@@ -650,7 +650,7 @@
     <string name="pref__other__settings_theme__amoled_dark" comment="Possible value of Settings theme preference in Other">Тъмна AMOLED</string>
     <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">Допълнителен цвят на настройките</string>
     <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Език на настройките</string>
-    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Пиктограма на приложението на началния екран</string>
+    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Икона на началния екран</string>
     <string name="pref__other__clear_cache__label">Изчистване на кеша</string>
     <string name="pref__other__clear_cache__summary">Временни файлове: {size}</string>
     <string name="pref__other__clear_cache__confirm">Изчисти</string>
@@ -850,7 +850,7 @@
     <string name="pref__clipboard__group_clipboard_suggestion__label">Предложения от междинната памет</string>
     <string name="pref__clipboard__group_copy_paste__label">Копиране и поставяне</string>
     <string name="pref__clipboard__group_internal__label">Собствена междинна памет на Dictate</string>
-    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Предложения от съдържанието на междинната памет</string>
+    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Предложения от междинната памет</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Изрязване при копиране</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Премахва интервалите и новите редове в краищата</string>
     <string name="pref__clipboard__suggestion_enabled__summary" comment="Preference summary">Предлага вече копирано съдържание</string>
@@ -958,7 +958,7 @@
     <string name="ext__editor__create_component__from_existing">От съществуваща</string>
     <string name="ext__editor__create_component__from_empty_warning">Създаването и настройката на празен компонент може да ви затрудни ако сте нов потребител на {app_name} и не сте запознати със спецификите. В такъв случай по-добре копирайте съществуващ компонент и го променете според нуждите си.</string>
     <string name="ext__editor__edit_component__title">Редактиране на компонент</string>
-    <string name="ext__editor__edit_component__title_theme">Редактиране на компонент-тема</string>
+    <string name="ext__editor__edit_component__title_theme">Редактиране на компонент</string>
     <string name="ext__export__success">Темата е изнесена успешно!</string>
     <string name="ext__export__failure">Грешка при изнасяне на разширение: {error_message}</string>
     <string name="ext__import__success">Темата е внесена успешно!</string>
@@ -1318,7 +1318,7 @@
     <string name="dictate__overlay_notification_working">Транскрибиране…</string>
     <string name="dictate__floating_button_title">Плаващ бутон</string>
     <string name="dictate__floating_button_enable_title">Плаващ бутон за диктуване</string>
-    <string name="dictate__floating_button_enable_summary">Показвай плаващ бутон за диктуване във всяко приложение, дори когато е активна друга клавиатура.</string>
+    <string name="dictate__floating_button_enable_summary">Плаващ бутон за диктуване във всяко приложение, с всяка клавиатура.</string>
     <string name="dictate__floating_button_off_hint">Включете го, за да изберете кога се показва и как изглежда.</string>
     <string name="dictate__floating_button_permission_group">Настройка</string>
     <string name="dictate__floating_button_service_title">Услуга за достъпност</string>
@@ -1371,7 +1371,7 @@
     <string name="dictate__floating_button_no_prompts">Все още няма подкани за преформулиране — добавете в настройките на Dictate.</string>
     <string name="dictate__floating_button_remember_position_summary_off">Една обща позиция за всички приложения.</string>
     <string name="dictate__floating_button_remember_position_summary_on">Всяко приложение запазва собствена позиция на бутона.</string>
-    <string name="dictate__floating_button_remember_position_title">Запомняй позицията за всяко приложение</string>
+    <string name="dictate__floating_button_remember_position_title">Отделна позиция за приложение</string>
     <string name="dictate__floating_button_size_large">Голям</string>
     <string name="dictate__floating_button_size_medium">Среден</string>
     <string name="dictate__floating_button_size_small">Малък</string>
@@ -1498,7 +1498,7 @@
     <string name="dictate__providers_cap_stt">Транскрибиране</string>
     <string name="dictate__providers_cap_chat">Преформулиране</string>
     <string name="dictate__providers_add_custom">Добавяне на собствен сървър</string>
-    <string name="dictate__providers_add_custom_summary">Собствен хостинг или всяка крайна точка, съвместима с OpenAI — за разпознаване на реч и преформулиране</string>
+    <string name="dictate__providers_add_custom_summary">Собствен сървър или адрес, съвместим с OpenAI — за реч в текст и преформулиране</string>
     <string name="dictate__providers_add">Добавяне на доставчик</string>
     <string name="dictate__providers_search">Търсене на доставчици</string>
     <string name="dictate__providers_filter_eu">ЕС</string>
@@ -1660,7 +1660,7 @@
     <string name="dictate__output_speed_title">Скорост на изписване</string>
     <string name="dictate__output_speed_value">{v}</string>
     <string name="dictate__resend_button_title">Бутон за повторно изпращане</string>
-    <string name="dictate__resend_button_summary">Ако транскрибирането е неуспешно, показвай бутон за повторен опит със същия запис</string>
+    <string name="dictate__resend_button_summary">При неуспех показва бутон за нов опит със същия запис</string>
     <string name="dictate__transcription_group">Транскрибиране (реч → текст)</string>
     <string name="dictate__formatting_title">Форматиране &amp; речник</string>
     <string name="dictate__formatting_menu_summary">Промпт за стил, персонализирани думи, замени</string>
@@ -1734,7 +1734,7 @@
     <string name="dictate__command_word_info_title">За командната дума</string>
     <string name="dictate__command_word_info_description">Обикновено Dictate записва това, което казвате. Ако е зададена командна дума, диктовка, която започва с нея, става инструкция: думата се премахва, а останалото се изпраща към ИИ заедно с избрания текст, ако има такъв.\n\n„Джарвис, направи това по-официално“ пренаписва селекцията. „Джарвис, коя е столицата на Япония“ изписва отговора в полето. Това е същият бутон за гласова инструкция, само че извикан с дума вместо с докосване.\n\nДумата важи само в самото начало на диктовката и само като цяла дума — изберете нещо, с което рядко започвате изречение.</string>
     <string name="dictate__auto_formatting_title">Автоматично форматиране</string>
-    <string name="dictate__auto_formatting_summary">Превръщай изговорени указания за форматиране в Markdown (заглавия, списъци, …)</string>
+    <string name="dictate__auto_formatting_summary">Превръща изговорени указания в Markdown (заглавия, списъци, …)</string>
     <string name="dictate__system_prompt_title">Инструкция за преформулиране</string>
     <string name="dictate__system_prompt_custom_title">Персонализирана системна подкана</string>
     <string name="dictate__system_prompt_custom_placeholder">Указание, добавяно към всяка заявка за преформулиране</string>
@@ -1891,15 +1891,15 @@
     <string name="dictate__providers_transcription_with_fallback">{provider} · Резервен вариант: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Запазени промптове за преформулиране</string>
     <string name="dictate__floating_button_undo_failed">Отмяната е невъзможна — текстът може да е променен.</string>
-    <string name="dictate__floating_button_copy_to_clipboard_title">Копиране на всяка диктовка в клипборда</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Всяка диктовка се копира и в клипборда, за да можете да я поставите ръчно, ако вмъкването се провали. На някои телефони може да покаже известие за клипборда.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_title">Копиране на диктовките в клипборда</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Пази копие, ако вмъкването се провали. Някои телефони показват известие.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Диктовките само се вмъкват, но не се копират в клипборда.</string>
     <string name="dictate__floating_button_menu_group">Меню при задържане</string>
     <string name="dictate__floating_button_menu_settings_title">Настройки на Dictate</string>
     <string name="dictate__floating_button_side_buttons_title">Допълнителни бутони</string>
     <string name="dictate__mappings_add">Добавяне на правило</string>
     <string name="dictate__mappings_editor_title">Правило</string>
-    <string name="dictate__mappings_empty_summary">Добавете правило за автоматична замяна на думи или фрази във всяка транскрипция — точно, без ИИ токени.</string>
+    <string name="dictate__mappings_empty_summary">Добавете правило, което заменя думи във всяка транскрипция — точно, без ИИ токени.</string>
     <string name="dictate__mappings_empty_title">Все още няма правила</string>
     <string name="dictate__mappings_entry_summary">Правила за намиране и замяна, прилагани върху транскрипцията</string>
     <string name="dictate__mappings_field_from">Замяна на</string>
@@ -1933,7 +1933,7 @@
     <string name="emoji__search__hint">Търсене на емоджи</string>
     <string name="emoji__row__open_panel">Отваряне на всички емоджита</string>
     <string name="emoji__search__no_results">Няма съвпадащи емоджи</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Системни предложения за автоматично попълване</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Системно автопопълване</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Предотвратява предлагането на потенциално обидни думи, докато пишете</string>
     <string name="quick_action__dictate_reinsert">История</string>
     <string name="quick_action__dictate_reinsert__tooltip">Отваряне на историята на диктовките</string>
@@ -1946,8 +1946,8 @@
     <string name="dictate__wear_summary">Опции за диктуване от сдвоен часовник</string>
     <string name="dictate__wear_install_title">Инсталиране на Dictate на часовника ви</string>
     <string name="dictate__wear_install_summary">Отваря Play Store — на сдвоен часовник с Wear OS 3+ изберете часовника си като цел.</string>
-    <string name="dictate__wear_auto_rewording_title">Авт. преформулиране на диктовки от часовника</string>
-    <string name="dictate__wear_auto_rewording_summary">Преформулирайте диктовките от часовника, както на телефона.</string>
+    <string name="dictate__wear_auto_rewording_title">Преформулиране от часовника</string>
+    <string name="dictate__wear_auto_rewording_summary">Точно както на телефона.</string>
     <string name="quick_action__system_prev_input_method">Смяна на клавиатура</string>
     <string name="quick_action__system_prev_input_method__tooltip">Връщане към предишната клавиатура</string>
     <string name="quick_action__system_input_method_picker">Избор на клавиатура</string>
@@ -1960,8 +1960,8 @@
     <string name="dictate__audio_source_voice_recognition_summary">Настроен за реч с по-малко обработка — опитайте, ако транскрипцията е неточна</string>
     <string name="dictate__audio_source_unprocessed">Необработен (суров)</string>
     <string name="dictate__audio_source_unprocessed_summary">Без никаква обработка; връща се към Гласово разпознаване, ако телефонът ви не го поддържа</string>
-    <string name="dictate__trust_user_certs_title">Доверяване на потребителски сертификати</string>
-    <string name="dictate__trust_user_certs_summary">Доверие към CA сертификати, които сте инсталирали сами – за самостоятелно хоствани адреси зад частен CA.</string>
+    <string name="dictate__trust_user_certs_title">Доверие към мои сертификати</string>
+    <string name="dictate__trust_user_certs_summary">За свои сървъри с частен CA: приема сертификатите, които сте инсталирали.</string>
     <string name="dictate__client_cert_title">Клиентски сертификат</string>
     <string name="dictate__stats_title">Статистика</string>
     <string name="dictate__stats_menu_summary">Думи, спестено време, серия и още</string>
@@ -2084,7 +2084,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Приемане на думи от всички езици на клавиатурата ви</string>
     <string name="pref__suggestion__next_word_prediction__label">Предложения за следваща дума</string>
     <string name="pref__suggestion__next_word_prediction__summary">Предлага вероятни следващи думи, след като завършите дума</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">Пренебрегване на приложения, които изключват предложенията</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Предложения въпреки забрана</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Показвайте ги въпреки това, освен в полета за парола</string>
     <string name="suggestion__added_to_dictionary">\"{word}\" е добавена в речника ви</string>
     <string name="suggestion__already_in_dictionary">\"{word}\" вече е в речника ви</string>
@@ -2106,7 +2106,7 @@
     <string name="dictate__legacy_select_all">Избери всичко</string>
     <string name="dictate__floating_button_retry_hint">%1$s — докоснете за нов опит</string>
     <string name="dictate__haptic_feedback_title">Вибрация</string>
-    <string name="dictate__haptic_feedback_summary">Вибрира при старт/спиране на записа, при готова транскрипция и при преформулиране.</string>
+    <string name="dictate__haptic_feedback_summary">Вибрира при старт и стоп, при готова транскрипция и при преформулиране.</string>
     <string name="dictate__audio_source_voice_communication">Гласова комуникация</string>
     <string name="dictate__audio_source_voice_communication_summary">Най-висок приоритет за микрофона — работи и когато друго приложение го използва, но може да намали точността.</string>
     <string name="about__whats_new__title">Какво е новото</string>
@@ -2614,7 +2614,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Размер на стикерите</string>
     <string name="prefs__media__sticker_history_recent_max_size">Брой запазени наскоро използвани стикери</string>
     <string name="prefs__media__sticker_confirm_before_insert">Потвърждаване преди изпращане</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Докоснете стикер веднъж, за да го изберете, и още веднъж, за да го изпратите. Бързото двойно докосване го изпраща веднага</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">Първото докосване избира стикера, второто го изпраща</string>
     <string name="prefs__media__sticker_pinned_reset">Изчисти любимите стикери</string>
     <string name="prefs__media__sticker_history_reset">Изчисти наскоро използваните стикери</string>
     <string name="sticker__title">Стикери</string>
@@ -2643,7 +2643,7 @@
     <string name="quick_action__ime_ui_mode_sticker">Стикер</string>
     <string name="quick_action__ime_ui_mode_sticker__tooltip">Вмъкване на собствени стикери</string>
     <string name="prefs__media__sticker_add">Добавяне на стикери</string>
-    <string name="prefs__media__sticker_add__summary">Копирайте изображения в папката. Можете и да споделите изображение към Dictate от всяко приложение.</string>
+    <string name="prefs__media__sticker_add__summary">Копирайте изображения в папката или ги споделете към Dictate от друго приложение.</string>
     <string name="prefs__media__sticker_import_whatsapp">Вземи от WhatsApp</string>
     <string name="prefs__media__sticker_import_whatsapp__summary">Отваря файловия избор в папката със стикери на WhatsApp. Клавиатури като тази на Samsung пазят стикерите си там, където никое друго приложение не може да чете — тях споделяйте към Dictate.</string>
     <string name="sticker__import_share_label">Запази като стикер</string>

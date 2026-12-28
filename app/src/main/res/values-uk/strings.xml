@@ -19,7 +19,7 @@
     <string name="prefs__media__emoji_history_enabled" comment="Preference title">Увімкнути історію емоджі</string>
     <string name="prefs__media__emoji_history_enabled__summary" comment="Preference summary">Зберігайте нещодавно використані емоджі для швидкого доступу</string>
     <string name="prefs__media__emoji_row_enabled">Ряд емодзі</string>
-    <string name="prefs__media__emoji_row_enabled__summary">Показувати над клавіатурою ряд закріплених і нещодавно використаних емодзі</string>
+    <string name="prefs__media__emoji_row_enabled__summary">Ряд закріплених і нещодавніх емодзі над клавіатурою</string>
     <string name="prefs__media__emoji_history_pinned_update_strategy" comment="Preference title">Оновлення стратегії (Закріплено)</string>
     <string name="prefs__media__emoji_history_recent_update_strategy" comment="Preference title">Оновлення стратегії (Нещодавно)</string>
     <string name="prefs__media__emoji_history_max_size">Максимум речей, які можна зберігати</string>
@@ -331,11 +331,11 @@
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Звуки &amp; Вібрація</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Звуковий відгук / Звуки</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Увімкнути звуковий відгук</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Ніколи не відтворювати звуки при наборі, незалежно від системних налаштувань</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Ніколи не відтворювати звуки, незалежно від налаштувань системи</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Гучність подій введення</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Звук натискання клавіші</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Звук довгого натискання клавіші</string>
-    <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Звуки повторюваного натискання клавіш</string>
+    <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Звуки повтору натискання</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Звуки жестів зарахування</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Звуки жестів переміщення</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Тактильний відгук / Вібрація</string>
@@ -347,8 +347,8 @@
     <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Для цієї функції потрібен вібромотор, якого, схоже, немає на цьому пристрої</string>
     <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Ця функція вимагає підтримки апаратного керування амплітудою, яка відсутня на вашому пристрої</string>
     <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Вібрація при натисканні клавіш</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Вібрація при довгому натисканні клавіш</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Вібрація повторювального натискання клавіш</string>
+    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Вібрація довгого натискання</string>
+    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Вібрація повтору натискання</string>
     <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Вібрація жестів змахування</string>
     <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Вібрація жестів переміщення</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">напр. клавіші, кнопки, вкладки емоджі</string>
@@ -398,7 +398,7 @@
     <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Натискання клавіші</string>
     <string name="pref__keyboard__popup_enabled__label" comment="Preference title">Видимість спливних вікон</string>
     <string name="pref__keyboard__popup_enabled__summary" comment="Preference summary">Показувати спливаючу підказку при натисканні клавіші</string>
-    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Акценти включають спливні вікна з символами</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Символи у вікнах акцентів</string>
     <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Додає спливні вікна з символами до акцентів по стандарту у макеті</string>
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Затримка при натисканні</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Пробіл повертає до літер</string>
@@ -457,7 +457,7 @@
     <string name="pref__spelling__language_mode__label" comment="Label of Language mode pref">Мови</string>
     <string name="pref__spelling__use_contacts__label" comment="Label of Use contact list pref">Використовувати імена контактів</string>
     <string name="pref__spelling__use_contacts__summary" comment="Summary of Use contact list pref">Знаходити імена з вашого списку контактів</string>
-    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Використовувати користувацький словник</string>
+    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Використовувати власний словник</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Шукати записи в користувацьких словниках</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Користувацькі словники</string>
     <string name="settings__dictionary__summary">Ваші та вивчені слова</string>
@@ -508,10 +508,10 @@
     <string name="pref__glide__show_trail__summary" comment="Preference summary">Зникає після кожного слова</string>
     <string name="pref__glide_trail_fade_duration">Час зникання безперервного сліду</string>
     <string name="pref__glide_preview_refresh_delay">Затримка оновлення попереднього перегляду</string>
-    <string name="pref__glide__show_preview">Попередній перегляд під час безперервного вводу</string>
+    <string name="pref__glide__show_preview">Перегляд при безперервному вводі</string>
     <string name="pref__glide__show_preview__summary">Показувати найкраще слово на панелі підказок під час свайпу</string>
     <string name="pref__glide__immediate_backspace_deletes_word__label">Завжди видаляти слово</string>
-    <string name="pref__glide__immediate_backspace_deletes_word__summary">Натискання кнопки видалення одразу після непереривного проведення пальцем видаляє все слово</string>
+    <string name="pref__glide__immediate_backspace_deletes_word__summary">Видалення одразу після безперервного вводу стирає все слово</string>
     <string name="pref__gestures__general_title" comment="Preference group title">Загальні жести</string>
     <string name="pref__gestures__space_bar_title" comment="Preference group title">Жести пробілу</string>
     <string name="pref__gestures__other_title" comment="Preference group title">Інші жести</string>
@@ -525,7 +525,7 @@
     <string name="pref__gestures__space_bar_swipe_right__label" comment="Preference title">Провести вправо на пробілі</string>
     <string name="pref__gestures__space_bar_long_press__label" comment="Preference title">Довге натискання пробілу</string>
     <string name="pref__gestures__momentary_layer__label" comment="Preference title, keep short">Утримання для зазирання в шар</string>
-    <string name="pref__gestures__momentary_layer__summary" comment="Preference summary, keep short (one line)">Утримуйте ?123, проведіть до символу й відпустіть — його буде вставлено, а літери повернуться</string>
+    <string name="pref__gestures__momentary_layer__summary" comment="Preference summary, keep short (one line)">Утримуйте ?123, проведіть до символу й відпустіть: літери повернуться</string>
     <string name="pref__gestures__delete_key_swipe_left__label" comment="Preference title">Провести вліво на кнопці видалення</string>
     <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Довге натискання клавіші «Видалити»</string>
     <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Поріг швидкості проведення</string>
@@ -540,7 +540,7 @@
     <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">        Налаштування акцентного кольору
     </string>
     <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Налаштування мови</string>
-    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Показувати значок застосунку в лаунчері</string>
+    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Показувати значок у лаунчері</string>
     <string name="pref__other__clear_cache__label">Очистити кеш</string>
     <string name="pref__other__clear_cache__summary">Тимчасові файли: {size}</string>
     <string name="pref__other__clear_cache__confirm">Очистити</string>
@@ -613,7 +613,7 @@
     <string name="setup__finish__model_body">Теж на телефоні й без постійних витрат, але завантажувати більше: {model}</string>
     <string name="setup__finish__online_title">Розпізнавання мовлення онлайн</string>
     <string name="setup__finish__online_body">Часто точніше й може переформулювати ваші тексти. Платно або з денним лімітом.</string>
-    <string name="rewording_setup__title">Налаштування переформулювання</string>
+    <string name="rewording_setup__title">Переформулювання</string>
     <string name="rewording_setup__intro">ШІ виправляє, перекладає або переформульовує ваш текст, коли ви торкаєтеся промпту. Для цього потрібен онлайн-сервіс.</string>
     <string name="rewording_setup__dictation_stays">Диктування залишається на телефоні. Надсилається лише текст, який ви переформульовуєте.</string>
     <string name="rewording_setup__cloud_body">Без облікового запису й без ключа. Ви поповнюєте баланс через Google Play, і він не згорає. Трохи дорожче, ніж у постачальника напряму.</string>
@@ -725,7 +725,7 @@
     <string name="clipboard__cleared_history">Очищена історія</string>
     <string name="clipboard__cleared_full_history">Очищена повна історія</string>
     <string name="settings__clipboard__title">Буфер обміну</string>
-    <string name="pref__clipboard__use_internal_clipboard__label">Використовувати внутрішній буфер обміну</string>
+    <string name="pref__clipboard__use_internal_clipboard__label">Внутрішній буфер обміну</string>
     <string name="pref__clipboard__use_internal_clipboard__summary">Використовувати внутрішній буфер обміну замість системного</string>
     <string name="pref__clipboard__sync_from_system_clipboard__label">Синхронізувати з системного буферу обміну</string>
     <string name="pref__clipboard__sync_to_system_clipboard__label">Синхронізувати з системним буфером обміну</string>
@@ -744,8 +744,8 @@
     <string name="pref__clipboard__enable_clipboard_history__summary">Збереження елементів буфера обміну для швидкого доступу</string>
     <string name="pref__clipboard__clean_up_old__label">Очистити старі елементи</string>
     <string name="pref__clipboard__clean_up_after__label">Очистити старі елементи через</string>
-    <string name="pref__clipboard__auto_clean_sensitive__label">Автоматичне очищення чутливих елементів</string>
-    <string name="pref__clipboard__auto_clean_sensitive_after__label">Автоматичне очищення чутливих елементів після</string>
+    <string name="pref__clipboard__auto_clean_sensitive__label">Очищати чутливі елементи</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Очищати чутливі елементи через</string>
     <string name="pref__clipboard__limit_history_size__label">Обмежити розмір історії</string>
     <string name="pref__clipboard__max_history_size__label">Максимальний розмір історії</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Очищення кліпа впливає на історію</string>
@@ -1169,7 +1169,7 @@
     <string name="dictate__overlay_notification_working">Транскрибування…</string>
     <string name="dictate__floating_button_title">Плаваюча кнопка</string>
     <string name="dictate__floating_button_enable_title">Плаваюча кнопка диктування</string>
-    <string name="dictate__floating_button_enable_summary">Показувати плаваючу кнопку для диктування в будь-якому застосунку, навіть коли активна інша клавіатура.</string>
+    <string name="dictate__floating_button_enable_summary">Плаваюча кнопка для диктування в усіх застосунках, з будь-якою клавіатурою.</string>
     <string name="dictate__floating_button_off_hint">Увімкніть її, щоб вибрати, коли вона з’являється і який має вигляд.</string>
     <string name="dictate__floating_button_permission_group">Налаштування</string>
     <string name="dictate__floating_button_service_title">Служба доступності</string>
@@ -1192,7 +1192,7 @@
     <string name="smartbar__a11y_show_more_actions">Показати більше дій</string>
     <string name="smartbar__a11y_hide_more_actions">Приховати додаткові дії</string>
     <string name="dictate__floating_button_auto_dim_summary_off">Завжди повністю видимий.</string>
-    <string name="dictate__floating_button_auto_dim_summary_on">Через кілька секунд стискається до маленької крапки; торкніться, щоб відновити.</string>
+    <string name="dictate__floating_button_auto_dim_summary_on">Через кілька секунд стискається до крапки; торкніться, щоб повернути.</string>
     <string name="dictate__floating_button_auto_dim_title">Згасати при бездіяльності</string>
     <string name="dictate__floating_button_color_title">Колір кнопки</string>
     <string name="dictate__floating_button_design_orb">Сфера</string>
@@ -1222,7 +1222,7 @@
     <string name="dictate__floating_button_no_prompts">Поки немає підказок для переформулювання — додайте їх у налаштуваннях Dictate.</string>
     <string name="dictate__floating_button_remember_position_summary_off">Одна спільна позиція для всіх застосунків.</string>
     <string name="dictate__floating_button_remember_position_summary_on">Кожен застосунок зберігає власну позицію кнопки.</string>
-    <string name="dictate__floating_button_remember_position_title">Запам’ятовувати позицію для кожного застосунку</string>
+    <string name="dictate__floating_button_remember_position_title">Окрема позиція для застосунків</string>
     <string name="dictate__floating_button_size_large">Великий</string>
     <string name="dictate__floating_button_size_medium">Середній</string>
     <string name="dictate__floating_button_size_small">Малий</string>
@@ -1349,7 +1349,7 @@
     <string name="dictate__providers_cap_stt">Транскрибування</string>
     <string name="dictate__providers_cap_chat">Переформулювання</string>
     <string name="dictate__providers_add_custom">Додати власний сервер</string>
-    <string name="dictate__providers_add_custom_summary">Власний хостинг або будь-яка кінцева точка, сумісна з OpenAI — для розпізнавання мовлення та переформулювання</string>
+    <string name="dictate__providers_add_custom_summary">Власний сервер або сумісна з OpenAI адреса — для розпізнавання та переформулювання</string>
     <string name="dictate__providers_add">Додати постачальника</string>
     <string name="dictate__providers_search">Пошук постачальників</string>
     <string name="dictate__providers_filter_eu">ЄС</string>
@@ -1517,7 +1517,7 @@
     <string name="dictate__output_speed_title">Швидкість введення</string>
     <string name="dictate__output_speed_value">{v}</string>
     <string name="dictate__resend_button_title">Кнопка повторного надсилання</string>
-    <string name="dictate__resend_button_summary">Якщо транскрибування не вдалося, показувати кнопку для повтору з тим самим записом</string>
+    <string name="dictate__resend_button_summary">У разі помилки показує кнопку для повтору з тим самим записом</string>
     <string name="dictate__transcription_group">Транскрибування (мовлення → текст)</string>
     <string name="dictate__formatting_title">Форматування &amp; словник</string>
     <string name="dictate__formatting_menu_summary">Промпт стилю, власні слова, заміни</string>
@@ -1591,7 +1591,7 @@
     <string name="dictate__command_word_info_title">Про командне слово</string>
     <string name="dictate__command_word_info_description">Зазвичай Dictate записує те, що ви кажете. Якщо задано командне слово, диктування, яке починається з нього, стає інструкцією: слово прибирається, а решта йде до ШІ разом із виділеним текстом, якщо він є.\n\n«Джарвіс, зроби це офіційнішим» перепише виділення. «Джарвіс, яка столиця Японії» впише відповідь у поле. Це та сама кнопка голосової інструкції, лише викликана словом, а не дотиком.\n\nСлово зараховується лише на самому початку диктування і лише як ціле слово — оберіть те, з чого ви рідко починаєте речення.</string>
     <string name="dictate__auto_formatting_title">Автоформатування</string>
-    <string name="dictate__auto_formatting_summary">Перетворювати озвучені вказівки щодо форматування на Markdown (заголовки, списки, …)</string>
+    <string name="dictate__auto_formatting_summary">Перетворює озвучені вказівки на Markdown (заголовки, списки, …)</string>
     <string name="dictate__system_prompt_title">Інструкція переформулювання</string>
     <string name="dictate__system_prompt_custom_title">Власний системний промпт</string>
     <string name="dictate__system_prompt_custom_placeholder">Вказівка, що додається до кожного запиту переформулювання</string>
@@ -1750,8 +1750,8 @@
     <string name="dictate__providers_transcription_with_fallback">{provider} · Резерв: {fallback}</string>
     <string name="backup_and_restore__back_up__files_dictate_prompts">Збережені підказки для переформулювання</string>
     <string name="dictate__floating_button_undo_failed">Не вдалося скасувати — текст міг змінитися.</string>
-    <string name="dictate__floating_button_copy_to_clipboard_title">Копіювати кожну диктовку в буфер обміну</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Кожна диктовка також копіюється в буфер обміну, щоб ви могли вставити її вручну, якщо вставлення не вдалося. На деяких телефонах може показуватися сповіщення буфера обміну.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_title">Копіювати в буфер обміну</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Копія на випадок збою вставлення. Деякі телефони показують сповіщення.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Диктовки лише вставляються, а не копіюються в буфер обміну.</string>
     <string name="dictate__floating_button_menu_group">Меню при утриманні</string>
     <string name="dictate__floating_button_menu_settings_title">Налаштування Dictate</string>
@@ -1805,8 +1805,8 @@
     <string name="dictate__wear_summary">Параметри диктування з парного годинника</string>
     <string name="dictate__wear_install_title">Установіть Dictate на годинник</string>
     <string name="dictate__wear_install_summary">Відкриває Play Store — на парному годиннику Wear OS 3+ виберіть годинник як ціль.</string>
-    <string name="dictate__wear_auto_rewording_title">Авто-переформулювання диктувань з годинника</string>
-    <string name="dictate__wear_auto_rewording_summary">Переформулюйте диктування з годинника, як на телефоні.</string>
+    <string name="dictate__wear_auto_rewording_title">Переформулювання з годинника</string>
+    <string name="dictate__wear_auto_rewording_summary">Так само, як на телефоні.</string>
     <string name="quick_action__system_prev_input_method">Змінити клавіатуру</string>
     <string name="quick_action__system_prev_input_method__tooltip">Повернутися до попередньої клавіатури</string>
     <string name="quick_action__system_input_method_picker">Вибрати клавіатуру</string>
@@ -1943,7 +1943,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Приймати слова з усіх мов клавіатури</string>
     <string name="pref__suggestion__next_word_prediction__label">Підказки наступного слова</string>
     <string name="pref__suggestion__next_word_prediction__summary">Пропонує ймовірні наступні слова після завершення слова</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ігнорувати програми, які вимикають підказки</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ігнорувати заборону підказок</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Показувати їх попри це, окрім полів пароля</string>
     <string name="suggestion__added_to_dictionary">\"{word}\" додано до вашого словника</string>
     <string name="suggestion__already_in_dictionary">\"{word}\" вже є у вашому словнику</string>
@@ -1965,7 +1965,7 @@
     <string name="dictate__legacy_select_all">Виділити все</string>
     <string name="dictate__floating_button_retry_hint">%1$s — торкніться, щоб повторити</string>
     <string name="dictate__haptic_feedback_title">Вібровідгук</string>
-    <string name="dictate__haptic_feedback_summary">Вібрація на початку/зупинці запису, коли транскрипція готова та при переформулюванні.</string>
+    <string name="dictate__haptic_feedback_summary">Вібрація на старті й зупинці, коли текст готовий і при переформулюванні.</string>
     <string name="dictate__audio_source_voice_communication">Голосовий зв\'язок</string>
     <string name="dictate__audio_source_voice_communication_summary">Найвищий пріоритет мікрофона — працює, коли мікрофон зайнятий іншим застосунком, але точність може знизитися.</string>
     <string name="about__whats_new__title">Що нового</string>
@@ -2473,7 +2473,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Розмір стікерів</string>
     <string name="prefs__media__sticker_history_recent_max_size">Скільки нещодавніх стікерів зберігати</string>
     <string name="prefs__media__sticker_confirm_before_insert">Підтверджувати перед надсиланням</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Торкніться стікера один раз, щоб вибрати його, і ще раз, щоб надіслати. Швидкий подвійний дотик надсилає одразу</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">Перший дотик вибирає стікер, другий надсилає його</string>
     <string name="prefs__media__sticker_pinned_reset">Очистити улюблені стікери</string>
     <string name="prefs__media__sticker_history_reset">Очистити нещодавні стікери</string>
     <string name="sticker__title">Стікери</string>
@@ -2502,7 +2502,7 @@
     <string name="quick_action__ime_ui_mode_sticker">Стікер</string>
     <string name="quick_action__ime_ui_mode_sticker__tooltip">Вставити власні стікери</string>
     <string name="prefs__media__sticker_add">Додати стікери</string>
-    <string name="prefs__media__sticker_add__summary">Скопіюйте зображення до теки. Зображення також можна надіслати до Dictate через «Поділитися» з будь-якого застосунку.</string>
+    <string name="prefs__media__sticker_add__summary">Скопіюйте зображення до теки або надішліть їх до Dictate з іншого застосунку.</string>
     <string name="prefs__media__sticker_import_whatsapp">Забрати з WhatsApp</string>
     <string name="prefs__media__sticker_import_whatsapp__summary">Відкриває вибір файлів у теці стікерів WhatsApp. Клавіатури на кшталт самсунгівської тримають свої стікери там, куди іншим застосункам читати не дозволено — такі надсилайте до Dictate через «Поділитися».</string>
     <string name="sticker__import_share_label">Зберегти як стікер</string>

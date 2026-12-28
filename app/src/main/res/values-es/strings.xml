@@ -166,7 +166,7 @@
     <string name="settings__search__keywords__floating_side_buttons">deshacer cancelar pausa pausar reanudar descartar micrófono auriculares bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Idiomas &amp; Distribuciones</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Muestra nombres de idiomas en</string>
-    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Etiquetas de las teclas en el idioma del teclado</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Teclas en el idioma del teclado</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Idiomas del teclado</string>
     <string name="settings__localization__group_options__label">Más opciones</string>
     <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Añadir idioma</string>
@@ -433,16 +433,16 @@
     <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sonidos &amp; Vibración</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Respuesta de audio / Sonidos</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Habilitar respuesta de audio</string>
-    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">No reproducir nunca sonidos para eventos de entrada, independientemente de la configuración del sistema</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nunca reproducir sonidos, sin importar la configuración del sistema</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Volumen de sonido para eventos de entrada</string>
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Sonidos al presionar una tecla</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Sonidos al presionar prolongadamente</string>
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Sonidos al presionar repetidamente</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Sonidos de gestos deslizantes</string>
-    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Sonidos de gestos deslizantes con movimiento</string>
+    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Sonidos al mover con gestos</string>
     <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Respuesta táctil / Vibración</string>
     <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Habilitar respuesta táctil</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nunca vibrar por eventos de entrada, independientemente de la configuración del sistema</string>
+    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nunca vibrar, sin importar la configuración del sistema</string>
     <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Modo de vibración</string>
     <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Duración de vibración</string>
     <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Intensidad de vibración</string>
@@ -452,7 +452,7 @@
     <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibración al presionar prolongadamente</string>
     <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibración al presionar repetidamente</string>
     <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Vibración de gestos deslizantes</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Vibración de gestos deslizantes con movimiento</string>
+    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Vibración al mover con gestos</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">ej. teclas, botones, pestañas de emojis</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">ej. menú emergente</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">ej. tecla borrar</string>
@@ -558,7 +558,7 @@
     <string name="pref__spelling__language_mode__label" comment="Label of Language mode pref">Idiomas</string>
     <string name="pref__spelling__use_contacts__label" comment="Label of Use contact list pref">Usar nombres de contactos</string>
     <string name="pref__spelling__use_contacts__summary" comment="Summary of Use contact list pref">Usar nombres desde su lista de contactos</string>
-    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Utilizar entradas del diccionario de usuario</string>
+    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Usar el diccionario de usuario</string>
     <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Usar entradas desde los diccionarios del usuario</string>
     <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Diccionarios del usuario</string>
     <string name="settings__dictionary__summary">Tus palabras y las aprendidas</string>
@@ -641,7 +641,7 @@
     <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">Ajustes del color del énfasis
     </string>
     <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Ajustes del idioma</string>
-    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Mostrar el icono de la aplicación en el launcher</string>
+    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Mostrar el icono en el launcher</string>
     <string name="pref__other__clear_cache__label">Borrar caché</string>
     <string name="pref__other__clear_cache__summary">Archivos temporales: {size}</string>
     <string name="pref__other__clear_cache__confirm">Borrar</string>
@@ -841,7 +841,7 @@
     <string name="pref__clipboard__group_clipboard_suggestion__label">Sugerencias del portapapeles</string>
     <string name="pref__clipboard__group_copy_paste__label">Copiar y pegar</string>
     <string name="pref__clipboard__group_internal__label">Portapapeles propio de Dictate</string>
-    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Sugerencias del contenido del portapapeles</string>
+    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Sugerencias del portapapeles</string>
     <string name="pref__clipboard__trim_on_copy__label" comment="Preference title, keep short">Recortar al copiar</string>
     <string name="pref__clipboard__trim_on_copy__summary" comment="Preference summary, keep short (one line)">Quita espacios y saltos de línea en los extremos</string>
     <string name="pref__clipboard__suggestion_enabled__summary" comment="Preference summary">Sugerir contenido del portapapeles copiado anteriormente</string>
@@ -854,12 +854,12 @@
     <string name="pref__clipboard__enable_clipboard_history__summary">Conservar elementos del portapapeles para acceso rápido</string>
     <string name="pref__clipboard__clean_up_old__label">Limpiar ítems antiguos</string>
     <string name="pref__clipboard__clean_up_after__label">Limpiar ítems antiguos después de</string>
-    <string name="pref__clipboard__auto_clean_sensitive__label">Limpiar automáticamente elementos sensibles</string>
-    <string name="pref__clipboard__auto_clean_sensitive_after__label">Limpiar automáticamente elementos sensibles después de</string>
+    <string name="pref__clipboard__auto_clean_sensitive__label">Limpiar elementos sensibles</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Limpiar elementos sensibles después de</string>
     <string name="pref__clipboard__limit_history_size__label">Limite de tamaño del historial</string>
     <string name="pref__clipboard__max_history_size__label">Tamaño máximo del historial</string>
     <string name="pref__clipboard__history_hide_on_paste__label">Ocultar el historial al pegar</string>
-    <string name="pref__clipboard__history_hide_on_next_text_field__label">Ocultar historial en el siguiente campo de texto</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Ocultar historial al cambiar de campo</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Borrar el clip afecta al historial</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Eliminar el clip principal también lo quita del historial, si no está fijado</string>
     <string name="send_to_clipboard__unknown_error">Ha ocurrido un error desconocido. Por favor, vuelve a intentarlo.</string>
@@ -1128,7 +1128,7 @@
     <string name="enum__incognito_mode__dynamic_on_off" comment="Enum value label">Encendido/Apagado Dinámico</string>
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Opción recomendada. El modo de incógnito se habilitará o deshabilitará dinámicamente a través de las opciones pasadas de la aplicación de destino o alternándolo manualmente a través de la acción rápida de incógnito en la barra inteligente.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Reproducción dinámica de sonidos para eventos de entrada, según la configuración del sistema</string>
-    <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Reproducir siempre los sonidos de los eventos de entrada, independientemente de la configuración del sistema</string>
+    <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Reproducir siempre los sonidos, sin importar la configuración del sistema</string>
     <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Vibración dinámica para eventos de entrada, dependiendo de la configuración del sistema</string>
     <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Vibrar siempre, independientemente de la configuración del sistema</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Sin desplazar</string>
@@ -1299,7 +1299,7 @@
     <string name="dictate__overlay_notification_working">Transcribiendo…</string>
     <string name="dictate__floating_button_title">Botón flotante</string>
     <string name="dictate__floating_button_enable_title">Botón de dictado flotante</string>
-    <string name="dictate__floating_button_enable_summary">Muestra un botón flotante para dictar en cualquier app, incluso cuando hay otro teclado activo.</string>
+    <string name="dictate__floating_button_enable_summary">Un botón flotante para dictar en cualquier app, con cualquier teclado.</string>
     <string name="dictate__floating_button_off_hint">Actívalo para elegir cuándo aparece y qué aspecto tiene.</string>
     <string name="dictate__floating_button_permission_group">Configuración</string>
     <string name="dictate__floating_button_service_title">Servicio de accesibilidad</string>
@@ -1873,7 +1873,7 @@
     <string name="backup_and_restore__back_up__files_dictate_prompts">Indicaciones de reformulación guardadas</string>
     <string name="dictate__floating_button_undo_failed">No se pudo deshacer — es posible que el texto haya cambiado.</string>
     <string name="dictate__floating_button_copy_to_clipboard_title">Copiar cada dictado al portapapeles</string>
-    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Cada dictado también se copia al portapapeles, para que puedas pegarlo manualmente si la inserción falla. Puede mostrar un aviso del portapapeles en algunos teléfonos.</string>
+    <string name="dictate__floating_button_copy_to_clipboard_summary_on">Guarda una copia por si la inserción falla. Algunos teléfonos muestran un aviso.</string>
     <string name="dictate__floating_button_copy_to_clipboard_summary_off">Los dictados solo se insertan, no se copian al portapapeles.</string>
     <string name="dictate__floating_button_menu_group">Menú al mantener pulsado</string>
     <string name="dictate__floating_button_menu_settings_title">Ajustes de Dictate</string>
@@ -1914,7 +1914,7 @@
     <string name="emoji__search__hint">Buscar emoji</string>
     <string name="emoji__row__open_panel">Abrir todos los emojis</string>
     <string name="emoji__search__no_results">No hay emojis coincidentes</string>
-    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Sugerencias de autocompletado del sistema</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Autocompletado del sistema</string>
     <string name="pref__suggestion__block_possibly_offensive__summary">Evita que se sugieran palabras posiblemente ofensivas mientras escribes</string>
     <string name="quick_action__dictate_reinsert">Historial</string>
     <string name="quick_action__dictate_reinsert__tooltip">Abre tu historial de dictado</string>
@@ -1927,8 +1927,8 @@
     <string name="dictate__wear_summary">Opciones para dictar desde un reloj vinculado</string>
     <string name="dictate__wear_install_title">Instala Dictate en tu reloj</string>
     <string name="dictate__wear_install_summary">Abre la Play Store — en un reloj Wear OS 3+ vinculado, elige tu reloj como destino.</string>
-    <string name="dictate__wear_auto_rewording_title">Reformular automáticamente los dictados del reloj</string>
-    <string name="dictate__wear_auto_rewording_summary">Reformula los dictados hechos desde el reloj, como en el teléfono.</string>
+    <string name="dictate__wear_auto_rewording_title">Reformular los dictados del reloj</string>
+    <string name="dictate__wear_auto_rewording_summary">Igual que en el teléfono.</string>
     <string name="quick_action__system_prev_input_method">Cambiar teclado</string>
     <string name="quick_action__system_prev_input_method__tooltip">Volver al teclado anterior</string>
     <string name="quick_action__system_input_method_picker">Elegir teclado</string>
@@ -2065,7 +2065,7 @@
     <string name="pref__suggestion__multilingual_typing__summary">Acepta palabras de todos los idiomas del teclado</string>
     <string name="pref__suggestion__next_word_prediction__label">Sugerencias de palabra siguiente</string>
     <string name="pref__suggestion__next_word_prediction__summary">Sugiere palabras probables cuando terminas una palabra</string>
-    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignorar las aplicaciones que desactivan las sugerencias</string>
+    <string name="pref__suggestion__ignore_app_suggestion_block__label">Ignorar el bloqueo de sugerencias</string>
     <string name="pref__suggestion__ignore_app_suggestion_block__summary">Mostrarlas de todos modos, excepto en campos de contraseña</string>
     <string name="suggestion__added_to_dictionary">Se añadió \"{word}\" a tu diccionario</string>
     <string name="suggestion__already_in_dictionary">\"{word}\" ya está en tu diccionario</string>
@@ -2595,7 +2595,7 @@
     <string name="prefs__media__sticker_thumbnail_size">Tamaño de los adhesivos</string>
     <string name="prefs__media__sticker_history_recent_max_size">Adhesivos recientes que se conservan</string>
     <string name="prefs__media__sticker_confirm_before_insert">Confirmar antes de enviar</string>
-    <string name="prefs__media__sticker_confirm_before_insert__summary">Toca un sticker una vez para seleccionarlo y otra para enviarlo. Un toque doble rápido lo envía directamente</string>
+    <string name="prefs__media__sticker_confirm_before_insert__summary">El primer toque selecciona el sticker, el segundo lo envía</string>
     <string name="prefs__media__sticker_pinned_reset">Borrar adhesivos favoritos</string>
     <string name="prefs__media__sticker_history_reset">Borrar adhesivos usados recientemente</string>
     <string name="sticker__title">Adhesivos</string>
