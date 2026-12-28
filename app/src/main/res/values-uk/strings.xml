@@ -121,7 +121,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">Довідка</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">За замовчуванням</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Системний за замовчуванням</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Ласкаво просимо до {app_name}</string>
+    <string name="settings__home__group_dictation">Диктування</string>
+    <string name="settings__home__group_keyboard">Ваша клавіатура</string>
+    <string name="settings__home__group_tools">Інструменти</string>
+    <string name="settings__home__group_app">Застосунок</string>
+    <string name="settings__home__dictate_summary">Постачальники, мови, запис, переформулювання</string>
+    <string name="settings__home__theme_summary">Кольори, світлий і темний режим</string>
+    <string name="settings__home__keyboard_summary">Розмір, ряд цифр, звуки й вібрація</string>
+    <string name="settings__home__smartbar_summary">Панель над клавішами</string>
+    <string name="settings__home__typing_summary">Автовиправлення, підказки, словники</string>
+    <string name="settings__home__gestures_summary">Безперервний ввід і жести</string>
+    <string name="settings__home__clipboard_summary">Історія, підказки, очищення</string>
+    <string name="settings__home__media_summary">Нещодавні, пошук GIF, тека стікерів</string>
+    <string name="settings__home__translation_summary">Мови для перекладу без інтернету</string>
+    <string name="settings__home__addons_summary">Імпорт тем і мовних пакетів</string>
+    <string name="settings__home__other_summary">Мова застосунку, резервна копія, фізична клавіатура</string>
+    <string name="settings__home__help_summary">Посібник із малюнками, онлайн</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} не ввімкнено в системі, тому він не буде доступним як метод вводу в меню вибору методу вводу. Натисніть сюди, щоб виправити це.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} не вибрано як стандартний метод вводу. Натисніть сюди, щоб виправити це.</string>
     <string name="dictate__settings_unreadable_card">Не вдалося прочитати ваші налаштування, тому Dictate запустився зі стандартними значеннями. Торкніться тут, щоб повернути їх.</string>

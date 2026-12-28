@@ -122,7 +122,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">ヘルプ</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">デフォルト</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">システムのデフォルト</string>
-    <string name="settings__home__title" comment="Title of the Home screen">{app_name}へようこそ</string>
+    <string name="settings__home__group_dictation">音声入力</string>
+    <string name="settings__home__group_keyboard">キーボード</string>
+    <string name="settings__home__group_tools">ツール</string>
+    <string name="settings__home__group_app">アプリ</string>
+    <string name="settings__home__dictate_summary">プロバイダー、言語、録音、言い換え</string>
+    <string name="settings__home__theme_summary">色、ライトモードとダークモード</string>
+    <string name="settings__home__keyboard_summary">サイズ、数字の行、音と振動</string>
+    <string name="settings__home__smartbar_summary">キーの上に表示されるバー</string>
+    <string name="settings__home__typing_summary">自動修正、候補、辞書</string>
+    <string name="settings__home__gestures_summary">グライド入力とスワイプ</string>
+    <string name="settings__home__clipboard_summary">履歴、候補、自動削除</string>
+    <string name="settings__home__media_summary">最近使った絵文字、GIF 検索、ステッカーフォルダー</string>
+    <string name="settings__home__translation_summary">オフライン翻訳用の言語</string>
+    <string name="settings__home__addons_summary">テーマと言語パックのインポート</string>
+    <string name="settings__home__other_summary">アプリの言語、バックアップ、物理キーボード</string>
+    <string name="settings__home__help_summary">画像つきガイド（オンライン）</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name}がシステムで有効になっていないため、入力方法として使用できません。この問題を解決するには、ここをタップしてください。</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name}は、デフォルトの入力方法として選択されていません。この問題を解決するには、ここをタップしてください。</string>
     <string name="dictate__settings_unreadable_card">設定を読み込めなかったため、Dictate は初期設定で起動しました。ここをタップすると元に戻せます。</string>

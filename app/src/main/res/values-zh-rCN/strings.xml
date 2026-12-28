@@ -129,7 +129,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">帮助</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">默认</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">系统默认</string>
-    <string name="settings__home__title" comment="Title of the Home screen">欢迎使用{app_name}</string>
+    <string name="settings__home__group_dictation">听写</string>
+    <string name="settings__home__group_keyboard">你的键盘</string>
+    <string name="settings__home__group_tools">工具</string>
+    <string name="settings__home__group_app">应用</string>
+    <string name="settings__home__dictate_summary">服务商、语言、录音、改写</string>
+    <string name="settings__home__theme_summary">颜色、浅色和深色模式</string>
+    <string name="settings__home__keyboard_summary">大小、数字行、声音和振动</string>
+    <string name="settings__home__smartbar_summary">按键上方的工具栏</string>
+    <string name="settings__home__typing_summary">自动更正、建议、词典</string>
+    <string name="settings__home__gestures_summary">滑动输入和滑动手势</string>
+    <string name="settings__home__clipboard_summary">历史记录、建议、清理</string>
+    <string name="settings__home__media_summary">最近使用、GIF 搜索、贴纸文件夹</string>
+    <string name="settings__home__translation_summary">用于离线翻译的语言</string>
+    <string name="settings__home__addons_summary">导入主题和语言包</string>
+    <string name="settings__home__other_summary">应用语言、备份、实体键盘</string>
+    <string name="settings__home__help_summary">在线图文指南</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name}没有在系统中被启用，因此在输入法选择界面中不会出现。点击这里解决这一问题。</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name}没有被设置为默认输入法。点击这里解决这一问题。</string>
     <string name="dictate__settings_unreadable_card">无法读取你的设置，因此 Dictate 已使用默认值启动。点按此处即可恢复。</string>

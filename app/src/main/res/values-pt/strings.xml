@@ -124,7 +124,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">Ajuda</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">Padrão</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Definição do sistema</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Bem-vindo a {app_name}</string>
+    <string name="settings__home__group_dictation">Ditado</string>
+    <string name="settings__home__group_keyboard">O seu teclado</string>
+    <string name="settings__home__group_tools">Ferramentas</string>
+    <string name="settings__home__group_app">Aplicação</string>
+    <string name="settings__home__dictate_summary">Fornecedores, idiomas, gravação, reformulação</string>
+    <string name="settings__home__theme_summary">Cores, modo claro e escuro</string>
+    <string name="settings__home__keyboard_summary">Tamanho, linha de números, sons e vibração</string>
+    <string name="settings__home__smartbar_summary">A barra por cima das teclas</string>
+    <string name="settings__home__typing_summary">Correção automática, sugestões, dicionários</string>
+    <string name="settings__home__gestures_summary">Digitar ao deslizar e gestos</string>
+    <string name="settings__home__clipboard_summary">Histórico, sugestões, limpeza</string>
+    <string name="settings__home__media_summary">Usados recentemente, pesquisa de GIF, pasta de stickers</string>
+    <string name="settings__home__translation_summary">Idiomas para traduzir sem ligação</string>
+    <string name="settings__home__addons_summary">Importar temas e pacotes de idioma</string>
+    <string name="settings__home__other_summary">Idioma da aplicação, cópia de segurança, teclado físico</string>
+    <string name="settings__home__help_summary">O guia com imagens, online</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} não está ativo no sistema, logo não pode ser utilizado como método de introdução no seletor. Toque aqui para resolver esta situação.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} não está selecionado como método de introdução padrão. Toque aqui para resolver esta situação.</string>
     <string name="dictate__settings_unreadable_card">Não foi possível ler as suas definições, por isso o Dictate iniciou com os valores predefinidos. Toque aqui para as recuperar.</string>

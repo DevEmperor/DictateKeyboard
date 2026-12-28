@@ -70,9 +70,11 @@ import dev.patrickgold.jetpref.datastore.model.collectAsState
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material3.IconButton
+import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.dictate.importer.TranscribeShareActivity
+import dev.patrickgold.florisboard.subtypeManager
 import dev.patrickgold.jetpref.datastore.ui.Preference
+import dev.patrickgold.jetpref.datastore.ui.PreferenceGroup
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
@@ -84,7 +86,7 @@ import org.florisboard.lib.compose.stringRes
 
 @Composable
 fun HomeScreen() = FlorisScreen {
-    title = stringRes(R.string.settings__home__title)
+    title = stringRes(R.string.floris_app_name)
     navigationIconVisible = false
     previewFieldVisible = true
 
@@ -99,8 +101,6 @@ fun HomeScreen() = FlorisScreen {
     }
 
     content {
-        val isCollapsed by prefs.internal.homeIsBetaToolboxCollapsed.collectAsState()
-
         val isFlorisBoardEnabled by InputMethodUtils.observeIsFlorisboardEnabled(foregroundOnly = true)
         val isFlorisBoardSelected by InputMethodUtils.observeIsFlorisboardSelected(foregroundOnly = true)
         if (!isFlorisBoardEnabled) {
@@ -209,126 +209,119 @@ fun HomeScreen() = FlorisScreen {
         // Milestone celebrations are shown on the keyboard (Smartbar nudge), consistent with rate/donate
         // (issue #142) — see DictateController.showMilestoneNudge. Not surfaced here.
 
-        /*Card(modifier = Modifier.padding(8.dp)) {
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "Welcome to the 0.4 alpha series!",
-                        style = MaterialTheme.typography.subtitle1,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(modifier = Modifier.weight(1.0f))
-                    IconButton(onClick = { this@content.prefs.internal.homeIsBetaToolboxCollapsed.set(!isCollapsed) }) {
-                        Icon(
-                            painter = painterResource(if (isCollapsed) {
-                                R.drawable.ic_keyboard_arrow_down
-                            } else {
-                                R.drawable.ic_keyboard_arrow_up
-                            }),
-                            contentDescription = null,
-                        )
-                    }
-                }
-                if (!isCollapsed) {
-                    Text("0.4 will be quite a big release and finally work on adding support for word suggestion and inline autocorrect within the keyboard UI, at first for Latin-based languages. Additionally general improvements and bug fixes will also be made.\n")
-                    Text("Currently the alpha releases are preparations for the suggestions implementation and general improvements and bug fixes.\n")
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text("Note that this release does not contain support for word suggestions (will show the current word plus numbers as a placeholder).", color = Color.Red)
-                    Text("Please DO NOT file an issue for this. It is already more than known and a major goal for implementation in 0.4.0. Thank you!\n")
-                    Spacer(modifier = Modifier.height(16.dp))
-                }
+        PreferenceGroup(title = stringRes(R.string.settings__home__group_dictation)) {
+            Preference(
+                icon = Icons.Default.Mic,
+                title = stringRes(R.string.dictate__title),
+                summary = stringRes(R.string.settings__home__dictate_summary),
+                onClick = { navController.navigate(Routes.Settings.Dictate) },
+            )
+            // "Transcribe a file" (issue #301) reachable in one tap from the top, without going through the
+            // Dictate screen first. It was an icon at the end of the row above, which nobody could read who did
+            // not already know about it.
+            val transcribePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                if (uri != null) context.startActivity(TranscribeShareActivity.intentFor(context, uri))
             }
-        }*/
-        // "Transcribe a file" (issue #301) reachable in one tap from the top, without going through
-        // the Dictate screen first. The labelled row stays there as well: this icon is what the
-        // settings search cannot find and what nobody discovers who does not already know about it.
-        val dictateContext = LocalContext.current
-        val transcribePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) {
-                dictateContext.startActivity(TranscribeShareActivity.intentFor(dictateContext, uri))
-            }
+            Preference(
+                icon = Icons.Default.AudioFile,
+                title = stringRes(R.string.dictate__import_menu),
+                summary = stringRes(R.string.dictate__import_menu_summary),
+                onClick = { transcribePicker.launch(TranscribeShareActivity.MIME_TYPES) },
+            )
         }
-        Preference(
-            icon = Icons.Default.Mic,
-            title = stringRes(R.string.dictate__title),
-            onClick = { navController.navigate(Routes.Settings.Dictate) },
-            trailing = {
-                IconButton(onClick = { transcribePicker.launch(TranscribeShareActivity.MIME_TYPES) }) {
-                    Icon(
-                        imageVector = Icons.Default.AudioFile,
-                        contentDescription = stringRes(R.string.dictate__import_menu),
-                    )
-                }
-            },
-        )
-        Preference(
-            icon = Icons.Default.Language,
-            title = stringRes(R.string.settings__localization__title),
-            onClick = { navController.navigate(Routes.Settings.Localization) },
-        )
-        Preference(
-            icon = Icons.Outlined.Palette,
-            title = stringRes(R.string.settings__theme__title),
-            onClick = { navController.navigate(Routes.Settings.Theme) },
-        )
-        Preference(
-            icon = Icons.Outlined.Keyboard,
-            title = stringRes(R.string.settings__keyboard__title),
-            onClick = { navController.navigate(Routes.Settings.Keyboard) },
-        )
-        Preference(
-            icon = Icons.Default.SmartButton,
-            title = stringRes(R.string.settings__smartbar__title),
-            onClick = { navController.navigate(Routes.Settings.Smartbar) },
-        )
-        Preference(
-            icon = Icons.Default.Spellcheck,
-            title = stringRes(R.string.settings__typing__title),
-            onClick = { navController.navigate(Routes.Settings.Typing) },
-        )
-        Preference(
-            icon = Icons.Default.Gesture,
-            title = stringRes(R.string.settings__gestures__title),
-            onClick = { navController.navigate(Routes.Settings.Gestures) },
-        )
-        Preference(
-            icon = Icons.AutoMirrored.Outlined.Assignment,
-            title = stringRes(R.string.settings__clipboard__title),
-            onClick = { navController.navigate(Routes.Settings.Clipboard) },
-        )
-        Preference(
-            icon = Icons.Default.SentimentSatisfiedAlt,
-            title = stringRes(R.string.settings__media__title),
-            onClick = { navController.navigate(Routes.Settings.Media) },
-        )
-        // With the other tools the Smartbar opens (issue #424): it is one, and not a dictation feature.
-        Preference(
-            icon = Icons.Outlined.Translate,
-            title = stringRes(R.string.settings__translation__title),
-            onClick = { navController.navigate(Routes.Settings.Translation) },
-        )
-        Preference(
-            icon = Icons.Default.Extension,
-            title = stringRes(R.string.ext__home__title),
-            onClick = { navController.navigate(Routes.Ext.Home) },
-        )
-        Preference(
-            icon = Icons.Outlined.Build,
-            title = stringRes(R.string.settings__other__title),
-            onClick = { navController.navigate(Routes.Settings.Other) },
-        )
-        // The user guide (Dictate): every feature and setting explained with pictures, on the GitHub wiki.
-        // The screens themselves carry labels only, so this is where the explanations live.
-        Preference(
-            icon = Icons.AutoMirrored.Outlined.HelpOutline,
-            title = stringRes(R.string.settings__help__title),
-            onClick = { context.launchUrl(R.string.dictate__wiki_url) },
-        )
-        Preference(
-            icon = Icons.Outlined.Info,
-            title = stringRes(R.string.about__title),
-            onClick = { navController.navigate(Routes.Settings.About) },
-        )
+
+        PreferenceGroup(title = stringRes(R.string.settings__home__group_keyboard)) {
+            val subtypeManager by context.subtypeManager()
+            val subtypes by subtypeManager.subtypesFlow.collectAsState()
+            Preference(
+                icon = Icons.Default.Language,
+                title = stringRes(R.string.settings__localization__title),
+                summary = subtypes.map { it.primaryLocale.displayName() }.distinct().joinToString(", ")
+                    .ifEmpty { stringRes(R.string.settings__localization__subtype_add_title) },
+                onClick = { navController.navigate(Routes.Settings.Localization) },
+            )
+            Preference(
+                icon = Icons.Outlined.Palette,
+                title = stringRes(R.string.settings__theme__title),
+                summary = stringRes(R.string.settings__home__theme_summary),
+                onClick = { navController.navigate(Routes.Settings.Theme) },
+            )
+            Preference(
+                icon = Icons.Outlined.Keyboard,
+                title = stringRes(R.string.settings__keyboard__title),
+                summary = stringRes(R.string.settings__home__keyboard_summary),
+                onClick = { navController.navigate(Routes.Settings.Keyboard) },
+            )
+            Preference(
+                icon = Icons.Default.SmartButton,
+                title = stringRes(R.string.settings__smartbar__title),
+                summary = stringRes(R.string.settings__home__smartbar_summary),
+                onClick = { navController.navigate(Routes.Settings.Smartbar) },
+            )
+            Preference(
+                icon = Icons.Default.Spellcheck,
+                title = stringRes(R.string.settings__typing__title),
+                summary = stringRes(R.string.settings__home__typing_summary),
+                onClick = { navController.navigate(Routes.Settings.Typing) },
+            )
+            Preference(
+                icon = Icons.Default.Gesture,
+                title = stringRes(R.string.settings__gestures__title),
+                summary = stringRes(R.string.settings__home__gestures_summary),
+                onClick = { navController.navigate(Routes.Settings.Gestures) },
+            )
+        }
+
+        PreferenceGroup(title = stringRes(R.string.settings__home__group_tools)) {
+            Preference(
+                icon = Icons.AutoMirrored.Outlined.Assignment,
+                title = stringRes(R.string.settings__clipboard__title),
+                summary = stringRes(R.string.settings__home__clipboard_summary),
+                onClick = { navController.navigate(Routes.Settings.Clipboard) },
+            )
+            Preference(
+                icon = Icons.Default.SentimentSatisfiedAlt,
+                title = stringRes(R.string.settings__media__title),
+                summary = stringRes(R.string.settings__home__media_summary),
+                onClick = { navController.navigate(Routes.Settings.Media) },
+            )
+            // With the other tools the Smartbar opens (issue #424): it is one, and not a dictation feature.
+            Preference(
+                icon = Icons.Outlined.Translate,
+                title = stringRes(R.string.settings__translation__title),
+                summary = stringRes(R.string.settings__home__translation_summary),
+                onClick = { navController.navigate(Routes.Settings.Translation) },
+            )
+            Preference(
+                icon = Icons.Default.Extension,
+                title = stringRes(R.string.ext__home__title),
+                summary = stringRes(R.string.settings__home__addons_summary),
+                onClick = { navController.navigate(Routes.Ext.Home) },
+            )
+        }
+
+        PreferenceGroup(title = stringRes(R.string.settings__home__group_app)) {
+            Preference(
+                icon = Icons.Outlined.Build,
+                title = stringRes(R.string.settings__other__title),
+                summary = stringRes(R.string.settings__home__other_summary),
+                onClick = { navController.navigate(Routes.Settings.Other) },
+            )
+            // The user guide (Dictate): every feature and setting explained with pictures, on the GitHub wiki.
+            // The screens themselves carry labels only, so this is where the explanations live.
+            Preference(
+                icon = Icons.AutoMirrored.Outlined.HelpOutline,
+                title = stringRes(R.string.settings__help__title),
+                summary = stringRes(R.string.settings__home__help_summary),
+                onClick = { context.launchUrl(R.string.dictate__wiki_url) },
+            )
+            Preference(
+                icon = Icons.Outlined.Info,
+                title = stringRes(R.string.about__title),
+                summary = stringRes(R.string.about__version__title) + " " + BuildConfig.VERSION_NAME,
+                onClick = { navController.navigate(Routes.Settings.About) },
+            )
+        }
     }
 }
 

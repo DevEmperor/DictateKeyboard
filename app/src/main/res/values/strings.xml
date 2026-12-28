@@ -294,7 +294,22 @@
     <string name="settings__default" comment="General string which is used when a preference has the default value set">Default</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">System default</string>
 
-    <string name="settings__home__title" comment="Title of the Home screen">Welcome to {app_name}</string>
+    <string name="settings__home__group_dictation" comment="Group heading on the settings home page: Dictate, Transcribe a file">Dictation</string>
+    <string name="settings__home__group_keyboard" comment="Group heading on the settings home page: languages, theme, keyboard, Smartbar, typing, gestures">Your keyboard</string>
+    <string name="settings__home__group_tools" comment="Group heading on the settings home page: clipboard, emojis, translation, add-ons">Tools</string>
+    <string name="settings__home__group_app" comment="Group heading on the settings home page: other, help, about">App</string>
+    <string name="settings__home__dictate_summary" comment="Line under Dictate on the settings home page. Keep these lines short: a few words of what is inside">Providers, languages, recording, rewording</string>
+    <string name="settings__home__theme_summary" comment="Line under Theme on the settings home page">Colors, light and dark mode</string>
+    <string name="settings__home__keyboard_summary" comment="Line under Keyboard on the settings home page">Size, number row, sounds and vibration</string>
+    <string name="settings__home__smartbar_summary" comment="Line under Smartbar on the settings home page: says what the Smartbar is">The bar above the keys</string>
+    <string name="settings__home__typing_summary" comment="Line under Typing on the settings home page">Autocorrect, suggestions, dictionaries</string>
+    <string name="settings__home__gestures_summary" comment="Line under Gestures on the settings home page">Glide typing and swipes</string>
+    <string name="settings__home__clipboard_summary" comment="Line under Clipboard on the settings home page">History, suggestions, clean-up</string>
+    <string name="settings__home__media_summary" comment="Line under Emojis, GIFs and Stickers on the settings home page">Recently used, GIF search, sticker folder</string>
+    <string name="settings__home__translation_summary" comment="Line under Translation on the settings home page">Languages for translating offline</string>
+    <string name="settings__home__addons_summary" comment="Line under Addons and Extensions on the settings home page">Import themes and language packs</string>
+    <string name="settings__home__other_summary" comment="Line under Other on the settings home page">App language, backup, physical keyboard</string>
+    <string name="settings__home__help_summary" comment="Line under Help on the settings home page. It opens the user guide in the browser">The guide with pictures, online</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when the keyboard is not enabled in the system">{app_name} is not enabled in the system and thus won\'t be available as an input method in the input picker. Click here to resolve this issue.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when the keyboard is not selected as the default keyboard">{app_name} is not selected as the default input method. Click here to resolve this issue.</string>
 

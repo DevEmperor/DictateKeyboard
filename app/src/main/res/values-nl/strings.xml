@@ -122,7 +122,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">Hulp</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">Standaard</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Systeemstandaard</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Welkom bij {app_name}</string>
+    <string name="settings__home__group_dictation">Dicteren</string>
+    <string name="settings__home__group_keyboard">Je toetsenbord</string>
+    <string name="settings__home__group_tools">Hulpmiddelen</string>
+    <string name="settings__home__group_app">App</string>
+    <string name="settings__home__dictate_summary">Aanbieders, talen, opname, herformuleren</string>
+    <string name="settings__home__theme_summary">Kleuren, lichte en donkere modus</string>
+    <string name="settings__home__keyboard_summary">Grootte, cijferrij, geluid en trillen</string>
+    <string name="settings__home__smartbar_summary">De balk boven de toetsen</string>
+    <string name="settings__home__typing_summary">Autocorrectie, suggesties, woordenboeken</string>
+    <string name="settings__home__gestures_summary">Vegend typen en veeggebaren</string>
+    <string name="settings__home__clipboard_summary">Geschiedenis, suggesties, opruimen</string>
+    <string name="settings__home__media_summary">Laatst gebruikt, GIF’s zoeken, stickermap</string>
+    <string name="settings__home__translation_summary">Talen om offline te vertalen</string>
+    <string name="settings__home__addons_summary">Thema’s en taalpakketten importeren</string>
+    <string name="settings__home__other_summary">App-taal, back-up, fysiek toetsenbord</string>
+    <string name="settings__home__help_summary">De handleiding met afbeeldingen, online</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} is niet ingeschakeld in het systeem en zal dus niet beschikbaar zijn als een invoermethode in de invoermethode-kiezer. Klik hier om dit probleem op te lossen.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} is niet geselecteerd als de standaard invoermethode. Klik hier om dit probleem op te lossen.</string>
     <string name="dictate__settings_unreadable_card">Je instellingen konden niet worden gelezen, dus Dictate is gestart met de standaardwaarden. Tik hier om ze terug te halen.</string>

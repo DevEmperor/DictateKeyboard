@@ -33,7 +33,6 @@
     <string name="settings__help" comment="General label for help buttons in Settings">Помоћ</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">Подразумевано</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Подразумевано</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Добро дошли у {app_name}</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} није омогућен у систему и због тога неће бити доступан као метод уноса у бирачу уноса. Кликните овде да бисте решили овај проблем.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} није изабран као подразумевани метод уноса. Кликните овде да бисте решили овај проблем.</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Језици &amp; Распореди</string>

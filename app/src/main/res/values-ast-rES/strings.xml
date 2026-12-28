@@ -53,7 +53,6 @@
     <string name="settings__preview_keyboard" comment="Hint for try your setup box">Toca equí pa probar la configuración</string>
     <string name="settings__help" comment="General label for help buttons in Settings">Ayuda</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">Por defeutu</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Afáyate en {app_name}</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Llingües y distribuciones</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Amosar los nomes de les llingües na</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Sotipos</string>

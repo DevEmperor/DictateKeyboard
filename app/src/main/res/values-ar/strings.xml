@@ -122,7 +122,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">مساعدة</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">الإفتراضي</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">الإعداد الافتراضي</string>
-    <string name="settings__home__title" comment="Title of the Home screen">مرحبا بكم في {app_name}</string>
+    <string name="settings__home__group_dictation">الإملاء</string>
+    <string name="settings__home__group_keyboard">لوحة مفاتيحك</string>
+    <string name="settings__home__group_tools">الأدوات</string>
+    <string name="settings__home__group_app">التطبيق</string>
+    <string name="settings__home__dictate_summary">المزوّدون واللغات والتسجيل وإعادة الصياغة</string>
+    <string name="settings__home__theme_summary">الألوان والوضعان الفاتح والداكن</string>
+    <string name="settings__home__keyboard_summary">الحجم وصف الأرقام والأصوات والاهتزاز</string>
+    <string name="settings__home__smartbar_summary">الشريط الموجود فوق المفاتيح</string>
+    <string name="settings__home__typing_summary">التصحيح التلقائي والاقتراحات والقواميس</string>
+    <string name="settings__home__gestures_summary">الكتابة بالتمرير وإيماءات السحب</string>
+    <string name="settings__home__clipboard_summary">السجل والاقتراحات والتنظيف</string>
+    <string name="settings__home__media_summary">المستخدمة مؤخرًا والبحث عن GIF ومجلد الملصقات</string>
+    <string name="settings__home__translation_summary">لغات للترجمة دون اتصال</string>
+    <string name="settings__home__addons_summary">استيراد السمات وحزم اللغات</string>
+    <string name="settings__home__other_summary">لغة التطبيق والنسخ الاحتياطي ولوحة المفاتيح الفعلية</string>
+    <string name="settings__home__help_summary">الدليل المصوّر عبر الإنترنت</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">لم يتم تمكين {app_name} في النظام وبالتالي لن يكون متاحًا كطريقة إدخال في منتقي الإدخال. انقر هنا لحل هذه المشكلة.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">لم يتم تعيين {app_name} كطريقة الإدخال الافتراضية. انقر هنا لحل هذه المشكلة.</string>
     <string name="dictate__settings_unreadable_card">تعذّرت قراءة إعداداتك، لذا بدأ Dictate بالإعدادات الافتراضية. اضغط هنا لاستعادتها.</string>

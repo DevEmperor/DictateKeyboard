@@ -127,7 +127,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">Помощь</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">По умолчанию</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Как в системе</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Приветствуем в {app_name}</string>
+    <string name="settings__home__group_dictation">Диктовка</string>
+    <string name="settings__home__group_keyboard">Ваша клавиатура</string>
+    <string name="settings__home__group_tools">Инструменты</string>
+    <string name="settings__home__group_app">Приложение</string>
+    <string name="settings__home__dictate_summary">Провайдеры, языки, запись, переформулирование</string>
+    <string name="settings__home__theme_summary">Цвета, светлый и тёмный режим</string>
+    <string name="settings__home__keyboard_summary">Размер, ряд цифр, звуки и вибрация</string>
+    <string name="settings__home__smartbar_summary">Панель над клавишами</string>
+    <string name="settings__home__typing_summary">Автоисправление, подсказки, словари</string>
+    <string name="settings__home__gestures_summary">Непрерывный ввод и жесты</string>
+    <string name="settings__home__clipboard_summary">История, подсказки, очистка</string>
+    <string name="settings__home__media_summary">Недавние, поиск GIF, папка стикеров</string>
+    <string name="settings__home__translation_summary">Языки для перевода без интернета</string>
+    <string name="settings__home__addons_summary">Импорт тем и языковых пакетов</string>
+    <string name="settings__home__other_summary">Язык приложения, резервная копия, физическая клавиатура</string>
+    <string name="settings__home__help_summary">Руководство с картинками, онлайн</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} не включена в системе и поэтому не будет доступна в качестве метода ввода. Нажмите здесь, чтобы исправить эту проблему.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} не выбрана в качестве метода ввода по умолчанию. Нажмите здесь, чтобы исправить эту проблему.</string>
     <string name="dictate__settings_unreadable_card">Не удалось прочитать ваши настройки, поэтому Dictate запустился со значениями по умолчанию. Нажмите здесь, чтобы вернуть их.</string>

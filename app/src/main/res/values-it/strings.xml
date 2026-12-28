@@ -122,7 +122,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">Aiuto</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">Predefinito</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Predefinito di sistema</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Benvenuto in {app_name}</string>
+    <string name="settings__home__group_dictation">Dettatura</string>
+    <string name="settings__home__group_keyboard">La tua tastiera</string>
+    <string name="settings__home__group_tools">Strumenti</string>
+    <string name="settings__home__group_app">App</string>
+    <string name="settings__home__dictate_summary">Fornitori, lingue, registrazione, riformulazione</string>
+    <string name="settings__home__theme_summary">Colori, modalità chiara e scura</string>
+    <string name="settings__home__keyboard_summary">Dimensioni, riga dei numeri, suoni e vibrazione</string>
+    <string name="settings__home__smartbar_summary">La barra sopra i tasti</string>
+    <string name="settings__home__typing_summary">Correzione automatica, suggerimenti, dizionari</string>
+    <string name="settings__home__gestures_summary">Scrittura con swype e gesti</string>
+    <string name="settings__home__clipboard_summary">Cronologia, suggerimenti, pulizia</string>
+    <string name="settings__home__media_summary">Usati di recente, ricerca GIF, cartella degli sticker</string>
+    <string name="settings__home__translation_summary">Lingue per tradurre offline</string>
+    <string name="settings__home__addons_summary">Importa temi e pacchetti lingua</string>
+    <string name="settings__home__other_summary">Lingua dell’app, backup, tastiera fisica</string>
+    <string name="settings__home__help_summary">La guida illustrata, online</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">{app_name} non è abilitato nel sistema e quindi non sarà disponibile come metodo di immissione. Clicca qui per risolvere il problema.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">{app_name} non è la tastiera predefinita. Clicca qui per risolvere il problema.</string>
     <string name="dictate__settings_unreadable_card">Non è stato possibile leggere le tue impostazioni, quindi Dictate è partito con i valori predefiniti. Tocca qui per recuperarle.</string>

@@ -129,7 +129,22 @@
     <string name="settings__help" comment="General label for help buttons in Settings">Помощ</string>
     <string name="settings__default" comment="General string which is used when a preference has the default value set">По подразбиране</string>
     <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">По подразбиране от системата</string>
-    <string name="settings__home__title" comment="Title of the Home screen">Добре дошли във {app_name}</string>
+    <string name="settings__home__group_dictation">Диктуване</string>
+    <string name="settings__home__group_keyboard">Вашата клавиатура</string>
+    <string name="settings__home__group_tools">Инструменти</string>
+    <string name="settings__home__group_app">Приложение</string>
+    <string name="settings__home__dictate_summary">Доставчици, езици, запис, преформулиране</string>
+    <string name="settings__home__theme_summary">Цветове, светъл и тъмен режим</string>
+    <string name="settings__home__keyboard_summary">Размер, ред с цифри, звуци и вибрация</string>
+    <string name="settings__home__smartbar_summary">Лентата над клавишите</string>
+    <string name="settings__home__typing_summary">Автокоригиране, предложения, речници</string>
+    <string name="settings__home__gestures_summary">Въвеждане чрез плъзгане и жестове</string>
+    <string name="settings__home__clipboard_summary">История, предложения, почистване</string>
+    <string name="settings__home__media_summary">Последно използвани, търсене на GIF, папка със стикери</string>
+    <string name="settings__home__translation_summary">Езици за превод без интернет</string>
+    <string name="settings__home__addons_summary">Импортиране на теми и езикови пакети</string>
+    <string name="settings__home__other_summary">Език на приложението, резервно копие, физическа клавиатура</string>
+    <string name="settings__home__help_summary">Ръководството с картинки, онлайн</string>
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when Dictate Keyboard is not enabled in the system">Клавиатурата {app_name} не е активна в системата и не е достъпна като метод за въвеждане. Докоснете тук, за да промените.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when Dictate Keyboard is not selected as the default keyboard">Клавиатурата {app_name} не е избрана като подразбиран метод за въвеждане. Докоснете, за да направите промяната.</string>
     <string name="dictate__settings_unreadable_card">Настройките ви не можаха да бъдат прочетени, затова Dictate стартира със стандартните. Докоснете тук, за да ги върнете.</string>

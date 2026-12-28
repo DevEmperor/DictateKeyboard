@@ -18,6 +18,8 @@ package dev.patrickgold.florisboard.app.settings.localization
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -214,6 +216,8 @@ fun LocalizationScreen() = FlorisScreen {
                 },
             )
         }
+        // The last row can be scrolled clear of the "Add language" button, which floats over the page.
+        Spacer(Modifier.height(88.dp))
     }
 
     DeleteSubtypeConfirmationDialog(
