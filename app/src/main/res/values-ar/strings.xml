@@ -519,7 +519,6 @@
     <string name="pref__other__clear_cache__summary">الملفات المؤقتة: {size}</string>
     <string name="pref__other__clear_cache__confirm">مسح</string>
     <string name="pref__other__clear_cache__message">يحذف الملفات المؤقتة التي يمكن للتطبيق إنشاؤها مجددًا: ملف تجري تفريغه، وصور GIF وملصقات تم تنزيلها، وصور مفكوكة. لا يمس هذا سجل الإملاء ولا التسجيلات ولا الإعدادات ولا القواميس. قد يتوقف تسجيل أو تفريغ يعمل الآن.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">ممكّن دائمًا على اندرويد 10+ فما فوق بسبب قيود النظام</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">حول التطبيق</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">أيقونة التطبيق {app_name}</string>

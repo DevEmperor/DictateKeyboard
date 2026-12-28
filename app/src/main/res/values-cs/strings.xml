@@ -637,7 +637,6 @@
     <string name="pref__other__clear_cache__summary">Dočasné soubory: {size}</string>
     <string name="pref__other__clear_cache__confirm">Vymazat</string>
     <string name="pref__other__clear_cache__message">Smaže dočasné soubory, které aplikace dokáže vytvořit znovu: sdílený soubor, který se právě přepisuje, stažené GIFy a nálepky, dekódované obrázky. Historie diktování, nahrávky, nastavení ani slovníky se nemění. Právě probíhající nahrávání nebo přepis se může přerušit.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Vždy povoleno v systému Android 10+ kvůli systémovým omezením</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">O aplikaci</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">Ikona aplikace {app_name}</string>

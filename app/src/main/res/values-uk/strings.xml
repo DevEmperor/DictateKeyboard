@@ -520,7 +520,6 @@
     <string name="pref__other__clear_cache__summary">Тимчасові файли: {size}</string>
     <string name="pref__other__clear_cache__confirm">Очистити</string>
     <string name="pref__other__clear_cache__message">Видаляє тимчасові файли, які застосунок може створити знову: надісланий файл, що розшифровується, завантажені GIF та наліпки, розпаковані зображення. Історія диктування, записи, налаштування та словники лишаються недоторканими. Запис або розшифрування, що триває зараз, може перерватися.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Завжди ввімкнено на Android 10+ через обмеження системи</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">Про додаток</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">Значок програми {app_name}</string>

@@ -177,17 +177,16 @@ fun OtherScreen() = FlorisScreen {
                 }
             }
         )
-        SwitchPreference(
-            prefs.other.showAppIcon,
-            icon = Icons.Default.Preview,
-            modifier = Modifier.settingsSearchAnchor("pref__other__show_app_icon__label"),
-            title = stringRes(R.string.pref__other__show_app_icon__label),
-            summary = when {
-                AndroidVersion.ATLEAST_API29_Q -> stringRes(R.string.pref__other__show_app_icon__summary_atleast_q)
-                else -> null
-            },
-            enabledIf = { AndroidVersion.ATMOST_API28_P },
-        )
+        // Android 10 took the choice away from apps, so there the row would only be a switch that never moves.
+        // The settings search leaves it out for the same versions.
+        if (AndroidVersion.ATMOST_API28_P) {
+            SwitchPreference(
+                prefs.other.showAppIcon,
+                icon = Icons.Default.Preview,
+                modifier = Modifier.settingsSearchAnchor("pref__other__show_app_icon__label"),
+                title = stringRes(R.string.pref__other__show_app_icon__label),
+            )
+        }
         Preference(
             icon = ImageVector.vectorResource(R.drawable.ic_keyboard_keys),
             modifier = Modifier.settingsSearchAnchor("physical_keyboard__title"),

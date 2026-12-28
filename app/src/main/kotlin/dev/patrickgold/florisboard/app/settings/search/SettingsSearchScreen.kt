@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.LaunchedEffect
+import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
@@ -52,6 +53,7 @@ import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.Preference
 import kotlinx.coroutines.launch
+import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.stringRes
 
@@ -64,6 +66,12 @@ internal val POPULAR_TITLES = listOf(
     R.string.settings__typing__title,
     R.string.pref__glide__enabled__label,
 )
+
+/** Rows the settings leave out on this Android version or in this build; a hit on them would lead to nothing. */
+private val HIDDEN_TITLES = buildSet {
+    if (AndroidVersion.ATLEAST_API29_Q) add(R.string.pref__other__show_app_icon__label)
+    if (!BuildConfig.DEBUG) add(R.string.devtools__title)
+}
 
 /**
  * One entry per popular title, in the order of [titles]. A screen is indexed twice — as itself, and as the
@@ -138,7 +146,7 @@ fun SettingsSearchScreen() = FlorisScreen {
             if (q.isEmpty()) {
                 emptyList()
             } else {
-                SettingsSearchIndex.entries.filter { e ->
+                SettingsSearchIndex.entries.filter { it.titleRes !in HIDDEN_TITLES }.filter { e ->
                     context.getString(e.titleRes).contains(q, ignoreCase = true) ||
                         context.getString(e.sectionRes).contains(q, ignoreCase = true) ||
                         (e.parentRes != null && context.getString(e.parentRes).contains(q, ignoreCase = true)) ||

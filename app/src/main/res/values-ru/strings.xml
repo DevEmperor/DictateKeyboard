@@ -632,7 +632,6 @@
     <string name="pref__other__clear_cache__summary">Временные файлы: {size}</string>
     <string name="pref__other__clear_cache__confirm">Очистить</string>
     <string name="pref__other__clear_cache__message">Удаляет временные файлы, которые приложение может создать заново: передаваемый файл во время расшифровки, загруженные GIF и стикеры, распакованные изображения. История диктовок, записи, настройки и словари остаются нетронутыми. Идущая сейчас запись или расшифровка может прерваться.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Всегда включено на Android 10+ из-за системных ограничений</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">О приложении</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">Значок приложения {app_name}</string>

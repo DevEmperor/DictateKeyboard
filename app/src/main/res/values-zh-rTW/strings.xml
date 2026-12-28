@@ -886,7 +886,6 @@
     <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">設定強調色</string>
     <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">設定語言</string>
     <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">在啟動器中顯示應用程式圖示</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">受系統限制，在 Android 10 以上一律啟用</string>
     <!-- Emptying the app\'s scratch space (issue #337): a shared file on its way through can be a
          hundred megabytes, and until now there was no way to get rid of it from inside the app. -->
     <string name="pref__other__clear_cache__label" comment="Label of the preference that empties the app\'s temporary files">清除快取</string>

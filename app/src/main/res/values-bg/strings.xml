@@ -637,7 +637,6 @@
     <string name="pref__other__clear_cache__summary">Временни файлове: {size}</string>
     <string name="pref__other__clear_cache__confirm">Изчисти</string>
     <string name="pref__other__clear_cache__message">Изтрива временните файлове, които приложението може да създаде отново: споделен файл, който се транскрибира, изтеглени GIF файлове и стикери, декодирани изображения. Историята на диктовките, записите, настройките и речниците остават непокътнати. Текущ запис или транскрипция може да бъде прекъснат.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Винаги видима за Android 10+ поради ограничения на системата</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">Относно</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">Икона на приложението {app_name}</string>

@@ -624,7 +624,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__other__clear_cache__summary">Berkas sementara: {size}</string>
     <string name="pref__other__clear_cache__confirm">Bersihkan</string>
     <string name="pref__other__clear_cache__message">Menghapus berkas sementara yang dapat dibuat ulang oleh aplikasi: berkas bagikan yang sedang ditranskripsikan, GIF dan stiker yang diunduh, gambar yang didekode. Riwayat dikte, rekaman, pengaturan, dan kamus tidak tersentuh. Rekaman atau transkripsi yang sedang berjalan bisa terhenti.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Selalu diaktifkan di Android 10+ karena pembatasan sistem</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">Tentang</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">Ikon aplikasi {app_name}</string>

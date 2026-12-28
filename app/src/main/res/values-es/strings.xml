@@ -628,7 +628,6 @@
     <string name="pref__other__clear_cache__summary">Archivos temporales: {size}</string>
     <string name="pref__other__clear_cache__confirm">Borrar</string>
     <string name="pref__other__clear_cache__message">Elimina los archivos temporales que la aplicación puede volver a crear: un archivo compartido que se está transcribiendo, GIF y adhesivos descargados, imágenes descodificadas. El historial de dictados, las grabaciones, los ajustes y los diccionarios no se tocan. Una grabación o transcripción en curso puede interrumpirse.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Siempre habilitado en Android 10 y superior debido a las restricciones del sistema</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">Acerca de</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">Icono de la aplicación de {app_name}</string>

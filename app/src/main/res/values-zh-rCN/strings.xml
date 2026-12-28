@@ -637,7 +637,6 @@
     <string name="pref__other__clear_cache__summary">临时文件：{size}</string>
     <string name="pref__other__clear_cache__confirm">清除</string>
     <string name="pref__other__clear_cache__message">删除应用可以重新生成的临时文件：正在转录的共享文件、下载的 GIF 和贴纸、解码后的图片。语音输入历史、录音、设置和词典不受影响。正在进行的录音或转录可能会中断。</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">由于系统限制，在Android 10及以上版本中将始终启用</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">关于</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">{app_name} 的应用图标</string>

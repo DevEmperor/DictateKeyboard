@@ -525,7 +525,6 @@
     <string name="pref__other__clear_cache__summary">Arquivos temporários: {size}</string>
     <string name="pref__other__clear_cache__confirm">Limpar</string>
     <string name="pref__other__clear_cache__message">Exclui os arquivos temporários que o aplicativo pode criar de novo: um arquivo compartilhado sendo transcrito, GIFs e figurinhas baixados, imagens decodificadas. Seu histórico de ditados, as gravações, as configurações e os dicionários não são tocados. Uma gravação ou transcrição em andamento pode ser interrompida.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Sempre ativado no Android 10+ devido a restrições do sistema</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">Sobre</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">Ícone do aplicativo {app_name}</string>

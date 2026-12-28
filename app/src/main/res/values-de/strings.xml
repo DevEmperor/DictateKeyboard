@@ -577,7 +577,6 @@
     <string name="pref__other__clear_cache__summary">Temporäre Dateien: {size}</string>
     <string name="pref__other__clear_cache__confirm">Leeren</string>
     <string name="pref__other__clear_cache__message">Löscht temporäre Dateien, die die App neu erzeugen kann: eine gerade transkribierte geteilte Datei, heruntergeladene GIFs und Sticker, entpackte Bilder. Verlauf, Aufnahmen, Einstellungen und Wörterbücher bleiben unangetastet. Eine gerade laufende Aufnahme oder Transkription kann dadurch abbrechen.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Immer aktiviert in Android 10+ aufgrund von System-Beschränkungen</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">Über</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">App-Icon von {app_name}</string>

@@ -560,7 +560,6 @@
     <string name="pref__other__clear_cache__summary">Tijdelijke bestanden: {size}</string>
     <string name="pref__other__clear_cache__confirm">Wissen</string>
     <string name="pref__other__clear_cache__message">Verwijdert tijdelijke bestanden die de app opnieuw kan maken: een gedeeld bestand dat wordt getranscribeerd, gedownloade GIF\'s en stickers, gedecodeerde afbeeldingen. Je dicteergeschiedenis, opnamen, instellingen en woordenboeken blijven ongemoeid. Een lopende opname of transcriptie kan worden onderbroken.</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Altijd ingeschakeld op Android 10+ vanwege systeembeperkingen</string>
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">Over</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">App-pictogram van {app_name}</string>

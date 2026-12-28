@@ -888,7 +888,6 @@
     </string>
     <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Settings language</string>
     <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Show app icon in launcher</string>
-    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Always enabled on Android 10+ due to restrictions of the system</string>
     <!-- Emptying the app\'s scratch space (issue #337): a shared file on its way through can be a
          hundred megabytes, and until now there was no way to get rid of it from inside the app. -->
     <string name="pref__other__clear_cache__label" comment="Label of the preference that empties the app\'s temporary files">Clear cache</string>
