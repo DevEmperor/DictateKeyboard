@@ -40,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -58,6 +57,7 @@ import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.compose.EmptyState
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.FlorisTonalButton
+import org.florisboard.lib.compose.resourcesContext
 import org.florisboard.lib.compose.stringRes
 
 /** Title resources shown as quick "Popular" shortcuts when the search box is still empty. */
@@ -102,7 +102,9 @@ fun SettingsSearchScreen() = FlorisScreen {
     previewFieldVisible = false
 
     val navController = LocalNavController.current
-    val context = LocalContext.current
+    // Not LocalContext, which speaks the system's language: with another language set for the app, the search
+    // found nothing under the names on the screen.
+    val context = resourcesContext()
     val prefs by FlorisPreferenceStore
     val scope = rememberCoroutineScope()
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -145,7 +147,7 @@ fun SettingsSearchScreen() = FlorisScreen {
 
     content {
         val q = query.trim()
-        val results = remember(q) {
+        val results = remember(q, context) {
             if (q.isEmpty()) {
                 emptyList()
             } else {
