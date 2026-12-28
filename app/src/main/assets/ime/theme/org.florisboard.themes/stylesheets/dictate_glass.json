@@ -128,7 +128,8 @@
     "shadow-color": "rgba(0,6,12,0.85)"
   },
   "key-popup-element:focus": {
-    "background": "var(--focused-popup-surface)",
+    "background": "var(--primary)",
+    "foreground": "var(--on-primary)",
     "shape": "var(--shape)"
   },
   "key-popup-element[code=-255]": {
@@ -484,7 +485,8 @@
     "shadow-color": "rgba(0,6,12,0.85)"
   },
   "media-emoji-key-popup-element:focus": {
-    "background": "var(--focused-popup-surface)",
+    "background": "var(--primary)",
+    "foreground": "var(--on-primary)",
     "shape": "var(--shape)"
   },
   "media-emoji-tab": {

@@ -16,7 +16,13 @@
 
 package dev.patrickgold.florisboard.ime.popup
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateOffsetAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.requiredHeight
@@ -25,12 +31,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.round
 import dev.patrickgold.florisboard.ime.keyboard.Key
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +55,7 @@ import org.florisboard.lib.snygg.ui.SnyggColumn
 import org.florisboard.lib.snygg.ui.SnyggIcon
 import org.florisboard.lib.snygg.ui.SnyggRow
 import org.florisboard.lib.snygg.ui.SnyggText
+import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
 
 val GlobalStateNumPopupsShowing = MutableStateFlow(0)
 
@@ -76,6 +90,12 @@ const val LONG_LABEL_ONE_LINE_RATIO = 0.55f
  */
 const val POPUP_LONG_LABEL_SIZE = 0.55f
 const val POPUP_LONG_LABEL_MIN_RATIO = 0.75f
+
+/** Short enough that whoever knows the popup by heart and slides at once is never waiting for it. */
+private const val POPUP_GROW_MS = 130
+
+/** The highlight's way from one element to the next. */
+private const val POPUP_GLIDE_MS = 90
 
 @Composable
 fun PopupBaseBox(
@@ -135,48 +155,108 @@ fun PopupExtBox(
     elemHeight: Dp,
     activeElementIndex: Int,
 ): Unit = with(LocalDensity.current) {
-    SnyggColumn(FlorisImeUi.KeyPopupBox.elementName, attributes, modifier = modifier) {
-        for (row in elements.asReversed()) {
-            SnyggRow(
+    // Where an element lies in the box. The rows are drawn bottom up, and a row that is not full keeps to
+    // the side the popup is anchored on.
+    val columns = elements.maxOf { it.size }
+    fun placeOf(orderedIndex: Int): Offset? {
+        elements.forEachIndexed { rowIndex, row ->
+            val column = row.indexOfFirst { it.orderedIndex == orderedIndex }
+            if (column < 0) return@forEachIndexed
+            val before = if (elemArrangement == Arrangement.End) columns - row.size else 0
+            return Offset((before + column) * elemWidth.toPx(), (elements.size - 1 - rowIndex) * elemHeight.toPx())
+        }
+        return null
+    }
+    val activePlace = placeOf(activeElementIndex)
+    // The popup grows out of the key, from under the finger.
+    val growth = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { growth.animateTo(1f, tween(POPUP_GROW_MS, easing = FastOutSlowInEasing)) }
+    val growFrom = remember {
+        TransformOrigin(((activePlace?.x ?: 0f) + elemWidth.toPx() / 2f) / (columns * elemWidth.toPx()), 1f)
+    }
+    SnyggBox(
+        elementName = FlorisImeUi.KeyPopupBox.elementName,
+        attributes = attributes,
+        modifier = modifier.graphicsLayer {
+            alpha = growth.value
+            scaleX = 0.6f + 0.4f * growth.value
+            scaleY = scaleX
+            transformOrigin = growFrom
+        },
+    ) {
+        // One highlight that travels with the finger, instead of one per element going on and off.
+        if (activePlace != null) {
+            val place = animateOffsetAsState(activePlace, tween(POPUP_GLIDE_MS), label = "popupHighlight")
+            val activeCode = elements.firstNotNullOf { row -> row.find { it.orderedIndex == activeElementIndex } }.data.code
+            SnyggBox(
+                elementName = FlorisImeUi.KeyPopupElement.elementName,
+                attributes = attributes.plus(FlorisImeUi.Attr.Code to activeCode),
+                selector = SnyggSelector.FOCUS,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .requiredHeight(elemHeight),
-                horizontalArrangement = elemArrangement,
-            ) {
-                for (element in row) {
-                    val selector = if (activeElementIndex == element.orderedIndex) {
-                        SnyggSelector.FOCUS
-                    } else {
-                        null
-                    }
-                    val localAttrs = attributes.plus(FlorisImeUi.Attr.Code to element.data.code)
-                    SnyggBox(
-                        elementName = FlorisImeUi.KeyPopupElement.elementName,
-                        attributes = localAttrs,
-                        selector = selector,
-                        modifier = Modifier.size(elemWidth, elemHeight),
-                    ) {
-                        element.label?.let { label ->
-                            val long = labelShrinkRatio(label) != null
-                            SnyggText(
-                                modifier = Modifier.align(Alignment.Center),
-                                maxLines = if (long) LONG_LABEL_MAX_LINES else null,
-                                overflow = if (long) TextOverflow.Ellipsis else null,
-                                fontSizeMultiplier = if (long) POPUP_LONG_LABEL_SIZE else 1f,
-                                autoSizeMinRatio = if (long) POPUP_LONG_LABEL_MIN_RATIO else null,
-                                textAlign = if (long) TextAlign.Center else null,
-                                text = label,
-                            )
-                        }
-                        element.icon?.let { icon ->
-                            SnyggIcon(
-                                modifier = Modifier.align(Alignment.Center),
-                                imageVector = icon,
-                            )
-                        }
+                    .absoluteOffset { place.value.round() }
+                    .size(elemWidth, elemHeight),
+            ) {}
+        }
+        SnyggColumn {
+            for (row in elements.asReversed()) {
+                SnyggRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .requiredHeight(elemHeight),
+                    horizontalArrangement = elemArrangement,
+                ) {
+                    for (element in row) {
+                        PopupElement(
+                            element = element,
+                            attributes = attributes.plus(FlorisImeUi.Attr.Code to element.data.code),
+                            active = activeElementIndex == element.orderedIndex,
+                            modifier = Modifier.size(elemWidth, elemHeight),
+                        )
                     }
                 }
             }
+        }
+    }
+}
+
+/** What stands on the highlight or beside it. It has the highlight's ink while it is [active], not its surface. */
+@Composable
+private fun PopupElement(
+    element: PopupUiController.Element,
+    attributes: SnyggQueryAttributes,
+    active: Boolean,
+    modifier: Modifier,
+) {
+    val style = rememberSnyggThemeQuery(
+        elementName = FlorisImeUi.KeyPopupElement.elementName,
+        attributes = attributes,
+        selector = if (active) SnyggSelector.FOCUS else SnyggSelector.NONE,
+    )
+    val ink by animateColorAsState(style.foreground(), tween(POPUP_GLIDE_MS), label = "popupInk")
+    SnyggBox(
+        elementName = FlorisImeUi.KeyPopupElement.elementName,
+        attributes = attributes,
+        modifier = modifier,
+    ) {
+        element.label?.let { label ->
+            val long = labelShrinkRatio(label) != null
+            SnyggText(
+                modifier = Modifier.align(Alignment.Center),
+                maxLines = if (long) LONG_LABEL_MAX_LINES else null,
+                overflow = if (long) TextOverflow.Ellipsis else null,
+                fontSizeMultiplier = if (long) POPUP_LONG_LABEL_SIZE else 1f,
+                autoSizeMinRatio = if (long) POPUP_LONG_LABEL_MIN_RATIO else null,
+                textAlign = if (long) TextAlign.Center else null,
+                color = ink,
+                text = label,
+            )
+        }
+        element.icon?.let { icon ->
+            SnyggIcon(
+                modifier = Modifier.align(Alignment.Center),
+                imageVector = icon,
+                tint = ink,
+            )
         }
     }
 }

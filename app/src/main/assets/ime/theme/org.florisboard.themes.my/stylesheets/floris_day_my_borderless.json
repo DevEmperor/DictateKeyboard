@@ -122,7 +122,7 @@
     "shadow-elevation": "2dp"
   },
   "key-popup-element:focus": {
-    "background": "var(--focused-popup-surface)",
+    "background": "var(--primary)",
     "foreground": "var(--on-surface)",
     "shape": "var(--shape)"
   },
@@ -472,7 +472,7 @@
     "shadow-elevation": "2dp"
   },
   "media-emoji-key-popup-element:focus": {
-    "background": "var(--focused-popup-surface)",
+    "background": "var(--primary)",
     "shape": "var(--shape)"
   },
   "media-emoji-tab": {
