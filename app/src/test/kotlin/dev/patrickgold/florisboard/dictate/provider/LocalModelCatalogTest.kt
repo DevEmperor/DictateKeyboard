@@ -386,12 +386,15 @@ class LocalModelCatalogTest {
         assertEquals(10, langs.size)
     }
 
-    /** Only where measured: Cohere invents text on whisper-quiet input, the transducers fall silent on it. */
+    /** Only where it was seen to fail: Cohere invents text on quiet input, the big Parakeets return none. */
     @Test
-    fun `quiet audio is raised for Cohere Transcribe alone`() {
+    fun `quiet audio is raised for Cohere Transcribe and the big Parakeets`() {
         assertEquals(
-            listOf(LocalModelCatalog.COHERE_TRANSCRIBE_2_NANO.id),
-            LocalModelCatalog.all.filter { it.raisesQuietAudio }.map { it.id },
+            setOf(
+                "cohere-transcribe-2-nano", "fluid-speech-pro", "parakeet-ultra", "parakeet-tdt-0.6b-v3",
+                "parakeet-primeline-de",
+            ),
+            LocalModelCatalog.all.filter { it.raisesQuietAudio }.map { it.id }.toSet(),
         )
     }
 

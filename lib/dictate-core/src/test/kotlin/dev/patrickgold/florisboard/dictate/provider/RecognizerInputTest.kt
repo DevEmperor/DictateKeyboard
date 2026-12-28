@@ -20,11 +20,18 @@ class RecognizerInputTest {
     private fun peakOf(a: FloatArray) = a.maxOf { abs(it) }
 
     @Test
-    fun `ordinary dictation passes through untouched`() {
-        val loud = floatArrayOf(0.02f, -0.4f, 0.3f, -0.1f)
-        assertSame(loud, RecognizerInput.raiseQuiet(loud), "a recording peaking at 40 % must not be altered")
-        val atFloor = floatArrayOf(0f, RecognizerInput.FLOOR, -0.05f)
-        assertSame(atFloor, RecognizerInput.raiseQuiet(atFloor))
+    fun `a recording that is loud enough passes through untouched`() {
+        val loud = floatArrayOf(0.02f, -0.8f, 0.3f, -0.1f)
+        assertSame(loud, RecognizerInput.raiseQuiet(loud), "a recording peaking at 80 % must not be altered")
+        val atTarget = floatArrayOf(0f, RecognizerInput.TARGET, -0.05f)
+        assertSame(atTarget, RecognizerInput.raiseQuiet(atTarget))
+    }
+
+    @Test
+    fun `one that is only a little quiet is raised as well`() {
+        // Two Polish recordings peaking at 18 and 20 % came back empty from Fluid Speech Pro, and in full once raised.
+        val raised = RecognizerInput.raiseQuiet(floatArrayOf(0.05f, -0.2f, 0.1f))
+        assertEquals(RecognizerInput.TARGET, peakOf(raised), 1e-6f)
     }
 
     @Test

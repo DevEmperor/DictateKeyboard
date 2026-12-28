@@ -164,14 +164,14 @@ data class LocalModelSpec(
      */
     val supersededBy: String? = null,
     /**
-     * Whether very quiet audio is raised to a normal level before this model hears it
+     * Whether quiet audio is raised to a normal level before this model hears it
      * ([RecognizerInput.raiseQuiet]): the whole recording before the VAD cuts it, and each piece again.
      *
-     * A measured fact per model, not a general cure: Cohere Transcribe invents text on recordings that peak
-     * below about 2 % of full scale and reads them correctly once raised. The transducers fall silent on
-     * the same files instead, and what a gain would do to them has not been measured, so they keep their
-     * input exactly as recorded. Raising before the cut matters too: the VAD finds too little speech in a
-     * whisper-quiet recording, and on FLEURS cut that way English went from 13,1 to 7,7 % WER.
+     * A measured fact per model, not a general cure. Cohere Transcribe invents text on a very quiet
+     * recording, and the big Parakeets, all four of one architecture, return none, which a user meets as "No
+     * speech detected" for something they clearly said. The small FastConformers read quiet audio as it is, and
+     * Whisper brings its own scaling. Raising before the cut matters too: the VAD finds too little speech in a
+     * whisper-quiet recording, and on FLEURS cut that way English went from 13,1 to 7,7 % WER with Cohere.
      */
     val raisesQuietAudio: Boolean = false,
     /**
@@ -418,6 +418,7 @@ object LocalModelCatalog {
         punctuates = true,
         credit = Credits.MOONDREAM,
         kind = LocalModelKind.NEMO_TRANSDUCER,
+        raisesQuietAudio = true,
         files = listOf(
             LocalModelFile("$REL/parakeet-ultra-encoder.int8.onnx", LocalTranscriptionProvider.ENCODER, 652_184_240, "9f7435fa791c00b7b596cfd98878dbc0006e1059e7fc1b1884331d6828611ef6"),
             LocalModelFile("$REL/parakeet-ultra-decoder.int8.onnx", LocalTranscriptionProvider.DECODER, 11_845_274, "1fab98fe6c12aded87d2da66272cc9e148d0a0044ce3850a12fe56302ec4a922"),
@@ -468,6 +469,7 @@ object LocalModelCatalog {
         punctuates = true,
         credit = Credits.FLUIDVOICE,
         kind = LocalModelKind.NEMO_TRANSDUCER,
+        raisesQuietAudio = true,
         files = listOf(
             LocalModelFile("$REL/fluid-speech-pro-encoder.int8.onnx", LocalTranscriptionProvider.ENCODER, 674_000_326, "fe24c491cea76d0ebc51895677366bf302a5175c4210c397788da91790681878"),
             LocalModelFile("$REL/fluid-speech-pro-decoder.int8.onnx", LocalTranscriptionProvider.DECODER, 47_234_001, "d13b4731d9c85f95cdd7a19bf1ccd1c9ed287a9f5830cdb365cd1db8ca699687"),
@@ -592,6 +594,7 @@ object LocalModelCatalog {
         punctuates = true,
         credit = Credits.nvidia("https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"),
         kind = LocalModelKind.NEMO_TRANSDUCER,
+        raisesQuietAudio = true,
         files = listOf(
             LocalModelFile("$REL/parakeet-tdt-0.6b-v3-encoder.int8.onnx", LocalTranscriptionProvider.ENCODER, 652_184_281, "acfc2b4456377e15d04f0243af540b7fe7c992f8d898d751cf134c3a55fd2247"),
             LocalModelFile("$REL/parakeet-tdt-0.6b-v3-decoder.int8.onnx", LocalTranscriptionProvider.DECODER, 11_845_275, "179e50c43d1a9de79c8a24149a2f9bac6eb5981823f2a2ed88d655b24248db4e"),
@@ -685,6 +688,7 @@ object LocalModelCatalog {
         punctuates = true,
         credit = Credits.PRIMELINE,
         kind = LocalModelKind.NEMO_TRANSDUCER,
+        raisesQuietAudio = true,
         files = listOf(
             LocalModelFile("$REL/parakeet-primeline-de-encoder.int8.onnx", LocalTranscriptionProvider.ENCODER, 652_282_409, "4ce2447d5d996f1ea369c68cd8c1a8372c5e2b4c5784c9dc9c706b5e42ddc85e"),
             LocalModelFile("$REL/parakeet-primeline-de-decoder.int8.onnx", LocalTranscriptionProvider.DECODER, 11_845_274, "ebcae1f7cf869507c1c77932e607df5f8d650b67897b41fbdcb3aea09fc39c4d"),
