@@ -658,22 +658,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Лицензии сторонних библиотек, используемых в данном приложении</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Добро пожаловать!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Спасибо за установку {app_name}! Это краткое руководство проведёт вас через необходимые шаги для использования {app_name} на вашем устройстве.</string>
+    <string name="setup__choose__text">Все варианты работают в любом приложении, и сменить их можно в любой момент.</string>
+    <string name="setup__choose__phone_body">Бесплатно и без аккаунта, а ваш голос не покидает телефон. Загружается один раз: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: здесь онлайн-сервисы заметно точнее.</string>
+    <string name="setup__choose__cloud_body">Онлайн, без аккаунта и без ключа. Вы покупаете минуты диктовки через Google Play, и они не сгорают. Немного дороже, чем у провайдера напрямую.</string>
+    <string name="setup__choose__own_body">Онлайн, с ключом Groq, OpenAI, Google и других. Вы платите провайдеру напрямую, а Groq бесплатен в пределах дневного лимита. Займёт около двух минут.</string>
+    <string name="setup__try__other_way_btn">Выбрать другой вариант</string>
+    <string name="setup__local__language">Язык речи</string>
+    <string name="setup__welcome__title">Говорите, а не печатайте</string>
+    <string name="setup__welcome__text">Dictate превращает ваш голос в текст в любом приложении: на самом телефоне без интернета или через онлайн-сервис. Выбор — на следующем шаге.</string>
+    <string name="setup__welcome__btn">Начать</string>
+    <string name="setup__welcome__mic_blocked">Android больше не спрашивает о микрофоне. Нажмите «Разрешения» в настройках приложения и разрешите доступ там.</string>
+    <string name="setup__welcome__without_mic_btn">Продолжить без микрофона</string>
+    <string name="setup__try__title">Попробуйте</string>
+    <string name="setup__try__downloading_text">Речевая модель скачивается. После этого вы сможете продиктовать первую фразу.</string>
+    <string name="setup__try__meanwhile_btn">Пока настроить клавиатуру</string>
+    <string name="setup__try__costs_data">Это соединение может расходовать ваш трафик.</string>
+    <string name="setup__try__offline">Нет подключения к интернету. Оно нужно один раз для скачивания, а не для диктовки.</string>
+    <string name="setup__try__no_space">Недостаточно свободного места: модели нужно {size}.</string>
+    <string name="setup__try__other_model_btn">Другой язык или другая модель</string>
+    <string name="setup__try__say_text">Нажмите на микрофон и прочитайте это вслух или скажите что угодно:</string>
+    <string name="setup__try__sample">Привет! Это мой первый текст без клавиатуры.</string>
+    <string name="setup__try__listening">Слушаю. Нажмите ещё раз, когда закончите.</string>
+    <string name="setup__try__nothing_heard">Ничего не было слышно. Попробуйте ещё раз:</string>
+    <string name="setup__try__failed">Не получилось. Попробуйте ещё раз:</string>
+    <string name="setup__try__success_text">Ваша первая диктовка!</string>
+    <string name="setup__try__continue_btn">Продолжить</string>
+    <string name="setup__try__again_btn">Ещё раз</string>
+    <string name="setup__try__skip_btn">Пропустить</string>
+    <string name="setup__enable_ime__text">В открывшемся списке включите «{keyboard}». «{voice_input}» можно не включать. Затем Android покажет предупреждение, как для любой клавиатуры.</string>
+    <string name="setup__enable_ime__only_button_btn">Оставить мою клавиатуру, только плавающая кнопка</string>
+    <string name="setup__online__intro">В этих вариантах запись отправляется в сервис в интернете. Такие сервисы часто точнее модели на телефоне, а большинство умеет и переформулировать ваши тексты.</string>
+    <string name="setup__finish__almost_title">Почти готово</string>
+    <string name="setup__finish__try_text">Попробуйте прямо здесь: нажмите на поле, а затем на микрофон клавиатуры.</string>
+    <string name="setup__finish__field_hint">Продиктуйте или напечатайте что-нибудь</string>
+    <string name="setup__finish__downloading_text">Речевая модель ещё скачивается. Dictate уже можно пользоваться, а диктовка заработает, как только модель будет готова.</string>
+    <string name="setup__finish__missing_text">В Dictate пока нет распознавания речи, поэтому микрофон ничего не сможет написать.</string>
+    <string name="setup__finish__missing_btn">Настроить распознавание речи</string>
+    <string name="setup__finish__notifications_note">Затем Android спросит об уведомлениях. Dictate показывает уведомление, пока скачивает модель и пока плавающая кнопка записывает.</string>
+    <string name="setup__finish__options_title">Дополнительно, если хотите</string>
+    <string name="setup__finish__model_title">Более точная речевая модель</string>
+    <string name="setup__finish__model_body">Тоже на телефоне и без постоянных расходов, но скачивать больше: {model}</string>
+    <string name="setup__finish__online_title">Распознавание речи онлайн</string>
+    <string name="setup__finish__online_body">Часто точнее и может переформулировать ваши тексты. Платно или с дневным лимитом.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Конфиденциальность</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Исходный код</string>
     <string name="setup__enable_ime__title">Включите {app_name}</string>
-    <string name="setup__enable_ime__description">Android требует, чтобы каждая пользовательская клавиатура была включена отдельно, прежде чем вы сможете её использовать. Откройте системные <i>Настройки языка и ввода</i> и там включите \"{app_name}\".</string>
     <string name="setup__enable_ime__open_settings_btn">Открыть системные настройки</string>
     <string name="setup__select_ime__title">Выберите {app_name}</string>
     <string name="setup__select_ime__description">{app_name} активирована. Чтобы ею пользоваться, переключитесь на {app_name} в окне способа ввода!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Переключить клавиатуру</string>
-    <string name="setup__grant_notification_permission__title">Разрешить уведомления</string>
-    <string name="setup__grant_notification_permission__description">Начиная с Android 13 приложения должны спрашивать разрешение, прежде чем показывать уведомления. Dictate Keyboard показывает уведомление, пока плавающая кнопка записывает, пока скачивается речевая модель и пока ваши часы диктуют через телефон, а при сбое приложения открывает отчёт об ошибке. Это можно изменить в любой момент в настройках системы.</string>
-    <string name="setup__grant_notification_permission__btn">Предоставить разрешение</string>
-    <string name="setup__finish_up__title">Готово</string>
-    <string name="setup__finish_up__description_p1">Клавиатура {app_name} активирована и готова к дальнейшей настройке.</string>
-    <string name="setup__finish_up__description_p2">Если столкнетесь с какими-либо трудностями, ошибками, сбоями или просто захотите предложить идею, загляните в репозиторий проекта в разделе «О программе»!</string>
-    <string name="setup__finish_up__finish_btn">Перейти к настройке</string>
+    <string name="setup__finish_up__title">Всё готово!</string>
+    <string name="setup__finish_up__finish_btn">Начать пользоваться Dictate</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Физическая клавиатура</string>
     <string name="physical_keyboard__system_settings__title">Настройки физической клавиатуры</string>
@@ -1215,15 +1251,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">Выберите, как Dictate распознаёт речь</string>
-    <string name="setup__provider__choose_intro">Dictate превращает вашу речь в текст с помощью сервиса ИИ. Большинству подойдёт один из двух способов выше — а если вы вообще не хотите пользоваться облачным сервисом, ниже есть ещё два.</string>
-    <string name="setup__provider__choice_cloud_title">Купить баланс в приложении</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: нигде не нужен аккаунт, не нужен ключ API. Вы покупаете минуты диктовки через Google Play, и они не сгорают. Удобный путь — и немного дороже, чем идти к провайдеру напрямую.</string>
-    <string name="setup__provider__choice_cloud_btn">Показать пакеты</string>
     <string name="setup__provider__choice_own_title">Использовать своего провайдера ИИ</string>
-    <string name="setup__provider__choice_own_body">Создайте ключ у провайдера на ваш выбор — Groq бесплатен для ограниченного числа диктовок в день. Вы сохраняете свой аккаунт и платите провайдеру напрямую по его ценам. Займёт около двух минут.</string>
-    <string name="setup__provider__choice_own_btn">Настроить свой ключ</string>
-    <string name="setup__provider__back_to_choice">Назад ко всем вариантам</string>
-    <string name="setup__provider__more_ways">Предпочитаете обойтись без облака?</string>
     <string name="setup__provider__choice_local_title">На вашем устройстве, офлайн</string>
     <string name="setup__provider__choice_local_body">Один раз скачайте речевую модель. Без учётной записи, без затрат, и ни одна запись не покидает телефон.</string>
     <string name="setup__provider__choice_server_title">Свой сервер</string>
@@ -1234,7 +1262,6 @@
     <string name="setup__provider__local_download_btn">Скачать модель</string>
     <string name="setup__provider__local_use_btn">Использовать эту модель</string>
     <string name="setup__provider__local_all_models">Показать все модели</string>
-    <string name="setup__provider__intro">Dictate превращает вашу речь в текст с помощью онлайн-сервиса ИИ. Чтобы им пользоваться, нужен собственный личный ключ для такого сервиса.</string>
     <string name="setup__provider__what_is_key">Ключ API — это как личный пароль, позволяющий Dictate пользоваться сервисом от вашего имени. Создать его бесплатно и занимает около двух минут.</string>
     <string name="setup__provider__recommended">Рекомендуем <b>Groq</b> — быстрый и бесплатный для ограниченного числа диктовок в день.</string>
     <string name="setup__provider__steps_groq">1. Нажмите кнопку ниже, чтобы открыть Groq.\n2. Войдите через Google или по адресу эл. почты.\n3. Нажмите «Create API Key», задайте любое имя и подтвердите.\n4. Скопируйте ключ (начинается с «gsk_»).\n5. Вернитесь сюда и нажмите «Вставить ключ API» ниже.</string>
@@ -1249,7 +1276,6 @@
     <string name="setup__provider__skip_btn">Настроить позже</string>
     <string name="setup__provider__other_provider">Использовать другого поставщика ИИ</string>
     <string name="setup__provider__other_provider_hint">Дополнительно: выберите другой сервис вместо Groq. Вам понадобится ключ API этого поставщика.</string>
-    <string name="setup__finish_up__add_key_hint">Совет: вы ещё не добавили ключ ИИ. Добавьте его в любой момент в Настройки → Dictate → Поставщики ИИ, чтобы начать диктовать.</string>
     <string name="crash_dialog__bug_report_template">Отчёт о сбое</string>
     <string name="enum__swipe_action__toggle_compact_layout">Переключить компактную раскладку</string>
     <string name="unit__hours__symbol">{v} ч</string>
@@ -1339,11 +1365,8 @@
     <string name="setup__floating_button__btn">Настроить плавающую кнопку</string>
     <string name="setup__nav_back">Назад</string>
     <string name="setup__nav_next">Далее</string>
-    <string name="setup__floating_button__title">Диктуйте где угодно (необязательно)</string>
     <string name="setup__floating_button__intro">Плавающая кнопка показывает небольшой пузырёк диктовки поверх любого приложения, чтобы вы могли говорить в любое текстовое поле, не переключая клавиатуру.</string>
     <string name="setup__floating_button__accessibility_note">Для этого {app_name} использует настройки специальных возможностей Android — так пузырёк может отображаться поверх других приложений и вставлять расшифрованный текст за вас. Следующий экран поможет включить эту функцию.</string>
-    <string name="setup__floating_button__optional_note">Это полностью необязательно — пропустите, если хотите использовать {app_name} просто как полноценную клавиатуру. Вы всегда можете настроить это позже в настройках.</string>
-    <string name="setup__floating_button__skip_btn">Пропустить — буду использовать клавиатуру</string>
     <string name="dictate__floating_button_badge_new">Новое</string>
     <string name="dictate__panel_title">Промпты ИИ</string>
     <string name="dictate__panel_no_prompts">Промптов пока нет. Добавьте их в настройках Dictate в разделе «Переформулирование».</string>
@@ -1790,7 +1813,6 @@
     <string name="dictate__import_only_first">Расшифровывается только первый файл — пропущено ещё: {count}.</string>
     <string name="dictate__setup_description">Настройте поставщика ИИ и ключ API, чтобы начать диктовать с микрофона.</string>
     <string name="dictate__setup_configure_btn">Настроить Dictate</string>
-    <string name="setup__grant_mic_permission__title">Доступ к микрофону</string>
     <string name="setup__grant_mic_permission__description">Dictate требуется доступ к микрофону, чтобы записывать ваш голос для транскрибирования.</string>
     <string name="setup__grant_mic_permission__btn">Предоставить разрешение на доступ к микрофону</string>
     <string name="changelog__dialog_title">Что нового</string>

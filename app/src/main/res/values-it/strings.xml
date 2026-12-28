@@ -560,19 +560,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Licenze delle librerie di terze parti incluse in questa app</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Benvenuto!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Grazie per aver utilizzato {app_name}! Questa veloce guida potrebbe aiutarti a configurare la nostra tastiera {app_name} sul tuo dispositivo.</string>
+    <string name="setup__choose__text">Funzionano tutti in ogni app, e puoi cambiare quando vuoi.</string>
+    <string name="setup__choose__phone_body">Gratis e senza account, e la tua voce non lascia il telefono. Si scarica una volta: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: qui i servizi online sono nettamente più precisi.</string>
+    <string name="setup__choose__cloud_body">Online, senza account né chiave. Acquisti minuti di dettatura tramite Google Play e non scadono mai. Costa un po\' di più che rivolgersi direttamente a un fornitore.</string>
+    <string name="setup__choose__own_body">Online, con una chiave di Groq, OpenAI, Google e altri. Paghi direttamente il fornitore, e Groq è gratuito fino a un limite giornaliero. Servono circa due minuti.</string>
+    <string name="setup__try__other_way_btn">Scegli un altro modo</string>
+    <string name="setup__local__language">Lingua parlata</string>
+    <string name="setup__welcome__title">Parla invece di scrivere</string>
+    <string name="setup__welcome__text">Dictate trasforma la tua voce in testo, in ogni app: direttamente sul telefono senza internet, oppure con un servizio online. Lo scegli tra un attimo.</string>
+    <string name="setup__welcome__btn">Iniziamo</string>
+    <string name="setup__welcome__mic_blocked">Android non chiede più il permesso per il microfono. Tocca «Autorizzazioni» nelle impostazioni dell\'app e concedilo lì.</string>
+    <string name="setup__welcome__without_mic_btn">Continua senza microfono</string>
+    <string name="setup__try__title">Provalo</string>
+    <string name="setup__try__downloading_text">Il modello vocale sta arrivando. Poi potrai dettare la tua prima frase.</string>
+    <string name="setup__try__meanwhile_btn">Intanto configura la tastiera</string>
+    <string name="setup__try__costs_data">Questa connessione può consumare il tuo traffico dati.</string>
+    <string name="setup__try__offline">Nessuna connessione a Internet. Serve una volta sola per il download, non per dettare.</string>
+    <string name="setup__try__no_space">Spazio libero insufficiente: il modello richiede {size}.</string>
+    <string name="setup__try__other_model_btn">Un\'altra lingua o un altro modello</string>
+    <string name="setup__try__say_text">Tocca il microfono e leggi questo ad alta voce, oppure di\' quello che vuoi:</string>
+    <string name="setup__try__sample">Ciao! Questo è il mio primo testo senza digitare.</string>
+    <string name="setup__try__listening">Ti ascolto. Tocca di nuovo quando hai finito.</string>
+    <string name="setup__try__nothing_heard">Non si è sentito nulla. Riprova:</string>
+    <string name="setup__try__failed">Non ha funzionato. Riprova:</string>
+    <string name="setup__try__success_text">La tua prima dettatura!</string>
+    <string name="setup__try__continue_btn">Continua</string>
+    <string name="setup__try__again_btn">Ancora una volta</string>
+    <string name="setup__try__skip_btn">Salta</string>
+    <string name="setup__enable_ime__text">Nell\'elenco che si apre, attiva «{keyboard}». «{voice_input}» può restare disattivato. Android mostra poi un avviso, come per ogni tastiera.</string>
+    <string name="setup__enable_ime__only_button_btn">Tieni la mia tastiera, usa solo il pulsante flottante</string>
+    <string name="setup__online__intro">Con queste opzioni la registrazione viene inviata a un servizio su Internet. Spesso sono più precisi del modello sul telefono, e la maggior parte può anche riformulare i tuoi testi.</string>
+    <string name="setup__finish__almost_title">Quasi fatto</string>
+    <string name="setup__finish__try_text">Provalo subito qui: tocca il campo, poi il microfono della tastiera.</string>
+    <string name="setup__finish__field_hint">Detta o scrivi qualcosa</string>
+    <string name="setup__finish__downloading_text">Il modello vocale è ancora in download. Puoi già usare Dictate, e la dettatura funzionerà appena arriva il modello.</string>
+    <string name="setup__finish__missing_text">Dictate non ha ancora un riconoscimento vocale, quindi il suo microfono non può scrivere nulla.</string>
+    <string name="setup__finish__missing_btn">Configura il riconoscimento vocale</string>
+    <string name="setup__finish__notifications_note">Poi Android chiede delle notifiche. Dictate ne mostra una mentre scarica un modello e mentre il pulsante flottante registra.</string>
+    <string name="setup__finish__options_title">Altro, se vuoi</string>
+    <string name="setup__finish__model_title">Un modello vocale più preciso</string>
+    <string name="setup__finish__model_body">Anch\'esso sul telefono e senza costi ricorrenti, ma con un download più grande: {model}</string>
+    <string name="setup__finish__online_title">Riconoscimento vocale online</string>
+    <string name="setup__finish__online_body">Spesso più preciso, e può riformulare i tuoi testi. Costa denaro o ha un limite giornaliero.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Informativa sulla privacy</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repository</string>
     <string name="setup__enable_ime__title">Abilita {app_name}</string>
-    <string name="setup__enable_ime__description">Android richiede che ogni tastiera esterna sia separatamente abilitata prima di utilizzarla. Apri le impostazioni di Sistema <i> Lingue &amp; Impostazioni Immissione</i>, Impostazioni della tastiera. Abilita {app_name}.</string>
     <string name="setup__enable_ime__open_settings_btn">Apri le impostazioni di sistema</string>
     <string name="setup__select_ime__title">Selezionare {app_name}</string>
     <string name="setup__select_ime__description">{app_name} è stato abilitato nel tuo sistema. Per usarlo, passa a {app_name} selezionandolo dal selettore di input!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Cambia Tastiera</string>
-    <string name="setup__finish_up__title">Finisci</string>
-    <string name="setup__finish_up__description_p1">{app_name} è stata abilitata nel sistema ed è pronta per essere personalizzata.</string>
-    <string name="setup__finish_up__description_p2">Se riscontri problemi, bug, arresti anomali o vuoi semplicemente dare un suggerimento, controlla il repository del progetto dalla schermata informazioni!</string>
-    <string name="setup__finish_up__finish_btn">Inizia la personalizzazione</string>
+    <string name="setup__finish_up__title">Tutto pronto!</string>
+    <string name="setup__finish_up__finish_btn">Inizia a usare Dictate</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__system_settings__title">Impostazioni tastiera fisica</string>
     <!-- Back up & Restore -->
@@ -996,15 +1035,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">Scegli come Dictate trascrive</string>
-    <string name="setup__provider__choose_intro">Dictate trasforma la tua voce in testo con un servizio di IA. Alla maggior parte delle persone basta uno di questi due modi — e se preferisci fare a meno del cloud, sotto ne trovi altri due.</string>
-    <string name="setup__provider__choice_cloud_title">Acquistare credito nell\'app</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: nessun account da nessuna parte, nessuna chiave API. Acquisti minuti di dettatura tramite Google Play e non scadono mai. La via comoda — e un po\' più cara che rivolgersi direttamente a un fornitore.</string>
-    <string name="setup__provider__choice_cloud_btn">Mostra i pacchetti di credito</string>
     <string name="setup__provider__choice_own_title">Usare il tuo fornitore di IA</string>
-    <string name="setup__provider__choice_own_body">Crea una chiave presso il fornitore che preferisci: Groq è gratuito per un numero limitato di dettature al giorno. Mantieni il tuo account e paghi direttamente il fornitore ai suoi prezzi. Servono circa due minuti.</string>
-    <string name="setup__provider__choice_own_btn">Configura la mia chiave</string>
-    <string name="setup__provider__back_to_choice">Torna a tutte le opzioni</string>
-    <string name="setup__provider__more_ways">Preferisci fare a meno del cloud?</string>
     <string name="setup__provider__choice_local_title">Sul tuo dispositivo, offline</string>
     <string name="setup__provider__choice_local_body">Scarica una volta sola un modello vocale. Nessun account, nessun costo e nessun audio lascia il telefono.</string>
     <string name="setup__provider__choice_server_title">Un server tuo</string>
@@ -1015,7 +1046,6 @@
     <string name="setup__provider__local_download_btn">Scarica modello</string>
     <string name="setup__provider__local_use_btn">Usa questo modello</string>
     <string name="setup__provider__local_all_models">Mostra tutti i modelli</string>
-    <string name="setup__provider__intro">Dictate trasforma la tua voce in testo con l\'aiuto di un servizio IA online. Per usarlo ti serve una tua chiave personale per un servizio di questo tipo.</string>
     <string name="setup__provider__what_is_key">Una chiave API è come una password personale che consente a Dictate di usare il servizio per te. Crearne una è gratuito e richiede circa due minuti.</string>
     <string name="setup__provider__recommended">Consigliamo <b>Groq</b>: è veloce, e gratuito per un numero limitato di dettature al giorno.</string>
     <string name="setup__provider__steps_groq">1. Tocca il pulsante qui sotto per aprire Groq.\n2. Accedi con Google o con il tuo indirizzo email.\n3. Tocca «Create API Key», assegnale un nome qualsiasi e conferma.\n4. Copia la chiave (inizia con «gsk_»).\n5. Torna qui e tocca «Incolla chiave API» qui sotto.</string>
@@ -1030,7 +1060,6 @@
     <string name="setup__provider__skip_btn">Configura più tardi</string>
     <string name="setup__provider__other_provider">Usa un altro fornitore IA</string>
     <string name="setup__provider__other_provider_hint">Avanzate: scegli un servizio diverso da Groq. Ti servirà una chiave API di quel fornitore.</string>
-    <string name="setup__finish_up__add_key_hint">Suggerimento: non hai ancora aggiunto una chiave IA. Aggiungine una in qualsiasi momento in Impostazioni → Dictate → Fornitori IA per iniziare a dettare.</string>
     <string name="crash_dialog__bug_report_template">Rapporto di arresto anomalo</string>
     <string name="enum__swipe_action__toggle_compact_layout">Attiva/disattiva layout compatto</string>
     <string name="unit__hours__symbol">{v} h</string>
@@ -1120,11 +1149,8 @@
     <string name="setup__floating_button__btn">Configura il pulsante flottante</string>
     <string name="setup__nav_back">Indietro</string>
     <string name="setup__nav_next">Avanti</string>
-    <string name="setup__floating_button__title">Detta ovunque (facoltativo)</string>
     <string name="setup__floating_button__intro">Il pulsante flottante mostra una piccola bolla di dettatura sopra qualsiasi app, così puoi parlare in qualsiasi campo di testo senza cambiare tastiera.</string>
     <string name="setup__floating_button__accessibility_note">Per farlo, {app_name} usa le impostazioni di accessibilità di Android: è così che la bolla può comparire sopra le altre app e inserire per te il testo trascritto. La schermata successiva ti guida nell’attivazione.</string>
-    <string name="setup__floating_button__optional_note">È del tutto facoltativo: saltalo se vuoi usare {app_name} semplicemente come tastiera completa. Puoi sempre configurarlo più tardi nelle impostazioni.</string>
-    <string name="setup__floating_button__skip_btn">Salta — userò la tastiera</string>
     <string name="dictate__floating_button_badge_new">Novità</string>
     <string name="dictate__panel_title">Prompt IA</string>
     <string name="dictate__panel_no_prompts">Ancora nessun prompt. Aggiungine qualcuno nelle impostazioni di Dictate, in «Riformulazione».</string>
@@ -1565,7 +1591,6 @@
     <string name="dictate__import_only_first">Viene trascritto solo il primo file: altri {count} sono stati esclusi.</string>
     <string name="dictate__setup_description">Configura il tuo fornitore IA e la chiave API per iniziare a dettare con il microfono.</string>
     <string name="dictate__setup_configure_btn">Configura Dictate</string>
-    <string name="setup__grant_mic_permission__title">Accesso al microfono</string>
     <string name="setup__grant_mic_permission__description">Dictate ha bisogno dell\'accesso al microfono per registrare la tua voce e trascriverla.</string>
     <string name="setup__grant_mic_permission__btn">Concedi l\'autorizzazione al microfono</string>
     <string name="changelog__dialog_title">Novità</string>
@@ -2209,8 +2234,6 @@
     <string name="quick_action__forward_delete__tooltip">Elimina il carattere dopo il cursore</string>
     <string name="dictate__error_no_rewording_model">Scegli un modello di riformulazione per %1$s</string>
     <string name="dictate__model_placeholder_required">obbligatorio: scegli o digita un modello</string>
-    <string name="setup__grant_notification_permission__title">Consenti le notifiche</string>
-    <string name="setup__grant_notification_permission__description">Da Android 13 le app devono chiedere prima di mostrare notifiche. Dictate Keyboard ne mostra una mentre il pulsante flottante registra, mentre si scarica un modello vocale e mentre il tuo orologio detta tramite il telefono, e apre un rapporto di arresto anomalo se l’app si blocca. Puoi cambiarlo in qualsiasi momento nelle impostazioni di sistema.</string>
     <string name="gif__copied_to_clipboard">GIF copiata negli appunti — tieni premuto per incollare</string>
     <string name="gif__insert_failed">Impossibile inserire la GIF</string>
     <string name="quick_action__ime_ui_mode_gif">GIF</string>

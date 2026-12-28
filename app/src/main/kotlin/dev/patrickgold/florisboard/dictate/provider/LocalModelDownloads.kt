@@ -49,8 +49,11 @@ object LocalModelDownloads {
     /** Whether any download is currently running (errors don't count) — the service stops when none are. */
     fun hasActiveDownloads(): Boolean = _state.value.values.any { it.error == null }
 
-    /** Starts the download for [spec] unless it is already running. Idempotent per model id. */
-    fun start(context: Context, spec: LocalModelSpec) {
+    /**
+     * Starts the download for [spec] unless it is already running. Idempotent per model id. [chosen] and
+     * [insteadOf] are passed on to [LocalModelActivation.afterDownload] once it has landed.
+     */
+    fun start(context: Context, spec: LocalModelSpec, chosen: Boolean = false, insteadOf: String? = null) {
         val appContext = context.applicationContext
         if (jobs[spec.id]?.isActive == true) return
         _state.update { it + (spec.id to State(spec.id, 0)) }
@@ -67,7 +70,7 @@ object LocalModelDownloads {
                 // Here and not in a screen: a download takes minutes, and the dialog it was started from is
                 // usually closed by the time it lands. Before the tick, so a screen that is open redraws
                 // with what applies.
-                useIfNeeded(appContext, spec)
+                useIfNeeded(appContext, spec, chosen, insteadOf)
                 _state.update { it - spec.id }
                 _installedTick.update { it + 1 }
             } catch (_: CancellationException) {
@@ -82,12 +85,14 @@ object LocalModelDownloads {
     }
 
     /** Selects a model that has just landed, and lets it transcribe, where nothing did: [LocalModelActivation]. */
-    private suspend fun useIfNeeded(context: Context, spec: LocalModelSpec) {
+    private suspend fun useIfNeeded(context: Context, spec: LocalModelSpec, chosen: Boolean, insteadOf: String?) {
         val prefs by FlorisPreferenceStore
         val change = LocalModelActivation.afterDownload(
             modelId = spec.id,
             accounts = prefs.dictate.providerAccounts.get(),
             activeProviderId = prefs.dictate.transcriptionProviderId.get(),
+            chosen = chosen,
+            insteadOf = insteadOf,
             isModelInstalled = { it != spec.id && LocalModelManager.isInstalled(context, it) },
         ) ?: return
         prefs.dictate.providerAccounts.set(change.accounts)

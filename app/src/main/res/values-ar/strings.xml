@@ -545,22 +545,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">تراخيص مكتبات الطرف الثالث المدرجة في هذا التطبيق</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">مرحباً!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">شكرًا لاستخدامك {app_name}! سيرشدك هذا الإعداد السريع خلال الخطوات المطلوبة لاستخدام {app_name} على جهازك.</string>
+    <string name="setup__choose__text">كلها تعمل في كل تطبيق، ويمكنك التبديل في أي وقت.</string>
+    <string name="setup__choose__phone_body">مجاني وبلا حساب، وصوتك لا يغادر هاتفك. يُنزَّل مرة واحدة: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: الخدمات عبر الإنترنت أدقّ هنا بوضوح.</string>
+    <string name="setup__choose__cloud_body">عبر الإنترنت، بلا حساب ولا مفتاح. تشتري دقائق الإملاء عبر Google Play ولا تنتهي صلاحيتها أبدًا. أغلى قليلًا من التوجّه إلى مزوّد مباشرة.</string>
+    <string name="setup__choose__own_body">عبر الإنترنت، بمفتاح من Groq أو OpenAI أو Google أو غيرها. تدفع للمزوّد مباشرة، وGroq مجاني حتى حدّ يومي. يستغرق نحو دقيقتين.</string>
+    <string name="setup__try__other_way_btn">اختيار طريقة أخرى</string>
+    <string name="setup__local__language">لغة الكلام</string>
+    <string name="setup__welcome__title">تحدّث بدلًا من الكتابة</string>
+    <string name="setup__welcome__text">يحوّل Dictate صوتك إلى نص في كل تطبيق: على هاتفك مباشرة بلا إنترنت، أو عبر خدمة على الإنترنت. ستختار ذلك بعد لحظات.</string>
+    <string name="setup__welcome__btn">لنبدأ</string>
+    <string name="setup__welcome__mic_blocked">لم يعد Android يسأل عن الميكروفون. اضغط على «الأذونات» في إعدادات التطبيق واسمح به هناك.</string>
+    <string name="setup__welcome__without_mic_btn">المتابعة بدون ميكروفون</string>
+    <string name="setup__try__title">جرّبه الآن</string>
+    <string name="setup__try__downloading_text">نموذج التعرّف على الكلام في الطريق. بعدها يمكنك إملاء جملتك الأولى.</string>
+    <string name="setup__try__meanwhile_btn">إعداد لوحة المفاتيح في هذه الأثناء</string>
+    <string name="setup__try__costs_data">قد يستهلك هذا الاتصال باقة بياناتك.</string>
+    <string name="setup__try__offline">لا يوجد اتصال بالإنترنت. تحتاج إليه مرة واحدة للتنزيل، وليس للإملاء.</string>
+    <string name="setup__try__no_space">لا توجد مساحة كافية: يحتاج النموذج إلى {size}.</string>
+    <string name="setup__try__other_model_btn">لغة أخرى أو نموذج آخر</string>
+    <string name="setup__try__say_text">اضغط على الميكروفون واقرأ هذا بصوت عالٍ، أو قل ما تشاء:</string>
+    <string name="setup__try__sample">مرحبًا! هذا أول نص لي بدون كتابة.</string>
+    <string name="setup__try__listening">أستمع إليك. اضغط مرة أخرى عندما تنتهي.</string>
+    <string name="setup__try__nothing_heard">لم يُسمع شيء. حاول مرة أخرى:</string>
+    <string name="setup__try__failed">لم ينجح ذلك. حاول مرة أخرى:</string>
+    <string name="setup__try__success_text">أول إملاء لك!</string>
+    <string name="setup__try__continue_btn">متابعة</string>
+    <string name="setup__try__again_btn">مرة أخرى</string>
+    <string name="setup__try__skip_btn">تخطٍ</string>
+    <string name="setup__enable_ime__text">في القائمة التي تُفتح، فعّل «{keyboard}». يمكن أن يبقى «{voice_input}» متوقفًا. بعدها يعرض Android تحذيرًا، كما يفعل مع كل لوحة مفاتيح.</string>
+    <string name="setup__enable_ime__only_button_btn">الاحتفاظ بلوحة مفاتيحي واستخدام الزر العائم فقط</string>
+    <string name="setup__online__intro">مع هذه الخيارات يُرسل تسجيلك إلى خدمة على الإنترنت. غالبًا ما تكون أدق من النموذج الموجود على هاتفك، ويمكن لمعظمها أيضًا إعادة صياغة نصوصك.</string>
+    <string name="setup__finish__almost_title">أوشكت على الانتهاء</string>
+    <string name="setup__finish__try_text">جرّبه هنا مباشرة: اضغط على الحقل، ثم على الميكروفون في لوحة المفاتيح.</string>
+    <string name="setup__finish__field_hint">أملِ شيئًا أو اكتبه</string>
+    <string name="setup__finish__downloading_text">لا يزال نموذج التعرّف على الكلام قيد التنزيل. يمكنك استخدام Dictate من الآن، وسيعمل الإملاء فور وصول النموذج.</string>
+    <string name="setup__finish__missing_text">ليس لدى Dictate تعرّف على الكلام بعد، لذلك لا يستطيع ميكروفونه كتابة أي شيء.</string>
+    <string name="setup__finish__missing_btn">إعداد التعرّف على الكلام</string>
+    <string name="setup__finish__notifications_note">بعد ذلك يسأل Android عن الإشعارات. يعرض Dictate إشعارًا أثناء تنزيل نموذج وأثناء التسجيل بالزر العائم.</string>
+    <string name="setup__finish__options_title">المزيد، إن أردت</string>
+    <string name="setup__finish__model_title">نموذج أدق للتعرّف على الكلام</string>
+    <string name="setup__finish__model_body">على هاتفك أيضًا وبلا تكاليف مستمرة، لكن التنزيل أكبر: {model}</string>
+    <string name="setup__finish__online_title">التعرّف على الكلام عبر الإنترنت</string>
+    <string name="setup__finish__online_body">غالبًا أدق، ويمكنه إعادة صياغة نصوصك. مدفوع أو له حد يومي.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">سياسة الخصوصية</string>
     <string name="setup__footer__repository" comment="Repository label for URL">المستودع</string>
     <string name="setup__enable_ime__title">تفعيل {app_name}</string>
-    <string name="setup__enable_ime__description">يتطلب نظام Android تمكين كل لوحة مفاتيح مخصصة بشكل منفصل قبل أن تتمكن من استخدامها. افتح النظام <i> اعدادات اللغة و الأدخال </i> وتمكين \"{app_name}\".</string>
     <string name="setup__enable_ime__open_settings_btn">افتح إعدادات النظام</string>
     <string name="setup__select_ime__title">اختيار {app_name}</string>
     <string name="setup__select_ime__description">تم تمكين {app_name} الآن في نظامك. لاستخدامه بشكل دائم ، قم بالتبديل إلى {app_name} عن طريق تحديده في مربع حوار محدد الإدخال!</string>
     <string name="setup__select_ime__switch_keyboard_btn">تبديل لوحة المفاتيح</string>
-    <string name="setup__grant_notification_permission__title">السماح بالإشعارات</string>
-    <string name="setup__grant_notification_permission__description">بدءًا من Android 13، يجب أن تطلب التطبيقات الإذن قبل عرض الإشعارات. يعرض Dictate Keyboard إشعارًا أثناء تسجيل الزر العائم، وأثناء تنزيل نموذج كلام، وأثناء إملاء ساعتك عبر الهاتف، ويفتح تقرير عطل إذا تعطل التطبيق. يمكنك تغيير ذلك في أي وقت من إعدادات النظام.</string>
-    <string name="setup__grant_notification_permission__btn">منح الإذن</string>
-    <string name="setup__finish_up__title">تم انهاء الاعداد</string>
-    <string name="setup__finish_up__description_p1">تم تمكين{app_name} في النظام وجاهز للتخصيص بأسلوبك.</string>
-    <string name="setup__finish_up__description_p2">إذا واجهت أي مشاكل أو أخطاء أو أعطال أو اذا كنت ترغب فقط في تقديم اقتراح ، تحقق من مستودع المشروع من شاشة \"حول التطبيق\"!</string>
-    <string name="setup__finish_up__finish_btn">أبدأ بالتخصيص</string>
+    <string name="setup__finish_up__title">كل شيء جاهز!</string>
+    <string name="setup__finish_up__finish_btn">ابدأ استخدام Dictate</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__system_settings__title">إعدادات لوحة المفاتيح الفيزيائية</string>
     <!-- Back up & Restore -->
@@ -1068,15 +1104,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">اختر كيف يُفرِّغ Dictate كلامك</string>
-    <string name="setup__provider__choose_intro">يحوِّل Dictate كلامك إلى نص بمساعدة خدمة ذكاء اصطناعي. الطريقتان أعلاه تناسبان معظم الناس — وإذا كنت تفضّل الاستغناء عن الخدمات السحابية تمامًا، فهناك طريقتان إضافيتان بالأسفل.</string>
-    <string name="setup__provider__choice_cloud_title">شراء رصيد داخل التطبيق</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: لا حساب في أي مكان، ولا مفتاح API. تشتري دقائق الإملاء عبر Google Play ولا تنتهي صلاحيتها أبدًا. الطريق المريح — وأغلى قليلًا من التوجّه إلى مزوّد مباشرة.</string>
-    <string name="setup__provider__choice_cloud_btn">عرض باقات الرصيد</string>
     <string name="setup__provider__choice_own_title">استخدام مزوّد ذكاء اصطناعي خاص بك</string>
-    <string name="setup__provider__choice_own_body">أنشئ مفتاحًا لدى مزوّد تختاره — Groq مجاني لعدد محدود من الإملاءات يوميًا. تحتفظ بحسابك وتدفع للمزوّد مباشرة بأسعاره. يستغرق نحو دقيقتين.</string>
-    <string name="setup__provider__choice_own_btn">إعداد مفتاحي الخاص</string>
-    <string name="setup__provider__back_to_choice">العودة إلى كل الخيارات</string>
-    <string name="setup__provider__more_ways">تفضّل الاستغناء عن الخدمات السحابية؟</string>
     <string name="setup__provider__choice_local_title">على جهازك، دون اتصال</string>
     <string name="setup__provider__choice_local_body">نزّل نموذج تعرّف على الكلام مرة واحدة. بلا حساب، بلا تكاليف، ولا يغادر أي صوت هاتفك.</string>
     <string name="setup__provider__choice_server_title">خادمك الخاص</string>
@@ -1087,7 +1115,6 @@
     <string name="setup__provider__local_download_btn">تنزيل النموذج</string>
     <string name="setup__provider__local_use_btn">استخدام هذا النموذج</string>
     <string name="setup__provider__local_all_models">عرض كل النماذج</string>
-    <string name="setup__provider__intro">يحوّل Dictate كلامك إلى نص بمساعدة خدمة ذكاء اصطناعي عبر الإنترنت. لاستخدامه، تحتاج إلى مفتاحك الشخصي الخاص بهذه الخدمة.</string>
     <string name="setup__provider__what_is_key">مفتاح API يشبه كلمة مرور شخصية تتيح لـ Dictate استخدام الخدمة نيابةً عنك. إنشاؤه مجاني ويستغرق نحو دقيقتين.</string>
     <string name="setup__provider__recommended">نوصي بـ <b>Groq</b> — فهو سريع، ومجاني لعدد محدود من الإملاءات يوميًا.</string>
     <string name="setup__provider__steps_groq">1. انقر الزر أدناه لفتح Groq.\n2. سجّل الدخول بحساب Google أو بعنوان بريدك الإلكتروني.\n3. انقر على ”Create API Key“، وأعطه أي اسم، ثم أكّد.\n4. انسخ المفتاح (يبدأ بـ ”gsk_“).\n5. عُد إلى هنا وانقر على ”لصق مفتاح API“ أدناه.</string>
@@ -1102,7 +1129,6 @@
     <string name="setup__provider__skip_btn">الإعداد لاحقًا</string>
     <string name="setup__provider__other_provider">استخدم مزوّد ذكاء اصطناعي آخر</string>
     <string name="setup__provider__other_provider_hint">متقدّم: اختر خدمة أخرى بدلًا من Groq. ستحتاج إلى مفتاح API من ذلك المزوّد.</string>
-    <string name="setup__finish_up__add_key_hint">نصيحة: لم تُضِف مفتاح ذكاء اصطناعي بعد. أضِف واحدًا في أي وقت من الإعدادات ← Dictate ← مزوّدو الذكاء الاصطناعي لبدء الإملاء.</string>
     <string name="crash_dialog__bug_report_template">تقرير الأعطال</string>
     <string name="enum__swipe_action__toggle_compact_layout">تبديل التخطيط المضغوط</string>
     <string name="unit__hours__symbol">{v} س</string>
@@ -1192,11 +1218,8 @@
     <string name="setup__floating_button__btn">إعداد الزر العائم</string>
     <string name="setup__nav_back">رجوع</string>
     <string name="setup__nav_next">التالي</string>
-    <string name="setup__floating_button__title">أملِ في أي مكان (اختياري)</string>
     <string name="setup__floating_button__intro">يضع الزر العائم فقاعة إملاء صغيرة فوق أي تطبيق، حتى تتمكن من التحدث في أي حقل نصي دون تبديل لوحة المفاتيح.</string>
     <string name="setup__floating_button__accessibility_note">للقيام بذلك، يستخدم {app_name} إعدادات إمكانية الوصول في أندرويد — وبهذا يمكن للفقاعة الظهور فوق التطبيقات الأخرى وإدراج النص المُفرَّغ نيابةً عنك. تُرشدك الشاشة التالية إلى تفعيلها.</string>
-    <string name="setup__floating_button__optional_note">هذا اختياري تمامًا — تخطَّه إذا كنت تريد استخدام {app_name} كلوحة مفاتيح كاملة فقط. يمكنك دائمًا إعداده لاحقًا من الإعدادات.</string>
-    <string name="setup__floating_button__skip_btn">تخطّي — سأستخدم لوحة المفاتيح</string>
     <string name="dictate__floating_button_badge_new">جديد</string>
     <string name="dictate__panel_title">مطالبات الذكاء الاصطناعي</string>
     <string name="dictate__panel_no_prompts">لا توجد مطالبات بعد. أضِف بعضها في إعدادات Dictate ضمن إعادة الصياغة.</string>
@@ -1649,7 +1672,6 @@
     <string name="dictate__import_only_first">يتم تفريغ الملف الأول فقط – وتم تجاوز {count} ملفات أخرى.</string>
     <string name="dictate__setup_description">أعِدّ مزوّد الذكاء الاصطناعي ومفتاح API لتتمكّن من بدء الإملاء بالميكروفون.</string>
     <string name="dictate__setup_configure_btn">إعداد Dictate</string>
-    <string name="setup__grant_mic_permission__title">الوصول إلى الميكروفون</string>
     <string name="setup__grant_mic_permission__description">يحتاج Dictate إلى الوصول إلى الميكروفون لتسجيل صوتك من أجل التفريغ النصي.</string>
     <string name="setup__grant_mic_permission__btn">منح إذن الميكروفون</string>
     <string name="changelog__dialog_title">ما الجديد</string>

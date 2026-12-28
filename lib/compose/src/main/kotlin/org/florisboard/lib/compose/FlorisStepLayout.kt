@@ -87,12 +87,17 @@ import androidx.compose.ui.unit.sp
  * reads as something that lost its place rather than as the page's opening image.
  *
  * [art] wins over [icon] when both are given, for steps that want something livelier than a glyph.
+ *
+ * [onBack] is for a step that has opened a page of its own inside itself: while it is set, "back" leaves that
+ * page instead of the whole step. The layout cannot know about such pages, so without it the button skipped
+ * past the choice the user had just made and landed on the step before.
  */
 data class FlorisStep(
     val id: Int,
     val title: String,
     val icon: ImageVector? = null,
     val art: (@Composable () -> Unit)? = null,
+    val onBack: (() -> Unit)? = null,
     val content: @Composable FlorisStepLayoutScope.() -> Unit,
 )
 
@@ -199,6 +204,11 @@ class FlorisStepState private constructor(
             currentManual.value = value
         }
     }
+
+    /** Leaves a step the user had gone back to, for the furthest one that is due. */
+    fun returnToAuto() {
+        currentManual.value = -1
+    }
 }
 
 /**
@@ -210,6 +220,9 @@ class FlorisStepState private constructor(
  *
  * [header] is shown once, above the first step's content (e.g. an intro line); [footer] stays pinned at
  * the bottom on every page (e.g. privacy/repository links that must remain reachable during setup).
+ *
+ * [compact] drops the bar and the footer while a keyboard takes half the screen: with both of them there, a
+ * small phone had about two lines left for the step itself.
  */
 @Composable
 fun FlorisStepLayout(
@@ -219,6 +232,7 @@ fun FlorisStepLayout(
     nextLabel: String,
     modifier: Modifier = Modifier,
     primaryColor: Color = MaterialTheme.colorScheme.primary,
+    compact: Boolean = false,
     header: @Composable FlorisStepLayoutScope.() -> Unit = { },
     footer: @Composable FlorisStepLayoutScope.() -> Unit = { },
 ) {
@@ -228,8 +242,9 @@ fun FlorisStepLayout(
     fun indexOfId(id: Int): Int = steps.indexOfFirst { it.id == id }.coerceAtLeast(0)
     val currentIndex = indexOfId(currentStepId)
     val autoIndex = indexOfId(autoStepId)
-    val canGoBack = currentIndex > 0
-    val canGoForward = currentIndex < autoIndex
+    val onBackInStep = steps.getOrNull(currentIndex)?.onBack
+    val canGoBack = currentIndex > 0 || onBackInStep != null
+    val canGoForward = currentIndex < autoIndex && onBackInStep == null
 
     Column(modifier = modifier.fillMaxSize()) {
         // Progress: one segment per step, filled up to and including the current one.
@@ -328,14 +343,16 @@ fun FlorisStepLayout(
 
         // Bottom navigation: back to a previous step, or forward through already-reached ones. The
         // step's own primary button (and auto-advance) handles getting past the current requirement.
-        Row(
+        if (!compact) Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (canGoBack) {
-                TextButton(onClick = { stepState.setCurrentManual(steps[currentIndex - 1].id) }) {
+                TextButton(
+                    onClick = { onBackInStep?.invoke() ?: stepState.setCurrentManual(steps[currentIndex - 1].id) },
+                ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = null,
@@ -359,7 +376,7 @@ fun FlorisStepLayout(
             }
         }
 
-        footer(FlorisStepLayoutScope(this, primaryColor))
+        if (!compact) footer(FlorisStepLayoutScope(this, primaryColor))
     }
 }
 

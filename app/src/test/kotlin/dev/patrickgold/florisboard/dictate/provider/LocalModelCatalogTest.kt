@@ -112,58 +112,54 @@ class LocalModelCatalogTest {
     }
 
     /**
-     * The wizard's shortlist (#273). What is being protected here is not the exact pair but the property
-     * that makes the offer safe to accept blindly: during setup the input language is still on
-     * auto-detect, so a model that has to be *told* its language would be handed the wrong one.
+     * The wizard's offer (#273), for every language it can be asked about. The exact models are a matter of
+     * measuring; what must hold is that whatever it offers can be taken blindly.
      */
     @Test
-    fun `the onboarding shortlist only offers models that find the language themselves`() {
-        val languages = listOf("de", "en", "ru", "zh", "yue", "ja", "ko", "fr", "th", "", "de-DE", "zh_CN")
+    fun `the setup offers every language models that speak it`() {
+        val languages = DictateLanguages.all.map { it.code }.filter { it != DictateLanguages.DETECT }
         for (language in languages) {
-            val picks = LocalModelCatalog.onboardingPicks(language)
-            assertEquals(2, picks.size, "'$language' should be offered exactly two models")
+            val picks = LocalModelCatalog.forSetup(language).picks
+            assertTrue(picks.size in 1..2, "'$language' is offered ${picks.size} models")
             assertEquals(picks.distinct(), picks, "'$language' offers the same model twice")
             for (spec in picks) {
                 assertTrue(spec in LocalModelCatalog.all, "${spec.id} is not in the catalog")
-                assertTrue(
-                    !spec.isStreaming,
-                    "${spec.id} is a live model and only works with real-time transcription switched on",
-                )
-                // Canary and Cohere Transcribe are told their language and would default to English
-                // (LocalTranscriptionProvider).
-                assertTrue(
-                    spec.detectsLanguage,
-                    "${spec.id} must be told its language, which setup has not asked for yet",
-                )
-                // The shortlist is the one place a retired model could still reach somebody brand new:
+                assertTrue(spec.speaks(language), "${spec.id} does not speak '$language'")
+                // The setup is the one place a retired model could still reach somebody brand new:
                 // visibleTopLevel hides them from the picker, but this list bypasses it entirely.
                 assertNull(
                     spec.supersededBy,
                     "${spec.id} was retired in favour of ${spec.supersededBy}, so setup must not offer it",
                 )
             }
+            // "More accurate, but a much bigger download" stands below the second one.
+            assertEquals(picks.sortedBy { it.totalBytes }, picks, "'$language' is offered the bigger model first")
         }
     }
 
     @Test
-    fun `the onboarding shortlist prefers the specialized model where one exists`() {
-        assertEquals("sense-voice-small", LocalModelCatalog.onboardingPicks("zh").first().id)
-        assertEquals("sense-voice-small", LocalModelCatalog.onboardingPicks("ja").first().id)
-        // v4, not the v3 and v2 that are still in the catalog for the people who already installed them
-        // (#406, #503).
-        assertEquals("gigaam-v4-ru-en", LocalModelCatalog.onboardingPicks("ru").first().id)
-        // German is offered its own specialized model first and the 670 MB one as the bigger alternative.
-        assertEquals("fastconformer-de", LocalModelCatalog.onboardingPicks("de").first().id)
-        // The bigger German offer is multilingual, not the German-only primeline, because it reads German
-        // better and speaks 24 more languages (#414) — since #481 Fluid Speech Pro, which beats Ultra.
-        assertEquals("fluid-speech-pro", LocalModelCatalog.onboardingPicks("de")[1].id)
-        assertEquals("parakeet-tdt-110m-en", LocalModelCatalog.onboardingPicks("en").first().id)
-        assertEquals("whisper-base", LocalModelCatalog.onboardingPicks("fr").first().id)
-        // A region or script suffix must not fall through to the default.
-        assertEquals(
-            LocalModelCatalog.onboardingPicks("zh"),
-            LocalModelCatalog.onboardingPicks("zh-Hans-CN"),
-        )
+    fun `the setup never offers Whisper or Dolphin without saying that online is better`() {
+        val weak = setOf(LocalModelKind.WHISPER, LocalModelKind.DOLPHIN)
+        for (language in DictateLanguages.all.map { it.code }.filter { it != DictateLanguages.DETECT }) {
+            val offer = LocalModelCatalog.forSetup(language)
+            assertTrue(offer.weak || offer.picks.none { it.kind in weak }, "'$language' is not told that it is weak")
+        }
+    }
+
+    /** Hindi is where it shows: sherpa's Whisper loses whole consonants of its script, Dolphin does not. */
+    @Test
+    fun `scripts Whisper loses letters of get Dolphin`() {
+        for (language in listOf("hi", "bn", "ta", "th", "my", "fa", "ur")) {
+            assertEquals(listOf("dolphin-base"), LocalModelCatalog.forSetup(language).picks.map { it.id }, language)
+        }
+    }
+
+    @Test
+    fun `the setup knows a language by its bare code, with a region and in capitals`() {
+        assertEquals("fastconformer-de", LocalModelCatalog.forSetup("de").picks.first().id)
+        for (chinese in listOf("zh-CN", "zh-TW", "zh_CN", "ZH")) {
+            assertEquals(LocalModelCatalog.forSetup("zh"), LocalModelCatalog.forSetup(chinese))
+        }
     }
 
     /**

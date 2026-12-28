@@ -176,14 +176,17 @@ object DictateCloud {
      * it. Nobody buys minutes in order to keep dictating through an unconfigured provider.
      *
      * A keyless endpoint (Ollama, on-device) counts as set up and is left alone — same judgement the
-     * onboarding makes when deciding whether the provider step is done.
+     * onboarding makes when deciding whether dictation works. With one exception: during the setup the
+     * on-device engine is what the wizard put there, not what the user chose, and credit bought from the
+     * wizard's own page is their answer to it.
      */
     private suspend fun activateIfNothingElseConfigured() {
         val currentId = prefs.dictate.transcriptionProviderId.get()
         if (currentId == ProviderRegistry.CLOUD.id) return
         if (prefs.dictate.providerAccounts.get().getOrEmpty(currentId).hasKey) return
         val preset = ProviderRegistry.byId(currentId)
-        if (preset != null && preset.apiKeyUrl == null) return
+        val putThereByTheWizard = openedFromSetup && currentId == ProviderRegistry.LOCAL.id
+        if (preset != null && preset.apiKeyUrl == null && !putThereByTheWizard) return
         activate()
     }
 

@@ -561,22 +561,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Llicències de les biblioteques de tercers incloses en aquesta aplicació</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Benvinguts!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Gràcies per usar {app_name}! Aquesta configuració ràpida t\'acompanyarà en els passos necessaris per poder usar {app_name} al teu dispositiu.</string>
+    <string name="setup__choose__text">Totes funcionen a qualsevol aplicació, i pots canviar quan vulguis.</string>
+    <string name="setup__choose__phone_body">Gratuït i sense compte, i la teva veu no surt del telèfon. Es baixa una vegada: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: aquí els serveis en línia són clarament més precisos.</string>
+    <string name="setup__choose__cloud_body">En línia, sense compte ni clau. Compres minuts de dictat a través de Google Play i no caduquen mai. Una mica més car que anar directament a un proveïdor.</string>
+    <string name="setup__choose__own_body">En línia, amb una clau de Groq, OpenAI, Google i altres. Pagues directament al proveïdor, i Groq és gratuït fins a un límit diari. Es triga uns dos minuts.</string>
+    <string name="setup__try__other_way_btn">Tria una altra opció</string>
+    <string name="setup__local__language">Llengua parlada</string>
+    <string name="setup__welcome__title">Parla en comptes d\'escriure</string>
+    <string name="setup__welcome__text">Dictate converteix la teva veu en text, a qualsevol aplicació: al mateix telèfon sense internet, o amb un servei en línia. Ho tries de seguida.</string>
+    <string name="setup__welcome__btn">Som-hi</string>
+    <string name="setup__welcome__mic_blocked">Android ja no demana pel micròfon. Toca «Permisos» a la configuració de l\'aplicació i permet-lo allà.</string>
+    <string name="setup__welcome__without_mic_btn">Continua sense micròfon</string>
+    <string name="setup__try__title">Prova-ho</string>
+    <string name="setup__try__downloading_text">El model de veu està en camí. Després podràs dictar la teva primera frase.</string>
+    <string name="setup__try__meanwhile_btn">Configura el teclat mentrestant</string>
+    <string name="setup__try__costs_data">Aquesta connexió pot consumir les teves dades mòbils.</string>
+    <string name="setup__try__offline">Sense connexió a Internet. Només cal un cop, per a la baixada, no per dictar.</string>
+    <string name="setup__try__no_space">No hi ha prou espai lliure: el model necessita {size}.</string>
+    <string name="setup__try__other_model_btn">Un altre idioma o un altre model</string>
+    <string name="setup__try__say_text">Toca el micròfon i llegeix això en veu alta, o digues el que vulguis:</string>
+    <string name="setup__try__sample">Hola! Aquest és el meu primer text sense teclejar.</string>
+    <string name="setup__try__listening">T\'escolto. Torna a tocar quan hagis acabat.</string>
+    <string name="setup__try__nothing_heard">No s\'ha sentit res. Torna-ho a provar:</string>
+    <string name="setup__try__failed">No ha funcionat. Torna-ho a provar:</string>
+    <string name="setup__try__success_text">El teu primer dictat!</string>
+    <string name="setup__try__continue_btn">Continua</string>
+    <string name="setup__try__again_btn">Un altre cop</string>
+    <string name="setup__try__skip_btn">Omet</string>
+    <string name="setup__enable_ime__text">A la llista que s\'obre, activa «{keyboard}». «{voice_input}» pot quedar desactivat. Android mostra llavors un avís, com amb qualsevol teclat.</string>
+    <string name="setup__enable_ime__only_button_btn">Conserva el meu teclat i fes servir només el botó flotant</string>
+    <string name="setup__online__intro">Amb aquestes opcions, la gravació s\'envia a un servei d\'Internet. Sovint són més precisos que el model del telèfon, i la majoria també poden reformular els teus textos.</string>
+    <string name="setup__finish__almost_title">Gairebé a punt</string>
+    <string name="setup__finish__try_text">Prova-ho aquí mateix: toca el camp i després el micròfon del teclat.</string>
+    <string name="setup__finish__field_hint">Dicta o escriu alguna cosa</string>
+    <string name="setup__finish__downloading_text">El model de veu encara s\'està descarregant. Ja pots fer servir Dictate, i el dictat funcionarà tan bon punt arribi el model.</string>
+    <string name="setup__finish__missing_text">Dictate encara no té reconeixement de veu, així que el micròfon no pot escriure res.</string>
+    <string name="setup__finish__missing_btn">Configura el reconeixement de veu</string>
+    <string name="setup__finish__notifications_note">Després, Android demana per les notificacions. Dictate en mostra una mentre descarrega un model i mentre el botó flotant enregistra.</string>
+    <string name="setup__finish__options_title">Més, si vols</string>
+    <string name="setup__finish__model_title">Un model de veu més precís</string>
+    <string name="setup__finish__model_body">També al telèfon i sense costos recurrents, però amb una descàrrega més gran: {model}</string>
+    <string name="setup__finish__online_title">Reconeixement de veu en línia</string>
+    <string name="setup__finish__online_body">Sovint més precís, i pot reformular els teus textos. Costa diners o té un límit diari.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Política de privacitat</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repositori</string>
     <string name="setup__enable_ime__title">Habilita {app_name}</string>
-    <string name="setup__enable_ime__description">Android requereix que cada teclat personalitzat s\'habiliti per separat abans de poder usar-lo. Obre els paràmetres de <i>Idioma i entrada</i> a Sistema i allà habilita \"{app_name}\".</string>
     <string name="setup__enable_ime__open_settings_btn">Obre els paràmetres del sistema</string>
     <string name="setup__select_ime__title">Selecciona {app_name}</string>
     <string name="setup__select_ime__description">{app_name} s\'ha habilitat al sistema. Per usar-lo canvia a {app_name} al diàleg de selecció de mètode d\'entrada!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Canvia el teclat</string>
-    <string name="setup__grant_notification_permission__title">Permet les notificacions</string>
-    <string name="setup__grant_notification_permission__description">A partir d’Android 13, les aplicacions han de demanar-ho abans de mostrar notificacions. Dictate Keyboard en mostra una mentre el botó flotant enregistra, mentre es baixa un model de veu i mentre el teu rellotge dicta a través del telèfon, i obre un informe d’error si l’aplicació falla. Pots canviar-ho en qualsevol moment a la configuració del sistema.</string>
-    <string name="setup__grant_notification_permission__btn">Concedeix permís</string>
-    <string name="setup__finish_up__title">Finalitza</string>
-    <string name="setup__finish_up__description_p1">{app_name} s\'habilitat al sistema i està preparat perquè el personalitzis.</string>
-    <string name="setup__finish_up__description_p2">Si trobes cap incidència, error, fallada o simplement vols suggerir alguna cosa, només has d\'anar al repositori del projecte des de la pantalla Quant a!</string>
-    <string name="setup__finish_up__finish_btn">Comença a personalitzar</string>
+    <string name="setup__finish_up__title">Tot a punt!</string>
+    <string name="setup__finish_up__finish_btn">Comença a fer servir Dictate</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__system_settings__title">Configuració del teclat físic</string>
     <!-- Back up & Restore -->
@@ -1079,15 +1115,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">Tria com transcriu el Dictate</string>
-    <string name="setup__provider__choose_intro">El Dictate converteix la teva veu en text amb un servei d\'IA. A la majoria de gent li va bé una d\'aquestes dues maneres, i si prefereixes no fer servir cap servei al núvol, a sota en tens dues més.</string>
-    <string name="setup__provider__choice_cloud_title">Comprar saldo a l\'aplicació</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: cap compte enlloc, cap clau API. Compres minuts de dictat a través de Google Play i no caduquen mai. La via còmoda, i una mica més cara que anar directament a un proveïdor.</string>
-    <string name="setup__provider__choice_cloud_btn">Mostra els paquets de saldo</string>
     <string name="setup__provider__choice_own_title">Utilitzar el teu propi proveïdor d\'IA</string>
-    <string name="setup__provider__choice_own_body">Crea una clau al proveïdor que vulguis: Groq és gratuït per a un nombre limitat de dictats al dia. Conserves el teu compte i pagues directament al proveïdor als seus preus. Es triga uns dos minuts.</string>
-    <string name="setup__provider__choice_own_btn">Configura la meva clau</string>
-    <string name="setup__provider__back_to_choice">Torna a totes les opcions</string>
-    <string name="setup__provider__more_ways">Prefereixes no fer servir cap servei al núvol?</string>
     <string name="setup__provider__choice_local_title">Al teu dispositiu, sense connexió</string>
     <string name="setup__provider__choice_local_body">Descarrega un model de veu un sol cop. Sense compte, sense costos i cap àudio no surt del telèfon.</string>
     <string name="setup__provider__choice_server_title">El teu propi servidor</string>
@@ -1098,7 +1126,6 @@
     <string name="setup__provider__local_download_btn">Descarrega el model</string>
     <string name="setup__provider__local_use_btn">Utilitza aquest model</string>
     <string name="setup__provider__local_all_models">Mostra tots els models</string>
-    <string name="setup__provider__intro">El Dictate converteix la teva veu en text amb l\'ajuda d\'un servei d\'IA en línia. Per usar-lo, necessites la teva pròpia clau personal per a aquest servei.</string>
     <string name="setup__provider__what_is_key">Una clau d\'API és com una contrasenya personal que permet al Dictate usar el servei per tu. Crear-ne una és gratuït i triga uns dos minuts.</string>
     <string name="setup__provider__recommended">Recomanem <b>Groq</b>: és ràpid, i gratuït per a un nombre limitat de dictats al dia.</string>
     <string name="setup__provider__steps_groq">1. Toca el botó de sota per obrir Groq.\n2. Inicia la sessió amb Google o el teu correu electrònic.\n3. Toca «Create API Key», posa-li qualsevol nom i confirma.\n4. Copia la clau (comença per «gsk_»).\n5. Torna aquí i toca «Enganxa la clau d\'API» a sota.</string>
@@ -1113,7 +1140,6 @@
     <string name="setup__provider__skip_btn">Configura-ho més tard</string>
     <string name="setup__provider__other_provider">Usa un altre proveïdor d\'IA</string>
     <string name="setup__provider__other_provider_hint">Avançat: tria un altre servei en lloc de Groq. Necessitaràs una clau d\'API d\'aquest proveïdor.</string>
-    <string name="setup__finish_up__add_key_hint">Consell: encara no has afegit cap clau d\'IA. Afegeix-ne una quan vulguis a Configuració → Dictate → Proveïdors d\'IA per començar a dictar.</string>
     <string name="crash_dialog__bug_report_template">Informe de fallada</string>
     <string name="enum__swipe_action__toggle_compact_layout">Commuta la disposició compacta</string>
     <string name="unit__hours__symbol">{v} h</string>
@@ -1203,11 +1229,8 @@
     <string name="setup__floating_button__btn">Configura el botó flotant</string>
     <string name="setup__nav_back">Enrere</string>
     <string name="setup__nav_next">Següent</string>
-    <string name="setup__floating_button__title">Dicta a qualsevol lloc (opcional)</string>
     <string name="setup__floating_button__intro">El botó flotant col·loca una petita bombolla de dictat sobre qualsevol aplicació, perquè puguis parlar a qualsevol camp de text sense canviar de teclat.</string>
     <string name="setup__floating_button__accessibility_note">Per fer-ho, {app_name} utilitza la configuració d’accessibilitat d’Android — així la bombolla pot aparèixer sobre altres aplicacions i inserir el text transcrit per tu. La pantalla següent et guia per activar-ho.</string>
-    <string name="setup__floating_button__optional_note">Això és totalment opcional — omet-ho si només vols fer servir {app_name} com a teclat complet. Sempre pots configurar-ho més tard a la configuració.</string>
-    <string name="setup__floating_button__skip_btn">Omet — faré servir el teclat</string>
     <string name="dictate__floating_button_badge_new">Nou</string>
     <string name="dictate__panel_title">Prompts d\'IA</string>
     <string name="dictate__panel_no_prompts">Encara no hi ha prompts. Afegeix-ne alguns a la configuració del Dictate, a «Reformulació».</string>
@@ -1648,7 +1671,6 @@
     <string name="dictate__import_only_first">Només es transcriu el primer fitxer: se n\'han omès {count} més.</string>
     <string name="dictate__setup_description">Configura el teu proveïdor d\'IA i la clau d\'API per començar a dictar amb el micròfon.</string>
     <string name="dictate__setup_configure_btn">Configura el Dictate</string>
-    <string name="setup__grant_mic_permission__title">Accés al micròfon</string>
     <string name="setup__grant_mic_permission__description">El Dictate necessita accés al micròfon per gravar la teva veu per transcriure-la.</string>
     <string name="setup__grant_mic_permission__btn">Concedeix el permís del micròfon</string>
     <string name="changelog__dialog_title">Novetats</string>

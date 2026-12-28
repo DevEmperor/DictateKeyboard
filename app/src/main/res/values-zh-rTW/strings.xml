@@ -1285,39 +1285,69 @@
 
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">歡迎！</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">歡迎使用 {app_name}！用幾個簡單步驟就能開始語音輸入 —— 不需要任何技術知識。</string>
+    <string name="setup__choose__text" comment="Above the three ways to transcribe: on the phone, Dictate Cloud, own provider">每種方式都適用於所有應用程式，而且隨時可以更換。</string>
+    <string name="setup__choose__phone_body" comment="Below the title On your device, offline. {model} is languages and size, e.g. German · 137 MB">免費，不需帳號，你的聲音不會離開手機。只需下載一次：{model}</string>
+    <string name="setup__choose__phone_weak" comment="Extra line on the offline choice for languages without a good on-device model. {language} is the name of the language, e.g. Greek">{language}：線上服務在這裡明顯更準確。</string>
+    <string name="setup__choose__cloud_body" comment="Below the title Dictate Cloud">線上，不需帳號，也不需金鑰。你透過 Google Play 購買語音輸入分鐘，且永不會過期。價格比直接向服務商購買稍高。</string>
+    <string name="setup__choose__own_body" comment="Below the title Use your own AI provider">線上，使用 Groq、OpenAI、Google 等服務商的金鑰。你直接付款給服務商，Groq 在每日上限內免費。大約需要兩分鐘。</string>
+    <string name="setup__try__other_way_btn" comment="Link back to the choice between on the phone, Dictate Cloud and own provider">選擇其他方式</string>
+    <string name="setup__local__language" comment="Label in front of a language menu, above the on-device models for that language">說話的語言</string>
+    <string name="setup__welcome__title" comment="Headline of the first setup page">用說的，不用打字</string>
+    <string name="setup__welcome__text" comment="Text of the first setup page">Dictate 能在任何應用程式中把你的聲音變成文字：可以直接在手機上執行，不需網路，也可以使用線上服務。稍後由你選擇。</string>
+    <string name="setup__welcome__btn" comment="Button that starts the setup; Android then asks for the microphone">開始吧</string>
+    <string name="setup__welcome__mic_blocked" comment="Shown when Android no longer shows its permission dialog. The word in quotes is the entry Permissions in Android\'s app info">Android 不再詢問麥克風權限。請在應用程式設定中輕觸「權限」，並在那裡允許。</string>
+    <string name="setup__welcome__without_mic_btn" comment="Button to continue the setup without granting the microphone">不使用麥克風，繼續</string>
+    <string name="setup__try__title" comment="Headline of the setup page with the first dictation">試試看</string>
+    <string name="setup__try__downloading_text" comment="Shown while the speech model downloads during setup">語音模型正在下載。完成後，你就可以用語音輸入第一句話。</string>
+    <string name="setup__try__meanwhile_btn" comment="Button shown while the speech model downloads during setup">先設定鍵盤</string>
+    <string name="setup__try__costs_data" comment="Note above the download button on a metered connection">這個連線可能會用掉你的行動數據。</string>
+    <string name="setup__try__offline" comment="Shown instead of a download error when there is no connection">沒有網路連線。只有下載時需要一次，語音輸入時不需要。</string>
+    <string name="setup__try__no_space" comment="{size} is the size of the speech model, e.g. 137 MB">可用空間不足：這個模型需要 {size}。</string>
+    <string name="setup__try__other_model_btn" comment="Link to other on-device speech models">其他語言或模型</string>
+    <string name="setup__try__say_text" comment="Above the sentence to read aloud and the microphone button">輕觸麥克風並唸出這句話，或說任何你想說的：</string>
+    <string name="setup__try__sample" comment="Sentence the user reads aloud as the first dictation. Keep it short and easy to pronounce">你好！這是我不用打字寫下的第一段文字。</string>
+    <string name="setup__try__listening" comment="Shown while the first dictation records">正在聆聽。說完後再輕觸一次。</string>
+    <string name="setup__try__nothing_heard" comment="Shown above the sentence when the first dictation was silent">沒有聽到聲音。請再試一次：</string>
+    <string name="setup__try__failed" comment="Shown above the sentence when the first dictation failed for an unknown reason">沒有成功。請再試一次：</string>
+    <string name="setup__try__success_text" comment="Below the text of the first dictation">你的第一次語音輸入！</string>
+    <string name="setup__try__continue_btn" comment="Button to go on to the next setup page">繼續</string>
+    <string name="setup__try__again_btn" comment="Button to dictate once more during setup">再來一次</string>
+    <string name="setup__try__skip_btn" comment="Button to pass the first dictation during setup">略過</string>
+    <string name="setup__enable_ime__text" comment="{keyboard} and {voice_input} are the two entries of this app in Android\'s list of keyboards">在開啟的清單中，打開「{keyboard}」。「{voice_input}」可以保持關閉。接著 Android 會顯示警告，每個鍵盤都是如此。</string>
+    <string name="setup__enable_ime__only_button_btn" comment="Link for users who want the floating button next to the keyboard they have">保留我的鍵盤，只使用浮動按鈕</string>
+    <string name="setup__online__intro" comment="Intro above the online ways to transcribe">使用這些方式時，你的錄音會傳送到網路上的服務。它們通常比手機上的模型更準確，而且大多還能改寫你的文字。</string>
+    <string name="setup__finish__almost_title" comment="Headline of the last setup page while something is still missing">快完成了</string>
+    <string name="setup__finish__try_text" comment="Above a text field on the last setup page">就在這裡試試：輕觸欄位，再輕觸鍵盤上的麥克風。</string>
+    <string name="setup__finish__field_hint" comment="Placeholder in the text field on the last setup page">用說的或打字輸入</string>
+    <string name="setup__finish__downloading_text" comment="Last setup page while the speech model still downloads">語音模型仍在下載。你已經可以使用 Dictate，模型就緒後就能語音輸入。</string>
+    <string name="setup__finish__missing_text" comment="Last setup page when speech recognition was skipped">Dictate 還沒有語音辨識，所以它的麥克風還無法寫出任何文字。</string>
+    <string name="setup__finish__missing_btn" comment="Button that goes back to setting up speech recognition">設定語音辨識</string>
+    <string name="setup__finish__notifications_note" comment="Small print below the button that ends the setup">接著 Android 會詢問通知權限。Dictate 會在下載模型時，以及浮動按鈕錄音時顯示通知。</string>
+    <string name="setup__finish__options_title" comment="Small heading above optional extras on the last setup page">更多選擇</string>
+    <string name="setup__finish__model_title" comment="Optional extra on the last setup page">更準確的語音模型</string>
+    <string name="setup__finish__model_body" comment="{model} is languages and size, e.g. 25 languages · 729 MB">同樣在手機上執行，沒有持續費用，但下載較大：{model}</string>
+    <string name="setup__finish__online_title" comment="Optional extra on the last setup page">線上語音辨識</string>
+    <string name="setup__finish__online_body" comment="Optional extra on the last setup page">通常更準確，還能改寫你的文字。需要付費或有每日限額。</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">隱私權政策</string>
     <string name="setup__footer__repository" comment="Repository label for URL">程式碼倉庫</string>
     <string name="setup__nav_back" comment="Setup wizard: go to the previous step">上一步</string>
     <string name="setup__nav_next" comment="Setup wizard: go to the next, already-reached step">下一步</string>
 
     <string name="setup__enable_ime__title">啟用 {app_name}</string>
-    <string name="setup__enable_ime__description">Android 要求每個自訂鍵盤都必須分別啟用才能使用。開啟系統的 <i>語言與輸入</i> 設定，在其中啟用「{app_name}」。</string>
     <string name="setup__enable_ime__open_settings_btn">開啟系統設定</string>
 
     <string name="setup__select_ime__title">選擇 {app_name}</string>
     <string name="setup__select_ime__description">{app_name} 已在你的系統中啟用。要實際使用它，請在輸入法選擇器中選取 {app_name}！</string>
     <string name="setup__select_ime__switch_keyboard_btn">切換鍵盤</string>
 
-    <string name="setup__grant_notification_permission__title">允許通知</string>
-    <string name="setup__grant_notification_permission__description">從 Android 13 開始，應用程式必須先詢問才能顯示通知。Dictate Keyboard 會在浮動按鈕錄音、語音模型下載，以及你的手錶透過手機進行語音輸入時顯示一則通知；若應用程式當機，也會開啟錯誤報告。你隨時可以在系統設定中變更。</string>
-    <string name="setup__grant_notification_permission__btn">授予權限</string>
 
     <!-- Setup: connect an AI provider (Dictate onboarding for non-technical users) -->
     <string name="setup__provider__title">選擇 Dictate 的轉錄方式</string>
     <!-- The two-track choice shown first: buy credit in the app, or bring your own provider key.
          Both are fully supported and the wording must not push either way. -->
-    <string name="setup__provider__choose_intro">Dictate 透過 AI 服務把你的語音轉成文字。有兩種方式適合大多數人 —— 若你完全不想使用雲端服務，下面還有另外兩種。</string>
-    <string name="setup__provider__choice_cloud_title">在應用程式內購買點數</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud：不需要任何帳號，也不需要 API 金鑰。你透過 Google Play 購買語音輸入分鐘，且永不會過期。這是最方便的做法 —— 價格也比直接向服務商購買稍高。</string>
-    <string name="setup__provider__choice_cloud_btn">顯示點數方案</string>
     <string name="setup__provider__choice_own_title">使用你自己的 AI 服務商</string>
-    <string name="setup__provider__choice_own_body">在你選的服務商建立一把金鑰 —— Groq 每天可免費進行有限次數的語音輸入。你保有自己的帳戶，直接依對方的價格付款。大約需要兩分鐘。</string>
-    <string name="setup__provider__choice_own_btn">設定我自己的金鑰</string>
-    <string name="setup__provider__back_to_choice">回到全部選項</string>
     <!-- The two quieter ways below the cards: on-device and a server of the user's own. Both have
          worked for releases but were invisible here, which is what issue #273 is about. -->
-    <string name="setup__provider__more_ways" comment="Small heading above the two quieter setup options">不想用雲端服務？</string>
     <string name="setup__provider__choice_local_title">在你的裝置上，離線</string>
     <string name="setup__provider__choice_local_body">下載一次語音模型。不需帳號、不需費用，音訊也永遠不會離開你的手機。</string>
     <string name="setup__provider__choice_server_title">你自己的伺服器</string>
@@ -1328,7 +1358,6 @@
     <string name="setup__provider__local_download_btn">下載模型</string>
     <string name="setup__provider__local_use_btn" comment="Button on an on-device model that is already downloaded">使用這個模型</string>
     <string name="setup__provider__local_all_models">顯示所有模型</string>
-    <string name="setup__provider__intro">Dictate 透過線上 AI 服務把你的語音轉成文字。要使用它，你需要一把該服務的專屬金鑰。</string>
     <string name="setup__provider__what_is_key">API 金鑰就像一組專屬密碼，讓 Dictate 能代你使用該服務。建立金鑰是免費的，大約兩分鐘。</string>
     <string name="setup__provider__recommended">我們推薦 <b>Groq</b> —— 速度快，每天可免費進行有限次數的語音輸入。</string>
     <string name="setup__provider__steps_groq">1. 點擊下方按鈕開啟 Groq。\n2. 以 Google 或電子郵件地址登入。\n3. 點一下「Create API Key」，取任意名稱並確認。\n4. 複製金鑰（開頭是「gsk_」）。\n5. 回到這裡，點擊下方的「貼上 API 金鑰」。</string>
@@ -1345,16 +1374,10 @@
     <string name="setup__provider__other_provider_hint">進階：改選其他服務而非 Groq。你需要該服務商提供的 API 金鑰。</string>
 
     <string name="setup__finish_up__title">一切就緒！</string>
-    <string name="setup__finish_up__description_p1">{app_name} 已經準備好了。用鍵盤切換器切換過去，點一下麥克風，然後開始說話。</string>
-    <string name="setup__finish_up__description_p2">語言、AI 服務商以及其他所有設定，你隨時都可以在設定中變更。若遇到問題或有新想法，歡迎從關於畫面與我們聯絡！</string>
-    <string name="setup__finish_up__add_key_hint">小提醒：你還沒加入 AI 金鑰。可隨時在 設定 → Dictate → AI 服務商 中加入一把，就能開始語音輸入。</string>
     <string name="setup__finish_up__finish_btn">開始使用 Dictate</string>
     <string name="setup__floating_button__btn" comment="Onboarding button that opens the floating-button settings">設定浮動按鈕</string>
-    <string name="setup__floating_button__title" comment="Title of the optional floating-button onboarding step">到處都能 Dictate（選用）</string>
     <string name="setup__floating_button__intro" comment="Explanation on the optional floating-button onboarding step">浮動按鈕會在任何應用程式上顯示一個小小的語音輸入氣泡，讓你不必切換鍵盤就能對任何文字欄位說話。</string>
     <string name="setup__floating_button__accessibility_note" comment="Transparency note about the accessibility service the floating button relies on">為了做到這件事，{app_name} 會使用 Android 的無障礙設定 —— 氣泡就是靠它才能顯示在其他應用程式之上，並替你插入轉錄出來的文字。下一個畫面會引導你開啟它。</string>
-    <string name="setup__floating_button__optional_note" comment="Reassurance that the floating button is optional">這完全是可以省略的 —— 若你只想把 {app_name} 當成完整鍵盤使用，可以跳過。你隨時都能在設定中補做。</string>
-    <string name="setup__floating_button__skip_btn" comment="Button to skip the optional floating-button step">略過 —— 我要用鍵盤</string>
 
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">實體鍵盤</string>
@@ -2846,7 +2869,6 @@
     <!-- Dictate onboarding step -->
     <string name="dictate__setup_description" comment="Onboarding text inviting the user to set up Dictate">設定你的 AI 服務商與 API 金鑰，即可開始使用麥克風進行語音輸入。</string>
     <string name="dictate__setup_configure_btn" comment="Onboarding button opening the Dictate settings">設定 Dictate</string>
-    <string name="setup__grant_mic_permission__title" comment="Title of the microphone permission onboarding step">麥克風權限</string>
     <string name="setup__grant_mic_permission__description" comment="Onboarding: ask for microphone permission for dictation">Dictate 需要麥克風權限才能錄製你的聲音並進行轉錄。</string>
     <string name="setup__grant_mic_permission__btn" comment="Onboarding button to grant the microphone permission">授予麥克風權限</string>
 

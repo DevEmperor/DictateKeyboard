@@ -267,11 +267,9 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Licencie knižníc tretích strán, ktoré sú zahrnuté v tejto aplikácii</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Vitajte!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Ďakujeme, že ste sa rozhodli pre {app_name}! Toto rýchle nastavenie vás prevedie krokmi potrebnými na to, aby ste {app_name} mohli používať na svojom zariadení.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Zásady ochrany osobných údajov</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repozitár</string>
     <string name="setup__enable_ime__title">Povoliť {app_name}</string>
-    <string name="setup__enable_ime__description">Android vyžaduje, aby bola každá vlastná klávesnica samostatne povolená, kým ju bude možné používať. Prejdite na Systém <i> Jazyk a vstup </i> Nastavenia a povoľte tam aplikáciu {app_name}.</string>
     <string name="setup__enable_ime__open_settings_btn">Otvoriť systémové nastavenia</string>
     <!-- Physical keyboard -->
     <!-- Back up & Restore -->

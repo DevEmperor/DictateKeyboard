@@ -635,22 +635,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">このアプリに含まれるサードパーティライブラリのライセンス</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">ようこそ！</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">{app_name}をご利用いただきありがとうございます！このクイックセットアップでは、お使いのデバイスで{app_name}を使用するために必要な手順を案内します。</string>
+    <string name="setup__choose__text">どれもすべてのアプリで使え、いつでも切り替えられます。</string>
+    <string name="setup__choose__phone_body">無料でアカウントも不要。声が端末の外に出ることはありません。ダウンロードは1回だけ：{model}</string>
+    <string name="setup__choose__phone_weak">{language}：オンラインサービスのほうが明らかに正確です。</string>
+    <string name="setup__choose__cloud_body">オンライン。アカウントもキーも不要です。Google Play で音声入力の分数を購入でき、有効期限はありません。プロバイダーに直接申し込むより少し割高です。</string>
+    <string name="setup__choose__own_body">オンライン。Groq、OpenAI、Google などのキーを使います。料金はプロバイダーに直接支払い、Groq は1日の上限まで無料です。2分ほどで終わります。</string>
+    <string name="setup__try__other_way_btn">別の方法を選ぶ</string>
+    <string name="setup__local__language">話す言語</string>
+    <string name="setup__welcome__title">打たずに、話すだけ</string>
+    <string name="setup__welcome__text">Dictate は、どのアプリでも声を文字に変えます。インターネットなしで端末の中だけでも、オンラインサービスでも使えます。このあと選べます。</string>
+    <string name="setup__welcome__btn">はじめる</string>
+    <string name="setup__welcome__mic_blocked">Android がマイクの許可を確認しなくなりました。アプリの設定で「権限」をタップし、そこで許可してください。</string>
+    <string name="setup__welcome__without_mic_btn">マイクなしで続ける</string>
+    <string name="setup__try__title">試してみましょう</string>
+    <string name="setup__try__downloading_text">音声モデルをダウンロードしています。終わったら、最初の文を音声で入力できます。</string>
+    <string name="setup__try__meanwhile_btn">その間にキーボードを設定</string>
+    <string name="setup__try__costs_data">この接続ではデータ通信量を消費することがあります。</string>
+    <string name="setup__try__offline">インターネットに接続されていません。必要なのはダウンロードの一度だけで、音声入力には要りません。</string>
+    <string name="setup__try__no_space">空き容量が足りません。モデルには {size} が必要です。</string>
+    <string name="setup__try__other_model_btn">別の言語または別のモデル</string>
+    <string name="setup__try__say_text">マイクをタップして、次の文を声に出して読むか、好きなことを話してください：</string>
+    <string name="setup__try__sample">こんにちは。これは、はじめて声で書いた文章です。</string>
+    <string name="setup__try__listening">聞いています。話し終えたら、もう一度タップしてください。</string>
+    <string name="setup__try__nothing_heard">何も聞こえませんでした。もう一度お試しください：</string>
+    <string name="setup__try__failed">うまくいきませんでした。もう一度お試しください：</string>
+    <string name="setup__try__success_text">はじめての音声入力です！</string>
+    <string name="setup__try__continue_btn">続ける</string>
+    <string name="setup__try__again_btn">もう一度</string>
+    <string name="setup__try__skip_btn">スキップ</string>
+    <string name="setup__enable_ime__text">開いた一覧で「{keyboard}」をオンにしてください。「{voice_input}」はオフのままでかまいません。続いて、どのキーボードでも出る警告が Android から表示されます。</string>
+    <string name="setup__enable_ime__only_button_btn">今のキーボードのまま、フローティングボタンだけ使う</string>
+    <string name="setup__online__intro">これらの方法では、録音がインターネット上のサービスに送られます。端末のモデルより正確なことが多く、ほとんどのサービスは文章の書き換えもできます。</string>
+    <string name="setup__finish__almost_title">あと少しです</string>
+    <string name="setup__finish__try_text">ここで試せます。入力欄をタップしてから、キーボードのマイクをタップしてください。</string>
+    <string name="setup__finish__field_hint">話すか、入力してください</string>
+    <string name="setup__finish__downloading_text">音声モデルはまだダウンロード中です。Dictate はもう使えます。音声入力は、モデルの準備ができ次第使えるようになります。</string>
+    <string name="setup__finish__missing_text">Dictate にはまだ音声認識が設定されていないため、マイクを使っても何も入力されません。</string>
+    <string name="setup__finish__missing_btn">音声認識を設定</string>
+    <string name="setup__finish__notifications_note">続いて Android が通知の許可を確認します。モデルのダウンロード中と、フローティングボタンでの録音中に通知を表示します。</string>
+    <string name="setup__finish__options_title">お好みで追加</string>
+    <string name="setup__finish__model_title">より正確な音声モデル</string>
+    <string name="setup__finish__model_body">こちらも端末の中で動き、継続的な費用はかかりませんが、ダウンロードは大きくなります：{model}</string>
+    <string name="setup__finish__online_title">オンラインの音声認識</string>
+    <string name="setup__finish__online_body">より正確なことが多く、文章の書き換えもできます。有料か、1日の回数に上限があります。</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">プライバシーポリシー</string>
     <string name="setup__footer__repository" comment="Repository label for URL">リポジトリ</string>
     <string name="setup__enable_ime__title">{app_name}を有効にする</string>
-    <string name="setup__enable_ime__description">Androidでは、使用する前にすべてのカスタムキーボードを個別に有効にする必要があります。システムの<i>「言語と入力」</i>設定を開き、「{app_name}」を有効にしてください。</string>
     <string name="setup__enable_ime__open_settings_btn">システム設定を開く</string>
     <string name="setup__select_ime__title">{app_name}を選択</string>
     <string name="setup__select_ime__description">{app_name}はシステムで有効になりました。アクティブに使用するには、入力セレクターダイアログで{app_name}を選択して切り替えてください！</string>
     <string name="setup__select_ime__switch_keyboard_btn">キーボードを切り替える</string>
-    <string name="setup__grant_notification_permission__title">通知を許可</string>
-    <string name="setup__grant_notification_permission__description">Android 13 以降、アプリは通知を表示する前に許可を求める必要があります。Dictate Keyboard は、フローティングボタンの録音中、音声モデルのダウンロード中、ウォッチがスマートフォン経由で音声入力しているときに通知を表示し、アプリがクラッシュした場合はクラッシュレポートを開きます。この設定はシステム設定でいつでも変更できます。</string>
-    <string name="setup__grant_notification_permission__btn">許可を与える</string>
-    <string name="setup__finish_up__title">完了</string>
-    <string name="setup__finish_up__description_p1">{app_name}はシステムで有効になり、カスタマイズの準備ができました。</string>
-    <string name="setup__finish_up__description_p2">問題、バグ、クラッシュが発生した場合、または単に提案をしたい場合は、概要画面からプロジェクトリポジトリを確認してください！</string>
-    <string name="setup__finish_up__finish_btn">カスタマイズを開始</string>
+    <string name="setup__finish_up__title">準備ができました！</string>
+    <string name="setup__finish_up__finish_btn">Dictate を使い始める</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__system_settings__title">物理キーボードの設定</string>
     <!-- Back up & Restore -->
@@ -1144,15 +1180,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">文字起こしの方法を選ぶ</string>
-    <string name="setup__provider__choose_intro">Dictate は AI サービスを使って音声を文字にします。ほとんどの方には上の2つの方法が合いますが、クラウドサービスをまったく使いたくない場合は、下にさらに2つあります。</string>
-    <string name="setup__provider__choice_cloud_title">アプリ内でクレジットを購入</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud：どこにもアカウント不要、API キーも不要。Google Play で音声入力の分数を購入でき、有効期限はありません。手軽な方法ですが、プロバイダーに直接申し込むより少し割高です。</string>
-    <string name="setup__provider__choice_cloud_btn">クレジットパックを見る</string>
     <string name="setup__provider__choice_own_title">自分の AI プロバイダーを使う</string>
-    <string name="setup__provider__choice_own_body">お好きなプロバイダーでキーを作成します。Groq は1日の回数に上限がありますが、無料で使えます。ご自身のアカウントのまま、プロバイダーの料金で直接支払います。2分ほどで終わります。</string>
-    <string name="setup__provider__choice_own_btn">自分のキーを設定する</string>
-    <string name="setup__provider__back_to_choice">すべての選択肢に戻る</string>
-    <string name="setup__provider__more_ways">クラウドサービスは使いたくないですか？</string>
     <string name="setup__provider__choice_local_title">端末上で、オフライン</string>
     <string name="setup__provider__choice_local_body">音声モデルを一度ダウンロードするだけ。アカウントも費用も不要で、音声が端末から出ることはありません。</string>
     <string name="setup__provider__choice_server_title">自分のサーバー</string>
@@ -1163,7 +1191,6 @@
     <string name="setup__provider__local_download_btn">モデルをダウンロード</string>
     <string name="setup__provider__local_use_btn">このモデルを使う</string>
     <string name="setup__provider__local_all_models">すべてのモデルを表示</string>
-    <string name="setup__provider__intro">Dictateは、オンラインのAIサービスを利用して音声をテキストに変換します。利用するには、そのサービスのご自身の個人キーが必要です。</string>
     <string name="setup__provider__what_is_key">APIキーは、Dictateがあなたに代わってサービスを利用できるようにする個人用パスワードのようなものです。作成は無料で、約2分で済みます。</string>
     <string name="setup__provider__recommended"><b>Groq</b>をおすすめします。高速で、1日の回数に上限はありますが無料で使えます。</string>
     <string name="setup__provider__steps_groq">1. 下のボタンをタップしてGroqを開きます。\n2. Googleまたはメールアドレスでサインインします。\n3. 「Create API Key」をタップし、任意の名前を付けて確定します。\n4. キー（「gsk_」で始まります）をコピーします。\n5. ここに戻り、下の「APIキーを貼り付け」をタップします。</string>
@@ -1178,7 +1205,6 @@
     <string name="setup__provider__skip_btn">後で設定</string>
     <string name="setup__provider__other_provider">別のAIプロバイダーを使用</string>
     <string name="setup__provider__other_provider_hint">詳細設定: Groq以外のサービスを選択します。そのプロバイダーのAPIキーが必要です。</string>
-    <string name="setup__finish_up__add_key_hint">ヒント: まだAIキーを追加していません。設定 → Dictate → AIプロバイダーでいつでも追加して、音声入力を始められます。</string>
     <string name="crash_dialog__bug_report_template">クラッシュレポート</string>
     <string name="enum__swipe_action__toggle_compact_layout">コンパクトレイアウトの切り替え</string>
     <string name="unit__hours__symbol">{v}時間</string>
@@ -1268,11 +1294,8 @@
     <string name="setup__floating_button__btn">フローティングボタンを設定</string>
     <string name="setup__nav_back">戻る</string>
     <string name="setup__nav_next">次へ</string>
-    <string name="setup__floating_button__title">どこでも音声入力（任意）</string>
     <string name="setup__floating_button__intro">フローティングボタンは、どのアプリの上にも小さな音声入力バブルを表示します。キーボードを切り替えずに、あらゆるテキスト欄に話しかけられます。</string>
     <string name="setup__floating_button__accessibility_note">そのために {app_name} は Android のユーザー補助設定を利用します。これにより、バブルが他のアプリの上に表示され、文字起こししたテキストを代わりに挿入できます。次の画面で有効化の手順を案内します。</string>
-    <string name="setup__floating_button__optional_note">これは完全に任意です。{app_name} を通常のキーボードとして使うだけならスキップして構いません。あとから設定でいつでも有効にできます。</string>
-    <string name="setup__floating_button__skip_btn">スキップ — キーボードを使います</string>
     <string name="dictate__floating_button_badge_new">新着</string>
     <string name="dictate__panel_title">AIプロンプト</string>
     <string name="dictate__panel_no_prompts">まだプロンプトがありません。Dictate設定の「言い換え」で追加してください。</string>
@@ -1710,7 +1733,6 @@
     <string name="dictate__import_only_first">最初のファイルのみ文字起こしします。他の {count} 件は対象外です。</string>
     <string name="dictate__setup_description">マイクで音声入力を始められるように、AIプロバイダーとAPIキーを設定してください。</string>
     <string name="dictate__setup_configure_btn">Dictateを設定</string>
-    <string name="setup__grant_mic_permission__title">マイクへのアクセス</string>
     <string name="setup__grant_mic_permission__description">Dictateは、文字起こしのために音声を録音するマイクへのアクセスが必要です。</string>
     <string name="setup__grant_mic_permission__btn">マイクの権限を許可</string>
     <string name="changelog__dialog_title">新着情報</string>

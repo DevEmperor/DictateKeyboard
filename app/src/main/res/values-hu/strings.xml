@@ -663,22 +663,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Az alkalmazásban szereplő harmadik felektől származó könyvtárak licencei</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Üdvözöljük!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Köszönjük, hogy a {app_name}ot használja. Ez a gyors beállítás végigvezeti a {app_name} eszközön való használatához szükséges lépéseken.</string>
+    <string name="setup__choose__text">Mindegyik működik minden alkalmazásban, és bármikor válthat.</string>
+    <string name="setup__choose__phone_body">Ingyenes, fiók nélkül, és a hangja nem hagyja el a telefont. Egyszeri letöltés: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: itt az online szolgáltatások jóval pontosabbak.</string>
+    <string name="setup__choose__cloud_body">Online, fiók és kulcs nélkül. A diktálási perceket a Google Play-en keresztül veszi meg, és soha nem járnak le. Valamivel drágább, mint közvetlenül egy szolgáltatónál.</string>
+    <string name="setup__choose__own_body">Online, a Groq, az OpenAI, a Google vagy mások kulcsával. Közvetlenül a szolgáltatónak fizet, a Groq pedig egy napi korlátig ingyenes. Nagyjából két perc.</string>
+    <string name="setup__try__other_way_btn">Másik mód választása</string>
+    <string name="setup__local__language">Beszélt nyelv</string>
+    <string name="setup__welcome__title">Beszéljen gépelés helyett</string>
+    <string name="setup__welcome__text">A Dictate bármelyik alkalmazásban szöveggé alakítja a hangját: magán a telefonon, internet nélkül, vagy egy online szolgáltatással. Mindjárt kiválaszthatja.</string>
+    <string name="setup__welcome__btn">Kezdjük</string>
+    <string name="setup__welcome__mic_blocked">Az Android már nem kérdez rá a mikrofonra. Koppintson az „Engedélyek” pontra az alkalmazás beállításaiban, és ott engedélyezze.</string>
+    <string name="setup__welcome__without_mic_btn">Folytatás mikrofon nélkül</string>
+    <string name="setup__try__title">Próbálja ki</string>
+    <string name="setup__try__downloading_text">A beszédmodell úton van. Utána lediktálhatja az első mondatát.</string>
+    <string name="setup__try__meanwhile_btn">Addig a billentyűzet beállítása</string>
+    <string name="setup__try__costs_data">Ez a kapcsolat fogyaszthatja az adatkeretét.</string>
+    <string name="setup__try__offline">Nincs internetkapcsolat. Csak egyszer kell, a letöltéshez, a diktáláshoz nem.</string>
+    <string name="setup__try__no_space">Nincs elég szabad tárhely: a modellnek {size} kell.</string>
+    <string name="setup__try__other_model_btn">Másik nyelv vagy másik modell</string>
+    <string name="setup__try__say_text">Koppintson a mikrofonra, és olvassa fel ezt, vagy mondjon bármit:</string>
+    <string name="setup__try__sample">Szia! Ez az első szövegem gépelés nélkül.</string>
+    <string name="setup__try__listening">Figyelek. Koppintson újra, ha végzett.</string>
+    <string name="setup__try__nothing_heard">Nem hallatszott semmi. Próbálja újra:</string>
+    <string name="setup__try__failed">Ez nem sikerült. Próbálja újra:</string>
+    <string name="setup__try__success_text">Az első diktálása!</string>
+    <string name="setup__try__continue_btn">Tovább</string>
+    <string name="setup__try__again_btn">Még egyszer</string>
+    <string name="setup__try__skip_btn">Kihagyás</string>
+    <string name="setup__enable_ime__text">A megnyíló listában kapcsolja be ezt: „{keyboard}”. A következő kikapcsolva maradhat: „{voice_input}”. Az Android ekkor figyelmeztetést mutat, mint minden billentyűzetnél.</string>
+    <string name="setup__enable_ime__only_button_btn">Megtartom a billentyűzetemet, csak a lebegő gomb kell</string>
+    <string name="setup__online__intro">Ezeknél a felvétel egy internetes szolgáltatáshoz kerül. Gyakran pontosabbak a telefonon futó modellnél, és a legtöbb át is tudja fogalmazni a szövegeit.</string>
+    <string name="setup__finish__almost_title">Majdnem kész</string>
+    <string name="setup__finish__try_text">Próbálja ki itt: koppintson a mezőbe, majd a billentyűzet mikrofonjára.</string>
+    <string name="setup__finish__field_hint">Diktáljon vagy írjon valamit</string>
+    <string name="setup__finish__downloading_text">A beszédmodell még töltődik. A Dictate már használható, a diktálás pedig működni fog, amint a modell megérkezik.</string>
+    <string name="setup__finish__missing_text">A Dictate-nek még nincs beszédfelismerése, ezért a mikrofonja nem tud semmit leírni.</string>
+    <string name="setup__finish__missing_btn">Beszédfelismerés beállítása</string>
+    <string name="setup__finish__notifications_note">Ezután az Android az értesítésekről kérdez. A Dictate akkor mutat egyet, amikor modellt tölt le, és amikor a lebegő gomb felvesz.</string>
+    <string name="setup__finish__options_title">További lehetőségek</string>
+    <string name="setup__finish__model_title">Pontosabb beszédmodell</string>
+    <string name="setup__finish__model_body">Szintén a telefonon fut, folyamatos költség nélkül, de nagyobb letöltés: {model}</string>
+    <string name="setup__finish__online_title">Online beszédfelismerés</string>
+    <string name="setup__finish__online_body">Gyakran pontosabb, és át tudja fogalmazni a szövegeit. Pénzbe kerül, vagy napi korlátja van.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Adatvédelmi irányelvek</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Tároló</string>
     <string name="setup__enable_ime__title">{app_name} engedélyezése</string>
-    <string name="setup__enable_ime__description">Az Android megköveteli, hogy minden egyéni billentyűzet külön engedélyezve legyen, mielőtt használhatná. Nyissa meg a rendszerbeállítások <i>Nyelvek és bevitel</i> lapját, azon belül pedig engedélyezze ezt: „{app_name}”.</string>
     <string name="setup__enable_ime__open_settings_btn">Rendszerbeállítások megnyitása</string>
     <string name="setup__select_ime__title">{app_name} kiválasztása</string>
     <string name="setup__select_ime__description">A {app_name} most már engedélyezve van a rendszerben. Hogy aktívan használja, váltson erre a bevitelválasztó párbeszédablakban: {app_name}.</string>
     <string name="setup__select_ime__switch_keyboard_btn">Billentyűzet váltása</string>
-    <string name="setup__grant_notification_permission__title">Értesítések engedélyezése</string>
-    <string name="setup__grant_notification_permission__description">Az Android 13-tól az alkalmazásoknak engedélyt kell kérniük, mielőtt értesítést jelenítenek meg. A Dictate Keyboard akkor jelenít meg egyet, amikor a lebegő gomb rögzít, amikor egy beszédmodell letöltődik, és amikor az órája a telefonon keresztül diktál, összeomláskor pedig hibajelentést nyit meg. Ezt bármikor módosíthatja a rendszerbeállításokban.</string>
-    <string name="setup__grant_notification_permission__btn">Engedély megadása</string>
-    <string name="setup__finish_up__title">Befejezés</string>
-    <string name="setup__finish_up__description_p1">A {app_name} most már engedélyezve van a rendszerben, és csak arra vár, hogy személyre szabja.</string>
-    <string name="setup__finish_up__description_p2">Ha bármilyen hibával vagy összeomlással találkozik, vagy csak javaslatot szeretne tenni, nézze meg a projekt tárolóját a névjegy képernyőn!</string>
-    <string name="setup__finish_up__finish_btn">Személyre szabás megkezdése</string>
+    <string name="setup__finish_up__title">Minden készen áll!</string>
+    <string name="setup__finish_up__finish_btn">A Dictate használata</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Fizikai billentyűzet</string>
     <string name="physical_keyboard__system_settings__title">Fizikai billentyűzet beállításai</string>
@@ -1207,15 +1243,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">Válassza ki, hogyan írjon át a Dictate</string>
-    <string name="setup__provider__choose_intro">A Dictate egy MI-szolgáltatás segítségével alakítja a beszédet szöveggé. A legtöbbeknek megfelel a két fenti mód valamelyike — ha pedig egyáltalán nem szeretne felhőszolgáltatást használni, alább van még kettő.</string>
-    <string name="setup__provider__choice_cloud_title">Egyenleg vásárlása az alkalmazásban</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: sehol nem kell fiók, nem kell API-kulcs. A diktálási perceket a Google Play-en keresztül veszi meg, és soha nem járnak le. A kényelmes út — és valamivel drágább, mintha közvetlenül egy szolgáltatóhoz fordulna.</string>
-    <string name="setup__provider__choice_cloud_btn">Egyenlegcsomagok megjelenítése</string>
     <string name="setup__provider__choice_own_title">Saját MI-szolgáltató használata</string>
-    <string name="setup__provider__choice_own_body">Hozzon létre kulcsot egy tetszőleges szolgáltatónál — a Groq naponta korlátozott számú diktálásig ingyenes. Megmarad a saját fiókja, és közvetlenül a szolgáltatónak fizet, az ő árain. Nagyjából két perc.</string>
-    <string name="setup__provider__choice_own_btn">Saját kulcs beállítása</string>
-    <string name="setup__provider__back_to_choice">Vissza az összes lehetőséghez</string>
-    <string name="setup__provider__more_ways">Inkább felhőszolgáltatás nélkül?</string>
     <string name="setup__provider__choice_local_title">A készülékén, offline</string>
     <string name="setup__provider__choice_local_body">Töltsön le egyszer egy beszédmodellt. Nincs fiók, nincs költség, és semmilyen hang nem hagyja el a telefont.</string>
     <string name="setup__provider__choice_server_title">Saját szerver</string>
@@ -1226,7 +1254,6 @@
     <string name="setup__provider__local_download_btn">Modell letöltése</string>
     <string name="setup__provider__local_use_btn">Ennek a modellnek a használata</string>
     <string name="setup__provider__local_all_models">Összes modell megjelenítése</string>
-    <string name="setup__provider__intro">A Dictate egy online MI-szolgáltatás segítségével alakítja át a beszédét szöveggé. A használatához saját személyes kulcsra van szüksége egy ilyen szolgáltatáshoz.</string>
     <string name="setup__provider__what_is_key">Az API-kulcs egy személyes jelszóhoz hasonlít, amely lehetővé teszi, hogy a Dictate Ön helyett használja a szolgáltatást. A létrehozása ingyenes, és körülbelül két percet vesz igénybe.</string>
     <string name="setup__provider__recommended">A <b>Groq</b> szolgáltatást ajánljuk — gyors, és naponta korlátozott számú diktálásig ingyenes.</string>
     <string name="setup__provider__steps_groq">1. Koppintson az alábbi gombra a Groq megnyitásához.\n2. Jelentkezzen be a Google-fiókjával vagy e-mail-címével.\n3. Koppintson a „Create API Key” lehetőségre, adjon neki tetszőleges nevet, és erősítse meg.\n4. Másolja ki a kulcsot (a „gsk_” karakterekkel kezdődik).\n5. Térjen vissza ide, és koppintson alább az „API-kulcs beillesztése” gombra.</string>
@@ -1241,7 +1268,6 @@
     <string name="setup__provider__skip_btn">Beállítás később</string>
     <string name="setup__provider__other_provider">Másik MI-szolgáltató használata</string>
     <string name="setup__provider__other_provider_hint">Haladó: válasszon a Groq helyett másik szolgáltatást. Ehhez a szolgáltatóhoz API-kulcsra lesz szüksége.</string>
-    <string name="setup__finish_up__add_key_hint">Tipp: még nem adott hozzá MI-kulcsot. A diktálás megkezdéséhez bármikor hozzáadhat egyet a Beállítások → Dictate → MI-szolgáltatók menüpontban.</string>
     <string name="crash_dialog__bug_report_template">Összeomlási jelentés</string>
     <string name="enum__swipe_action__toggle_compact_layout">Kompakt elrendezés be/ki</string>
     <string name="unit__hours__symbol">{v} ó</string>
@@ -1331,11 +1357,8 @@
     <string name="setup__floating_button__btn">Lebegő gomb beállítása</string>
     <string name="setup__nav_back">Vissza</string>
     <string name="setup__nav_next">Tovább</string>
-    <string name="setup__floating_button__title">Diktálj bárhol (opcionális)</string>
     <string name="setup__floating_button__intro">A lebegő gomb egy kis diktálóbuborékot helyez bármelyik alkalmazás fölé, így bármelyik szövegmezőbe beszélhetsz billentyűzetváltás nélkül.</string>
     <string name="setup__floating_button__accessibility_note">Ehhez a(z) {app_name} az Android kisegítő lehetőségek beállításait használja — így jelenhet meg a buborék más alkalmazások fölött, és illesztheti be helyetted az átírt szöveget. A következő képernyő végigvezet a bekapcsoláson.</string>
-    <string name="setup__floating_button__optional_note">Ez teljesen opcionális — hagyd ki, ha a(z) {app_name} alkalmazást csak teljes billentyűzetként szeretnéd használni. Bármikor beállíthatod később a beállításokban.</string>
-    <string name="setup__floating_button__skip_btn">Kihagyás — a billentyűzetet használom</string>
     <string name="dictate__floating_button_badge_new">Új</string>
     <string name="dictate__panel_title">MI-utasítások</string>
     <string name="dictate__panel_no_prompts">Még nincsenek utasítások. Adjon hozzá néhányat a Dictate beállításaiban, az Átfogalmazás résznél.</string>
@@ -1776,7 +1799,6 @@
     <string name="dictate__import_only_first">Csak az első fájl kerül átírásra – további {count} kimaradt.</string>
     <string name="dictate__setup_description">Állítsa be az MI-szolgáltatóját és az API-kulcsát, hogy a mikrofonnal diktálhasson.</string>
     <string name="dictate__setup_configure_btn">Dictate beállítása</string>
-    <string name="setup__grant_mic_permission__title">Mikrofon-hozzáférés</string>
     <string name="setup__grant_mic_permission__description">A Dictate-nek mikrofon-hozzáférésre van szüksége, hogy rögzítse a hangját az átíráshoz.</string>
     <string name="setup__grant_mic_permission__btn">Mikrofonengedély megadása</string>
     <string name="changelog__dialog_title">Újdonságok</string>

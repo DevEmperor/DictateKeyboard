@@ -265,11 +265,9 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Sovelluksen käyttämien kolmannen osapuolen kirjastojen lisenssit</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Tervetuloa!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Kiitos kun käytät sovellusta {app_name}! Tämä pika-asennus ohjaa sinut ottamaan sovelluksen {app_name} käyttöön laitteellasi.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Tietosuojakäytäntö</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Tietovarasto</string>
     <string name="setup__enable_ime__title">Ota käyttöön {app_name}</string>
-    <string name="setup__enable_ime__description">Android vaatii, että jokainen näppäimistö on otettu erikseen käyttöön järjestelmäasetuksissa. Avaa Järjestelmän <i>Kielet ja syöttötapa</i>-asetukset ja ota käyttöön \"{app_name}\".</string>
     <string name="setup__enable_ime__open_settings_btn">Avaa järjestelmän asetukset</string>
     <string name="setup__select_ime__title">Valitse {app_name}</string>
     <string name="setup__select_ime__switch_keyboard_btn">Vaihda näppäimistöä</string>

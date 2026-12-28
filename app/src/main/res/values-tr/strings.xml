@@ -655,22 +655,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Bu uygulamada yer alan üçüncü taraf kütüphanelerin lisansları</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Hoş geldiniz!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">{app_name} kullandığınız için teşekkürler! Bu hızlı kurulum, cihazınızda {app_name} kullanmak için gerekli adımlarda size rehberlik eder.</string>
+    <string name="setup__choose__text">Hepsi her uygulamada çalışır ve istediğiniz zaman değiştirebilirsiniz.</string>
+    <string name="setup__choose__phone_body">Ücretsiz ve hesapsız, sesiniz de telefonunuzdan çıkmaz. Bir kez indirilir: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: burada çevrimiçi hizmetler belirgin biçimde daha doğru.</string>
+    <string name="setup__choose__cloud_body">Çevrimiçi, hesap ve anahtar gerekmez. Dikte dakikalarını Google Play üzerinden satın alırsınız ve süreleri hiç dolmaz. Doğrudan bir sağlayıcıya gitmekten biraz daha pahalı.</string>
+    <string name="setup__choose__own_body">Çevrimiçi; Groq, OpenAI, Google ve diğerlerinden bir anahtarla. Sağlayıcıya doğrudan ödersiniz, Groq günlük bir sınıra kadar ücretsizdir. Yaklaşık iki dakika sürer.</string>
+    <string name="setup__try__other_way_btn">Başka bir yol seç</string>
+    <string name="setup__local__language">Konuşulan dil</string>
+    <string name="setup__welcome__title">Yazmak yerine konuşun</string>
+    <string name="setup__welcome__text">Dictate, her uygulamada sesinizi metne dönüştürür: internet olmadan doğrudan telefonunuzda ya da çevrimiçi bir hizmetle. Birazdan seçeceksiniz.</string>
+    <string name="setup__welcome__btn">Başlayalım</string>
+    <string name="setup__welcome__mic_blocked">Android artık mikrofonu sormuyor. Uygulama ayarlarında “İzinler” seçeneğine dokunun ve oradan izin verin.</string>
+    <string name="setup__welcome__without_mic_btn">Mikrofonsuz devam et</string>
+    <string name="setup__try__title">Deneyin</string>
+    <string name="setup__try__downloading_text">Konuşma modeli yolda. Ardından ilk cümlenizi dikte edebilirsiniz.</string>
+    <string name="setup__try__meanwhile_btn">Bu arada klavyeyi ayarla</string>
+    <string name="setup__try__costs_data">Bu bağlantı veri paketinizi kullanabilir.</string>
+    <string name="setup__try__offline">İnternet bağlantısı yok. Yalnızca indirme için bir kez gerekir, dikte için gerekmez.</string>
+    <string name="setup__try__no_space">Yeterli boş alan yok: modelin {size} alana ihtiyacı var.</string>
+    <string name="setup__try__other_model_btn">Başka bir dil veya model</string>
+    <string name="setup__try__say_text">Mikrofona dokunun ve bunu yüksek sesle okuyun ya da istediğinizi söyleyin:</string>
+    <string name="setup__try__sample">Merhaba! Bu, yazmadan oluşturduğum ilk metin.</string>
+    <string name="setup__try__listening">Dinliyorum. Bitirince tekrar dokunun.</string>
+    <string name="setup__try__nothing_heard">Hiçbir şey duyulmadı. Tekrar deneyin:</string>
+    <string name="setup__try__failed">Bu olmadı. Tekrar deneyin:</string>
+    <string name="setup__try__success_text">İlk dikteniz!</string>
+    <string name="setup__try__continue_btn">Devam</string>
+    <string name="setup__try__again_btn">Bir kez daha</string>
+    <string name="setup__try__skip_btn">Atla</string>
+    <string name="setup__enable_ime__text">Açılan listede “{keyboard}” seçeneğini açın. “{voice_input}” kapalı kalabilir. Android ardından her klavyede olduğu gibi bir uyarı gösterir.</string>
+    <string name="setup__enable_ime__only_button_btn">Klavyem kalsın, yalnızca kayan düğmeyi kullan</string>
+    <string name="setup__online__intro">Bu seçeneklerde kaydınız internetteki bir hizmete gönderilir. Bunlar çoğu zaman telefonunuzdaki modelden daha doğrudur ve çoğu metinlerinizi yeniden de ifade edebilir.</string>
+    <string name="setup__finish__almost_title">Neredeyse bitti</string>
+    <string name="setup__finish__try_text">Hemen burada deneyin: alana, ardından klavyedeki mikrofona dokunun.</string>
+    <string name="setup__finish__field_hint">Bir şey dikte edin veya yazın</string>
+    <string name="setup__finish__downloading_text">Konuşma modeli hâlâ iniyor. Dictate’i şimdiden kullanabilirsiniz; dikte, model gelir gelmez çalışır.</string>
+    <string name="setup__finish__missing_text">Dictate’te henüz konuşma tanıma yok, bu yüzden mikrofonu bir şey yazamaz.</string>
+    <string name="setup__finish__missing_btn">Konuşma tanımayı ayarla</string>
+    <string name="setup__finish__notifications_note">Ardından Android bildirimleri sorar. Dictate, bir model indirirken ve kayan düğme kayıt yaparken bildirim gösterir.</string>
+    <string name="setup__finish__options_title">İsterseniz daha fazlası</string>
+    <string name="setup__finish__model_title">Daha doğru bir konuşma modeli</string>
+    <string name="setup__finish__model_body">Bu da telefonunuzda ve sürekli ücret olmadan çalışır, ama indirme daha büyüktür: {model}</string>
+    <string name="setup__finish__online_title">Çevrimiçi konuşma tanıma</string>
+    <string name="setup__finish__online_body">Çoğu zaman daha doğrudur ve metinlerinizi yeniden ifade edebilir. Ücretlidir veya günlük sınırı vardır.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Gizlilik politikası</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Depo</string>
     <string name="setup__enable_ime__title">{app_name} uygulamasını etkinleştirin</string>
-    <string name="setup__enable_ime__description">Android, kullanabilmeniz için her özel klavyenin ayrı ayrı etkinleştirilmesini gerektirir. Sistem <i>Dil ve Giriş</i> Ayarlarını açın, orada \"{app_name}\" öğesini etkinleştirin.</string>
     <string name="setup__enable_ime__open_settings_btn">Sistem Ayarlarını Aç</string>
     <string name="setup__select_ime__title">{app_name} uygulamasını seçin</string>
     <string name="setup__select_ime__description">{app_name} artık sisteminizde etkin. Aktif olarak kullanmak için giriş seçici diyaloğunda seçerek {app_name} uygulamasına geçin!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Klavyeyi Değiştir</string>
-    <string name="setup__grant_notification_permission__title">Bildirimlere izin ver</string>
-    <string name="setup__grant_notification_permission__description">Android 13’ten itibaren uygulamalar bildirim göstermeden önce izin istemelidir. Dictate Keyboard, kayan düğme kayıt yaparken, bir konuşma modeli indirilirken ve saatiniz telefon üzerinden dikte ederken bir bildirim gösterir; uygulama çökerse bir kilitlenme raporu açar. Bunu istediğiniz zaman sistem ayarlarından değiştirebilirsiniz.</string>
-    <string name="setup__grant_notification_permission__btn">İzin Ver</string>
-    <string name="setup__finish_up__title">Bitir</string>
-    <string name="setup__finish_up__description_p1">{app_name} sistemde etkin ve özelleştirilmeye hazır.</string>
-    <string name="setup__finish_up__description_p2">Herhangi bir sorun, hata, çökme ile karşılaşırsanız veya sadece bir öneride bulunmak isterseniz, hakkında ekranından proje deposuna göz atın!</string>
-    <string name="setup__finish_up__finish_btn">Özelleştirmeye Başla</string>
+    <string name="setup__finish_up__title">Her şey hazır!</string>
+    <string name="setup__finish_up__finish_btn">Dictate’i kullanmaya başla</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Fiziksel klavye</string>
     <string name="physical_keyboard__system_settings__title">Fiziksel klavye ayarları</string>
@@ -1191,15 +1227,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">Dictate\'in nasıl yazıya dökeceğini seçin</string>
-    <string name="setup__provider__choose_intro">Dictate, konuşmanızı bir yapay zekâ hizmetiyle metne dönüştürür. Çoğu kişiye yukarıdaki iki yoldan biri uyar — hiç bulut hizmeti kullanmak istemiyorsanız aşağıda iki yol daha var.</string>
-    <string name="setup__provider__choice_cloud_title">Uygulamada kontör satın alın</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: hiçbir yerde hesap yok, API anahtarı yok. Dikte dakikalarını Google Play üzerinden satın alırsınız ve süreleri hiç dolmaz. Rahat yol — ve doğrudan bir sağlayıcıya gitmekten biraz daha pahalı.</string>
-    <string name="setup__provider__choice_cloud_btn">Kontör paketlerini göster</string>
     <string name="setup__provider__choice_own_title">Kendi yapay zekâ sağlayıcınızı kullanın</string>
-    <string name="setup__provider__choice_own_body">Seçtiğiniz sağlayıcıda bir anahtar oluşturun — Groq günde sınırlı sayıda dikte için ücretsiz. Kendi hesabınızı korur ve sağlayıcıya doğrudan kendi fiyatlarından ödersiniz. Yaklaşık iki dakika sürer.</string>
-    <string name="setup__provider__choice_own_btn">Kendi anahtarımı kur</string>
-    <string name="setup__provider__back_to_choice">Tüm seçeneklere geri dön</string>
-    <string name="setup__provider__more_ways">Hiç bulut hizmeti istemiyor musunuz?</string>
     <string name="setup__provider__choice_local_title">Cihazınızda, çevrimdışı</string>
     <string name="setup__provider__choice_local_body">Bir konuşma modelini bir kez indirin. Hesap yok, ücret yok ve hiçbir ses telefonunuzdan çıkmaz.</string>
     <string name="setup__provider__choice_server_title">Kendi sunucunuz</string>
@@ -1210,7 +1238,6 @@
     <string name="setup__provider__local_download_btn">Modeli indir</string>
     <string name="setup__provider__local_use_btn">Bu modeli kullan</string>
     <string name="setup__provider__local_all_models">Tüm modelleri göster</string>
-    <string name="setup__provider__intro">Dictate, çevrimiçi bir yapay zekâ hizmetinin yardımıyla konuşmanızı metne dönüştürür. Bunu kullanmak için böyle bir hizmete ait kendi kişisel anahtarınıza ihtiyacınız vardır.</string>
     <string name="setup__provider__what_is_key">API anahtarı, Dictate\'in hizmeti sizin adınıza kullanmasını sağlayan kişisel bir parola gibidir. Oluşturmak ücretsizdir ve yaklaşık iki dakika sürer.</string>
     <string name="setup__provider__recommended"><b>Groq</b>\'u öneriyoruz — hızlıdır ve günde sınırlı sayıda dikte için ücretsizdir.</string>
     <string name="setup__provider__steps_groq">1. Groq\'u açmak için aşağıdaki düğmeye dokunun.\n2. Google ile veya e-posta adresinizle oturum açın.\n3. “Create API Key”e dokunun, herhangi bir ad verin ve onaylayın.\n4. Anahtarı kopyalayın (“gsk_” ile başlar).\n5. Buraya geri dönün ve aşağıdaki “API anahtarını yapıştır”a dokunun.</string>
@@ -1225,7 +1252,6 @@
     <string name="setup__provider__skip_btn">Daha sonra ayarla</string>
     <string name="setup__provider__other_provider">Farklı bir yapay zekâ sağlayıcısı kullan</string>
     <string name="setup__provider__other_provider_hint">Gelişmiş: Groq yerine başka bir hizmet seçin. Bu sağlayıcıdan bir API anahtarına ihtiyacınız olacak.</string>
-    <string name="setup__finish_up__add_key_hint">İpucu: Henüz bir yapay zekâ anahtarı eklemediniz. Dikte etmeye başlamak için Ayarlar → Dictate → Yapay zekâ sağlayıcıları bölümünden istediğiniz zaman bir tane ekleyebilirsiniz.</string>
     <string name="crash_dialog__bug_report_template">Çökme raporu</string>
     <string name="enum__swipe_action__toggle_compact_layout">Kompakt düzeni aç/kapat</string>
     <string name="unit__hours__symbol">{v} sa</string>
@@ -1315,11 +1341,8 @@
     <string name="setup__floating_button__btn">Kayan düğmeyi ayarla</string>
     <string name="setup__nav_back">Geri</string>
     <string name="setup__nav_next">İleri</string>
-    <string name="setup__floating_button__title">Her yerde dikte et (isteğe bağlı)</string>
     <string name="setup__floating_button__intro">Kayan düğme, herhangi bir uygulamanın üzerine küçük bir dikte balonu yerleştirir; böylece klavye değiştirmeden herhangi bir metin alanına konuşabilirsin.</string>
     <string name="setup__floating_button__accessibility_note">Bunun için {app_name}, Android’in erişilebilirlik ayarlarını kullanır — balon bu sayede diğer uygulamaların üzerinde görünüp yazıya dökülen metni senin için ekleyebilir. Sonraki ekran, etkinleştirme konusunda sana yol gösterir.</string>
-    <string name="setup__floating_button__optional_note">Bu tamamen isteğe bağlı — {app_name} uygulamasını yalnızca tam bir klavye olarak kullanmak istiyorsan atla. Bunu istediğin zaman ayarlardan kurabilirsin.</string>
-    <string name="setup__floating_button__skip_btn">Atla — klavyeyi kullanacağım</string>
     <string name="dictate__floating_button_badge_new">Yeni</string>
     <string name="dictate__panel_title">Yapay zekâ komutları</string>
     <string name="dictate__panel_no_prompts">Henüz komut yok. Dictate ayarlarındaki Yeniden ifade etme bölümünden birkaç tane ekleyin.</string>
@@ -1760,7 +1783,6 @@
     <string name="dictate__import_only_first">Yalnızca ilk dosya yazıya dökülür – {count} dosya daha atlandı.</string>
     <string name="dictate__setup_description">Mikrofonla dikte etmeye başlayabilmek için yapay zekâ sağlayıcınızı ve API anahtarınızı ayarlayın.</string>
     <string name="dictate__setup_configure_btn">Dictate\'i yapılandır</string>
-    <string name="setup__grant_mic_permission__title">Mikrofon erişimi</string>
     <string name="setup__grant_mic_permission__description">Dictate, sesinizi yazıya dökmek üzere kaydetmek için mikrofon erişimine ihtiyaç duyar.</string>
     <string name="setup__grant_mic_permission__btn">Mikrofon iznini ver</string>
     <string name="changelog__dialog_title">Yenilikler</string>

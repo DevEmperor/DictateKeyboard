@@ -32,13 +32,16 @@ class LocalModelActivationTest {
     private fun installed(vararg modelIds: String): (String) -> Boolean = { it in modelIds }
 
     private val openAiWithKey = ProviderAccount(providerId = openai, apiKey = "sk-x")
+    private val groqWithKey = ProviderAccount(providerId = ProviderRegistry.GROQ.id, apiKey = "gsk_x")
 
     private fun afterDownload(
         modelId: String,
         accounts: ProviderAccounts = accountsOf(),
         active: String = openai,
         isInstalled: (String) -> Boolean = installed(),
-    ) = LocalModelActivation.afterDownload(modelId, accounts, active, isInstalled)
+        chosen: Boolean = false,
+        insteadOf: String? = null,
+    ) = LocalModelActivation.afterDownload(modelId, accounts, active, chosen, insteadOf, isInstalled)
 
     @Test
     fun `on a fresh install the first model is selected and transcribes`() {
@@ -86,6 +89,38 @@ class LocalModelActivationTest {
     }
 
     @Test
+    fun `a second model chosen in the setup replaces the first one, but no working provider`() {
+        val picked = ProviderAccount(providerId = local, transcriptionModel = otherBatch)
+        val change = assertNotNull(
+            afterDownload(batch, accountsOf(picked), local, installed(otherBatch), chosen = true),
+        )
+        assertEquals(batch, change.accounts.getOrEmpty(local).transcriptionModel)
+        val besideOpenAi = assertNotNull(
+            afterDownload(batch, accountsOf(picked, openAiWithKey), openai, installed(otherBatch), chosen = true),
+        )
+        assertFalse(besideOpenAi.takesOver)
+        assertNull(afterDownload(LocalModelCatalog.SMART_TURN_ID, chosen = true))
+    }
+
+    @Test
+    fun `the phone picked over a working provider takes its place, unless that has changed since`() {
+        fun landed(active: String) = assertNotNull(
+            afterDownload(batch, accountsOf(openAiWithKey, groqWithKey), active, chosen = true, insteadOf = openai),
+        )
+        assertTrue(landed(active = openai).takesOver)
+        assertFalse(landed(active = groqWithKey.providerId).takesOver)
+    }
+
+    @Test
+    fun `a live model chosen in the setup reads everything, not just what is live`() {
+        val before = accountsOf(ProviderAccount(providerId = local, transcriptionModel = batch))
+        val account = assertNotNull(afterDownload(live, before, local, installed(batch), chosen = true))
+            .accounts.getOrEmpty(local)
+        assertEquals(live, account.realtimeModel)
+        assertEquals(live, LocalModelActivation.modelInUse(account, installed(batch, live)))
+    }
+
+    @Test
     fun `the model in use is the one-shot one, or the live one where that is all there is`() {
         val account = ProviderAccount(providerId = local, transcriptionModel = batch, realtimeModel = live)
         assertEquals(batch, LocalModelActivation.modelInUse(account, installed(batch, live)))
@@ -120,10 +155,9 @@ class LocalModelActivationTest {
 
     @Test
     fun `a key on a provider that is not active does not count`() {
-        val groq = ProviderAccount(providerId = ProviderRegistry.GROQ.id, apiKey = "gsk_x")
-        val change = assertNotNull(afterDownload(batch, accountsOf(groq)))
+        val change = assertNotNull(afterDownload(batch, accountsOf(groqWithKey)))
         assertTrue(change.takesOver)
-        assertEquals(groq, change.accounts[groq.providerId])
+        assertEquals(groqWithKey, change.accounts[groqWithKey.providerId])
     }
 
     @Test

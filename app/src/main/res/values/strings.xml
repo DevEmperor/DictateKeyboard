@@ -1287,50 +1287,71 @@
 
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Welcome!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Welcome to {app_name}! Let\'s get you ready to dictate in just a few quick steps — no technical knowledge needed.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Privacy policy</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repository</string>
     <string name="setup__nav_back" comment="Setup wizard: go to the previous step">Back</string>
     <string name="setup__nav_next" comment="Setup wizard: go to the next, already-reached step">Next</string>
 
+    <!-- Setup, page 1: what this is, and the microphone permission -->
+    <string name="setup__welcome__title" comment="Headline of the first setup page">Speak instead of typing</string>
+    <string name="setup__welcome__text" comment="Text of the first setup page">Dictate turns your voice into text, in every app: right on your phone without internet, or with an online service. You choose in a moment.</string>
+    <string name="setup__welcome__btn" comment="Button that starts the setup; Android then asks for the microphone">Let\'s go</string>
+    <string name="setup__welcome__mic_blocked" comment="Shown when Android no longer shows its permission dialog. The word in quotes is the entry Permissions in Android\'s app info">Android no longer asks about the microphone. Tap “Permissions” in the app settings and allow it there.</string>
+    <string name="setup__welcome__without_mic_btn" comment="Button to continue the setup without granting the microphone">Continue without microphone</string>
+
+    <!-- Setup, page 2: on the phone, credit or a key of the user's own. All three are fully supported, and the
+         wording must not push towards any of them. -->
+    <string name="setup__provider__title">Choose how Dictate transcribes</string>
+    <string name="setup__choose__text" comment="Above the three ways to transcribe: on the phone, Dictate Cloud, own provider">All of them work in every app, and you can switch at any time.</string>
+    <string name="setup__provider__choice_local_title">On your device, offline</string>
+    <string name="setup__choose__phone_body" comment="Below the title On your device, offline. {model} is languages and size, e.g. German · 137 MB">Free and without an account, and your voice never leaves the phone. Downloads once: {model}</string>
+    <string name="setup__choose__phone_weak" comment="Extra line on the offline choice for languages without a good on-device model. {language} is the name of the language, e.g. Greek">{language}: online services are clearly more accurate here.</string>
+    <string name="setup__choose__cloud_body" comment="Below the title Dictate Cloud">Online, without an account or key. You buy dictation minutes through Google Play, and they never expire. Costs a bit more than going to a provider directly.</string>
+    <string name="setup__provider__choice_own_title">Use your own AI provider</string>
+    <string name="setup__choose__own_body" comment="Below the title Use your own AI provider">Online, with a key from Groq, OpenAI, Google and others. You pay the provider directly, and Groq is free up to a daily limit. Takes about two minutes.</string>
+    <string name="setup__provider__choice_server_title">Your own server</string>
+    <string name="setup__provider__choice_server_body">Point Dictate at a speech server you run yourself, or any OpenAI-compatible endpoint.</string>
+
+    <!-- Setup, page 3: the user dictates the first sentence -->
+    <string name="setup__try__title" comment="Headline of the setup page with the first dictation">Try it out</string>
+    <string name="setup__try__downloading_text" comment="Shown while the speech model downloads during setup">The speech model is on its way. Then you can dictate your first sentence.</string>
+    <string name="setup__try__meanwhile_btn" comment="Button shown while the speech model downloads during setup">Set up the keyboard meanwhile</string>
+    <string name="setup__try__costs_data" comment="Note above the download button on a metered connection">This connection may use up your data plan.</string>
+    <string name="setup__try__offline" comment="Shown instead of a download error when there is no connection">No internet connection. It is needed once for the download, not for dictating.</string>
+    <string name="setup__try__no_space" comment="{size} is the size of the speech model, e.g. 137 MB">Not enough free storage: the model needs {size}.</string>
+    <string name="setup__try__other_model_btn" comment="Link to other on-device speech models">Another language or model</string>
+    <string name="setup__try__other_way_btn" comment="Link back to the choice between on the phone, Dictate Cloud and own provider">Choose a different way</string>
+    <string name="setup__try__say_text" comment="Above the sentence to read aloud and the microphone button">Tap the microphone and read this aloud, or say whatever you like:</string>
+    <string name="setup__try__sample" comment="Sentence the user reads aloud as the first dictation. Keep it short and easy to pronounce">Hello! This is my first text without typing.</string>
+    <string name="setup__try__listening" comment="Shown while the first dictation records">Listening. Tap again when you are done.</string>
+    <string name="setup__try__nothing_heard" comment="Shown above the sentence when the first dictation was silent">Nothing was heard. Try again:</string>
+    <string name="setup__try__failed" comment="Shown above the sentence when the first dictation failed for an unknown reason">That did not work. Try again:</string>
+    <string name="setup__try__success_text" comment="Below the text of the first dictation">Your first dictation!</string>
+    <string name="setup__try__continue_btn" comment="Button to go on to the next setup page">Continue</string>
+    <string name="setup__try__again_btn" comment="Button to dictate once more during setup">Once more</string>
+    <string name="setup__try__skip_btn" comment="Button to pass the first dictation during setup">Skip</string>
+
+    <!-- Setup, pages 4 and 5: the keyboard -->
     <string name="setup__enable_ime__title">Enable {app_name}</string>
-    <string name="setup__enable_ime__description">Android requires that every custom keyboard is separately enabled before you can use it. Open the System <i>Language &amp; Input</i> Settings, there enable “{app_name}”.</string>
+    <string name="setup__enable_ime__text" comment="{keyboard} and {voice_input} are the two entries of this app in Android\'s list of keyboards">In the list that opens, switch on “{keyboard}”. You can leave “{voice_input}” off. Android then shows a warning, as it does for every keyboard.</string>
     <string name="setup__enable_ime__open_settings_btn">Open System Settings</string>
+    <string name="setup__enable_ime__only_button_btn" comment="Link for users who want the floating button next to the keyboard they have">Keep my keyboard, use only the floating button</string>
 
     <string name="setup__select_ime__title">Select {app_name}</string>
     <string name="setup__select_ime__description">{app_name} is now enabled in your system. To actively use it, switch to {app_name} by selecting it in the input selector dialog!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Switch Keyboard</string>
 
-    <string name="setup__grant_notification_permission__title">Allow notifications</string>
-    <string name="setup__grant_notification_permission__description">As of Android 13, apps must ask before they show notifications. Dictate Keyboard shows one while the floating button records, while a speech model downloads and while your watch dictates through the phone, and it opens a crash report if the app crashes. You can change this at any time in the system settings.</string>
-    <string name="setup__grant_notification_permission__btn">Grant Permission</string>
-
-    <!-- Setup: connect an AI provider (Dictate onboarding for non-technical users) -->
-    <string name="setup__provider__title">Choose how Dictate transcribes</string>
-    <!-- The two-track choice shown first: buy credit in the app, or bring your own provider key.
-         Both are fully supported and the wording must not push either way. -->
-    <string name="setup__provider__choose_intro">Dictate turns your speech into text with an AI service. Two ways suit most people — and if you\'d rather not use a cloud service at all, there are two more below.</string>
-    <string name="setup__provider__choice_cloud_title">Buy credit in the app</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: no account anywhere, no API key. You buy dictation minutes through Google Play and they never expire. The convenient way — and somewhat more expensive than going to a provider directly.</string>
-    <string name="setup__provider__choice_cloud_btn">Show credit packs</string>
-    <string name="setup__provider__choice_own_title">Use your own AI provider</string>
-    <string name="setup__provider__choice_own_body">Create a key with a provider of your choice — Groq is free for a limited number of dictations a day. You keep your own account and pay the provider directly at their prices. Takes about two minutes.</string>
-    <string name="setup__provider__choice_own_btn">Set up my own key</string>
-    <string name="setup__provider__back_to_choice">Back to all options</string>
-    <!-- The two quieter ways below the cards: on-device and a server of the user's own. Both have
-         worked for releases but were invisible here, which is what issue #273 is about. -->
-    <string name="setup__provider__more_ways" comment="Small heading above the two quieter setup options">Rather not use a cloud service?</string>
-    <string name="setup__provider__choice_local_title">On your device, offline</string>
+    <!-- Setup: what the pages above open: the online ways once more from the last page, the models on the phone
+         and getting a key -->
+    <string name="setup__online__intro" comment="Intro above the online ways to transcribe">With these, your recording is sent to a service on the internet. They are often more accurate than the model on your phone, and most can reword your texts as well.</string>
     <string name="setup__provider__choice_local_body">Download a speech model once. No account, no costs, and no audio ever leaves your phone.</string>
-    <string name="setup__provider__choice_server_title">Your own server</string>
-    <string name="setup__provider__choice_server_body">Point Dictate at a speech server you run yourself, or any OpenAI-compatible endpoint.</string>
+    <string name="setup__local__language" comment="Label in front of a language menu, above the on-device models for that language">Spoken language</string>
     <string name="setup__provider__local_intro">Speech recognition then runs on your phone: nothing is sent anywhere, and it works without a connection. Pick one model to download now — you can add or change models later.</string>
     <string name="setup__provider__local_recommended" comment="Note under the first offered on-device model">Recommended for your language</string>
     <string name="setup__provider__local_bigger" comment="Note under the second offered on-device model">More accurate, but a much bigger download</string>
     <string name="setup__provider__local_download_btn">Download model</string>
     <string name="setup__provider__local_use_btn" comment="Button on an on-device model that is already downloaded">Use this model</string>
     <string name="setup__provider__local_all_models">Show all models</string>
-    <string name="setup__provider__intro">Dictate turns your speech into text with the help of an online AI service. To use it, you need your own personal key for such a service.</string>
     <string name="setup__provider__what_is_key">An API key is like a personal password that lets Dictate use the service for you. Creating one is free and takes about two minutes.</string>
     <string name="setup__provider__recommended">We recommend <b>Groq</b> — it\'s fast, and free for a limited number of dictations a day.</string>
     <string name="setup__provider__steps_groq">1. Tap the button below to open Groq.\n2. Sign in with Google or your email address.\n3. Tap “Create API Key”, give it any name, and confirm.\n4. Copy the key (it begins with “gsk_”).\n5. Come back here and tap “Paste API key” below.</string>
@@ -1346,17 +1367,24 @@
     <string name="setup__provider__other_provider">Use a different AI provider</string>
     <string name="setup__provider__other_provider_hint">Advanced: pick another service instead of Groq. You\'ll need an API key from that provider.</string>
 
+    <!-- Setup, page 6: try the keyboard, and what else there is -->
     <string name="setup__finish_up__title">You\'re all set!</string>
-    <string name="setup__finish_up__description_p1">{app_name} is ready. Switch to it with the keyboard switcher, tap the microphone, and start speaking.</string>
-    <string name="setup__finish_up__description_p2">You can change languages, the AI provider and everything else anytime in the settings. If you ever run into a problem or have an idea, reach out from the about screen!</string>
-    <string name="setup__finish_up__add_key_hint">Tip: you haven\'t added an AI key yet. Add one anytime in Settings → Dictate → AI providers to start dictating.</string>
+    <string name="setup__finish__almost_title" comment="Headline of the last setup page while something is still missing">Almost done</string>
+    <string name="setup__finish__try_text" comment="Above a text field on the last setup page">Try it right here: tap the field, then the microphone on the keyboard.</string>
+    <string name="setup__finish__field_hint" comment="Placeholder in the text field on the last setup page">Dictate or type something</string>
+    <string name="setup__finish__downloading_text" comment="Last setup page while the speech model still downloads">The speech model is still downloading. You can use Dictate already, and dictation works as soon as the model is there.</string>
+    <string name="setup__finish__missing_text" comment="Last setup page when speech recognition was skipped">Dictate has no speech recognition yet, so its microphone cannot write anything.</string>
+    <string name="setup__finish__missing_btn" comment="Button that goes back to setting up speech recognition">Set up speech recognition</string>
     <string name="setup__finish_up__finish_btn">Start using Dictate</string>
+    <string name="setup__finish__notifications_note" comment="Small print below the button that ends the setup">Android then asks about notifications. Dictate shows one while it downloads a model and while the floating button records.</string>
+    <string name="setup__finish__options_title" comment="Small heading above optional extras on the last setup page">More, if you like</string>
+    <string name="setup__finish__model_title" comment="Optional extra on the last setup page">A more accurate speech model</string>
+    <string name="setup__finish__model_body" comment="{model} is languages and size, e.g. 25 languages · 729 MB">Also on your phone and without running costs, but a bigger download: {model}</string>
+    <string name="setup__finish__online_title" comment="Optional extra on the last setup page">Online speech recognition</string>
+    <string name="setup__finish__online_body" comment="Optional extra on the last setup page">Often more accurate, and it can reword your texts. Costs money or has a daily limit.</string>
     <string name="setup__floating_button__btn" comment="Onboarding button that opens the floating-button settings">Set up the floating button</string>
-    <string name="setup__floating_button__title" comment="Title of the optional floating-button onboarding step">Dictate anywhere (optional)</string>
     <string name="setup__floating_button__intro" comment="Explanation on the optional floating-button onboarding step">The floating button puts a small dictation bubble over any app, so you can speak into any text field without switching keyboards.</string>
     <string name="setup__floating_button__accessibility_note" comment="Transparency note about the accessibility service the floating button relies on">To do this, {app_name} uses Android\'s accessibility settings — that\'s how the bubble can show over other apps and insert the transcribed text for you. The next screen guides you through enabling it.</string>
-    <string name="setup__floating_button__optional_note" comment="Reassurance that the floating button is optional">This is completely optional — skip it if you just want to use {app_name} as a full keyboard. You can always set it up later in the settings.</string>
-    <string name="setup__floating_button__skip_btn" comment="Button to skip the optional floating-button step">Skip — I\'ll use the keyboard</string>
 
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Physical keyboard</string>
@@ -2848,7 +2876,6 @@
     <!-- Dictate onboarding step -->
     <string name="dictate__setup_description" comment="Onboarding text inviting the user to set up Dictate">Set up your AI provider and API key so you can start dictating with the mic.</string>
     <string name="dictate__setup_configure_btn" comment="Onboarding button opening the Dictate settings">Configure Dictate</string>
-    <string name="setup__grant_mic_permission__title" comment="Title of the microphone permission onboarding step">Microphone access</string>
     <string name="setup__grant_mic_permission__description" comment="Onboarding: ask for microphone permission for dictation">Dictate needs microphone access to record your voice for transcription.</string>
     <string name="setup__grant_mic_permission__btn" comment="Onboarding button to grant the microphone permission">Grant microphone permission</string>
 

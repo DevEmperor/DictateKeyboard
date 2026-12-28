@@ -70,15 +70,26 @@ object LocalModelActivation {
      * A one-shot and a live model are selected side by side, so each only looks at its own slot. An id that
      * is not a transcription model changes nothing: Smart Turn is downloaded the same way and transcribes
      * nothing.
+     *
+     * [chosen] is the setup wizard's: there the model was picked to be the one that transcribes on this phone,
+     * so it takes its slot from the model before it. That has to be settled here, when it lands, because the
+     * wizard no longer waits for it and is usually over by then. It still does not displace a provider that
+     * works: someone who typed in a key while the download ran decided later than this.
+     *
+     * Except for [insteadOf], the provider that worked when the model was picked. Whoever had one and then said
+     * "on my phone" meant instead of it, and it steps aside unless it has been replaced since.
      */
     fun afterDownload(
         modelId: String,
         accounts: ProviderAccounts,
         activeProviderId: String,
+        chosen: Boolean = false,
+        insteadOf: String? = null,
         isModelInstalled: (String) -> Boolean,
     ): Change? {
         val spec = LocalModelCatalog.byId(modelId) ?: return null
-        val takesOver = !canTranscribe(accounts, activeProviderId, isModelInstalled)
+        val takesOver = !canTranscribe(accounts, activeProviderId, isModelInstalled) ||
+            (activeProviderId == insteadOf && activeProviderId != ProviderRegistry.LOCAL.id)
         val account = accounts.getOrEmpty(ProviderRegistry.LOCAL.id)
         val selected = if (spec.isStreaming) {
             account.realtimeModel
@@ -86,10 +97,19 @@ object LocalModelActivation {
             // A blank one-shot pick is the preset's default, as it is when dictating.
             account.transcriptionModel.ifBlank { ProviderRegistry.LOCAL.defaultTranscriptionModel.orEmpty() }
         }
-        if (!takesOver && selected.isNotBlank() && isModelInstalled(selected)) return null
-        val updated = accounts.edit(ProviderRegistry.LOCAL.id) {
-            if (spec.isStreaming) it.copy(realtimeModel = spec.id) else it.copy(transcriptionModel = spec.id)
-        }
-        return Change(updated, takesOver)
+        if (!chosen && !takesOver && selected.isNotBlank() && isModelInstalled(selected)) return null
+        return Change(if (chosen) select(accounts, spec) else fill(accounts, spec), takesOver)
     }
+
+    /** Puts [spec] into the slot of its own kind. */
+    private fun fill(accounts: ProviderAccounts, spec: LocalModelSpec) = accounts.edit(ProviderRegistry.LOCAL.id) {
+        if (spec.isStreaming) it.copy(realtimeModel = spec.id) else it.copy(transcriptionModel = spec.id)
+    }
+
+    /**
+     * Makes [spec] *the* model on this phone, which is what picking it in the setup means. A live one takes both
+     * slots: in its own alone, a one-shot model from before would go on reading everything that is not live.
+     */
+    fun select(accounts: ProviderAccounts, spec: LocalModelSpec): ProviderAccounts =
+        fill(accounts, spec).edit(ProviderRegistry.LOCAL.id) { it.copy(transcriptionModel = spec.id) }
 }

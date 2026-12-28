@@ -402,18 +402,14 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">مۆڵەتی ئەو سەرچاوە-دەرەکییانەی کە لە بەرنامەکەدا بەکارهاتووە</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">بەخێربێیت!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">سوپاس بۆ بەکارهێنانی {app_name}! ئەم فێرکارییە یارمەتیت دەدات بۆ چالاککردن و ڕێکخستنی {app_name} لەسەر مۆبایلەکەت.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">تایبەتمەندێتی ڕامیاری</string>
     <string name="setup__footer__repository" comment="Repository label for URL">کۆگا</string>
     <string name="setup__enable_ime__title">چالاککردنی {app_name}</string>
-    <string name="setup__enable_ime__description">پێویستە  \"{app_name}\"  چالاک بکەیت لە ڕێکخستنەکانی مۆبایلەکەتدا، تا بتوانی پێی بنوسی و بەکاری بهێنیت.</string>
     <string name="setup__enable_ime__open_settings_btn">چالاککردنی تەختەکلیل</string>
     <string name="setup__select_ime__title">هەڵبژاردنی {app_name}</string>
     <string name="setup__select_ime__description">{app_name} ئێستا چالاککراوە لەسەر مۆبایلەکەت، بەڵام هەڵنەبژێردراوە بۆ بەکارهێنان پێویستە {app_name} بکەیتە سەرەکی بۆ ئەوەی بتوانی پێی بنوسیت!</string>
     <string name="setup__select_ime__switch_keyboard_btn">هەڵبژاردنی تەختەکلیل</string>
     <string name="setup__finish_up__title">تەواو</string>
-    <string name="setup__finish_up__description_p1">{app_name} ئێستا چالاکە بۆ بەکارهێنان و نووسین لەسەر مۆبایلەکەت.</string>
-    <string name="setup__finish_up__description_p2">لەکاتی بوونی هەر پرسیار و سەرنج و پێشنیارێک ئەتوانن سەردانی بەشی تایبەتی یارمەتیدان بکەن!</string>
     <string name="setup__finish_up__finish_btn">ڕێکخستنەکانی تەختەکلیل</string>
     <!-- Physical keyboard -->
     <!-- Back up & Restore -->

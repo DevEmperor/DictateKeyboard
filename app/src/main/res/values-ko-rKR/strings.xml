@@ -310,18 +310,14 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">이 앱에서 사용하는 서드파티 라이브러리의 라이선스</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">어서오세요!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">{app_name} 키보드를 사용해 주셔서 고마워요! {app_name} 키보드를 사용하기 위해서 필요한 단계를 설명해 드릴게요.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">개인 정보 보호 정책</string>
     <string name="setup__footer__repository" comment="Repository label for URL">리포지터리</string>
     <string name="setup__enable_ime__title">{app_name} 켜기</string>
-    <string name="setup__enable_ime__description">Android에서 다른 키보드를 사용하려면 먼저 설정에서 키보드를 켜야 해요. 시스템 설정의 <i>언어 및 키보드</i>에 들어가서, \"{app_name}\" 키보드를 켜 주세요.</string>
     <string name="setup__enable_ime__open_settings_btn">시스템 설정 열기</string>
     <string name="setup__select_ime__title">{app_name} 선택</string>
     <string name="setup__select_ime__description">{app_name} 키보드를 켰어요. 키보드를 제대로 사용하기 위해서는 입력 방법 선택 창에서 {app_name} 키보드를 선택해야 해요!</string>
     <string name="setup__select_ime__switch_keyboard_btn">입력 방법 전환</string>
     <string name="setup__finish_up__title">마무리</string>
-    <string name="setup__finish_up__description_p1">이제 {app_name} 키보드를 마음껏 꾸미고 써볼 수 있어요.</string>
-    <string name="setup__finish_up__description_p2">문제가 생기거나, 버그를 발견하거나, 제안할 내용이 있다면 정보 화면에서 프로젝트 리포지터리에 방문해 주세요!</string>
     <string name="setup__finish_up__finish_btn">꾸미기 시작</string>
     <!-- Physical keyboard -->
     <!-- Back up & Restore -->

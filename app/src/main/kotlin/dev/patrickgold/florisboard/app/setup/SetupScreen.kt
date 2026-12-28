@@ -17,95 +17,84 @@
 package dev.patrickgold.florisboard.app.setup
 
 import android.Manifest
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import androidx.activity.compose.ManagedActivityResultLauncher
+import android.net.Uri
+import android.os.SystemClock
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Adjust
 import androidx.compose.material.icons.filled.Celebration
-import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Keyboard
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.VpnKey
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.os.ConfigurationCompat
-import androidx.navigation.NavController
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisAppActivity
-import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
-import dev.patrickgold.florisboard.dictate.cloud.DictateCloud
-import dev.patrickgold.florisboard.dictate.ui.DictateWaveform
+import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.app.settings.dictate.ProviderSetupHandoff
 import dev.patrickgold.florisboard.app.settings.dictate.modelLanguagesAndSize
-import dev.patrickgold.florisboard.app.settings.dictate.providerIcon
-import dev.patrickgold.florisboard.app.Routes
+import dev.patrickgold.florisboard.app.settings.dictate.providerDisplayName
+import dev.patrickgold.florisboard.dictate.DictateLanguages
+import dev.patrickgold.florisboard.dictate.cloud.DictateCloud
+import dev.patrickgold.florisboard.dictate.provider.LocalModelActivation
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.LocalModelDownloads
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.LocalModelSpec
-import dev.patrickgold.florisboard.dictate.provider.ProviderAccounts
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
-import dev.patrickgold.florisboard.dictate.provider.TranscriptionApi
+import dev.patrickgold.florisboard.dictate.ui.DictateWaveform
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
-import dev.patrickgold.florisboard.lib.compose.FlorisScreenScope
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
 import dev.patrickgold.florisboard.lib.util.launchActivity
 import dev.patrickgold.florisboard.lib.util.launchUrl
 import dev.patrickgold.jetpref.datastore.model.collectAsState
-import dev.patrickgold.jetpref.datastore.ui.PreferenceUiScope
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.florisboard.lib.android.AndroidVersion
@@ -118,11 +107,14 @@ import org.florisboard.lib.compose.stringRes
 import java.util.Locale
 
 /**
- * The provider recommended to new (non-technical) users: fast, one key for speech and rewording, and free up
- * to a daily limit. That limit is Groq's to change (100 requests a day, read 2026-12-27), so the wizard says
- * there is one and the wiki names the number.
+ * A refused permission request that comes back sooner than this never showed its dialog. Android stops asking
+ * after the second refusal and answers for the user, and nobody reads and dismisses a dialog this fast.
  */
-private const val RECOMMENDED_PROVIDER_ID = "groq"
+private const val NO_DIALOG_MILLIS = 600L
+
+/** The steps that open a [SetupPage] inside themselves. */
+private val STEPS_WITH_PAGES =
+    listOf(SetupFlow.Step.CHOOSE, SetupFlow.Step.TRY_IT, SetupFlow.Step.FINISH).map { it.id }
 
 @Composable
 fun SetupScreen() = FlorisScreen {
@@ -130,662 +122,677 @@ fun SetupScreen() = FlorisScreen {
     navigationIconVisible = false
     scrollable = false
 
-    val navController = LocalNavController.current
-    val context = LocalContext.current
-
-    val prefs by FlorisPreferenceStore
-    val scope = rememberCoroutineScope()
-
-    val isFlorisBoardEnabled by InputMethodUtils.observeIsFlorisboardEnabled(foregroundOnly = true)
-    val isFlorisBoardSelected by InputMethodUtils.observeIsFlorisboardSelected(foregroundOnly = true)
-    val hasNotificationPermission by prefs.internal.notificationPermissionState.collectAsState()
-
-    // Dictate onboarding: the active transcription provider must have a usable key (or be keyless)
-    // before the user can dictate. This drives the new "Connect a free AI service" step.
-    val accounts by prefs.dictate.providerAccounts.collectAsState()
-    val activeProviderId by prefs.dictate.transcriptionProviderId.collectAsState()
-    // The on-device engine needs no credential but is useless without a model, so what counts as set up
-    // depends on what is on disk — re-asked whenever a background download lands (issue #273). Asking
-    // per model id rather than listing the catalog keeps this to a couple of stat calls for the one
-    // model that matters, and to none at all for a cloud provider: it runs during composition.
-    val installedTick by LocalModelDownloads.installedTick.collectAsState()
-    val isProviderConfigured = remember(accounts, activeProviderId, installedTick) {
-        isProviderConfigured(accounts, activeProviderId) { LocalModelManager.isInstalled(context, it) }
-    }
-    var providerSkipped by rememberSaveable { mutableStateOf(false) }
-    // The floating-button step is optional and has no completion signal of its own, so (like the
-    // provider step) a flag lets the user move past it to the final page once they've decided.
-    var floatingButtonStepPassed by rememberSaveable { mutableStateOf(false) }
-
-    val requestNotification =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-            scope.launch {
-                if (isGranted) {
-                    prefs.internal.notificationPermissionState.set(NotificationPermissionState.GRANTED)
-                } else {
-                    prefs.internal.notificationPermissionState.set(NotificationPermissionState.DENIED)
-                }
-            }
-        }
-
-    var isMicGranted by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-                PackageManager.PERMISSION_GRANTED
-        )
-    }
-    val requestMic =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-            isMicGranted = isGranted
-        }
-
-    content(
-        isFlorisBoardEnabled,
-        isFlorisBoardSelected,
-        isMicGranted,
-        isProviderConfigured,
-        providerSkipped,
-        { providerSkipped = true },
-        floatingButtonStepPassed,
-        { floatingButtonStepPassed = true },
-        accounts,
-        context,
-        navController,
-        requestNotification,
-        requestMic,
-        hasNotificationPermission,
-        scope,
-    )
+    content { SetupWizard() }
 }
-
-/** Reads the current clipboard text (used to paste an API key without opening the on-screen keyboard). */
-private fun readClipboardText(context: Context): String? {
-    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return null
-    return cm.primaryClip
-        ?.takeIf { it.itemCount > 0 }
-        ?.getItemAt(0)
-        ?.coerceToText(context)
-        ?.toString()
-}
-
-/** Masks an API key for on-screen confirmation, e.g. "gsk_…AB12" (keeps the ends, hides the middle). */
-private fun maskKey(key: String): String =
-    if (key.length > 8) "${key.take(4)}…${key.takeLast(4)}" else "•".repeat(key.length)
 
 /**
- * True once the active transcription provider can actually be used.
- *
- * The credential question is answered by [ProviderAccount.requiresCredential] — the same rule the
- * dictation flow applies — rather than by a second one derived here. Deriving it locally is what made a
- * working keyless self-hosted endpoint read as "not set up": the lookup went through
- * [ProviderRegistry.byId], which returns null for a `custom:<uuid>` id, and fell through to false (#273).
- *
- * On-device is the one case the runtime rule cannot answer on its own. It needs no credential at all,
- * but with no model on disk there is nothing to dictate with, so [isModelInstalled] decides. It is a
- * parameter rather than a Context lookup for two reasons: this can then be tested without Android, and
- * the caller runs it during composition — so it is asked about one model id, never about the catalog.
+ * The wizard: what this is, what transcribes, one dictated sentence, and only then the keyboard. The order and
+ * what may happen by itself are [SetupFlow]'s.
  */
-internal fun isProviderConfigured(
-    accounts: ProviderAccounts,
-    providerId: String,
-    isModelInstalled: (String) -> Boolean,
-): Boolean {
-    val account = accounts.getOrEmpty(providerId)
-    if (ProviderRegistry.byId(providerId)?.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
-        // Same resolution as the dictation path: a blank pick means the preset's default model.
-        val model = account.transcriptionModel
-            .ifBlank { ProviderRegistry.LOCAL.defaultTranscriptionModel.orEmpty() }
-        return model.isNotBlank() && isModelInstalled(model)
-    }
-    if (account.hasKey) return true
-    return !account.requiresCredential
-}
-
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FlorisScreenScope.content(
-    isFlorisBoardEnabled: Boolean,
-    isFlorisBoardSelected: Boolean,
-    isMicGranted: Boolean,
-    isProviderConfigured: Boolean,
-    providerSkipped: Boolean,
-    onSkipProvider: () -> Unit,
-    floatingButtonStepPassed: Boolean,
-    onPassFloatingButton: () -> Unit,
-    accounts: ProviderAccounts,
-    context: Context,
-    navController: NavController,
-    requestNotification: ManagedActivityResultLauncher<String, Boolean>,
-    requestMic: ManagedActivityResultLauncher<String, Boolean>,
-    hasNotificationPermission: NotificationPermissionState,
-    scope: CoroutineScope,
-) {
+private fun SetupWizard() {
+    val context = LocalContext.current
+    val activity = LocalActivity.current
+    val navController = LocalNavController.current
+    val scope = rememberCoroutineScope()
+    val prefs by FlorisPreferenceStore
 
-    fun targetStep(): Int = when {
-        !isFlorisBoardEnabled -> Steps.EnableIme.id
-        !isFlorisBoardSelected -> Steps.SelectIme.id
-        !isMicGranted -> Steps.GrantMicPermission.id
-        hasNotificationPermission == NotificationPermissionState.NOT_SET && AndroidVersion.ATLEAST_API33_T -> Steps.SelectNotification.id
-        !isProviderConfigured && !providerSkipped -> Steps.SetUpProvider.id
-        // Land on the optional floating-button step first, only moving on to the final page once the
-        // user has explicitly decided to skip it or set it up.
-        !floatingButtonStepPassed -> Steps.FloatingButton.id
-        else -> Steps.FinishUp.id
+    val keyboardEnabled by InputMethodUtils.observeIsFlorisboardEnabled(foregroundOnly = true)
+    val keyboardSelected by InputMethodUtils.observeIsFlorisboardSelected(foregroundOnly = true)
+    val notificationState by prefs.internal.notificationPermissionState.collectAsState()
+
+    val accounts by prefs.dictate.providerAccounts.collectAsState()
+    val activeProviderId by prefs.dictate.transcriptionProviderId.collectAsState()
+    // The on-device engine needs no credential but is useless without a model, so whether dictation works
+    // depends on what is on disk — asked again whenever a background download lands (issue #273).
+    val installedTick by LocalModelDownloads.installedTick.collectAsState()
+    val canDictate = remember(accounts, activeProviderId, installedTick) {
+        LocalModelActivation.canTranscribe(accounts, activeProviderId) { LocalModelManager.isInstalled(context, it) }
     }
+    val running = runningModelDownload()
 
-    val stepState = rememberSaveable(saver = FlorisStepState.Saver) {
-        FlorisStepState.new(init = targetStep())
+    // What the user said on the way through; see SetupFlow.Progress.
+    var withoutMic by rememberSaveable { mutableStateOf(false) }
+    var onPhoneChosen by rememberSaveable { mutableStateOf(false) }
+    var triedOrSkipped by rememberSaveable { mutableStateOf(false) }
+    var withoutKeyboard by rememberSaveable { mutableStateOf(false) }
+    var page by rememberSaveable { mutableStateOf<SetupPage?>(null) }
+
+    // The phone's language to start with; whoever speaks another one into it says so on the page with the models,
+    // or has said so before, in a setup that is being taken up again.
+    var language by rememberSaveable {
+        val active = prefs.dictate.activeInputLanguage.get()
+        mutableStateOf(active.takeIf { it != DictateLanguages.DETECT } ?: deviceLanguage(context))
     }
-
-    content {
-        LaunchedEffect(
-            isFlorisBoardEnabled, isFlorisBoardSelected, isMicGranted,
-            hasNotificationPermission, isProviderConfigured, providerSkipped,
-            floatingButtonStepPassed,
-        ) {
-            stepState.setCurrentAuto(targetStep())
-        }
-
-        // Below block allows to return from the system IME enabler activity
-        // as soon as it gets selected.
-        LaunchedEffect(Unit) {
-            while (true) {
-                delay(200L)
-                val isEnabled = InputMethodUtils.isFlorisboardEnabled(context)
-                if (stepState.getCurrentAuto().value == Steps.EnableIme.id &&
-                    stepState.getCurrentManual().value == -1 &&
-                    !isFlorisBoardEnabled &&
-                    !isFlorisBoardSelected &&
-                    hasNotificationPermission == NotificationPermissionState.NOT_SET &&
-                    isEnabled
-                ) {
-                    context.launchActivity(FlorisAppActivity::class) {
-                        it.flags = (Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
-                            or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                            or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                    }
-                }
-            }
-        }
-        FlorisStepLayout(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 16.dp),
-            stepState = stepState,
-            backLabel = stringRes(R.string.setup__nav_back),
-            nextLabel = stringRes(R.string.setup__nav_next),
-            header = {
-                StepText(stringRes(R.string.setup__intro_message))
-                Spacer(modifier = Modifier.height(16.dp))
-            },
-            steps = steps(
-                context, navController, requestNotification, requestMic,
-                isProviderConfigured, onSkipProvider, onPassFloatingButton, accounts, scope,
-            ),
-            footer = {
-                footer(context)
-            },
-        )
-    }
-}
-
-@Composable
-private fun footer(context: Context) {
-    Spacer(modifier = Modifier.height(16.dp))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        val privacyPolicyUrl = stringRes(R.string.florisboard__privacy_policy_url)
-        TextButton(onClick = { context.launchUrl(privacyPolicyUrl) }) {
-            Text(text = stringRes(R.string.setup__footer__privacy_policy))
-        }
-        FlorisBulletSpacer()
-        val repositoryUrl = stringRes(R.string.florisboard__repo_url)
-        TextButton(onClick = { context.launchUrl(repositoryUrl) }) {
-            Text(text = stringRes(R.string.setup__footer__repository))
-        }
-    }
-}
-
-@Composable
-private fun PreferenceUiScope<FlorisPreferenceModel>.steps(
-    context: Context,
-    navController: NavController,
-    requestNotification: ManagedActivityResultLauncher<String, Boolean>,
-    requestMic: ManagedActivityResultLauncher<String, Boolean>,
-    isProviderConfigured: Boolean,
-    onSkipProvider: () -> Unit,
-    onPassFloatingButton: () -> Unit,
-    accounts: ProviderAccounts,
-    scope: CoroutineScope,
-): List<FlorisStep> {
-
-    // Persists the entered key into the keyring and points the active transcription (and, where the
-    // provider also supports chat, rewording) provider at it. Done in this scope so the step composable
-    // stays free of preference plumbing.
-    fun saveKey(providerId: String, key: String) {
-        scope.launch {
-            this@steps.prefs.dictate.providerAccounts.set(
-                accounts.edit(providerId) { it.copy(apiKey = key.trim()) }
-            )
-            this@steps.prefs.dictate.transcriptionProviderId.set(providerId)
-            if (ProviderRegistry.byId(providerId)?.capabilities?.chat == true) {
-                this@steps.prefs.dictate.rewordingProviderId.set(providerId)
-            }
-        }
-    }
-
-    /** Points the on-device engine at [modelId] and makes it the active transcription provider. */
-    fun activateLocalModel(modelId: String) {
-        scope.launch {
-            this@steps.prefs.dictate.providerAccounts.set(
-                accounts.edit(ProviderRegistry.LOCAL.id) { it.copy(transcriptionModel = modelId) }
-            )
-            this@steps.prefs.dictate.transcriptionProviderId.set(ProviderRegistry.LOCAL.id)
-        }
+    val offer = remember(language) { LocalModelCatalog.forSetup(language) }
+    var wantedModelId by rememberSaveable { mutableStateOf(offer.picks.first().id) }
+    val wantedModel = LocalModelCatalog.byId(wantedModelId) ?: offer.picks.first()
+    var downloadStopped by rememberSaveable { mutableStateOf(false) }
+    // The one that reads a recording on this phone, whether or not the phone is what transcribes at the moment.
+    val phoneModelId = remember(accounts, installedTick) {
+        LocalModelManager.inUse(context, accounts.getOrEmpty(ProviderRegistry.LOCAL.id))
     }
 
     /**
-     * Opens the provider settings on a particular editor. Used for the two ways that already have a
-     * screen of their own — a server of the user's own, and the full on-device model list — rather than
-     * rebuilding either inside the wizard. Leaving the flow and coming back is what the credit screen
-     * does too, so the movement is not a new one for the user.
+     * Puts the language the model was picked for among those the user dictates in. A model that has to be told
+     * its language gets it as the active one as well: on "detect automatically" it would take everything for
+     * English. Any other one goes back to detecting when the active language is not the one that was just picked,
+     * or the choice before this one would still be what an online service is told.
      */
-    fun openProviderEditor(target: String) {
-        ProviderSetupHandoff.openEditorFor = target
-        navController.navigate(Routes.Settings.DictateProviders)
-    }
-
-    return listOfNotNull(
-        FlorisStep(
-            id = Steps.EnableIme.id,
-            title = stringRes(R.string.setup__enable_ime__title),
-            // The app greets with its waveform rather than a keyboard glyph — the same animation the
-            // "What's new" tour opens with, so the two screens rhyme from the first second.
-            art = { SetupWelcomeWave() },
-        ) {
-            StepText(stringRes(R.string.setup__enable_ime__description))
-            StepButton(label = stringRes(R.string.setup__enable_ime__open_settings_btn)) {
-                InputMethodUtils.showImeEnablerActivity(context)
-            }
-        },
-        FlorisStep(
-            id = Steps.SelectIme.id,
-            title = stringRes(R.string.setup__select_ime__title),
-            icon = Icons.Default.SwapHoriz,
-        ) {
-            StepText(stringRes(R.string.setup__select_ime__description))
-            StepButton(label = stringRes(R.string.setup__select_ime__switch_keyboard_btn)) {
-                InputMethodUtils.showImePicker(context)
-            }
-        },
-        FlorisStep(
-            id = Steps.GrantMicPermission.id,
-            title = stringRes(R.string.setup__grant_mic_permission__title),
-            icon = Icons.Default.Mic,
-        ) {
-            StepText(stringRes(R.string.setup__grant_mic_permission__description))
-            StepButton(stringRes(R.string.setup__grant_mic_permission__btn)) {
-                requestMic.launch(Manifest.permission.RECORD_AUDIO)
-            }
-        },
-        if (AndroidVersion.ATLEAST_API33_T) {
-            FlorisStep(
-                id = Steps.SelectNotification.id,
-                title = stringRes(R.string.setup__grant_notification_permission__title),
-                icon = Icons.Default.NotificationsActive,
-            ) {
-                StepText(stringRes(R.string.setup__grant_notification_permission__description))
-                StepButton(stringRes(R.string.setup__grant_notification_permission__btn)) {
-                    requestNotification.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-                }
-            }
-        } else null,
-        FlorisStep(
-            id = Steps.SetUpProvider.id,
-            title = stringRes(R.string.setup__provider__title),
-        ) {
-            ProviderSetupStep(
-                onSaveKey = ::saveKey,
-                onSkip = onSkipProvider,
-                onOpenCloud = {
-                    DictateCloud.openedFromSetup = true
-                    navController.navigate(Routes.Settings.DictateCloud)
-                },
-                onActivateLocalModel = ::activateLocalModel,
-                onOpenAllModels = { openProviderEditor(ProviderRegistry.LOCAL.id) },
-                onOpenServerEditor = { openProviderEditor(ProviderSetupHandoff.ADD_CUSTOM) },
+    fun speakTo(spec: LocalModelSpec) {
+        scope.launch {
+            val spoken = DictateLanguages.parseSelection(prefs.dictate.inputLanguages.get()).map { it.code } + language
+            prefs.dictate.inputLanguages.set(
+                DictateLanguages.serializeSelection(DictateLanguages.all.filter { it.code in spoken }),
             )
-        },
-        FlorisStep(
-            id = Steps.FloatingButton.id,
-            title = stringRes(R.string.setup__floating_button__title),
-            icon = Icons.Default.Adjust,
-        ) {
-            StepText(stringRes(R.string.setup__floating_button__intro))
-            Spacer(modifier = Modifier.height(8.dp))
-            StepText(stringRes(R.string.setup__floating_button__accessibility_note))
-            Spacer(modifier = Modifier.height(8.dp))
-            StepText(
-                text = stringRes(R.string.setup__floating_button__optional_note),
-                fontStyle = FontStyle.Italic,
-            )
-            StepButton(label = stringRes(R.string.setup__floating_button__btn)) {
-                // Finishing setup flips isImeSetUp, which resets the nav back stack to Home; the flag
-                // makes FlorisAppActivity continue on to the floating-button settings afterwards.
-                scope.launch {
-                    this@steps.prefs.internal.openFloatingButtonAfterSetup.set(true)
-                    this@steps.prefs.internal.isImeSetUp.set(true)
-                }
-                navController.navigate(Routes.Settings.Home) {
-                    popUpTo(Routes.Setup.Screen) { inclusive = true }
-                }
-            }
-            TextButton(
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(top = 4.dp),
-                onClick = onPassFloatingButton,
-            ) {
-                Text(
-                    text = stringRes(R.string.setup__floating_button__skip_btn),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        },
-        FlorisStep(
-            id = Steps.FinishUp.id,
-            title = stringRes(R.string.setup__finish_up__title),
-            icon = Icons.Default.Celebration,
-        ) {
-            StepText(stringRes(R.string.setup__finish_up__description_p1))
-            StepText(stringRes(R.string.setup__finish_up__description_p2))
-            if (!isProviderConfigured) {
-                Spacer(modifier = Modifier.height(8.dp))
-                StepText(
-                    text = stringRes(R.string.setup__finish_up__add_key_hint),
-                    fontStyle = FontStyle.Italic,
-                )
-            }
-            StepButton(label = stringRes(R.string.setup__finish_up__finish_btn)) {
-                scope.launch { this@steps.prefs.internal.isImeSetUp.set(true) }
-                navController.navigate(Routes.Settings.Home) {
-                    popUpTo(Routes.Setup.Screen) {
-                        inclusive = true
-                    }
-                }
+            if (!spec.detectsLanguage) {
+                prefs.dictate.activeInputLanguage.set(language)
+            } else if (prefs.dictate.activeInputLanguage.get() != language) {
+                prefs.dictate.activeInputLanguage.set(DictateLanguages.DETECT)
             }
         }
-    )
-}
+    }
 
-/**
- * The Dictate onboarding step that gets a non-technical user from "what is an API key" to a working
- * provider. It defaults to the recommended provider (Groq) with a plain-language explanation and a
- * step-by-step mini guide, lets the user open the provider's sign-up page and paste the resulting key,
- * and offers an advanced picker for anyone who prefers a different provider. The key is saved into the
- * keyring on confirm, which (via the parent's auto-advance) moves the flow on to the final step.
- */
-@Composable
-private fun FlorisStepLayoutScope.ProviderSetupStep(
-    onSaveKey: (providerId: String, key: String) -> Unit,
-    onSkip: () -> Unit,
-    onOpenCloud: () -> Unit,
-    onActivateLocalModel: (modelId: String) -> Unit,
-    onOpenAllModels: () -> Unit,
-    onOpenServerEditor: () -> Unit,
-) {
-    val context = LocalContext.current
+    fun useModel(spec: LocalModelSpec) {
+        speakTo(spec)
+        scope.launch {
+            prefs.dictate.providerAccounts.set(
+                LocalModelActivation.select(prefs.dictate.providerAccounts.get(), spec),
+            )
+            prefs.dictate.transcriptionProviderId.set(ProviderRegistry.LOCAL.id)
+        }
+    }
 
-    var selectedProviderId by rememberSaveable { mutableStateOf(RECOMMENDED_PROVIDER_ID) }
-    var apiKey by rememberSaveable { mutableStateOf("") }
-    var showAdvanced by rememberSaveable { mutableStateOf(false) }
-    var showManualEntry by rememberSaveable { mutableStateOf(false) }
-    var pasteHint by remember { mutableStateOf<String?>(null) }
-    var providerMenuExpanded by remember { mutableStateOf(false) }
-    // Which way the user has picked. Starts undecided on purpose: presenting the API-key flow first
-    // and mentioning credit afterwards would be a recommendation dressed up as an order, and the two
-    // headline ways are meant to be equal here.
-    var branch by rememberSaveable { mutableStateOf(ProviderBranch.CHOICE) }
+    fun download(spec: LocalModelSpec) {
+        speakTo(spec)
+        // One at a time: whoever picks another model does not want to pay for the first one as well.
+        running?.takeIf { it.modelId != spec.id }?.let { LocalModelDownloads.cancel(it.modelId) }
+        // Also from the page with the models, which a setup taken up again gets to without the choice before it.
+        onPhoneChosen = true
+        wantedModelId = spec.id
+        downloadStopped = false
+        // Already there, from an earlier setup or because it has landed this very moment.
+        if (LocalModelManager.isInstalled(context, spec.id)) return useModel(spec)
+        LocalModelDownloads.clearError(spec.id)
+        LocalModelDownloads.start(
+            context, spec, chosen = true, insteadOf = activeProviderId.takeIf { canDictate },
+        )
+    }
 
-    // Coming back from the credit screen via "use my own provider" lands here, and must land on the
-    // key flow rather than on the fork the user has already answered.
+    fun stopDownload(modelId: String) {
+        downloadStopped = true
+        LocalModelDownloads.cancel(modelId)
+    }
+
+    fun hasMic() = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+        PackageManager.PERMISSION_GRANTED
+
+    var micGranted by remember { mutableStateOf(hasMic()) }
+    var micDenied by rememberSaveable { mutableStateOf(false) }
+    var micBlocked by rememberSaveable { mutableStateOf(false) }
+    var micAskedAt by remember { mutableLongStateOf(0L) }
+    // It can also be granted in the system settings, which is where the wizard sends whoever refused twice.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { micGranted = hasMic() }
+    val requestMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        micGranted = granted
+        micDenied = !granted
+        micBlocked = !granted &&
+            activity?.shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO) != true &&
+            SystemClock.elapsedRealtime() - micAskedAt < NO_DIALOG_MILLIS
+    }
+
+    fun askForMic() {
+        if (micBlocked) {
+            context.launchActivity {
+                it.action = Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+                it.data = Uri.fromParts("package", context.packageName, null)
+            }
+        } else {
+            micAskedAt = SystemClock.elapsedRealtime()
+            requestMic.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+
+    val due = SetupFlow.stepDue(
+        SetupFlow.Progress(
+            micGranted = micGranted,
+            withoutMic = withoutMic,
+            canDictate = canDictate,
+            onPhoneChosen = onPhoneChosen,
+            triedOrSkipped = triedOrSkipped,
+            withoutKeyboard = withoutKeyboard,
+            keyboardEnabled = keyboardEnabled,
+            keyboardSelected = keyboardSelected,
+        ),
+    ).id
+    val stepState = rememberSaveable(saver = FlorisStepState.Saver) { FlorisStepState.new(init = due) }
+    val furthestStep by stepState.getCurrentAuto()
+    LaunchedEffect(due, furthestStep) { stepState.setCurrentAuto(due) }
+    val currentStep by stepState.getCurrent()
+
+    /**
+     * Leaves the choice for the first dictation with what was chosen, also when an earlier choice has been tried
+     * out already. The step is set here and not left to [due] alone, or the page the user had come back from
+     * would flash up in between.
+     */
+    fun chosen(next: SetupFlow.Step) {
+        triedOrSkipped = false
+        page = null
+        stepState.setCurrentAuto(next.id)
+        stepState.returnToAuto()
+    }
+
+    /** A key or credit instead of the model that was on its way: nobody wants to pay for that one as well. */
+    fun chosenOverPhone() {
+        onPhoneChosen = false
+        running?.let { LocalModelDownloads.cancel(it.modelId) }
+    }
+
+    // The phone was picked while another provider works, or another language while the model for the first one is
+    // there, and the new model is still on its way. What is there goes on transcribing until it lands, but it is
+    // not what the user has just asked to try out.
+    val waitsForModel = onPhoneChosen && (
+        activeProviderId != ProviderRegistry.LOCAL.id ||
+            running?.modelId == wantedModelId && LocalModelCatalog.byId(phoneModelId)?.speaks(language) != true
+        )
+
+    val trial = rememberSetupTrial()
+
+    // What transcribes at the moment. A sentence heard by another engine says nothing about this one, and
+    // coming back from a settings screen that set one up means the page that led there has done its job.
+    val engine = if (canDictate) {
+        val model = if (activeProviderId == ProviderRegistry.LOCAL.id) {
+            phoneModelId
+        } else {
+            accounts.getOrEmpty(activeProviderId).transcriptionModel
+        }
+        "$activeProviderId/$model"
+    } else {
+        null
+    }
+    var engineSeen by rememberSaveable { mutableStateOf(engine) }
+    val engineSetUpElsewhere = remember { engine != null && engine != engineSeen }
+    LaunchedEffect(Unit) {
+        if (!engineSetUpElsewhere) return@LaunchedEffect
+        page = null
+        if (activeProviderId != ProviderRegistry.LOCAL.id) chosenOverPhone()
+        if (currentStep == SetupFlow.Step.CHOOSE.id) chosen(SetupFlow.Step.TRY_IT)
+    }
+    LaunchedEffect(engine) {
+        if (engine != engineSeen) {
+            trial.reset()
+            engineSeen = engine
+        }
+    }
+
+    // Coming back from the credit screen via "use my own provider" lands on the key page.
     val ownKeyRequested by DictateCloud.ownKeyRequested.collectAsState()
     LaunchedEffect(ownKeyRequested) {
         if (ownKeyRequested) {
-            branch = ProviderBranch.OWN_KEY
+            page = SetupPage.OWN_KEY
             DictateCloud.ownKeyRequested.value = false
         }
     }
 
-    // Every side of the fork is long enough to scroll, and to the layout this is one step
-    // throughout — so without this, answering the fork from halfway down the page lands the key
-    // flow halfway down as well, past its own heading.
-    ScrollToTopOn(branch)
-
-    val selectedPreset = ProviderRegistry.byId(selectedProviderId) ?: ProviderRegistry.GROQ
-    val isRecommended = selectedProviderId == RECOMMENDED_PROVIDER_ID
-
-    // No plate on this step, deliberately. Its content is two cards that each already carry a mark;
-    // a third illustration above them competes rather than orients.
-    when (branch) {
-        ProviderBranch.CHOICE -> {
-            ProviderChoice(
-                onChooseCloud = onOpenCloud,
-                onChooseOwnKey = { branch = ProviderBranch.OWN_KEY },
-                onChooseOnDevice = { branch = ProviderBranch.ON_DEVICE },
-                onChooseServer = onOpenServerEditor,
-                onSkip = onSkip,
-            )
-            return
-        }
-        ProviderBranch.ON_DEVICE -> {
-            OnDeviceChoice(
-                onActivateModel = onActivateLocalModel,
-                onOpenAllModels = onOpenAllModels,
-                onBack = { branch = ProviderBranch.CHOICE },
-            )
-            return
-        }
-        ProviderBranch.OWN_KEY -> Unit // the rest of this composable
+    fun closePage() {
+        // The choice itself has the key card on it, the last page reaches it through the online ways.
+        page = if (page == SetupPage.OWN_KEY && currentStep == SetupFlow.Step.FINISH.id) SetupPage.ONLINE else null
     }
 
-    TextButton(
-        modifier = Modifier.align(Alignment.CenterHorizontally),
-        onClick = { branch = ProviderBranch.CHOICE },
-    ) {
-        Text(stringRes(R.string.setup__provider__back_to_choice))
+    val pageIsOpen = page != null && currentStep in STEPS_WITH_PAGES
+    BackHandler(enabled = pageIsOpen || currentStep > SetupFlow.Step.WELCOME.id) {
+        if (pageIsOpen) closePage() else stepState.setCurrentManual(currentStep - 1)
     }
 
-    // The whole key flow in one card, so this branch looks like the fork it came from rather than a
-    // stack of loose buttons. The provider's own mark sits at the top: it is what the user is about
-    // to open in a browser, and recognising the logo there is half of not getting lost.
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = providerIcon(selectedProviderId),
-                    contentDescription = null,
-                    modifier = Modifier.size(30.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    text = selectedPreset.displayName,
-                    modifier = Modifier.padding(start = 12.dp),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-
-            if (isRecommended) {
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = stringRes(R.string.setup__provider__recommended),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = stringRes(R.string.setup__provider__what_is_key),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = if (isRecommended) {
-                    stringRes(R.string.setup__provider__steps_groq)
-                } else {
-                    stringRes(R.string.setup__provider__steps_generic, "provider" to selectedPreset.displayName)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-            FilledTonalButton(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = { selectedPreset.apiKeyUrl?.let { context.launchUrl(it) } },
-            ) {
-                Text(stringRes(R.string.setup__provider__open_btn, "provider" to selectedPreset.displayName))
-            }
-
-            // Paste-first: the user has just copied the key on the provider page, so the common path
-            // needs no on-screen keyboard — which would otherwise cover this cramped step. Typing
-            // stays available underneath.
-            val clipboardEmptyMsg = stringRes(R.string.setup__provider__clipboard_empty)
-            Spacer(modifier = Modifier.height(8.dp))
-            FilledTonalButton(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    val pasted = readClipboardText(context)?.trim()
-                    if (pasted.isNullOrBlank()) {
-                        pasteHint = clipboardEmptyMsg
-                    } else {
-                        apiKey = pasted
-                        pasteHint = null
-                    }
-                },
-            ) {
-                Text(stringRes(R.string.setup__provider__paste_btn))
-            }
-
-            if (apiKey.isNotBlank()) {
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = stringRes(R.string.setup__provider__key_detected, "key" to maskKey(apiKey)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Medium,
-                )
-            }
-            pasteHint?.let { hint ->
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = hint,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-
-            TextButton(onClick = { showManualEntry = !showManualEntry }) {
-                Text(stringRes(R.string.setup__provider__enter_manually))
-            }
-            if (showManualEntry) {
-                OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
-                    value = apiKey,
-                    onValueChange = { apiKey = it },
-                    singleLine = true,
-                    label = { Text(stringRes(R.string.setup__provider__key_field)) },
-                )
-            }
-
-            if (apiKey.isNotBlank()) {
-                Spacer(modifier = Modifier.height(10.dp))
-                // A plain Button rather than the layout's StepButton: that one is an extension on
-                // FlorisStepLayoutScope, and inside this Card the receiver is out of reach.
-                Button(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = { onSaveKey(selectedProviderId, apiKey) },
-                ) {
-                    Text(stringRes(R.string.setup__provider__save_btn))
+    // Brings the user back from the system's keyboard list the moment the keyboard is switched on there.
+    val waitingForKeyboard by rememberUpdatedState(
+        stepState.getCurrentAuto().value == SetupFlow.Step.ENABLE_KEYBOARD.id &&
+            stepState.getCurrentManual().value == -1,
+    )
+    LaunchedEffect(Unit) {
+        var broughtBack = false
+        while (true) {
+            delay(200L)
+            if (!waitingForKeyboard) continue
+            val isEnabled = InputMethodUtils.isFlorisboardEnabled(context)
+            if (isEnabled && !broughtBack) {
+                context.launchActivity(FlorisAppActivity::class) {
+                    it.flags = (Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
+                        or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 }
             }
+            broughtBack = isEnabled
         }
     }
 
-    // Changing provider is its own card rather than a disclosure triangle: it is a decision, not a
-    // detail, and the marks make the choice legible before the menu is even opened.
-    Spacer(modifier = Modifier.height(12.dp))
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringRes(R.string.setup__provider__other_provider),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = stringRes(R.string.setup__provider__other_provider_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-            Box {
-                FilledTonalButton(onClick = { providerMenuExpanded = true }) {
-                    Icon(
-                        imageVector = providerIcon(selectedProviderId),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.padding(start = 8.dp))
-                    Text("${selectedPreset.displayName}  ▾")
-                }
-                DropdownMenu(
-                    expanded = providerMenuExpanded,
-                    onDismissRequest = { providerMenuExpanded = false },
-                ) {
-                    ProviderRegistry.presets
-                        .filter { it.capabilities.transcription }
-                        // Dictate Cloud is the *other* branch of this step, not an entry in the list
-                        // of providers to bring a key for — it has no key page and nothing to paste.
-                        .filter { it.id != ProviderRegistry.CLOUD.id }
-                        .forEach { preset ->
-                            DropdownMenuItem(
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = providerIcon(preset.id),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(20.dp),
-                                    )
-                                },
-                                text = { Text(preset.displayName) },
-                                onClick = {
-                                    selectedProviderId = preset.id
-                                    providerMenuExpanded = false
-                                },
-                            )
-                        }
+    // Finishing flips isImeSetUp and leaves for Home; the other flag makes FlorisAppActivity continue to the
+    // floating button's settings from there.
+    fun leave(toFloatingButton: Boolean) {
+        DictateCloud.openedFromSetup = false
+        scope.launch {
+            if (toFloatingButton) prefs.internal.openFloatingButtonAfterSetup.set(true)
+            prefs.internal.isImeSetUp.set(true)
+        }
+        navController.navigate(Routes.Settings.Home) {
+            popUpTo(Routes.Setup.Screen) { inclusive = true }
+        }
+    }
+
+    // Notifications are asked for on the way out, and whatever the answer is, the setup is over. They used to
+    // be a page of their own in front of the first dictation, for something nobody misses until much later.
+    val asksForNotifications =
+        AndroidVersion.ATLEAST_API33_T && notificationState == NotificationPermissionState.NOT_SET
+    var leavingToFloatingButton by rememberSaveable { mutableStateOf(false) }
+    val requestNotifications =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            scope.launch {
+                prefs.internal.notificationPermissionState.set(
+                    if (granted) NotificationPermissionState.GRANTED else NotificationPermissionState.DENIED,
+                )
+            }
+            leave(leavingToFloatingButton)
+        }
+
+    fun finish(toFloatingButton: Boolean = false) {
+        if (AndroidVersion.ATLEAST_API33_T && asksForNotifications) {
+            leavingToFloatingButton = toFloatingButton
+            requestNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            leave(toFloatingButton)
+        }
+    }
+
+    fun openCloud() {
+        DictateCloud.openedFromSetup = true
+        navController.navigate(Routes.Settings.DictateCloud)
+    }
+
+    // A server of the user's own and the full model list have a screen already. Leaving the wizard and coming
+    // back is what the credit page does too.
+    fun openEditor(target: String) {
+        ProviderSetupHandoff.openEditorFor = target
+        navController.navigate(Routes.Settings.DictateProviders)
+    }
+
+    /** What a step opens inside itself: getting a key, another model, and on the last page the online ways. */
+    @Composable
+    fun FlorisStepLayoutScope.OpenPage(open: SetupPage) = SetupPageContent(
+        page = open,
+        language = language,
+        onChooseLanguage = { code ->
+            if (code != language) {
+                language = code
+                val picks = LocalModelCatalog.forSetup(code).picks
+                wantedModelId = picks.first().id
+                // Its card has no button left to say so when the model at work is one of them, so this is the
+                // choice, and it ends the download for the language before.
+                picks.firstOrNull { it.id == phoneModelId && activeProviderId == ProviderRegistry.LOCAL.id }
+                    ?.let(::download)
+            }
+        },
+        offer = offer,
+        activeModelId = phoneModelId.takeIf { activeProviderId == ProviderRegistry.LOCAL.id },
+        onOpenPage = { page = it },
+        onSaveKey = { providerId, key ->
+            if (currentStep == SetupFlow.Step.CHOOSE.id) {
+                chosen(if (canDictate) SetupFlow.Step.TRY_IT else SetupFlow.Step.CHOOSE)
+            }
+            chosenOverPhone()
+            page = null
+            scope.launch {
+                prefs.dictate.providerAccounts.set(accounts.edit(providerId) { it.copy(apiKey = key.trim()) })
+                prefs.dictate.transcriptionProviderId.set(providerId)
+                if (ProviderRegistry.byId(providerId)?.capabilities?.chat == true) {
+                    prefs.dictate.rewordingProviderId.set(providerId)
                 }
             }
-        }
-    }
+        },
+        onOpenCloud = ::openCloud,
+        onOpenEditor = ::openEditor,
+        onDownloadModel = { spec ->
+            page = null
+            download(spec)
+        },
+        onUseModel = { spec ->
+            page = null
+            useModel(spec)
+        },
+    )
 
-    TextButton(
+    val keyboardName = stringRes(R.string.floris_app_name)
+    val ready = canDictate && !withoutKeyboard
+
+    FlorisStepLayout(
         modifier = Modifier
-            .align(Alignment.CenterHorizontally)
-            .padding(top = 6.dp),
-        onClick = onSkip,
+            .fillMaxSize()
+            .padding(horizontal = 16.dp),
+        stepState = stepState,
+        backLabel = stringRes(R.string.setup__nav_back),
+        nextLabel = stringRes(R.string.setup__nav_next),
+        // Also for a phone on its side and for split screen, where they left a strip of the page to read.
+        compact = WindowInsets.isImeVisible || LocalConfiguration.current.screenHeightDp < 480,
+        footer = { Footer(context) },
+        steps = listOf(
+            FlorisStep(
+                id = SetupFlow.Step.WELCOME.id,
+                title = stringRes(R.string.setup__welcome__title),
+                // The app greets with its waveform rather than a glyph — the same animation the "What's new"
+                // tour opens with, so the two screens rhyme from the first second.
+                art = { SetupWelcomeWave() },
+            ) {
+                StepText(stringRes(R.string.setup__welcome__text))
+                if (micDenied && !micGranted) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = stringRes(
+                            if (micBlocked) {
+                                R.string.setup__welcome__mic_blocked
+                            } else {
+                                R.string.setup__grant_mic_permission__description
+                            },
+                        ),
+                        color = MaterialTheme.colorScheme.error,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                StepButton(
+                    label = stringRes(
+                        when {
+                            micGranted || !micDenied -> R.string.setup__welcome__btn
+                            micBlocked -> R.string.setup__enable_ime__open_settings_btn
+                            else -> R.string.setup__grant_mic_permission__btn
+                        },
+                    ),
+                ) {
+                    if (micGranted) stepState.returnToAuto() else askForMic()
+                }
+                if (micDenied && !micGranted) {
+                    QuietButton(stringRes(R.string.setup__welcome__without_mic_btn)) {
+                        withoutMic = true
+                        stepState.returnToAuto()
+                    }
+                }
+            },
+            FlorisStep(
+                id = SetupFlow.Step.CHOOSE.id,
+                title = pageTitle(page, stringRes(R.string.setup__provider__title)),
+                onBack = if (page != null) ::closePage else null,
+            ) {
+                ScrollToTopOn(page)
+                page?.let {
+                    OpenPage(it)
+                    return@FlorisStep
+                }
+                ChooseWay(
+                    model = wantedModel,
+                    weakLanguage = if (offer.weak) DictateLanguages.of(language).displayName() else null,
+                    onPhone = {
+                        onPhoneChosen = true
+                        chosen(SetupFlow.Step.TRY_IT)
+                        // With nothing in the way it starts right here: whoever goes on without the microphone
+                        // never gets to see the page that would start it.
+                        if (downloadObstacle(context, wantedModel) == null) download(wantedModel)
+                    },
+                    onCloud = ::openCloud,
+                    onOwnKey = { page = SetupPage.OWN_KEY },
+                    onServer = { openEditor(ProviderSetupHandoff.ADD_CUSTOM) },
+                )
+                QuietButton(stringRes(R.string.setup__provider__skip_btn)) {
+                    triedOrSkipped = true
+                    stepState.returnToAuto()
+                }
+            },
+            FlorisStep(
+                id = SetupFlow.Step.TRY_IT.id,
+                title = pageTitle(page, stringRes(R.string.setup__try__title)),
+                onBack = if (page != null) ::closePage else null,
+            ) {
+                ScrollToTopOn(page)
+                page?.let {
+                    OpenPage(it)
+                    return@FlorisStep
+                }
+                TryItPage(
+                    trial = trial,
+                    onPhoneChosen = onPhoneChosen,
+                    canDictate = canDictate && !waitsForModel,
+                    onPhone = activeProviderId == ProviderRegistry.LOCAL.id,
+                    engineName = engineName(
+                        activeProviderId,
+                        providerDisplayName(activeProviderId, accounts),
+                        phoneModelId,
+                    ),
+                    model = wantedModel,
+                    downloadStopped = downloadStopped,
+                    keyboardReady = keyboardSelected || withoutKeyboard,
+                    onDownload = { download(wantedModel) },
+                    onStopDownload = ::stopDownload,
+                    onMicTap = { if (micGranted) trial.onMicTap() else askForMic() },
+                    onContinue = {
+                        trial.cancel()
+                        triedOrSkipped = true
+                        stepState.returnToAuto()
+                    },
+                    onOtherModel = { page = SetupPage.ON_DEVICE },
+                    onOtherWay = {
+                        trial.cancel()
+                        stepState.setCurrentManual(SetupFlow.Step.CHOOSE.id)
+                    },
+                )
+            },
+            FlorisStep(
+                id = SetupFlow.Step.ENABLE_KEYBOARD.id,
+                title = stringRes(R.string.setup__enable_ime__title),
+                icon = Icons.Default.Keyboard,
+            ) {
+                // The list has a second entry of ours, the voice input for other keyboards, and the one name the
+                // user has seen so far is on neither of them.
+                StepText(
+                    stringRes(
+                        R.string.setup__enable_ime__text,
+                        "keyboard" to keyboardName,
+                        "voice_input" to stringRes(R.string.dictate__voice_ime_label),
+                    ),
+                )
+                StepButton(label = stringRes(R.string.setup__enable_ime__open_settings_btn)) {
+                    InputMethodUtils.showImeEnablerActivity(context)
+                }
+                QuietButton(stringRes(R.string.setup__enable_ime__only_button_btn)) {
+                    withoutKeyboard = true
+                    stepState.returnToAuto()
+                }
+            },
+            FlorisStep(
+                id = SetupFlow.Step.SELECT_KEYBOARD.id,
+                title = stringRes(R.string.setup__select_ime__title),
+                icon = Icons.Default.SwapHoriz,
+            ) {
+                StepText(stringRes(R.string.setup__select_ime__description))
+                StepButton(label = stringRes(R.string.setup__select_ime__switch_keyboard_btn)) {
+                    withoutKeyboard = false
+                    InputMethodUtils.showImePicker(context)
+                }
+            },
+            FlorisStep(
+                id = SetupFlow.Step.FINISH.id,
+                title = pageTitle(
+                    page,
+                    stringRes(if (ready) R.string.setup__finish_up__title else R.string.setup__finish__almost_title),
+                ),
+                icon = when {
+                    page != null -> null
+                    ready -> Icons.Default.Celebration
+                    withoutKeyboard -> Icons.Default.Adjust
+                    else -> Icons.Default.Download
+                },
+                onBack = if (page != null) ::closePage else null,
+            ) {
+                ScrollToTopOn(page)
+                page?.let {
+                    OpenPage(it)
+                    return@FlorisStep
+                }
+                FinishPage(
+                    canDictate = canDictate,
+                    withoutKeyboard = withoutKeyboard,
+                    running = running,
+                    // Only beside the small model: someone with a provider of their own has decided already.
+                    betterModel = offer.picks.getOrNull(1)?.takeIf {
+                        canDictate && running == null && activeProviderId == ProviderRegistry.LOCAL.id &&
+                            phoneModelId == offer.picks.first().id
+                    },
+                    offersOnline = !canDictate || activeProviderId == ProviderRegistry.LOCAL.id,
+                    asksForNotifications = asksForNotifications,
+                    onStopDownload = ::stopDownload,
+                    // Starts over from what is missing, the microphone included.
+                    onSetUpSpeech = {
+                        withoutMic = false
+                        onPhoneChosen = false
+                        chosen(if (micGranted) SetupFlow.Step.CHOOSE else SetupFlow.Step.WELCOME)
+                    },
+                    onOpenPage = { page = it },
+                    onFinish = ::finish,
+                )
+            },
+        ),
+    )
+}
+
+/**
+ * The last page. The keyboard gets tried out right here, and what it could do beyond this comes below the
+ * button that ends the setup: nobody has to read it, and by now it can be judged.
+ */
+@Composable
+private fun FlorisStepLayoutScope.FinishPage(
+    canDictate: Boolean,
+    withoutKeyboard: Boolean,
+    running: LocalModelDownloads.State?,
+    betterModel: LocalModelSpec?,
+    offersOnline: Boolean,
+    asksForNotifications: Boolean,
+    onStopDownload: (modelId: String) -> Unit,
+    onSetUpSpeech: () -> Unit,
+    onOpenPage: (SetupPage) -> Unit,
+    onFinish: (toFloatingButton: Boolean) -> Unit,
+) {
+    val nothingYet = !canDictate && running == null
+    if (nothingYet) {
+        StepText(stringRes(R.string.setup__finish__missing_text))
+        StepButton(label = stringRes(R.string.setup__finish__missing_btn), onClick = onSetUpSpeech)
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+    if (!canDictate && running != null) {
+        StepText(stringRes(R.string.setup__finish__downloading_text))
+        Spacer(modifier = Modifier.height(12.dp))
+    }
+    running?.let {
+        ModelDownloadCard(it, onCancel = { onStopDownload(it.modelId) })
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+
+    if (withoutKeyboard) {
+        StepText(stringRes(R.string.setup__floating_button__intro))
+        Spacer(modifier = Modifier.height(8.dp))
+        StepText(stringRes(R.string.setup__floating_button__accessibility_note))
+        StepButton(label = stringRes(R.string.setup__floating_button__btn)) { onFinish(true) }
+        QuietButton(stringRes(R.string.setup__finish_up__finish_btn)) { onFinish(false) }
+    } else {
+        if (canDictate) {
+            var tried by rememberSaveable { mutableStateOf("") }
+            StepText(stringRes(R.string.setup__finish__try_text))
+            OutlinedTextField(
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                value = tried,
+                onValueChange = { tried = it },
+                placeholder = { Text(stringRes(R.string.setup__finish__field_hint)) },
+                minLines = 2,
+            )
+        }
+        if (nothingYet) {
+            QuietButton(stringRes(R.string.setup__finish_up__finish_btn)) { onFinish(false) }
+        } else {
+            StepButton(label = stringRes(R.string.setup__finish_up__finish_btn)) { onFinish(false) }
+        }
+    }
+    if (asksForNotifications) SmallPrint(stringRes(R.string.setup__finish__notifications_note))
+
+    val extras = buildList<@Composable () -> Unit> {
+        if (!withoutKeyboard) add {
+            MoreWayRow(
+                icon = Icons.Default.Adjust,
+                title = stringRes(R.string.dictate__floating_button_title),
+                body = stringRes(R.string.setup__floating_button__intro),
+                onClick = { onFinish(true) },
+            )
+        }
+        if (betterModel != null) add {
+            MoreWayRow(
+                icon = Icons.Default.Download,
+                title = stringRes(R.string.setup__finish__model_title),
+                body = stringRes(R.string.setup__finish__model_body, "model" to modelLanguagesAndSize(betterModel)),
+                onClick = { onOpenPage(SetupPage.ON_DEVICE) },
+            )
+        }
+        if (offersOnline) add {
+            MoreWayRow(
+                icon = Icons.Default.Cloud,
+                title = stringRes(R.string.setup__finish__online_title),
+                body = stringRes(R.string.setup__finish__online_body),
+                onClick = { onOpenPage(SetupPage.ONLINE) },
+            )
+        }
+    }
+    if (extras.isEmpty()) return
+    Text(
+        text = stringRes(R.string.setup__finish__options_title),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 28.dp, bottom = 8.dp),
+    )
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column {
+            extras.forEachIndexed { index, row ->
+                if (index > 0) HorizontalDivider()
+                row()
+            }
+        }
+    }
+}
+
+/** What a button is about to set off, right below it. */
+@Composable
+private fun SmallPrint(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.padding(top = 8.dp),
+    )
+}
+
+@Composable
+private fun Footer(context: Context) {
+    Spacer(modifier = Modifier.height(16.dp))
+    // A FlowRow, because a Row broke the second link in the middle of its word on a narrow phone with large text.
+    FlowRow(
+        modifier = Modifier
+            .fillMaxWidth(),
+        itemVerticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
     ) {
-        Text(
-            text = stringRes(R.string.setup__provider__skip_btn),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        val linkPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+        val privacyPolicyUrl = stringRes(R.string.florisboard__privacy_policy_url)
+        TextButton(onClick = { context.launchUrl(privacyPolicyUrl) }, contentPadding = linkPadding) {
+            Text(text = stringRes(R.string.setup__footer__privacy_policy))
+        }
+        FlorisBulletSpacer()
+        val repositoryUrl = stringRes(R.string.florisboard__repo_url)
+        TextButton(onClick = { context.launchUrl(repositoryUrl) }, contentPadding = linkPadding) {
+            Text(text = stringRes(R.string.setup__footer__repository))
+        }
     }
 }
 
@@ -810,391 +817,19 @@ private fun SetupWelcomeWave() {
     )
 }
 
-/**
- * The fork in the road, shown before anything else in the provider step.
- *
- * The two headline ways get the same space, the same shape and the same tone — including the
- * sentence that credit costs more than going to a provider directly. Someone who finds that out
- * after paying has been steered, and the whole point of Dictate Cloud is that it is a convenience,
- * not a funnel. "Set up later" stays available underneath, as it always was.
- *
- * Below them, two quieter rows for the ways that need no account anywhere: the on-device engine and
- * a server of the user's own. Both have worked for releases, and both were invisible here — and this
- * screen is where people form their idea of what the app can do, so a paying self-hoster went looking
- * for the second one, did not find it, and concluded it did not exist (issue #273). Deliberately not
- * a third and fourth card: for most people the answer really is one of the two above, and four equal
- * offers would be a menu rather than a recommendation.
- */
+/** The caption under the trial's microphone: which provider, or which model and that it stays on the phone. */
 @Composable
-private fun FlorisStepLayoutScope.ProviderChoice(
-    onChooseCloud: () -> Unit,
-    onChooseOwnKey: () -> Unit,
-    onChooseOnDevice: () -> Unit,
-    onChooseServer: () -> Unit,
-    onSkip: () -> Unit,
-) {
-    StepText(stringRes(R.string.setup__provider__choose_intro))
-    Spacer(modifier = Modifier.height(16.dp))
-
-    ChoiceCard(
-        title = stringRes(R.string.setup__provider__choice_cloud_title),
-        body = stringRes(R.string.setup__provider__choice_cloud_body),
-        buttonLabel = stringRes(R.string.setup__provider__choice_cloud_btn),
-        onClick = onChooseCloud,
-        // One mark, because this is one service.
-        marks = listOf(ProviderRegistry.CLOUD.id),
-    )
-    Spacer(modifier = Modifier.height(12.dp))
-    ChoiceCard(
-        title = stringRes(R.string.setup__provider__choice_own_title),
-        body = stringRes(R.string.setup__provider__choice_own_body),
-        buttonLabel = stringRes(R.string.setup__provider__choice_own_btn),
-        onClick = onChooseOwnKey,
-        // A row of provider marks, because "many to choose from" is the whole point of this option
-        // and a sentence saying so is weaker than seeing the logos.
-        marks = listOf("groq", "openai", "gemini", "anthropic", "mistral", "deepgram", "elevenlabs"),
-    )
-
-    Spacer(modifier = Modifier.height(20.dp))
-    Text(
-        text = stringRes(R.string.setup__provider__more_ways),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(bottom = 8.dp),
-    )
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column {
-            MoreWayRow(
-                icon = Icons.Default.Download,
-                title = stringRes(R.string.setup__provider__choice_local_title),
-                body = stringRes(R.string.setup__provider__choice_local_body),
-                onClick = onChooseOnDevice,
-            )
-            HorizontalDivider()
-            MoreWayRow(
-                // The same mark the settings list gives a server of the user's own, so the two read as
-                // the same thing in both places.
-                icon = Icons.Default.Dns,
-                title = stringRes(R.string.setup__provider__choice_server_title),
-                body = stringRes(R.string.setup__provider__choice_server_body),
-                onClick = onChooseServer,
-            )
-        }
-    }
-
-    TextButton(
-        modifier = Modifier
-            .align(Alignment.CenterHorizontally)
-            .padding(top = 8.dp),
-        onClick = onSkip,
-    ) {
-        Text(
-            text = stringRes(R.string.setup__provider__skip_btn),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-/** One of the two quieter ways: a whole-width row, so the tap target is the row and not a small link. */
-@Composable
-private fun MoreWayRow(
-    icon: ImageVector,
-    title: String,
-    body: String,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.size(22.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = body,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
+private fun engineName(providerId: String, providerName: String, phoneModelId: String): String {
+    if (providerId != ProviderRegistry.LOCAL.id) return providerName
+    return listOfNotNull(LocalModelCatalog.byId(phoneModelId)?.displayName, stringRes(R.string.setup__provider__choice_local_title))
+        .joinToString(" · ")
 }
 
 /**
- * The on-device branch: two models rather than the catalog's two dozen.
- *
- * A first-run screen listing every download is not a choice, it is an obstacle — so the wizard offers
- * the one that fits the phone's language and the bigger one for anyone willing to trade storage for
- * accuracy (see [LocalModelCatalog.onboardingPicks]), and leaves the rest one tap away in the settings
- * list, which is built for browsing and already exists.
+ * The phone's own language as a [DictateLanguages] code — the best guess at what is going to be spoken, since the
+ * keyboard's subtypes have not been chosen at this point either. English where Dictate knows no such language.
  */
-@Composable
-private fun FlorisStepLayoutScope.OnDeviceChoice(
-    onActivateModel: (modelId: String) -> Unit,
-    onOpenAllModels: () -> Unit,
-    onBack: () -> Unit,
-) {
-    val context = LocalContext.current
-    val prefs by FlorisPreferenceStore
-    val picks = remember { LocalModelCatalog.onboardingPicks(deviceLanguage(context)) }
-    val downloads by LocalModelDownloads.state.collectAsState()
-    val installedTick by LocalModelDownloads.installedTick.collectAsState()
-    // Only the two on offer, not the whole catalog: this runs during composition.
-    val installed = remember(installedTick) {
-        picks.filter { LocalModelManager.isInstalled(context, it.id) }.map { it.id }.toSet()
-    }
-    // Which model is actually dictating, so a card that is already in use says so instead of offering
-    // to be switched on again.
-    val accounts by prefs.dictate.providerAccounts.collectAsState()
-    val activeProviderId by prefs.dictate.transcriptionProviderId.collectAsState()
-    val activeModelId = accounts.getOrEmpty(ProviderRegistry.LOCAL.id).transcriptionModel
-        .takeIf { activeProviderId == ProviderRegistry.LOCAL.id }
-
-    // A model that lands while this page is open is the one the user asked for, so it becomes the
-    // active engine the moment it is on disk — not when the download starts, which would let the
-    // wizard declare itself finished and move on while several hundred megabytes were still coming.
-    // Seeding from what is installed right now is what makes merely opening this page change nothing.
-    var known by remember { mutableStateOf(installed) }
-    // Whether anything usable is set up at all — a key entered on the way past, or an on-device model
-    // already chosen. It is what keeps the repair below from ever overriding a decision.
-    val anythingConfigured = remember(accounts, activeProviderId, installedTick) {
-        isProviderConfigured(accounts, activeProviderId) { LocalModelManager.isInstalled(context, it) }
-    }
-    LaunchedEffect(installed) {
-        (installed - known).firstOrNull()?.let(onActivateModel)
-        known = installed
-        // Several hundred megabytes take minutes, and nobody watches them arrive. Leaving this page and
-        // coming back re-seeds [known] from disk, so the model that landed in the meantime is no longer
-        // "new" and was never made the engine — which is how someone ends up with a downloaded model and
-        // a "no API key" error (issue #343). Repaired here rather than guessed at later: it only fires
-        // while nothing usable is configured at all, so it can fill a hole but never take a decision
-        // away from anyone.
-        if (activeModelId == null && !anythingConfigured) {
-            installed.firstOrNull()?.let(onActivateModel)
-        }
-    }
-
-    TextButton(
-        modifier = Modifier.align(Alignment.CenterHorizontally),
-        onClick = onBack,
-    ) {
-        Text(stringRes(R.string.setup__provider__back_to_choice))
-    }
-    StepText(stringRes(R.string.setup__provider__local_intro))
-    Spacer(modifier = Modifier.height(12.dp))
-
-    val downloadFailed = stringRes(R.string.dictate__local_model_download_failed)
-    picks.forEachIndexed { index, spec ->
-        if (index > 0) Spacer(modifier = Modifier.height(12.dp))
-        val download = downloads[spec.id]
-        SetupModelCard(
-            spec = spec,
-            note = stringRes(
-                if (index == 0) {
-                    R.string.setup__provider__local_recommended
-                } else {
-                    R.string.setup__provider__local_bigger
-                },
-            ),
-            isInstalled = spec.id in installed,
-            isActive = spec.id == activeModelId,
-            percent = download?.takeIf { it.error == null }?.percent,
-            error = if (download?.error != null) downloadFailed else null,
-            onInstall = {
-                LocalModelDownloads.clearError(spec.id)
-                LocalModelDownloads.start(context, spec)
-            },
-            onCancel = { LocalModelDownloads.cancel(spec.id) },
-            onUse = { onActivateModel(spec.id) },
-        )
-    }
-
-    TextButton(
-        modifier = Modifier
-            .align(Alignment.CenterHorizontally)
-            .padding(top = 6.dp),
-        onClick = onOpenAllModels,
-    ) {
-        Text(stringRes(R.string.setup__provider__local_all_models))
-    }
-}
-
-/** One offered model: name, what it covers and how big it is, and the single action it currently has. */
-@Composable
-private fun SetupModelCard(
-    spec: LocalModelSpec,
-    note: String,
-    isInstalled: Boolean,
-    isActive: Boolean,
-    percent: Int?,
-    error: String?,
-    onInstall: () -> Unit,
-    onCancel: () -> Unit,
-    onUse: () -> Unit,
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = spec.displayName,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                // Languages and size, e.g. "German · 137 MB" — the size is the number that decides
-                // this, so it is on screen before the button is. Built from the catalog's own fields
-                // rather than a written sentence, so it arrives in the reader's language.
-                text = modelLanguagesAndSize(spec),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = note,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-            error?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-            }
-            Spacer(modifier = Modifier.height(10.dp))
-            when {
-                percent != null -> {
-                    LinearProgressIndicator(
-                        progress = { percent / 100f },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringRes(R.string.dictate__local_model_downloading)
-                                .replace("{percent}", percent.toString()),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f),
-                        )
-                        TextButton(onClick = onCancel) {
-                            Text(stringRes(R.string.dictate__local_model_action_cancel))
-                        }
-                    }
-                }
-                // Already dictating with this one — offering "use this model" here would suggest it
-                // wasn't, which is exactly what the download just changed.
-                isActive -> Text(
-                    text = stringRes(R.string.dictate__local_model_status_active),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Medium,
-                )
-                isInstalled -> FilledTonalButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = onUse,
-                ) {
-                    Text(stringRes(R.string.setup__provider__local_use_btn))
-                }
-                else -> FilledTonalButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = onInstall,
-                ) {
-                    Text(stringRes(R.string.setup__provider__local_download_btn))
-                }
-            }
-        }
-    }
-}
-
-/**
- * The phone's own language — the only thing the wizard knows about what is going to be spoken, since
- * the keyboard's subtypes have not been chosen at this point either.
- */
-private fun deviceLanguage(context: Context): String =
-    ConfigurationCompat.getLocales(context.resources.configuration)[0]?.language
-        ?: Locale.getDefault().language
-
-/** Which way through the provider step the user is currently on. */
-private enum class ProviderBranch { CHOICE, OWN_KEY, ON_DEVICE }
-
-/**
- * One of the two ways in, with the marks of what it actually connects to.
- *
- * The marks are the app's existing monochrome provider glyphs rather than the brands' colours. In a
- * row whose message is "a set of options", uniform marks read as a set; seven brand colours read as
- * a jumble, and each would need its own contrast check against both themes.
- */
-@Composable
-private fun ChoiceCard(
-    title: String,
-    body: String,
-    buttonLabel: String,
-    onClick: () -> Unit,
-    marks: List<String> = emptyList(),
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            if (marks.isNotEmpty()) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(bottom = 10.dp),
-                ) {
-                    // Same size, same tint on both cards. Making the single mark bigger and the
-                    // accent colour was meant to give it weight and instead made it look like it
-                    // belonged to a different set than its neighbour.
-                    marks.forEach { id ->
-                        Icon(
-                            imageVector = providerIcon(id),
-                            contentDescription = null,
-                            modifier = Modifier.size(24.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = body,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-            FilledTonalButton(onClick = onClick) { Text(buttonLabel) }
-        }
-    }
-}
-
-private sealed class Steps(val id: Int) {
-    data object EnableIme : Steps(id = 1)
-    data object SelectIme : Steps(id = 2)
-    data object GrantMicPermission : Steps(id = 3)
-    data object SelectNotification : Steps(id = 4)
-    data object SetUpProvider : Steps(id = 5)
-    data object FloatingButton : Steps(id = 6)
-    data object FinishUp : Steps(id = 7)
+private fun deviceLanguage(context: Context): String {
+    val locale = ConfigurationCompat.getLocales(context.resources.configuration)[0] ?: Locale.getDefault()
+    return DictateLanguages.matchDevice(locale)?.code ?: "en"
 }

@@ -663,22 +663,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">此应用中包含的第三方库的许可证</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">欢迎！</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">感谢您使用 {app_name}！这个快速设定将引导您完成在您的设备上使用 {app_name} 所需的步骤。</string>
+    <string name="setup__choose__text">每种方式都适用于所有应用，并且随时可以更换。</string>
+    <string name="setup__choose__phone_body">免费，无需账号，你的声音不会离开手机。只需下载一次：{model}</string>
+    <string name="setup__choose__phone_weak">{language}：在线服务在这里明显更准确。</string>
+    <string name="setup__choose__cloud_body">在线，无需账号和密钥。你通过 Google Play 购买听写分钟数，且永不过期。比直接找服务商略贵一些。</string>
+    <string name="setup__choose__own_body">在线，使用 Groq、OpenAI、Google 等服务商的密钥。你直接向服务商付费，Groq 在每日限额内免费。大约需要两分钟。</string>
+    <string name="setup__try__other_way_btn">选择其他方式</string>
+    <string name="setup__local__language">所说的语言</string>
+    <string name="setup__welcome__title">用说的，不用打字</string>
+    <string name="setup__welcome__text">Dictate 能在任何应用中把你的声音变成文字：可以直接在手机上运行，无需联网，也可以使用在线服务。稍后由你选择。</string>
+    <string name="setup__welcome__btn">开始吧</string>
+    <string name="setup__welcome__mic_blocked">Android 不再询问麦克风权限。请在应用设置中点按“权限”，并在那里允许。</string>
+    <string name="setup__welcome__without_mic_btn">不使用麦克风，继续</string>
+    <string name="setup__try__title">试一试</string>
+    <string name="setup__try__downloading_text">语音模型正在下载。完成后你就可以听写第一句话。</string>
+    <string name="setup__try__meanwhile_btn">先设置键盘</string>
+    <string name="setup__try__costs_data">此连接可能会消耗你的流量。</string>
+    <string name="setup__try__offline">没有网络连接。只有下载时需要一次，听写时不需要。</string>
+    <string name="setup__try__no_space">可用空间不足：该模型需要 {size}。</string>
+    <string name="setup__try__other_model_btn">其他语言或模型</string>
+    <string name="setup__try__say_text">点按麦克风，朗读下面这句话，或者随便说点什么：</string>
+    <string name="setup__try__sample">你好！这是我不用打字写下的第一段文字。</string>
+    <string name="setup__try__listening">正在听。说完后再点按一次。</string>
+    <string name="setup__try__nothing_heard">没有听到声音。请再试一次：</string>
+    <string name="setup__try__failed">没有成功。请再试一次：</string>
+    <string name="setup__try__success_text">你的第一次听写！</string>
+    <string name="setup__try__continue_btn">继续</string>
+    <string name="setup__try__again_btn">再来一次</string>
+    <string name="setup__try__skip_btn">跳过</string>
+    <string name="setup__enable_ime__text">在打开的列表中，开启“{keyboard}”。“{voice_input}”可以保持关闭。随后 Android 会显示一条警告，每个键盘都会这样。</string>
+    <string name="setup__enable_ime__only_button_btn">保留我的键盘，只使用悬浮按钮</string>
+    <string name="setup__online__intro">使用这些方式时，你的录音会发送到互联网上的服务。它们通常比手机上的模型更准确，而且大多还能改写你的文字。</string>
+    <string name="setup__finish__almost_title">马上就好</string>
+    <string name="setup__finish__try_text">就在这里试试：点按输入框，再点按键盘上的麦克风。</string>
+    <string name="setup__finish__field_hint">听写或输入一些内容</string>
+    <string name="setup__finish__downloading_text">语音模型仍在下载。你已经可以使用 Dictate，模型就绪后即可听写。</string>
+    <string name="setup__finish__missing_text">Dictate 还没有语音识别，所以它的麦克风还不能写出任何文字。</string>
+    <string name="setup__finish__missing_btn">设置语音识别</string>
+    <string name="setup__finish__notifications_note">接下来 Android 会询问通知权限。Dictate 会在下载模型时和悬浮按钮录音时显示通知。</string>
+    <string name="setup__finish__options_title">更多选择</string>
+    <string name="setup__finish__model_title">更准确的语音模型</string>
+    <string name="setup__finish__model_body">同样在手机上运行，没有持续费用，但下载更大：{model}</string>
+    <string name="setup__finish__online_title">在线语音识别</string>
+    <string name="setup__finish__online_body">通常更准确，还能改写你的文字。需要付费或有每日限额。</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">隐私政策</string>
     <string name="setup__footer__repository" comment="Repository label for URL">源码库</string>
     <string name="setup__enable_ime__title">启用 {app_name}</string>
-    <string name="setup__enable_ime__description">安卓要求每个自定义键盘必须由您分别启用才能被使用。打开系统<i>语言和输入法</i>设置，在那里启用“{app_name}”。</string>
     <string name="setup__enable_ime__open_settings_btn">打开系统设置</string>
     <string name="setup__select_ime__title">选择 {app_name}</string>
     <string name="setup__select_ime__description">{app_name} 现在已在您的系统中启用。要使用它，请在输入法选择对话框中选择{app_name} 来切换到它！</string>
     <string name="setup__select_ime__switch_keyboard_btn">切换键盘</string>
-    <string name="setup__grant_notification_permission__title">允许通知</string>
-    <string name="setup__grant_notification_permission__description">从 Android 13 开始，应用在显示通知前必须先请求许可。Dictate Keyboard 会在悬浮按钮录音时、下载语音模型时以及手表通过手机听写时显示通知，并在应用崩溃时打开崩溃报告。你可以随时在系统设置中更改此权限。</string>
-    <string name="setup__grant_notification_permission__btn">授予权限</string>
-    <string name="setup__finish_up__title">完成</string>
-    <string name="setup__finish_up__description_p1">{app_name} 现在已在系统中启用，可供您自定义。</string>
-    <string name="setup__finish_up__description_p2">如果您遇到任何问题、错误、崩溃或只是想提出建议，请从“关于”界面中查看项目源码库！</string>
-    <string name="setup__finish_up__finish_btn">开始自定义</string>
+    <string name="setup__finish_up__title">一切就绪！</string>
+    <string name="setup__finish_up__finish_btn">开始使用 Dictate</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">实体键盘</string>
     <string name="physical_keyboard__system_settings__title">物理键盘设置</string>
@@ -1204,15 +1240,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">选择 Dictate 的转写方式</string>
-    <string name="setup__provider__choose_intro">Dictate 借助 AI 服务把语音转成文字。上面两种方式适合大多数人；如果你完全不想用云服务，下面还有两种。</string>
-    <string name="setup__provider__choice_cloud_title">在应用内购买额度</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud：不用在任何地方注册账号，也不用 API 密钥。你通过 Google Play 购买听写分钟数，且永不过期。这是省事的方式——比直接找服务商略贵一些。</string>
-    <string name="setup__provider__choice_cloud_btn">查看额度套餐</string>
     <string name="setup__provider__choice_own_title">使用你自己的 AI 服务商</string>
-    <string name="setup__provider__choice_own_body">在你选定的服务商处创建密钥——Groq 每天可免费听写有限的次数。你保留自己的账号，按服务商的价格直接付费。大约需要两分钟。</string>
-    <string name="setup__provider__choice_own_btn">设置我自己的密钥</string>
-    <string name="setup__provider__back_to_choice">返回全部选项</string>
-    <string name="setup__provider__more_ways">不想用云服务？</string>
     <string name="setup__provider__choice_local_title">在你的设备上，离线</string>
     <string name="setup__provider__choice_local_body">只需下载一次语音模型。无需账号、没有费用，音频也不会离开你的手机。</string>
     <string name="setup__provider__choice_server_title">你自己的服务器</string>
@@ -1223,7 +1251,6 @@
     <string name="setup__provider__local_download_btn">下载模型</string>
     <string name="setup__provider__local_use_btn">使用此模型</string>
     <string name="setup__provider__local_all_models">显示全部模型</string>
-    <string name="setup__provider__intro">Dictate 借助在线 AI 服务将您的语音转换为文字。要使用它，您需要拥有该服务的个人密钥。</string>
     <string name="setup__provider__what_is_key">API 密钥就像一个个人密码，让 Dictate 代您使用该服务。创建它是免费的，大约需要两分钟。</string>
     <string name="setup__provider__recommended">我们推荐 <b>Groq</b>——它速度快，每天可免费听写有限的次数。</string>
     <string name="setup__provider__steps_groq">1. 点按下方按钮打开 Groq。\n2. 使用 Google 或您的电子邮箱登录。\n3. 点按“Create API Key”，任意命名并确认。\n4. 复制密钥（以“gsk_”开头）。\n5. 返回此处，点按下方的“粘贴 API 密钥”。</string>
@@ -1238,7 +1265,6 @@
     <string name="setup__provider__skip_btn">稍后设置</string>
     <string name="setup__provider__other_provider">使用其他 AI 服务商</string>
     <string name="setup__provider__other_provider_hint">高级：选择 Groq 以外的其他服务。您需要该服务商的 API 密钥。</string>
-    <string name="setup__finish_up__add_key_hint">提示：您尚未添加 AI 密钥。可随时在设置 → Dictate → AI 服务商中添加，即可开始听写。</string>
     <string name="crash_dialog__bug_report_template">崩溃报告</string>
     <string name="enum__swipe_action__toggle_compact_layout">切换紧凑布局</string>
     <string name="unit__hours__symbol">{v} 小时</string>
@@ -1328,11 +1354,8 @@
     <string name="setup__floating_button__btn">设置悬浮按钮</string>
     <string name="setup__nav_back">返回</string>
     <string name="setup__nav_next">下一步</string>
-    <string name="setup__floating_button__title">随处听写（可选）</string>
     <string name="setup__floating_button__intro">悬浮按钮会在任意应用上方显示一个小小的听写气泡，让你无需切换键盘即可在任何文本框中说话输入。</string>
     <string name="setup__floating_button__accessibility_note">为此，{app_name} 会使用 Android 的无障碍设置——这样气泡才能显示在其他应用之上，并为你插入转写的文字。下一个界面会引导你完成开启。</string>
-    <string name="setup__floating_button__optional_note">这完全是可选的——如果你只想把 {app_name} 当作完整键盘使用，可以跳过。你随时可以稍后在设置中开启。</string>
-    <string name="setup__floating_button__skip_btn">跳过 — 我用键盘</string>
     <string name="dictate__floating_button_badge_new">新</string>
     <string name="dictate__panel_title">AI 提示词</string>
     <string name="dictate__panel_no_prompts">暂无提示词。请在 Dictate 设置的“改写”中添加。</string>
@@ -1770,7 +1793,6 @@
     <string name="dictate__import_only_first">只转写第一个文件，另外 {count} 个已跳过。</string>
     <string name="dictate__setup_description">设置您的 AI 服务商和 API 密钥，即可用麦克风开始听写。</string>
     <string name="dictate__setup_configure_btn">配置 Dictate</string>
-    <string name="setup__grant_mic_permission__title">麦克风访问权限</string>
     <string name="setup__grant_mic_permission__description">Dictate 需要麦克风访问权限来录制您的语音以进行转录。</string>
     <string name="setup__grant_mic_permission__btn">授予麦克风权限</string>
     <string name="changelog__dialog_title">新功能</string>

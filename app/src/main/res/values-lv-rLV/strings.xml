@@ -616,22 +616,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Šajā lietotnē iekļauto trešo pušu bibliotēku licences</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Sveiciens!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Paldies par {app_name} izmantošanu! Ātrā uzstādīšana virza caur nepieciešamajiem soļiem, lai ierīcē izmantotu {app_name}.</string>
+    <string name="setup__choose__text">Visi veidi darbojas jebkurā lietotnē, un jūs varat mainīt jebkurā laikā.</string>
+    <string name="setup__choose__phone_body">Bez maksas un bez konta, un jūsu balss paliek tālrunī. Vienreizēja lejupielāde: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: šeit tiešsaistes pakalpojumi ir ievērojami precīzāki.</string>
+    <string name="setup__choose__cloud_body">Tiešsaistē, bez konta un bez atslēgas. Diktēšanas minūtes pērkat caur Google Play, un tās nekad nezaudē derīgumu. Mazliet dārgāk nekā tieši pie pakalpojuma sniedzēja.</string>
+    <string name="setup__choose__own_body">Tiešsaistē, ar Groq, OpenAI, Google vai citu atslēgu. Maksājat tieši pakalpojuma sniedzējam, un Groq ir bez maksas līdz dienas limitam. Aizņem apmēram divas minūtes.</string>
+    <string name="setup__try__other_way_btn">Izvēlēties citu veidu</string>
+    <string name="setup__local__language">Runas valoda</string>
+    <string name="setup__welcome__title">Runājiet, nevis rakstiet</string>
+    <string name="setup__welcome__text">Dictate pārvērš jūsu balsi tekstā jebkurā lietotnē: pašā tālrunī bez interneta vai ar tiešsaistes pakalpojumu. To izvēlēsieties pēc brīža.</string>
+    <string name="setup__welcome__btn">Sākt</string>
+    <string name="setup__welcome__mic_blocked">Android vairs nejautā par mikrofonu. Lietotnes iestatījumos pieskarieties “Atļaujas” un atļaujiet to tur.</string>
+    <string name="setup__welcome__without_mic_btn">Turpināt bez mikrofona</string>
+    <string name="setup__try__title">Izmēģiniet</string>
+    <string name="setup__try__downloading_text">Runas modelis jau tiek lejupielādēts. Pēc tam varēsiet nodiktēt pirmo teikumu.</string>
+    <string name="setup__try__meanwhile_btn">Tikmēr iestatīt tastatūru</string>
+    <string name="setup__try__costs_data">Šis savienojums var tērēt jūsu datu apjomu.</string>
+    <string name="setup__try__offline">Nav interneta savienojuma. Tas vajadzīgs tikai vienreiz lejupielādei, nevis diktēšanai.</string>
+    <string name="setup__try__no_space">Nepietiek brīvas vietas: modelim vajag {size}.</string>
+    <string name="setup__try__other_model_btn">Cita valoda vai cits modelis</string>
+    <string name="setup__try__say_text">Pieskarieties mikrofonam un nolasiet to skaļi vai sakiet, ko vēlaties:</string>
+    <string name="setup__try__sample">Sveiki! Šis ir mans pirmais teksts bez rakstīšanas.</string>
+    <string name="setup__try__listening">Klausos. Kad esat pabeidzis, pieskarieties vēlreiz.</string>
+    <string name="setup__try__nothing_heard">Nekas nebija dzirdams. Mēģiniet vēlreiz:</string>
+    <string name="setup__try__failed">Neizdevās. Mēģiniet vēlreiz:</string>
+    <string name="setup__try__success_text">Jūsu pirmais diktāts!</string>
+    <string name="setup__try__continue_btn">Turpināt</string>
+    <string name="setup__try__again_btn">Vēlreiz</string>
+    <string name="setup__try__skip_btn">Izlaist</string>
+    <string name="setup__enable_ime__text">Sarakstā, kas atvērsies, ieslēdziet “{keyboard}”. “{voice_input}” var palikt izslēgts. Pēc tam Android parāda brīdinājumu, tāpat kā katrai tastatūrai.</string>
+    <string name="setup__enable_ime__only_button_btn">Paturēt manu tastatūru, izmantot tikai peldošo pogu</string>
+    <string name="setup__online__intro">Šajos variantos ieraksts tiek nosūtīts pakalpojumam internetā. Tie bieži ir precīzāki nekā modelis tālrunī, un lielākā daļa prot arī pārfrāzēt jūsu tekstus.</string>
+    <string name="setup__finish__almost_title">Gandrīz gatavs</string>
+    <string name="setup__finish__try_text">Izmēģiniet tepat: pieskarieties laukam un tad mikrofonam uz tastatūras.</string>
+    <string name="setup__finish__field_hint">Nodiktējiet vai uzrakstiet kaut ko</string>
+    <string name="setup__finish__downloading_text">Runas modelis vēl tiek lejupielādēts. Dictate jau var lietot, un diktēšana darbosies, tiklīdz modelis būs klāt.</string>
+    <string name="setup__finish__missing_text">Dictate vēl nav runas atpazīšanas, tāpēc mikrofons neko nevar uzrakstīt.</string>
+    <string name="setup__finish__missing_btn">Iestatīt runas atpazīšanu</string>
+    <string name="setup__finish__notifications_note">Pēc tam Android jautās par paziņojumiem. Dictate tādu rāda, kamēr lejupielādē modeli un kamēr peldošā poga ieraksta.</string>
+    <string name="setup__finish__options_title">Vēl iespējas, ja vēlaties</string>
+    <string name="setup__finish__model_title">Precīzāks runas modelis</string>
+    <string name="setup__finish__model_body">Arī tālrunī un bez pastāvīgām izmaksām, taču lejupielāde ir lielāka: {model}</string>
+    <string name="setup__finish__online_title">Runas atpazīšana tiešsaistē</string>
+    <string name="setup__finish__online_body">Bieži precīzāka un var pārfrāzēt jūsu tekstus. Maksā naudu, vai arī ir dienas limits.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Privātuma nosacījumi</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Glabātava</string>
     <string name="setup__enable_ime__title">Iespējot {app_name}</string>
-    <string name="setup__enable_ime__description">Android ir nepieciešams pirms katras pielāgotās tastatūras izmantošanas to iespējot. Lai to izdarītu, jāatver sistēmas iestatījumi <i>Valoda un ievade</i> un tur jāiespējo \"{app_name}\".</string>
     <string name="setup__enable_ime__open_settings_btn">Atvērt sistēmas iestatījumus</string>
     <string name="setup__select_ime__title">Atlasīt {app_name}</string>
     <string name="setup__select_ime__description">{app_name} tagad ir iespējots. Lai to izmantotu, jāpārslēdzas uz {app_name}, atlasot to ievades izvēles logā.</string>
     <string name="setup__select_ime__switch_keyboard_btn">Pārslēgt tastatūru</string>
-    <string name="setup__grant_notification_permission__title">Atļaut paziņojumus</string>
-    <string name="setup__grant_notification_permission__description">Sākot ar Android 13, lietotnēm ir jāprasa atļauja, pirms tās rāda paziņojumus. Dictate Keyboard rāda paziņojumu, kamēr peldošā poga ieraksta, kamēr tiek lejupielādēts runas modelis un kamēr jūsu pulkstenis diktē caur tālruni, un avārijas gadījumā atver avārijas ziņojumu. To var jebkurā laikā mainīt sistēmas iestatījumos.</string>
-    <string name="setup__grant_notification_permission__btn">Piešķirt atļauju</string>
-    <string name="setup__finish_up__title">Pabeigt</string>
-    <string name="setup__finish_up__description_p1">{app_name} tagad ir iespējots un ir gatavs pielāgojumiem.</string>
-    <string name="setup__finish_up__description_p2">Ja tiek pamanītas kādas nepilnības, kļūdas, avārijas vai ir vēlme kaut ko ieteikt, apskati projekta glabātavu, kuras saite ir sadaļā \"Par\"!</string>
-    <string name="setup__finish_up__finish_btn">Sākt pielāgošanu</string>
+    <string name="setup__finish_up__title">Viss ir gatavs!</string>
+    <string name="setup__finish_up__finish_btn">Sākt lietot Dictate</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Fiziska tastatūra</string>
     <string name="physical_keyboard__system_settings__title">Fiziskās tastatūras iestatījumi</string>
@@ -1154,15 +1190,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">Izvēlieties, kā Dictate atšifrē runu</string>
-    <string name="setup__provider__choose_intro">Dictate pārvērš jūsu runu tekstā ar MI pakalpojuma palīdzību. Vairumam cilvēku noder kāds no abiem augšējiem veidiem — un, ja nevēlaties izmantot nevienu mākoņpakalpojumu, zemāk ir vēl divi.</string>
-    <string name="setup__provider__choice_cloud_title">Pirkt kredītu lietotnē</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: nekur nav vajadzīgs konts, nav vajadzīga API atslēga. Diktēšanas minūtes pērkat caur Google Play, un tās nekad nezaudē derīgumu. Ērtais ceļš — un mazliet dārgāks nekā doties tieši pie pakalpojuma sniedzēja.</string>
-    <string name="setup__provider__choice_cloud_btn">Rādīt kredīta paketes</string>
     <string name="setup__provider__choice_own_title">Izmantot savu MI pakalpojuma sniedzēju</string>
-    <string name="setup__provider__choice_own_body">Izveidojiet atslēgu pie sev tīkama pakalpojuma sniedzēja — Groq ir bez maksas ierobežotam diktātu skaitam dienā. Jūs paturat savu kontu un maksājat tieši sniedzējam pēc viņa cenām. Aizņem apmēram divas minūtes.</string>
-    <string name="setup__provider__choice_own_btn">Iestatīt savu atslēgu</string>
-    <string name="setup__provider__back_to_choice">Atpakaļ pie visām iespējām</string>
-    <string name="setup__provider__more_ways">Labāk pavisam bez mākoņpakalpojuma?</string>
     <string name="setup__provider__choice_local_title">Jūsu ierīcē, bezsaistē</string>
     <string name="setup__provider__choice_local_body">Vienreiz lejupielādējiet runas modeli. Bez konta, bez izmaksām, un neviens ieraksts nepamet tālruni.</string>
     <string name="setup__provider__choice_server_title">Savs serveris</string>
@@ -1173,7 +1201,6 @@
     <string name="setup__provider__local_download_btn">Lejupielādēt modeli</string>
     <string name="setup__provider__local_use_btn">Izmantot šo modeli</string>
     <string name="setup__provider__local_all_models">Rādīt visus modeļus</string>
-    <string name="setup__provider__intro">Dictate pārvērš jūsu runu tekstā ar tiešsaistes MI pakalpojuma palīdzību. Lai to izmantotu, jums ir vajadzīga sava personīgā atslēga šādam pakalpojumam.</string>
     <string name="setup__provider__what_is_key">API atslēga ir kā personīga parole, kas ļauj Dictate izmantot pakalpojumu jūsu vietā. Tās izveide ir bezmaksas un aizņem aptuveni divas minūtes.</string>
     <string name="setup__provider__recommended">Mēs iesakām <b>Groq</b> — tas ir ātrs un bez maksas ierobežotam diktātu skaitam dienā.</string>
     <string name="setup__provider__steps_groq">1. Pieskarieties zemāk esošajai pogai, lai atvērtu Groq.\n2. Pierakstieties ar Google vai savu e-pasta adresi.\n3. Pieskarieties “Create API Key”, piešķiriet jebkādu nosaukumu un apstipriniet.\n4. Nokopējiet atslēgu (tā sākas ar “gsk_”).\n5. Atgriezieties šeit un zemāk pieskarieties “Ielīmēt API atslēgu”.</string>
@@ -1188,7 +1215,6 @@
     <string name="setup__provider__skip_btn">Iestatīt vēlāk</string>
     <string name="setup__provider__other_provider">Izmantot citu MI pakalpojuma sniedzēju</string>
     <string name="setup__provider__other_provider_hint">Pieredzējušiem lietotājiem: izvēlieties citu pakalpojumu Groq vietā. Jums būs vajadzīga API atslēga no šī pakalpojuma sniedzēja.</string>
-    <string name="setup__finish_up__add_key_hint">Padoms: jūs vēl neesat pievienojis MI atslēgu. Pievienojiet to jebkurā laikā sadaļā Iestatījumi → Dictate → MI pakalpojumu sniedzēji, lai sāktu diktēt.</string>
     <string name="crash_dialog__bug_report_template">Avārijas ziņojums</string>
     <string name="enum__swipe_action__toggle_compact_layout">Pārslēgt kompakto izkārtojumu</string>
     <string name="unit__hours__symbol">{v} st.</string>
@@ -1278,11 +1304,8 @@
     <string name="setup__floating_button__btn">Iestatīt peldošo pogu</string>
     <string name="setup__nav_back">Atpakaļ</string>
     <string name="setup__nav_next">Tālāk</string>
-    <string name="setup__floating_button__title">Diktējiet jebkur (neobligāti)</string>
     <string name="setup__floating_button__intro">Peldošā poga novieto nelielu diktēšanas burbuli virs jebkuras lietotnes, lai jūs varētu runāt jebkurā teksta laukā, nepārslēdzot tastatūru.</string>
     <string name="setup__floating_button__accessibility_note">Lai to izdarītu, {app_name} izmanto Android pieejamības iestatījumus — tā burbulis var parādīties virs citām lietotnēm un ievietot transkribēto tekstu jūsu vietā. Nākamais ekrāns palīdzēs to ieslēgt.</string>
-    <string name="setup__floating_button__optional_note">Tas ir pilnīgi neobligāti — izlaidiet to, ja vēlaties izmantot {app_name} vienkārši kā pilnvērtīgu tastatūru. To vienmēr varat iestatīt vēlāk iestatījumos.</string>
-    <string name="setup__floating_button__skip_btn">Izlaist — izmantošu tastatūru</string>
     <string name="dictate__floating_button_badge_new">Jauns</string>
     <string name="dictate__panel_title">MI uzvednes</string>
     <string name="dictate__panel_no_prompts">Vēl nav uzvedņu. Pievienojiet tās Dictate iestatījumos sadaļā Pārformulēšana.</string>
@@ -1726,7 +1749,6 @@
     <string name="dictate__import_only_first">Tiek transkribēts tikai pirmais fails – vēl {count} tika izlaisti.</string>
     <string name="dictate__setup_description">Iestatiet savu MI pakalpojuma sniedzēju un API atslēgu, lai sāktu diktēt ar mikrofonu.</string>
     <string name="dictate__setup_configure_btn">Konfigurēt Dictate</string>
-    <string name="setup__grant_mic_permission__title">Piekļuve mikrofonam</string>
     <string name="setup__grant_mic_permission__description">Dictate ir nepieciešama piekļuve mikrofonam, lai ierakstītu jūsu balsi transkribēšanai.</string>
     <string name="setup__grant_mic_permission__btn">Piešķirt mikrofona atļauju</string>
     <string name="changelog__dialog_title">Kas jauns</string>

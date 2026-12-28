@@ -650,22 +650,58 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="about__third_party_licenses__summary" comment="Preference summary">Lisensi pustaka pihak ketiga yang digunakan di aplikasi ini</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Selamat datang!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Terima kasih telah menggunakan {app_name}! Penyiapan cepat ini memandu Anda melalui langkah-langkah yang diperlukan untuk menggunakan {app_name} di perangkat Anda.</string>
+    <string name="setup__choose__text">Semuanya berfungsi di setiap aplikasi, dan kamu bisa berganti kapan saja.</string>
+    <string name="setup__choose__phone_body">Gratis dan tanpa akun, dan suaramu tidak keluar dari ponsel. Cukup diunduh sekali: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: layanan online jauh lebih akurat di sini.</string>
+    <string name="setup__choose__cloud_body">Online, tanpa akun dan tanpa kunci. Kamu membeli menit pendiktean lewat Google Play dan saldonya tidak pernah kedaluwarsa. Sedikit lebih mahal daripada langsung ke penyedia.</string>
+    <string name="setup__choose__own_body">Online, dengan kunci dari Groq, OpenAI, Google, dan lainnya. Kamu membayar langsung ke penyedia, dan Groq gratis sampai batas harian. Perlu sekitar dua menit.</string>
+    <string name="setup__try__other_way_btn">Pilih cara lain</string>
+    <string name="setup__local__language">Bahasa yang diucapkan</string>
+    <string name="setup__welcome__title">Bicara, tidak perlu mengetik</string>
+    <string name="setup__welcome__text">Dictate mengubah suaramu menjadi teks di setiap aplikasi: langsung di ponsel tanpa internet, atau dengan layanan online. Kamu akan memilihnya sebentar lagi.</string>
+    <string name="setup__welcome__btn">Ayo mulai</string>
+    <string name="setup__welcome__mic_blocked">Android tidak lagi menanyakan mikrofon. Ketuk “Izin” di setelan aplikasi dan izinkan di sana.</string>
+    <string name="setup__welcome__without_mic_btn">Lanjutkan tanpa mikrofon</string>
+    <string name="setup__try__title">Coba sekarang</string>
+    <string name="setup__try__downloading_text">Model suara sedang diunduh. Setelah itu kamu bisa mendiktekan kalimat pertamamu.</string>
+    <string name="setup__try__meanwhile_btn">Sementara itu, atur keyboard</string>
+    <string name="setup__try__costs_data">Koneksi ini mungkin memakai kuota datamu.</string>
+    <string name="setup__try__offline">Tidak ada koneksi internet. Koneksi hanya diperlukan sekali untuk mengunduh, bukan untuk mendikte.</string>
+    <string name="setup__try__no_space">Ruang kosong tidak cukup: model ini butuh {size}.</string>
+    <string name="setup__try__other_model_btn">Bahasa atau model lain</string>
+    <string name="setup__try__say_text">Ketuk mikrofon dan bacakan ini, atau ucapkan apa saja:</string>
+    <string name="setup__try__sample">Halo! Ini teks pertamaku tanpa mengetik.</string>
+    <string name="setup__try__listening">Mendengarkan. Ketuk lagi kalau sudah selesai.</string>
+    <string name="setup__try__nothing_heard">Tidak ada yang terdengar. Coba lagi:</string>
+    <string name="setup__try__failed">Belum berhasil. Coba lagi:</string>
+    <string name="setup__try__success_text">Dikte pertamamu!</string>
+    <string name="setup__try__continue_btn">Lanjutkan</string>
+    <string name="setup__try__again_btn">Sekali lagi</string>
+    <string name="setup__try__skip_btn">Lewati</string>
+    <string name="setup__enable_ime__text">Di daftar yang terbuka, aktifkan “{keyboard}”. “{voice_input}” boleh tetap nonaktif. Android lalu menampilkan peringatan, seperti untuk setiap keyboard.</string>
+    <string name="setup__enable_ime__only_button_btn">Tetap pakai keyboard-ku, hanya gunakan tombol mengambang</string>
+    <string name="setup__online__intro">Dengan pilihan ini, rekamanmu dikirim ke layanan di internet. Layanan seperti ini sering lebih akurat daripada model di ponselmu, dan sebagian besar juga bisa menulis ulang teksmu.</string>
+    <string name="setup__finish__almost_title">Hampir selesai</string>
+    <string name="setup__finish__try_text">Coba langsung di sini: ketuk kolomnya, lalu mikrofon di keyboard.</string>
+    <string name="setup__finish__field_hint">Diktekan atau ketik sesuatu</string>
+    <string name="setup__finish__downloading_text">Model suara masih diunduh. Kamu sudah bisa memakai Dictate, dan dikte akan berfungsi begitu modelnya siap.</string>
+    <string name="setup__finish__missing_text">Dictate belum punya pengenalan suara, jadi mikrofonnya belum bisa menulis apa pun.</string>
+    <string name="setup__finish__missing_btn">Atur pengenalan suara</string>
+    <string name="setup__finish__notifications_note">Setelah itu Android menanyakan notifikasi. Dictate menampilkannya saat mengunduh model dan saat tombol mengambang merekam.</string>
+    <string name="setup__finish__options_title">Lainnya, kalau mau</string>
+    <string name="setup__finish__model_title">Model suara yang lebih akurat</string>
+    <string name="setup__finish__model_body">Juga di ponselmu dan tanpa biaya berkelanjutan, tetapi unduhannya lebih besar: {model}</string>
+    <string name="setup__finish__online_title">Pengenalan suara online</string>
+    <string name="setup__finish__online_body">Sering lebih akurat dan bisa menulis ulang teksmu. Berbayar atau ada batas harian.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Kebijakan privasi</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repositori</string>
     <string name="setup__enable_ime__title">Aktifkan {app_name}</string>
-    <string name="setup__enable_ime__description">Android mengharuskan setiap papan ketik kustom diaktifkan secara terpisah sebelum Anda dapat menggunakannya. Buka setelan <i>Bahasa &amp; masukan</i> sistem, dan di sana aktifkan \"{app_name}\".</string>
     <string name="setup__enable_ime__open_settings_btn">Buka Setelan Sistem</string>
     <string name="setup__select_ime__title">Pilih {app_name}</string>
     <string name="setup__select_ime__description">{app_name} sekarang sudah diaktifkan di sistem Anda. Untuk menggunakannya secara aktif, beralihlah ke {app_name} dengan memilihnya di dialog pemilih input!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Ubah Papan Ketik</string>
-    <string name="setup__grant_notification_permission__title">Izinkan notifikasi</string>
-    <string name="setup__grant_notification_permission__description">Sejak Android 13, aplikasi harus meminta izin sebelum menampilkan notifikasi. Dictate Keyboard menampilkannya saat tombol mengambang merekam, saat model suara diunduh, dan saat jam tangan Anda mendikte melalui ponsel, serta membuka laporan crash jika aplikasi mogok. Anda dapat mengubahnya kapan saja di setelan sistem.</string>
-    <string name="setup__grant_notification_permission__btn">Izinkan</string>
-    <string name="setup__finish_up__title">Selesaikan</string>
-    <string name="setup__finish_up__description_p1">{app_name} sekarang sudah diaktifkan di sistem ini dan siap untuk disesuaikan oleh Anda.</string>
-    <string name="setup__finish_up__description_p2">Jika Anda mengalami masalah, bug, crash, atau hanya ingin membuat saran, lihat repositori proyek di layar tentang!</string>
-    <string name="setup__finish_up__finish_btn">Mulai Menyesuaikan</string>
+    <string name="setup__finish_up__title">Semua sudah siap!</string>
+    <string name="setup__finish_up__finish_btn">Mulai gunakan Dictate</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Keyboard fisik</string>
     <string name="physical_keyboard__system_settings__title">Pengaturan keyboard fisik</string>
@@ -1164,15 +1200,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">Pilih cara Dictate menyalin suara</string>
-    <string name="setup__provider__choose_intro">Dictate mengubah suaramu menjadi teks dengan bantuan layanan AI. Dua cara di atas cocok untuk kebanyakan orang — dan kalau kamu sama sekali tidak ingin memakai layanan awan, ada dua cara lagi di bawah.</string>
-    <string name="setup__provider__choice_cloud_title">Beli saldo di dalam aplikasi</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: tanpa akun di mana pun, tanpa kunci API. Kamu membeli menit pendiktean lewat Google Play dan saldonya tidak pernah kedaluwarsa. Jalan yang praktis — dan sedikit lebih mahal daripada langsung ke penyedia.</string>
-    <string name="setup__provider__choice_cloud_btn">Tampilkan paket saldo</string>
     <string name="setup__provider__choice_own_title">Pakai penyedia AI sendiri</string>
-    <string name="setup__provider__choice_own_body">Buat kunci di penyedia pilihanmu — Groq gratis untuk jumlah dikte yang terbatas per hari. Kamu tetap memegang akunmu sendiri dan membayar langsung ke penyedia dengan harganya. Perlu sekitar dua menit.</string>
-    <string name="setup__provider__choice_own_btn">Siapkan kunci saya sendiri</string>
-    <string name="setup__provider__back_to_choice">Kembali ke semua pilihan</string>
-    <string name="setup__provider__more_ways">Lebih suka tanpa layanan awan?</string>
     <string name="setup__provider__choice_local_title">Di perangkatmu, luring</string>
     <string name="setup__provider__choice_local_body">Unduh satu model suara sekali saja. Tanpa akun, tanpa biaya, dan tidak ada audio yang meninggalkan ponselmu.</string>
     <string name="setup__provider__choice_server_title">Server milikmu sendiri</string>
@@ -1183,7 +1211,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="setup__provider__local_download_btn">Unduh model</string>
     <string name="setup__provider__local_use_btn">Gunakan model ini</string>
     <string name="setup__provider__local_all_models">Tampilkan semua model</string>
-    <string name="setup__provider__intro">Dictate mengubah ucapan Anda menjadi teks dengan bantuan layanan AI online. Untuk menggunakannya, Anda memerlukan kunci pribadi Anda sendiri untuk layanan tersebut.</string>
     <string name="setup__provider__what_is_key">Kunci API seperti kata sandi pribadi yang memungkinkan Dictate menggunakan layanan untuk Anda. Membuatnya gratis dan memakan waktu sekitar dua menit.</string>
     <string name="setup__provider__recommended">Kami merekomendasikan <b>Groq</b> — cepat, dan gratis untuk jumlah dikte yang terbatas per hari.</string>
     <string name="setup__provider__steps_groq">1. Ketuk tombol di bawah untuk membuka Groq.\n2. Masuk dengan Google atau alamat email Anda.\n3. Ketuk “Create API Key”, beri nama apa saja, lalu konfirmasi.\n4. Salin kuncinya (diawali dengan “gsk_”).\n5. Kembali ke sini dan ketuk “Tempel kunci API” di bawah.</string>
@@ -1198,7 +1225,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="setup__provider__skip_btn">Atur nanti</string>
     <string name="setup__provider__other_provider">Gunakan penyedia AI lain</string>
     <string name="setup__provider__other_provider_hint">Lanjutan: pilih layanan lain daripada Groq. Anda memerlukan kunci API dari penyedia tersebut.</string>
-    <string name="setup__finish_up__add_key_hint">Tips: Anda belum menambahkan kunci AI. Tambahkan kapan saja di Pengaturan → Dictate → Penyedia AI untuk mulai mendikte.</string>
     <string name="crash_dialog__bug_report_template">Laporan kerusakan</string>
     <string name="enum__swipe_action__toggle_compact_layout">Alihkan tata letak ringkas</string>
     <string name="unit__hours__symbol">{v} j</string>
@@ -1288,11 +1314,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="setup__floating_button__btn">Siapkan tombol mengambang</string>
     <string name="setup__nav_back">Kembali</string>
     <string name="setup__nav_next">Berikutnya</string>
-    <string name="setup__floating_button__title">Dikte di mana saja (opsional)</string>
     <string name="setup__floating_button__intro">Tombol mengambang menampilkan gelembung dikte kecil di atas aplikasi mana pun, sehingga kamu bisa berbicara ke bidang teks apa pun tanpa berganti keyboard.</string>
     <string name="setup__floating_button__accessibility_note">Untuk itu, {app_name} menggunakan pengaturan aksesibilitas Android — begitulah gelembung dapat muncul di atas aplikasi lain dan menyisipkan teks hasil transkripsi untukmu. Layar berikutnya akan memandumu mengaktifkannya.</string>
-    <string name="setup__floating_button__optional_note">Ini sepenuhnya opsional — lewati jika kamu hanya ingin menggunakan {app_name} sebagai keyboard penuh. Kamu selalu bisa mengaturnya nanti di pengaturan.</string>
-    <string name="setup__floating_button__skip_btn">Lewati — saya akan pakai keyboard</string>
     <string name="dictate__floating_button_badge_new">Baru</string>
     <string name="dictate__panel_title">Perintah AI</string>
     <string name="dictate__panel_no_prompts">Belum ada perintah. Tambahkan beberapa di pengaturan Dictate pada bagian Penyusunan ulang.</string>
@@ -1730,7 +1753,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__import_only_first">Hanya berkas pertama yang ditranskripsikan – {count} lainnya dilewati.</string>
     <string name="dictate__setup_description">Atur penyedia AI dan kunci API Anda agar dapat mulai mendikte dengan mikrofon.</string>
     <string name="dictate__setup_configure_btn">Konfigurasikan Dictate</string>
-    <string name="setup__grant_mic_permission__title">Akses mikrofon</string>
     <string name="setup__grant_mic_permission__description">Dictate memerlukan akses mikrofon untuk merekam suara Anda guna transkripsi.</string>
     <string name="setup__grant_mic_permission__btn">Berikan izin mikrofon</string>
     <string name="changelog__dialog_title">Yang baru</string>

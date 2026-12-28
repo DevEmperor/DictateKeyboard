@@ -663,22 +663,58 @@
     <string name="about__third_party_licenses__summary" comment="Preference summary">Licence knihoven třetích stran zahrnutých v této aplikaci</string>
     <!-- Setup UI strings -->
     <string name="setup__title" comment="Title of Setup">Vítejte!</string>
-    <string name="setup__intro_message" comment="Short intro message welcoming new users">Děkujeme za používání aplikace {app_name}! Toto rychlé nastavení vás provede kroky vyžadovanými k používání {app_name} na vašem zařízení.</string>
+    <string name="setup__choose__text">Všechny možnosti fungují v každé aplikaci a kdykoli je můžete změnit.</string>
+    <string name="setup__choose__phone_body">Zdarma a bez účtu a váš hlas zůstává v telefonu. Stáhne se jednou: {model}</string>
+    <string name="setup__choose__phone_weak">{language}: online služby jsou tu výrazně přesnější.</string>
+    <string name="setup__choose__cloud_body">Online, bez účtu a bez klíče. Minuty diktování kupujete přes Google Play a nikdy nevyprší. O něco dražší než přímo u poskytovatele.</string>
+    <string name="setup__choose__own_body">Online, s klíčem od Groq, OpenAI, Google a dalších. Platíte přímo poskytovateli a Groq je do denního limitu zdarma. Zabere to asi dvě minuty.</string>
+    <string name="setup__try__other_way_btn">Vybrat jinou možnost</string>
+    <string name="setup__local__language">Mluvený jazyk</string>
+    <string name="setup__welcome__title">Mluvte místo psaní</string>
+    <string name="setup__welcome__text">Dictate mění váš hlas v text, v každé aplikaci: přímo v telefonu bez internetu, nebo přes online službu. Vyberete si hned.</string>
+    <string name="setup__welcome__btn">Začít</string>
+    <string name="setup__welcome__mic_blocked">Android se už na mikrofon neptá. V nastavení aplikace klepněte na „Oprávnění“ a povolte ho tam.</string>
+    <string name="setup__welcome__without_mic_btn">Pokračovat bez mikrofonu</string>
+    <string name="setup__try__title">Vyzkoušejte to</string>
+    <string name="setup__try__downloading_text">Řečový model je na cestě. Potom můžete nadiktovat první větu.</string>
+    <string name="setup__try__meanwhile_btn">Mezitím nastavit klávesnici</string>
+    <string name="setup__try__costs_data">Toto připojení může čerpat váš datový limit.</string>
+    <string name="setup__try__offline">Žádné připojení k internetu. Je potřeba jen jednou ke stažení, ne k diktování.</string>
+    <string name="setup__try__no_space">Málo volného místa: model potřebuje {size}.</string>
+    <string name="setup__try__other_model_btn">Jiný jazyk nebo jiný model</string>
+    <string name="setup__try__say_text">Klepněte na mikrofon a přečtěte toto nahlas, nebo řekněte, co chcete:</string>
+    <string name="setup__try__sample">Ahoj! Tohle je můj první text bez psaní.</string>
+    <string name="setup__try__listening">Poslouchám. Až skončíte, klepněte znovu.</string>
+    <string name="setup__try__nothing_heard">Nebylo nic slyšet. Zkuste to znovu:</string>
+    <string name="setup__try__failed">To se nepovedlo. Zkuste to znovu:</string>
+    <string name="setup__try__success_text">Váš první diktát!</string>
+    <string name="setup__try__continue_btn">Pokračovat</string>
+    <string name="setup__try__again_btn">Ještě jednou</string>
+    <string name="setup__try__skip_btn">Přeskočit</string>
+    <string name="setup__enable_ime__text">V seznamu, který se otevře, zapněte „{keyboard}“. „{voice_input}“ může zůstat vypnuté. Android pak zobrazí varování, jako u každé klávesnice.</string>
+    <string name="setup__enable_ime__only_button_btn">Nechat si svou klávesnici, používat jen plovoucí tlačítko</string>
+    <string name="setup__online__intro">U těchto možností se vaše nahrávka posílá do služby na internetu. Bývají přesnější než model v telefonu a většina umí vaše texty také přeformulovat.</string>
+    <string name="setup__finish__almost_title">Skoro hotovo</string>
+    <string name="setup__finish__try_text">Vyzkoušejte to rovnou tady: klepněte do pole a pak na mikrofon na klávesnici.</string>
+    <string name="setup__finish__field_hint">Něco nadiktujte nebo napište</string>
+    <string name="setup__finish__downloading_text">Řečový model se ještě stahuje. Dictate už můžete používat a diktování začne fungovat, jakmile bude model připravený.</string>
+    <string name="setup__finish__missing_text">Dictate zatím nemá rozpoznávání řeči, takže jeho mikrofon nemůže nic napsat.</string>
+    <string name="setup__finish__missing_btn">Nastavit rozpoznávání řeči</string>
+    <string name="setup__finish__notifications_note">Android se pak zeptá na oznámení. Dictate zobrazuje jedno při stahování modelu a při nahrávání plovoucím tlačítkem.</string>
+    <string name="setup__finish__options_title">Další možnosti, pokud chcete</string>
+    <string name="setup__finish__model_title">Přesnější řečový model</string>
+    <string name="setup__finish__model_body">Také v telefonu a bez průběžných nákladů, ale stahuje se víc dat: {model}</string>
+    <string name="setup__finish__online_title">Rozpoznávání řeči online</string>
+    <string name="setup__finish__online_body">Často přesnější a umí vaše texty přeformulovat. Stojí peníze nebo má denní limit.</string>
     <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Soukromí</string>
     <string name="setup__footer__repository" comment="Repository label for URL">Repozitář</string>
     <string name="setup__enable_ime__title">Povolit {app_name}</string>
-    <string name="setup__enable_ime__description">Android vyžaduje, aby každá vlastní klávesnice byla ručně povolena, než ji budete moci použít. Otevřete systémové nastavení <i>Jazyk a vstup</i> a v něm povolte „{app_name}“.</string>
     <string name="setup__enable_ime__open_settings_btn">Otevřít systémová nastavení</string>
     <string name="setup__select_ime__title">Vyberte {app_name}</string>
     <string name="setup__select_ime__description">{app_name} je nyní povolena ve vašem systému. Pro její aktivní používání přepněte na {app_name} jejím vybráním v dialogu výběru vstupu!</string>
     <string name="setup__select_ime__switch_keyboard_btn">Přepnout klávesnici</string>
-    <string name="setup__grant_notification_permission__title">Povolit oznámení</string>
-    <string name="setup__grant_notification_permission__description">Od Androidu 13 se aplikace musí zeptat, než zobrazí oznámení. Dictate Keyboard jedno zobrazí, když plovoucí tlačítko nahrává, když se stahuje model řeči a když vaše hodinky diktují přes telefon, a při pádu aplikace otevře hlášení o chybě. Kdykoli to můžete změnit v systémových nastaveních.</string>
-    <string name="setup__grant_notification_permission__btn">Udělit oprávnění</string>
-    <string name="setup__finish_up__title">Dokončit</string>
-    <string name="setup__finish_up__description_p1">{app_name} je nyní povolena ve vašem systému a je připravena na přizpůsobení.</string>
-    <string name="setup__finish_up__description_p2">Pokud objevíte jakékoli problémy, chyby, pády nebo prostě jen budete chtít podat návrh, podívejte se na repozitář projektu na obrazovce O aplikaci!</string>
-    <string name="setup__finish_up__finish_btn">Začít přizpůsobovat</string>
+    <string name="setup__finish_up__title">Vše je připraveno!</string>
+    <string name="setup__finish_up__finish_btn">Začít používat Dictate</string>
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Fyzická klávesnice</string>
     <string name="physical_keyboard__system_settings__title">Nastavení fyzické klávesnice</string>
@@ -1225,15 +1261,7 @@
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
     <string name="setup__provider__title">Vyberte, jak má Dictate přepisovat</string>
-    <string name="setup__provider__choose_intro">Dictate převádí vaši řeč na text pomocí služby AI. Většině lidí vyhoví jeden ze dvou způsobů — a pokud nechcete používat žádnou cloudovou službu, níže najdete další dva.</string>
-    <string name="setup__provider__choice_cloud_title">Koupit kredit v aplikaci</string>
-    <string name="setup__provider__choice_cloud_body">Dictate Cloud: nikde žádný účet, žádný klíč API. Minuty diktování kupujete přes Google Play a nikdy nevyprší. Pohodlná cesta — a o něco dražší než jít k poskytovateli přímo.</string>
-    <string name="setup__provider__choice_cloud_btn">Zobrazit balíčky kreditu</string>
     <string name="setup__provider__choice_own_title">Použít vlastního poskytovatele AI</string>
-    <string name="setup__provider__choice_own_body">Vytvořte si klíč u poskytovatele podle svého výběru — Groq je pro omezený počet diktátů denně zdarma. Zůstává vám vlastní účet a platíte přímo poskytovateli za jeho ceny. Zabere to asi dvě minuty.</string>
-    <string name="setup__provider__choice_own_btn">Nastavit vlastní klíč</string>
-    <string name="setup__provider__back_to_choice">Zpět ke všem možnostem</string>
-    <string name="setup__provider__more_ways">Raději úplně bez cloudové služby?</string>
     <string name="setup__provider__choice_local_title">Ve vašem zařízení, offline</string>
     <string name="setup__provider__choice_local_body">Jednou stáhnete řečový model. Žádný účet, žádné náklady a žádná nahrávka neopustí telefon.</string>
     <string name="setup__provider__choice_server_title">Vlastní server</string>
@@ -1244,7 +1272,6 @@
     <string name="setup__provider__local_download_btn">Stáhnout model</string>
     <string name="setup__provider__local_use_btn">Použít tento model</string>
     <string name="setup__provider__local_all_models">Zobrazit všechny modely</string>
-    <string name="setup__provider__intro">Dictate převádí váš hlas na text pomocí online služby AI. K jejímu používání potřebujete vlastní osobní klíč pro takovou službu.</string>
     <string name="setup__provider__what_is_key">Klíč API je jako osobní heslo, které aplikaci Dictate umožňuje používat službu za vás. Jeho vytvoření je zdarma a trvá asi dvě minuty.</string>
     <string name="setup__provider__recommended">Doporučujeme <b>Groq</b> – je rychlý a pro omezený počet diktátů denně zdarma.</string>
     <string name="setup__provider__steps_groq">1. Klepnutím na tlačítko níže otevřete Groq.\n2. Přihlaste se pomocí Googlu nebo e-mailu.\n3. Klepněte na „Create API Key\", zadejte libovolný název a potvrďte.\n4. Zkopírujte klíč (začíná na „gsk_\").\n5. Vraťte se sem a klepněte na „Vložit klíč API\" níže.</string>
@@ -1259,7 +1286,6 @@
     <string name="setup__provider__skip_btn">Nastavit později</string>
     <string name="setup__provider__other_provider">Použít jiného poskytovatele AI</string>
     <string name="setup__provider__other_provider_hint">Pokročilé: zvolte jinou službu než Groq. Budete potřebovat klíč API od tohoto poskytovatele.</string>
-    <string name="setup__finish_up__add_key_hint">Tip: zatím jste nepřidali klíč AI. Přidejte jej kdykoli v Nastavení → Dictate → Poskytovatelé AI a začněte diktovat.</string>
     <string name="crash_dialog__bug_report_template">Hlášení o pádu</string>
     <string name="enum__swipe_action__toggle_compact_layout">Přepnout kompaktní rozložení</string>
     <string name="unit__hours__symbol">{v} h</string>
@@ -1349,11 +1375,8 @@
     <string name="setup__floating_button__btn">Nastavit plovoucí tlačítko</string>
     <string name="setup__nav_back">Zpět</string>
     <string name="setup__nav_next">Další</string>
-    <string name="setup__floating_button__title">Diktujte kdekoli (volitelné)</string>
     <string name="setup__floating_button__intro">Plovoucí tlačítko zobrazí malou diktovací bublinu přes libovolnou aplikaci, takže můžete mluvit do jakéhokoli textového pole bez přepínání klávesnice.</string>
     <string name="setup__floating_button__accessibility_note">K tomu {app_name} využívá nastavení přístupnosti Androidu — díky tomu se bublina může zobrazovat přes ostatní aplikace a vkládat za vás přepsaný text. Další obrazovka vás provede zapnutím.</string>
-    <string name="setup__floating_button__optional_note">Je to zcela volitelné — přeskočte, pokud chcete {app_name} používat jen jako plnohodnotnou klávesnici. Vždy to můžete nastavit později v nastavení.</string>
-    <string name="setup__floating_button__skip_btn">Přeskočit — použiji klávesnici</string>
     <string name="dictate__floating_button_badge_new">Nové</string>
     <string name="dictate__panel_title">Prompty AI</string>
     <string name="dictate__panel_no_prompts">Zatím žádné prompty. Přidejte nějaké v nastavení Dictate v sekci „Přeformulování\".</string>
@@ -1800,7 +1823,6 @@
     <string name="dictate__import_only_first">Přepisuje se jen první soubor – dalších {count} bylo vynecháno.</string>
     <string name="dictate__setup_description">Nastavte poskytovatele AI a klíč API, abyste mohli začít diktovat mikrofonem.</string>
     <string name="dictate__setup_configure_btn">Nastavit Dictate</string>
-    <string name="setup__grant_mic_permission__title">Přístup k mikrofonu</string>
     <string name="setup__grant_mic_permission__description">Dictate potřebuje přístup k mikrofonu, aby mohl nahrát váš hlas pro přepis.</string>
     <string name="setup__grant_mic_permission__btn">Udělit oprávnění k mikrofonu</string>
     <string name="changelog__dialog_title">Co je nového</string>
