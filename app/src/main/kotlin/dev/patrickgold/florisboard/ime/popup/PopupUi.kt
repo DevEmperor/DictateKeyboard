@@ -18,7 +18,7 @@ package dev.patrickgold.florisboard.ime.popup
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateOffsetAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
@@ -92,7 +92,7 @@ const val POPUP_LONG_LABEL_SIZE = 0.55f
 const val POPUP_LONG_LABEL_MIN_RATIO = 0.75f
 
 /** Short enough that whoever knows the popup by heart and slides at once is never waiting for it. */
-private const val POPUP_GROW_MS = 130
+private const val POPUP_GROW_MS = 70
 
 /** The highlight's way from one element to the next. */
 private const val POPUP_GLIDE_MS = 90
@@ -168,9 +168,10 @@ fun PopupExtBox(
         return null
     }
     val activePlace = placeOf(activeElementIndex)
-    // The popup grows out of the key, from under the finger.
+    // The popup grows out of the key, from under the finger. It is there from the first frame and does most of
+    // its way right away: the finger has already waited out the long press.
     val growth = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { growth.animateTo(1f, tween(POPUP_GROW_MS, easing = FastOutSlowInEasing)) }
+    LaunchedEffect(Unit) { growth.animateTo(1f, tween(POPUP_GROW_MS, easing = LinearOutSlowInEasing)) }
     val growFrom = remember {
         TransformOrigin(((activePlace?.x ?: 0f) + elemWidth.toPx() / 2f) / (columns * elemWidth.toPx()), 1f)
     }
@@ -178,8 +179,8 @@ fun PopupExtBox(
         elementName = FlorisImeUi.KeyPopupBox.elementName,
         attributes = attributes,
         modifier = modifier.graphicsLayer {
-            alpha = growth.value
-            scaleX = 0.6f + 0.4f * growth.value
+            alpha = 0.5f + 0.5f * growth.value
+            scaleX = 0.75f + 0.25f * growth.value
             scaleY = scaleX
             transformOrigin = growFrom
         },
