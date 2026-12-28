@@ -79,7 +79,15 @@
     <string name="quick_action__ime_ui_mode_clipboard__tooltip">Zwischenablage Verlauf öffnen</string>
     <string name="quick_action__ime_ui_mode_media" comment="Please mind the limited available space for the quick action strings">Emoji</string>
     <string name="quick_action__ime_ui_mode_media__tooltip">Öffne Emoji-Panel</string>
+    <string name="quick_action__ime_hide_ui">Ausblenden</string>
+    <string name="quick_action__ime_hide_ui__tooltip">Tastatur ausblenden</string>
+    <string name="quick_action__forward_delete">Entf rechts</string>
+    <string name="quick_action__language_switch">Sprache</string>
     <string name="quick_action__language_switch__tooltip">Sprachwechsel ausführen</string>
+    <string name="quick_action__floating_window_mode">Schwebend</string>
+    <string name="quick_action__floating_window_mode__tooltip">Schwebende Tastatur ein- oder ausschalten</string>
+    <string name="quick_action__resize_mode">Größe</string>
+    <string name="quick_action__resize_mode__tooltip">Größe der Tastatur ändern</string>
     <string name="quick_action__settings" comment="Please mind the limited available space for the quick action strings">Einstellung</string>
     <string name="quick_action__settings__tooltip">Einstellungen öffnen</string>
     <string name="quick_action__undo" comment="Please mind the limited available space for the quick action strings">Rückgängig</string>
@@ -147,6 +155,7 @@
     <string name="settings__search__keywords__floating_side_buttons">rückgängig abbrechen pause pausieren fortsetzen verwerfen mikrofon headset bluetooth</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Sprachen &amp; Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Sprachnamen anzeigen in</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language">Tastenbeschriftungen in der Sprache des Untertyps anzeigen</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Untertypen</string>
     <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Stil hinzufügen</string>
     <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Installierte Sprachpakete verwalten</string>
@@ -192,7 +201,7 @@
     <string name="pref__theme__high_contrast__label" comment="Label of the switch that turns on the measured high-contrast theme pair">Hoher Kontrast</string>
     <string name="pref__theme__high_contrast__summary" comment="Summary of the high-contrast switch. 7:1 is the WCAG AAA contrast ratio for body text; keep the ratio as digits.">Umrandete Tasten, jedes Zeichen auf 7:1 gemessen. Setzt Tag und Nacht.</string>
     <string name="pref__theme__mode__label" comment="Label of the theme mode preference">Design-Modus</string>
-    <string name="pref__theme__sunrise_time__label" comment="Label of the sunrise time preference">Sonnenuntergangszeit</string>
+    <string name="pref__theme__sunrise_time__label" comment="Label of the sunrise time preference">Sonnenaufgangszeit</string>
     <string name="pref__theme__sunset_time__label" comment="Label of the sunset time preference">Sonnenuntergangszeit</string>
     <string name="pref__theme__day" comment="Label of the day group (day means light theme)">Helles Design</string>
     <string name="pref__theme__night" comment="Label of the night group (night means dark theme)">Dunkles Design</string>
@@ -214,6 +223,8 @@
     <string name="settings__theme_editor__rule_name">Element / Anmerkung</string>
     <string name="settings__theme_editor__rule_codes">Ziel-Codes</string>
     <string name="settings__theme_editor__rule_groups">Gruppen</string>
+    <string name="settings__theme_editor__rule_modes">Ziel-Modi (Ebenen)</string>
+    <string name="settings__theme_editor__rule_shift_states">Ziel-Umschaltzustände</string>
     <string name="settings__theme_editor__rule_selectors">Selektoren</string>
     <string name="settings__theme_editor__add_code">Key code hinzufügen</string>
     <string name="settings__theme_editor__edit_code">Key code bearbeiten</string>
@@ -240,30 +251,73 @@
     <string name="settings__theme_editor__component_meta_is_night_theme">Ist Nachtthema</string>
     <string name="settings__theme_editor__component_meta_is_borderless">Ist randlos</string>
     <string name="settings__theme_editor__component_meta_stylesheet_path">Stylesheetpfad</string>
-    <string name="settings__theme_editor__stylesheet_error_title">Stylesheet Fehler</string>
+    <string name="settings__theme_editor__component_meta_material_you__title">Material You</string>
+    <string name="settings__theme_editor__component_meta_material_you__palette_style">Palettenstil</string>
+    <string name="settings__theme_editor__component_meta_material_you__color_contrast">Farbkontrast</string>
+    <string name="settings__theme_editor__component_meta_material_you__spec_version">Spezifikationsversion</string>
+    <string name="settings__theme_editor__stylesheet_error_title">Stylesheet-Fehler</string>
+    <string name="settings__theme_editor__stylesheet_error_description">{app_name} kann versuchen, das Stylesheet nachsichtig zu laden, fehlende Schemas und Regeln zu ergänzen und ungültige Regeln, Eigenschaften oder Werte zu entfernen. Soll {app_name} diese Änderungen vornehmen?</string>
     <string name="snygg__rule_annotation__defines">Variablen</string>
+    <string name="snygg__rule_annotation__defines_description">Lege in dieser Regel Variablen an, um gemeinsame Farben oder Größen in deinem Stylesheet wiederzuverwenden.</string>
     <string name="snygg__rule_annotation__font">Schriftart</string>
     <string name="snygg__rule_annotation__font_name">Schriftname</string>
     <string name="snygg__rule_element__root">Wurzel</string>
     <string name="snygg__rule_element__window">Fenster</string>
+    <string name="snygg__rule_element__window_inner">Fenster (innen)</string>
+    <string name="snygg__rule_element__window_move_handle">Fenster: Griff zum Verschieben</string>
+    <string name="snygg__rule_element__window_resize_action">Fenster: Aktion zum Ändern der Größe</string>
+    <string name="snygg__rule_element__window_resize_handle">Fenster: Griff zum Ändern der Größe</string>
+    <string name="snygg__rule_element__window_resize_overlay_fixed">Fenster: Overlay zum Ändern der Größe (angedockt)</string>
+    <string name="snygg__rule_element__floating_dock_to_fixed_indicator">Schwebende Tastatur: Andock-Anzeige</string>
     <string name="snygg__rule_element__key">Taste</string>
     <string name="snygg__rule_element__key_hint">Tastenhinweis</string>
+    <string name="snygg__rule_element__key_popup_box">Tasten-Popup: Kasten</string>
+    <string name="snygg__rule_element__key_popup_element">Tasten-Popup: Element</string>
+    <string name="snygg__rule_element__key_popup_extended_indicator">Tasten-Popup: Hinweis auf weitere Zeichen</string>
     <string name="snygg__rule_element__clipboard_header">Zwischenablagekopfzeile</string>
     <string name="snygg__rule_element__clipboard_header_button">Zwischenablagekopfzeilen Knopf</string>
     <string name="snygg__rule_element__clipboard_header_text">Zwischenablagekopfzeilentext</string>
     <string name="snygg__rule_element__clipboard_subheader">Zwischenablagenuntertitel</string>
-    <string name="snygg__rule_element__clipboard_content">Zwischenablageninhalt</string>
-    <string name="snygg__rule_element__clipboard_item">Zwischenablagenitem</string>
-    <string name="snygg__rule_element__clipboard_item_popup">Zwischensblagenitem-Popup</string>
-    <string name="snygg__rule_element__clipboard_history_disabled_message">Zwischenablagehistorie Deaktivierungsnachricht</string>
-    <string name="snygg__rule_element__clipboard_history_disabled_button">Zwischenablagehistorie Deaktivierungsknopf</string>
+    <string name="snygg__rule_element__clipboard_content">Zwischenablage: Inhalt</string>
+    <string name="snygg__rule_element__clipboard_filter_row">Zwischenablage: Filterzeile</string>
+    <string name="snygg__rule_element__clipboard_filter_chip">Zwischenablage: Filter-Chip</string>
+    <string name="snygg__rule_element__clipboard_filter_chip_icon">Zwischenablage: Symbol des Filter-Chips</string>
+    <string name="snygg__rule_element__clipboard_filter_chip_text">Zwischenablage: Text des Filter-Chips</string>
+    <string name="snygg__rule_element__clipboard_grid">Zwischenablage: Raster</string>
+    <string name="snygg__rule_element__clipboard_item">Zwischenablage: Eintrag</string>
+    <string name="snygg__rule_element__clipboard_item_popup">Zwischenablage: Popup des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_description">Zwischenablage: Beschreibung des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_timestamp">Zwischenablage: Zeitangabe des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_actions">Zwischenablage: Aktionen des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_action">Zwischenablage: Aktion des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_action_icon">Zwischenablage: Symbol der Aktion</string>
+    <string name="snygg__rule_element__clipboard_item_action_text">Zwischenablage: Text der Aktion</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog">Dialog „Verlauf leeren“</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_message">Dialog „Verlauf leeren“: Nachricht</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_buttons">Dialog „Verlauf leeren“: Schaltflächen</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_button">Dialog „Verlauf leeren“: Schaltfläche</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_title">Zwischenablageverlauf aus: Titel</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_message">Zwischenablageverlauf aus: Nachricht</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_button">Zwischenablageverlauf aus: Schaltfläche</string>
+    <string name="snygg__rule_element__clipboard_history_locked_title">Zwischenablageverlauf gesperrt: Titel</string>
+    <string name="snygg__rule_element__clipboard_history_locked_message">Zwischenablageverlauf gesperrt: Nachricht</string>
     <string name="snygg__rule_element__extracted_landscape_input_layout">Eingabeanordnung im Querformat</string>
     <string name="snygg__rule_element__extracted_landscape_input_field">Eingabefeld im Querformat</string>
     <string name="snygg__rule_element__extracted_landscape_input_action">Eingabeaktion im Querformat</string>
     <string name="snygg__rule_element__glide_trail">Bewegungsspur</string>
     <string name="snygg__rule_element__incognito_mode_indicator">Inkognito-Modus Indikator</string>
+    <string name="snygg__rule_element__inline_autofill_chip">Autofill-Chip</string>
     <string name="snygg__rule_element__media">Medien</string>
+    <string name="snygg__rule_element__media_emoji_subheader">Emoji-Zwischenüberschrift</string>
+    <string name="snygg__rule_element__media_emoji_key">Emoji-Taste</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_box">Emoji-Popup: Kasten</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_element">Emoji-Popup: Element</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_extended_indicator">Emoji-Popup: Hinweis auf Varianten</string>
+    <string name="snygg__rule_element__media_emoji_tab">Emoji-Tab</string>
+    <string name="snygg__rule_element__media_bottom_row">Medien: untere Zeile</string>
+    <string name="snygg__rule_element__media_bottom_row_button">Medien: Schaltfläche der unteren Zeile</string>
     <string name="snygg__rule_element__one_handed_panel">Einhändiges Feld</string>
+    <string name="snygg__rule_element__one_handed_panel_button">Einhändiges Feld: Schaltfläche</string>
     <string name="snygg__rule_element__smartbar">Schnellzugriffsleiste</string>
     <string name="snygg__rule_element__smartbar_shared_actions_row">Smartbar geteilte Aktionsleiste</string>
     <string name="snygg__rule_element__smartbar_shared_actions_toggle">Smartbar geteilte Aktionszeile Schalter</string>
@@ -271,16 +325,31 @@
     <string name="snygg__rule_element__smartbar_extended_actions_toggle">Smartbar erweiterte Aktionsleiste Schalter</string>
     <string name="snygg__rule_element__smartbar_action_key">Smartbar Aktionstaste</string>
     <string name="snygg__rule_element__smartbar_action_tile">Smartbar Aktionsfeld</string>
+    <string name="snygg__rule_element__smartbar_action_tile_icon">Smartbar Aktionsfeld: Symbol</string>
+    <string name="snygg__rule_element__smartbar_action_tile_text">Smartbar Aktionsfeld: Text</string>
     <string name="snygg__rule_element__smartbar_actions_overflow">Smartbar Aktionsüberlauf</string>
     <string name="snygg__rule_element__smartbar_actions_overflow_customize_button">Smartbar Aktionsüberlauf Bearbeitungsknopf</string>
     <string name="snygg__rule_element__smartbar_actions_editor">Smartbar Aktionseditor</string>
     <string name="snygg__rule_element__smartbar_actions_editor_header">Smartbar Aktionseditor Kopfzeile</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_header_button">Smartbar Aktionseditor: Schaltfläche der Kopfzeile</string>
     <string name="snygg__rule_element__smartbar_actions_editor_subheader">Smartbar Aktionseditor Unterkopfzeile</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_tile_grid">Smartbar Aktionseditor: Raster</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_tile">Smartbar Aktionseditor: Feld</string>
     <string name="snygg__rule_element__smartbar_candidates_row">Smartbar Kandidatenzeile</string>
     <string name="snygg__rule_element__smartbar_candidate_word">Smartbar Wortkandidat</string>
+    <string name="snygg__rule_element__smartbar_candidate_word_text">Smartbar Wortkandidat: Text</string>
+    <string name="snygg__rule_element__smartbar_candidate_word_secondary_text">Smartbar Wortkandidat: Zusatztext</string>
     <string name="snygg__rule_element__smartbar_candidate_clip">Smartbar Kandidatenclip</string>
+    <string name="snygg__rule_element__smartbar_candidate_clip_icon">Smartbar Kandidatenclip: Symbol</string>
+    <string name="snygg__rule_element__smartbar_candidate_clip_text">Smartbar Kandidatenclip: Text</string>
     <string name="snygg__rule_element__smartbar_candidate_clip_dismiss">Verwerfen-Schaltfläche des Smartbar-Zwischenablage-Vorschlags</string>
     <string name="snygg__rule_element__smartbar_candidate_spacer">Smartbar Kandidaten-Abstandshalter</string>
+    <string name="snygg__rule_element__subtype_panel">Untertyp-Auswahl</string>
+    <string name="snygg__rule_element__subtype_panel_header">Untertyp-Auswahl: Kopfzeile</string>
+    <string name="snygg__rule_element__subtype_panel_list">Untertyp-Auswahl: Liste</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Untertyp-Auswahl: Eintrag</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Untertyp-Auswahl: Symbol vor dem Eintrag</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Untertyp-Auswahl: Text des Eintrags</string>
     <string name="snygg__rule_selector__pressed">Gedrückt</string>
     <string name="snygg__rule_selector__focus">Fokussiert</string>
     <string name="snygg__rule_selector__hover">Schweben</string>
@@ -300,8 +369,18 @@
     <string name="snygg__property_name__font_weight">Schriftstärke</string>
     <string name="snygg__property_name__letter_spacing">Zeichenabstand</string>
     <string name="snygg__property_name__line_height">Zeilenhöhe</string>
+    <string name="snygg__property_name__content_scale">Skalierung des Inhalts</string>
+    <string name="snygg__property_name__margin">Außenabstand</string>
+    <string name="snygg__property_name__padding">Innenabstand</string>
+    <string name="snygg__property_name__shadow_color">Schattenfarbe</string>
     <string name="snygg__property_name__shadow_elevation">Höhe des Schattens</string>
     <string name="snygg__property_name__shape">Form</string>
+    <string name="snygg__property_name__clip">Zuschneiden</string>
+    <string name="snygg__property_name__src">Quelle</string>
+    <string name="snygg__property_name__text_align">Textausrichtung</string>
+    <string name="snygg__property_name__text_decoration_line">Textlinie</string>
+    <string name="snygg__property_name__text_max_lines">Maximale Zeilenzahl</string>
+    <string name="snygg__property_name__text_overflow">Textüberlauf</string>
     <string name="snygg__property_name__var_primary">Primärfarbe</string>
     <string name="snygg__property_name__var_primary_variant">Primärfarbe (Variante)</string>
     <string name="snygg__property_name__var_secondary">Sekundärfarbe</string>
@@ -323,7 +402,17 @@
     <string name="snygg__property_value__solid_color">Einfarbig</string>
     <string name="snygg__property_value__material_you_light_color">Material You Farbe (Hell)</string>
     <string name="snygg__property_value__material_you_dark_color">Material You Farbe (Dunkel)</string>
-    <string name="snygg__property_value__font_style">Schriftart</string>
+    <string name="snygg__property_value__font_family_generic">Schriftart (allgemein)</string>
+    <string name="snygg__property_value__font_family_custom">Schriftart (eigene)</string>
+    <string name="snygg__property_value__font_style">Schriftstil</string>
+    <string name="snygg__property_value__font_weight">Schriftstärke</string>
+    <string name="snygg__property_value__padding">Innen- oder Außenabstand</string>
+    <string name="snygg__property_value__content_scale">Skalierung des Inhalts</string>
+    <string name="snygg__property_value__text_align">Textausrichtung</string>
+    <string name="snygg__property_value__text_decoration_line">Textlinie</string>
+    <string name="snygg__property_value__text_max_lines">Maximale Zeilenzahl</string>
+    <string name="snygg__property_value__text_overflow">Textüberlauf</string>
+    <string name="snygg__property_value__uri">URI-Verweis</string>
     <string name="snygg__property_value__rectangle_shape">Rechteckform</string>
     <string name="snygg__property_value__circle_shape">Kreisform</string>
     <string name="snygg__property_value__cut_corner_shape_dp">Form mit eckigen Ecken (dp)</string>
@@ -407,7 +496,7 @@
     <string name="pref__keyboard__popup_enabled__label" comment="Preference title">Pop-Up Sichtbarkeit</string>
     <string name="pref__keyboard__popup_enabled__summary" comment="Preference summary">Pop-Up bei Tastendruck anzeigen</string>
     <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Akzente in Popups</string>
-    <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Fügt Akzente zu Symbol-Popups des Standart Layout hinzu</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Fügt Akzente zu den Symbol-Popups des Standard-Layouts hinzu</string>
     <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Verzögerung bei langem Tastendruck</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Leertaste kehrt zu Buchstaben zurück</string>
     <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">Im Symbol- oder Zahlenlayout kehrt die Leertaste zur Buchstabentastatur zurück.</string>
@@ -621,7 +710,12 @@
     <string name="setup__finish_up__description_p1">{app_name} ist nun im System aktiviert und bereit von dir angepasst zu werden.</string>
     <string name="setup__finish_up__description_p2">Falls dir irgendwelche Probleme, Bugs oder Abstürze begegnen, oder du einfach einen Vorschlag machen möchtest, besuche einfach die GitHub Seite des Projekts (zu finden im About \"Über die App\" Screen)!</string>
     <string name="setup__finish_up__finish_btn">Anpassung beginnen</string>
+    <string name="physical_keyboard__title">Physische Tastatur</string>
     <string name="physical_keyboard__system_settings__title">Einstellungen für physische Tastatur</string>
+    <string name="physical_keyboard__system_settings__summary">Layouts, Tastenkürzel und Sondertasten</string>
+    <string name="physical_keyboard__system_settings__summary_not_attached">Nur verfügbar, wenn eine Tastatur angeschlossen ist</string>
+    <string name="physical_keyboard__show_on_screen_keyboard__title">Bildschirmtastatur anzeigen</string>
+    <string name="physical_keyboard__show_on_screen_keyboard__summary">Bildschirmtastatur auch bei angeschlossener physischer Tastatur anzeigen</string>
     <string name="setup__floating_button__btn">Floating Button einrichten</string>
     <string name="setup__nav_back">Zurück</string>
     <string name="setup__nav_next">Weiter</string>
@@ -721,6 +815,8 @@
     <string name="clip__back_to_text_input">Zurück zur Texteingabe</string>
     <string name="clip__cant_paste">Diese App erlaubt kein Einfügen aus der Zwischenablage.</string>
     <string name="clip__media_copied_to_clipboard">Kopiert — zum Einfügen lange drücken. Diese App nimmt keine Bilder von der Tastatur an.</string>
+    <string name="clipboard__confirm_clear_unfiltered_history__message">Möchtest du wirklich deinen gesamten Zwischenablageverlauf leeren? Das betrifft alle Einträge außer den angehefteten.</string>
+    <string name="clipboard__confirm_clear_filtered_history__message">Möchtest du wirklich deinen Zwischenablageverlauf leeren? Das betrifft alle gerade gefilterten Einträge außer den angehefteten.</string>
     <string name="clipboard__cleared_primary_clip">Aktives Element gelöscht</string>
     <string name="clipboard__cleared_history">Verlauf gelöscht</string>
     <string name="clipboard__cleared_full_history">Kompletten Verlauf gelöscht</string>
@@ -742,6 +838,9 @@
     <string name="pref__clipboard__group_clipboard_history__label">Zwischenablageverlauf</string>
     <string name="pref__clipboard__enable_clipboard_history__label">Verlauf für Zwischenablage aktivieren</string>
     <string name="pref__clipboard__enable_clipboard_history__summary">Speichere Elemente der Zwischenablage für schnellen Zugriff</string>
+    <string name="pref__clipboard__num_history_grid_columns__label">Anzahl der Spalten</string>
+    <string name="pref__clipboard__history_hide_on_paste__label">Verlauf nach dem Einfügen ausblenden</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Verlauf im nächsten Textfeld ausblenden</string>
     <string name="pref__clipboard__clean_up_old__label">Alte Elemente bereinigen</string>
     <string name="pref__clipboard__clean_up_after__label">Alte Elemente bereinigen nach</string>
     <string name="pref__clipboard__auto_clean_sensitive__label">Lösche Zwischenablageinhalte automatisch</string>
@@ -749,6 +848,7 @@
     <string name="pref__clipboard__limit_history_size__label">Verlaufsgröße beschränken</string>
     <string name="pref__clipboard__max_history_size__label">Maximale Verlaufsgröße</string>
     <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Clip löschen betrifft Verlauf</string>
+    <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Wird der aktuelle Clip gelöscht, verschwindet er auch aus dem Verlauf, wenn er nicht angeheftet ist</string>
     <string name="send_to_clipboard__unknown_error">Ein unbekannter Fehler ist aufgetreten. Bitte versuche es erneut!</string>
     <string name="send_to_clipboard__type_not_supported_error">Dieser Media-Typ wird nicht unterstützt.</string>
     <string name="send_to_clipboard__description__copied_image_to_clipboard">Nachfolgendes Bild wurde in die Zwischenablage kopiert.</string>
@@ -777,6 +877,15 @@
     <string name="devtools__reset_flag_is_ime_set_up__summary" comment="Summary of Reset is IME set up flag in Devtools">Debug Aktion: Setup Bildschirm erneut anzeigen</string>
     <string name="devtools__test_crash_report__label" comment="Label of Test Crash Report in Devtools">Ansicht des Absturzberichts testen</string>
     <string name="devtools__test_crash_report__summary" comment="Summary of Test Crash Report in Devtools">Debug-Aktion, um absichtlich einen Absturz zu verursachen</string>
+    <string name="devtools__force_legacy_insertion__label">Floating-Button: wie unter Android 12 einfügen</string>
+    <string name="devtools__force_legacy_insertion__summary">Tut so, als gäbe es die Eingabeverbindung der Bedienungshilfen nicht, sodass Text über den Knoten und die Zwischenablage eingefügt wird, wie es unter Android 12 und älter sein muss. Nur in Debug-Builds.</string>
+    <string name="devtools__group_ime_window_tools__title">Werkzeuge für das Tastaturfenster</string>
+    <string name="devtools__show_window_resize_handle_boundaries__label">Grenzen der Größengriffe anzeigen</string>
+    <string name="devtools__show_window_resize_handle_boundaries__summary">Zeigt zur Fehlersuche die Grenzen der Griffe zum Ändern der Fenstergröße</string>
+    <string name="devtools__reset_window_config__label">Fensterkonfiguration zurücksetzen</string>
+    <string name="devtools__reset_window_config__summary">Setzt die Fensterkonfiguration (angedockt/schwebend, Abstände, Versatz) auf den Standard zurück</string>
+    <string name="devtools__reset_window_config__toast_success">Fensterkonfiguration auf den Standard zurückgesetzt</string>
+    <string name="devtools__reset_window_config__toast_failure">Fensterkonfiguration konnte nicht zurückgesetzt werden: {message}</string>
     <string name="devtools__group_android__title" comment="Title of Android group in Devtools">Android-Systemwerkzeuge</string>
     <string name="devtools__android_settings_global__title" comment="Title of Android settings (global) screen">Globale Android-Einstellungen</string>
     <string name="devtools__android_settings_secure__title" comment="Title of Android settings (secure) screen">Sichere Android-Einstellungen</string>
@@ -891,6 +1000,8 @@
     <string name="action__delete">Entfernen</string>
     <string name="action__delete_confirm_title">Löschvorgang bestätigen</string>
     <string name="action__delete_confirm_message">Bist du sicher, dass du \"{name}\" löschen möchtest? Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
+    <string name="action__done">Fertig</string>
+    <string name="action__reset">Zurücksetzen</string>
     <string name="action__reset_confirm_title">Zurücksetzung bestätigen</string>
     <string name="action__reset_confirm_message">Bist du sicher, dass du \"{name}\" zurücksetzen willst? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="action__discard">Verwerfen</string>
@@ -898,8 +1009,8 @@
     <string name="action__discard_confirm_message">Bist du sicher, dass du deine ungespeicherten Änderungen verwerfen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.</string>
     <string name="action__edit">Bearbeiten</string>
     <string name="action__export">Exportieren</string>
-    <string name="action__export_file">Datei importieren</string>
-    <string name="action__export_files">Dateien importieren</string>
+    <string name="action__export_file">Datei exportieren</string>
+    <string name="action__export_files">Dateien exportieren</string>
     <string name="action__import">Importieren</string>
     <string name="action__import_file">Datei importieren</string>
     <string name="action__import_files">Dateien importieren</string>
@@ -921,6 +1032,7 @@
     <string name="error__snackbar_message_template">Etwas ist schief gelaufen: {error_message}</string>
     <!-- General strings -->
     <string name="general__example_given" comment="This string is used where an example will be inserted in the {example} block. When translating, use the abbreviation used in your language for 'example given'.">z. B. {example}</string>
+    <string name="general__auto">Automatisch</string>
     <string name="general__no_browser_app_found_for_url">Keine Browseranwendung für die URL {url} gefunden</string>
     <string name="general__select_dropdown_value_placeholder">&#45; wählen &#45;</string>
     <string name="general__unlimited">Unbegrenzt</string>
@@ -1008,6 +1120,23 @@
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Bei Eingabe immer Ton abspielen, unabhängig von den Systemeinstellungen</string>
     <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Abhängig von den Systemeinstellungen dynamisch bei Eingabe vibrieren</string>
     <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Bei Eingabe immer vibrieren, unabhängig von den Systemeinstellungen</string>
+    <string name="enum__clipboard_sync_behavior__no_events">Nichts</string>
+    <string name="enum__clipboard_sync_behavior__no_events__description">In diese Richtung wird nichts abgeglichen. Textinhalte werden dabei nicht übertragen.</string>
+    <string name="enum__clipboard_sync_behavior__only_clear_events">Nur Löschen</string>
+    <string name="enum__clipboard_sync_behavior__only_clear_events__description">In diese Richtung wird nur das Löschen der Zwischenablage abgeglichen. Textinhalte werden dabei nicht übertragen.</string>
+    <string name="enum__clipboard_sync_behavior__only_set_events">Nur Kopieren</string>
+    <string name="enum__clipboard_sync_behavior__only_set_events__description">In diese Richtung werden nur neu kopierte Inhalte abgeglichen. Textinhalte werden dabei übertragen.</string>
+    <string name="enum__clipboard_sync_behavior__all_events">Alles</string>
+    <string name="enum__clipboard_sync_behavior__all_events__description">In diese Richtung werden sowohl neu kopierte Inhalte als auch das Löschen abgeglichen. Textinhalte werden dabei übertragen.</string>
+    <string name="enum__ime_window_mode__fixed">Angedockt</string>
+    <string name="enum__ime_window_mode__floating">Schwebend</string>
+    <string name="enum__keyboard_mode__characters">Buchstaben</string>
+    <string name="enum__keyboard_mode__symbols">Symbole</string>
+    <string name="enum__keyboard_mode__symbols2">Symbole 2</string>
+    <string name="enum__keyboard_mode__numeric">Ziffern</string>
+    <string name="enum__keyboard_mode__numeric_advanced">Ziffern (erweitert)</string>
+    <string name="enum__keyboard_mode__phone">Telefon</string>
+    <string name="enum__keyboard_mode__phone2">Telefon 2</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Nicht umgeschaltet</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Umgeschaltet (manuell)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Umgeschaltet (automatisch)</string>
@@ -1057,6 +1186,7 @@
     <string name="enum__swipe_action__move_cursor_end_of_page" comment="Enum value label">Bewege den Cursor zum Ende der Seite</string>
     <string name="enum__swipe_action__switch_to_clipboard_context" comment="Enum value label">Zwischenablage-Verlauf öffnen</string>
     <string name="enum__swipe_action__switch_to_editing_context">Textbearbeitung öffnen</string>
+    <string name="enum__swipe_action__switch_to_media_context">Emoji-Panel öffnen</string>
     <string name="enum__swipe_action__shift" comment="Enum value label">Umschalt</string>
     <string name="enum__swipe_action__redo" comment="Enum value label">Wiederherstellen</string>
     <string name="enum__swipe_action__undo" comment="Enum value label">Rückgängig</string>
@@ -1066,7 +1196,7 @@
     <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Wechsle zur vorherigen Tastatur</string>
     <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Wechsle zum vorherigen Subtyp</string>
     <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Wechsle zum nächsten Subtyp</string>
-    <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Smartbar sichtbarkeit umschalten</string>
+    <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Smartbar ein- oder ausblenden</string>
     <string name="enum__theme_mode__always_day" comment="Enum value label">Immer Tag</string>
     <string name="enum__theme_mode__always_night" comment="Enum value label">Immer Nacht</string>
     <string name="enum__theme_mode__follow_system" comment="Enum value label">System-Design folgen</string>
