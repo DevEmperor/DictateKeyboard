@@ -1962,6 +1962,7 @@
     <string name="dictate__history_hold_for_original">przytrzymaj, aby uzyskać oryginał</string>
     <string name="dictate__history_menu_summary">Odtwarzaj, wstawiaj ponownie i zarządzaj poprzednimi dyktowaniami</string>
     <string name="dictate__history_empty">Brak dyktowań — Twoje ostatnie dyktowania pojawią się tutaj.</string>
+    <string name="dictate__history_search_no_results">Żadne dyktowanie tego nie zawiera</string>
     <string name="dictate__history_enable_title">Zachowuj historię</string>
     <string name="dictate__history_enable_summary">Zapisuj dyktowania, aby później wstawić je ponownie lub przejrzeć.</string>
     <string name="dictate__history_audio_title">Zachowuj audio</string>

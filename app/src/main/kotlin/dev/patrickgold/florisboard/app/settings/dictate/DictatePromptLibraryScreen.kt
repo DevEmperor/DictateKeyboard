@@ -31,11 +31,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -45,7 +47,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,7 +74,9 @@ import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.florisboard.lib.compose.EmptyState
 import org.florisboard.lib.compose.FlorisIconButton
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.florisScrollbar
 import org.florisboard.lib.compose.florisDialogScroll
 import org.florisboard.lib.compose.stringRes
@@ -237,29 +240,16 @@ fun DictatePromptLibraryScreen() = FlorisScreen {
             when {
                 loading -> CenteredBox { CircularProgressIndicator() }
                 loadError -> CenteredBox {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(
-                            Icons.Default.CloudOff,
-                            contentDescription = null,
-                            modifier = Modifier.size(48.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    EmptyState(Icons.Default.CloudOff, stringRes(R.string.dictate__prompt_library_error)) {
+                        FlorisTonalButton(
+                            onClick = { scope.launch { refreshFromNetwork() } },
+                            icon = Icons.Default.Refresh,
+                            text = stringRes(R.string.dictate__prompt_library_retry),
                         )
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            text = stringRes(R.string.dictate__prompt_library_error),
-                            modifier = Modifier.padding(horizontal = 32.dp),
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        TextButton(onClick = { scope.launch { refreshFromNetwork() } }) {
-                            Text(stringRes(R.string.dictate__prompt_library_retry))
-                        }
                     }
                 }
                 filtered.isEmpty() -> CenteredBox {
-                    Text(
-                        text = stringRes(R.string.dictate__prompt_library_empty),
-                        modifier = Modifier.padding(horizontal = 32.dp),
-                    )
+                    EmptyState(Icons.Default.SearchOff, stringRes(R.string.dictate__prompt_library_empty))
                 }
                 else -> {
                     val listState = rememberLazyListState()
@@ -366,9 +356,12 @@ private fun LibraryRow(
                 tint = MaterialTheme.colorScheme.primary,
             )
         } else {
-            TextButton(onClick = onAdd, modifier = Modifier.padding(end = 8.dp)) {
-                Text(stringRes(R.string.dictate__prompt_library_add))
-            }
+            FlorisTonalButton(
+                onClick = onAdd,
+                modifier = Modifier.padding(end = 16.dp),
+                icon = Icons.Default.Add,
+                text = stringRes(R.string.dictate__prompt_library_add),
+            )
         }
     }
 }

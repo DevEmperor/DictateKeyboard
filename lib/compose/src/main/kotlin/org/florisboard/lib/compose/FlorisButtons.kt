@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
@@ -101,6 +102,39 @@ fun FlorisOutlinedButton(
         shape = shape,
         colors = colors,
         contentPadding = contentPadding,
+        onClick = onClick,
+    ) {
+        if (icon != null) {
+            Icon(
+                modifier = Modifier
+                    .padding(end = ButtonDefaults.IconSpacing)
+                    .size(ButtonDefaults.IconSize),
+                imageVector = icon,
+                contentDescription = null,
+            )
+        }
+        Text(text = text)
+    }
+}
+
+/**
+ * A button on a page or in a card, beside or below what it acts on. A [FlorisTextButton] there reads as a caption;
+ * that one is for dialogs, where the last line is known to be buttons.
+ */
+@Composable
+fun FlorisTonalButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    text: String,
+    enabled: Boolean = true,
+    colors: ButtonColors = ButtonDefaults.filledTonalButtonColors(),
+) {
+    FilledTonalButton(
+        modifier = modifier,
+        enabled = enabled,
+        colors = colors,
+        contentPadding = if (icon != null) ButtonDefaults.ButtonWithIconContentPadding else ButtonDefaults.ContentPadding,
         onClick = onClick,
     ) {
         if (icon != null) {

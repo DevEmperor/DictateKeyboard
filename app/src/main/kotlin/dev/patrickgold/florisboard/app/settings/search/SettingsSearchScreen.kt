@@ -10,7 +10,6 @@
 
 package dev.patrickgold.florisboard.app.settings.search
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -21,7 +20,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
@@ -54,7 +55,9 @@ import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.Preference
 import kotlinx.coroutines.launch
 import org.florisboard.lib.android.AndroidVersion
+import org.florisboard.lib.compose.EmptyState
 import org.florisboard.lib.compose.FlorisIconButton
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.stringRes
 
 /** Title resources shown as quick "Popular" shortcuts when the search box is still empty. */
@@ -184,13 +187,10 @@ fun SettingsSearchScreen() = FlorisScreen {
                     }
                 }
                 Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                    Text(
+                    FlorisTonalButton(
+                        onClick = { scope.launch { SettingsSearchHistory.clear(prefs) } },
+                        icon = Icons.Default.DeleteSweep,
                         text = stringRes(R.string.settings__search__clear_recent),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .clickable { scope.launch { SettingsSearchHistory.clear(prefs) } }
-                            .padding(vertical = 4.dp),
                     )
                 }
             }
@@ -200,12 +200,7 @@ fun SettingsSearchScreen() = FlorisScreen {
                 ResultRow(entry, onClick = { open(entry) })
             }
         } else if (results.isEmpty()) {
-            Text(
-                text = stringRes(R.string.settings__search__no_results),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(24.dp),
-            )
+            EmptyState(Icons.Default.SearchOff, stringRes(R.string.settings__search__no_results))
         } else {
             // Group results under their top-level section (the breadcrumb root).
             var lastGroup: Int? = null

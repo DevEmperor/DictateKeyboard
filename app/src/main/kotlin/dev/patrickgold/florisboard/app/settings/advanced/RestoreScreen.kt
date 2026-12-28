@@ -439,7 +439,7 @@ fun RestoreScreen() = FlorisScreen {
     bottomBar {
         FlorisButtonBar {
             ButtonBarSpacer()
-            ButtonBarTextButton(
+            ButtonBarOutlinedButton(
                 onClick = {
                     restoreWorkspace?.close()
                     navController.navigateUp()

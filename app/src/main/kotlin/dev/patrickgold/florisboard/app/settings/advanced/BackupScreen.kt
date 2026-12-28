@@ -437,7 +437,7 @@ fun BackupScreen() = FlorisScreen {
     bottomBar {
         FlorisButtonBar {
             ButtonBarSpacer()
-            ButtonBarTextButton(
+            ButtonBarOutlinedButton(
                 onClick = {
                     backupWorkspace?.close()
                     navController.popBackStack()

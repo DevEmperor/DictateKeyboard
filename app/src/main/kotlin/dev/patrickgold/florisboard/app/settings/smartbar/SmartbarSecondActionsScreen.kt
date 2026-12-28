@@ -30,12 +30,12 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +65,7 @@ import dev.patrickgold.florisboard.ime.text.key.KeyCode
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.florisScrollbar
 import org.florisboard.lib.compose.header
 import org.florisboard.lib.compose.stringRes
@@ -229,9 +230,12 @@ private fun HeaderLine(armedName: String?, onCancel: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            TextButton(onClick = onCancel) {
-                Text(stringRes(R.string.action__cancel))
-            }
+            FlorisTonalButton(
+                onClick = onCancel,
+                modifier = Modifier.padding(top = 8.dp),
+                icon = Icons.Default.Close,
+                text = stringRes(R.string.action__cancel),
+            )
         }
     }
 }

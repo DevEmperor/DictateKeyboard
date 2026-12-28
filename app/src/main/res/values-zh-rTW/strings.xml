@@ -2661,6 +2661,7 @@
     <string name="dictate__history_hold_for_original" comment="Hint in the history panel: long-press a row to insert the raw transcript">長按可插入原文</string>
     <string name="dictate__history_menu_summary" comment="Summary for the history entry in Dictate settings">重播、重新插入與管理過去的語音輸入</string>
     <string name="dictate__history_empty" comment="Shown when no dictations have been recorded yet">尚無語音輸入紀錄 —— 你最近的語音輸入會顯示在這裡。</string>
+    <string name="dictate__history_search_no_results" comment="Shown when no dictation in the history contains what was typed">沒有包含該內容的語音輸入</string>
     <string name="dictate__history_enable_title" comment="Toggle: capture finished dictations into the history">保留紀錄</string>
     <string name="dictate__history_enable_summary" comment="Short summary for the keep-a-history toggle">記錄語音輸入內容，以便日後重新插入或檢視。</string>
     <string name="dictate__history_audio_title" comment="Toggle: also keep the source audio of each dictation">保留音訊</string>

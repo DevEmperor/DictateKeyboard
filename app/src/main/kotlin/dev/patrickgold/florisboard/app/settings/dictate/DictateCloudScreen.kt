@@ -81,6 +81,7 @@ import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.stringRes
 import java.text.DateFormat
 import java.util.Date
@@ -809,9 +810,12 @@ private fun DeviceRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        TextButton(enabled = enabled, onClick = onSignOut) {
-            Text(stringRes(R.string.dictate__cloud_devices_sign_out))
-        }
+        FlorisTonalButton(
+            onClick = onSignOut,
+            modifier = Modifier.padding(start = 8.dp),
+            text = stringRes(R.string.dictate__cloud_devices_sign_out),
+            enabled = enabled,
+        )
     }
 }
 

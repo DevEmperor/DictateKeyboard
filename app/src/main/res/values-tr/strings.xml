@@ -1919,6 +1919,7 @@
     <string name="dictate__history_hold_for_original">orijinal için basılı tutun</string>
     <string name="dictate__history_menu_summary">Geçmiş dikteleri yeniden oynatın, tekrar ekleyin ve yönetin</string>
     <string name="dictate__history_empty">Henüz dikte yok — son dikteleriniz burada görünecek.</string>
+    <string name="dictate__history_search_no_results">Bunu içeren bir dikte yok</string>
     <string name="dictate__history_enable_title">Geçmişi tut</string>
     <string name="dictate__history_enable_summary">Daha sonra yeniden eklemek veya incelemek için dikteleri kaydet.</string>
     <string name="dictate__history_audio_title">Sesi tut</string>

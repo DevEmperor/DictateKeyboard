@@ -38,6 +38,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CloudDownload
@@ -92,6 +93,7 @@ import dev.patrickgold.florisboard.dictate.data.prompts.snippetBodyOf
 import dev.patrickgold.florisboard.dictate.snippet.SnippetTriggers
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import dev.patrickgold.florisboard.lib.compose.SwitchRow
+import org.florisboard.lib.compose.EmptyState
 import org.florisboard.lib.compose.FlorisIconButton
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import dev.patrickgold.jetpref.material.ui.JetPrefListItem
@@ -250,10 +252,7 @@ fun DictatePromptsScreen(
                         .weight(1f),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        modifier = Modifier.padding(horizontal = 32.dp),
-                        text = stringRes(R.string.dictate__prompts_empty),
-                    )
+                    EmptyState(Icons.Default.AutoFixHigh, stringRes(R.string.dictate__prompts_empty))
                 }
             } else {
                 LazyColumn(

@@ -20,10 +20,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,6 +49,7 @@ import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.Preference
 import kotlinx.coroutines.launch
+import org.florisboard.lib.compose.EmptyState
 import org.florisboard.lib.compose.stringRes
 
 /**
@@ -137,11 +138,7 @@ fun DictateAddProviderScreen() = FlorisScreen {
             )
         }
         if (shown.isEmpty() && (query.isNotBlank() || filters.isNotEmpty())) {
-            Text(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
-                text = stringRes(R.string.dictate__providers_add_none),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            EmptyState(Icons.Default.SearchOff, stringRes(R.string.dictate__providers_add_none))
         }
 
         // Outside the search and the filters on purpose: a server of one's own can be anything, so no

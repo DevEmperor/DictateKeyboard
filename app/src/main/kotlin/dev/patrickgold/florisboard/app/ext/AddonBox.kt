@@ -33,7 +33,7 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
 import org.florisboard.lib.compose.FlorisOutlinedBox
-import org.florisboard.lib.compose.FlorisTextButton
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.defaultFlorisOutlinedBox
 import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.kotlin.curlyFormat
@@ -54,10 +54,10 @@ fun ImportExtensionBox(navController: NavController) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 6.dp),
+                .padding(horizontal = 12.dp, vertical = 4.dp),
         ) {
             Spacer(modifier = Modifier.weight(1f))
-            FlorisTextButton(
+            FlorisTonalButton(
                 onClick = {
                     navController.navigate(Routes.Ext.Import(ExtensionImportScreenType.EXT_ANY, null))
                 },
@@ -77,7 +77,8 @@ fun AddonManagementReferenceBox(
     FlorisOutlinedBox(
         modifier = Modifier.defaultFlorisOutlinedBox(),
         title = stringRes(id = R.string.ext__addon_management_box__managing_placeholder).curlyFormat(
-            "extensions" to type.let { stringRes(id = it.titleResId).lowercase() }
+            // As it is written: in lower case it was "Verwalte design-erweiterungen" in German.
+            "extensions" to stringRes(id = type.titleResId)
         )
     ) {
         Text(
@@ -88,10 +89,10 @@ fun AddonManagementReferenceBox(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 6.dp),
+                .padding(horizontal = 12.dp, vertical = 4.dp),
         ) {
             Spacer(modifier = Modifier.weight(1f))
-            FlorisTextButton(
+            FlorisTonalButton(
                 onClick = {
                     val route = Routes.Ext.List(type, showUpdate = true)
                     navController.navigate(

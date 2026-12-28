@@ -25,15 +25,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Celebration
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Notes
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -70,6 +73,8 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Date
 import java.util.Locale
+import org.florisboard.lib.compose.EmptyState
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.stringRes
 
 /**
@@ -106,7 +111,7 @@ fun DictateStatsScreen() = FlorisScreen {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (dictations <= 0L) {
-                EmptyState()
+                EmptyState(Icons.Default.Insights, stringRes(R.string.dictate__stats_empty))
                 return@Column
             }
 
@@ -181,12 +186,13 @@ fun DictateStatsScreen() = FlorisScreen {
                     textAlign = TextAlign.Center,
                 )
             }
-            TextButton(
+            FlorisTonalButton(
                 onClick = { showResetDialog = true },
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringRes(R.string.dictate__stats_reset), color = MaterialTheme.colorScheme.error)
-            }
+                icon = Icons.Default.RestartAlt,
+                text = stringRes(R.string.dictate__stats_reset),
+                colors = ButtonDefaults.filledTonalButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            )
         }
 
         if (showResetDialog) {
@@ -332,22 +338,6 @@ private fun ActivityCard(bars: List<DictateStats.DayBar>) {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun EmptyState() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-    ) {
-        Text(
-            stringRes(R.string.dictate__stats_empty),
-            modifier = Modifier.fillMaxWidth().padding(24.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
     }
 }
 

@@ -56,7 +56,7 @@ import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.material.ui.JetPrefListItem
 import org.florisboard.lib.android.showLongToastSync
 import org.florisboard.lib.compose.FlorisOutlinedBox
-import org.florisboard.lib.compose.FlorisTextButton
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.defaultFlorisOutlinedBox
 import org.florisboard.lib.compose.rippleClickable
 import org.florisboard.lib.compose.stringRes
@@ -167,15 +167,15 @@ fun LanguagePackManagerScreen(action: LanguagePackManagerScreenAction?) = Floris
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 6.dp),
+                            .padding(horizontal = 12.dp, vertical = 4.dp),
                     ) {
-                        FlorisTextButton(
+                        FlorisTonalButton(
                             onClick = {
                                 languagePackExtToDelete = ext
                             },
                             icon = Icons.Default.Delete,
                             text = stringRes(R.string.action__delete),
-                            colors = ButtonDefaults.textButtonColors(
+                            colors = ButtonDefaults.filledTonalButtonColors(
                                 contentColor = MaterialTheme.colorScheme.error,
                             ),
                         )

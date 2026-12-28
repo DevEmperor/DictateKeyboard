@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DragIndicator
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,7 +38,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
@@ -63,6 +63,7 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.ui.LegacyEditAction
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.stringRes
 import kotlin.math.roundToInt
 
@@ -225,11 +226,11 @@ fun LegacyActionRowSetting() {
             }
         }
 
-        TextButton(
+        FlorisTonalButton(
             onClick = { items.clear(); items.addAll(LegacyEditAction.DEFAULT); persist() },
-            modifier = Modifier.padding(top = 4.dp),
-        ) {
-            Text(stringRes(R.string.dictate__legacy_action_row_reset))
-        }
+            modifier = Modifier.padding(top = 8.dp),
+            icon = Icons.Default.RestartAlt,
+            text = stringRes(R.string.dictate__legacy_action_row_reset),
+        )
     }
 }

@@ -149,7 +149,7 @@ fun ExtensionImportScreen(type: ExtensionImportScreenType, initUuid: String?) = 
     bottomBar {
         FlorisButtonBar {
             ButtonBarSpacer()
-            ButtonBarTextButton(
+            ButtonBarOutlinedButton(
                 text = stringRes(R.string.action__cancel),
             ) {
                 importResult?.getOrNull()?.close()

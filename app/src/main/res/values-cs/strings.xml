@@ -1961,6 +1961,7 @@
     <string name="dictate__history_hold_for_original">podržte pro originál</string>
     <string name="dictate__history_menu_summary">Přehrávejte, znovu vkládejte a spravujte minulá diktování</string>
     <string name="dictate__history_empty">Zatím žádná diktování — vaše nedávná diktování se zobrazí zde.</string>
+    <string name="dictate__history_search_no_results">Žádné diktování to neobsahuje</string>
     <string name="dictate__history_enable_title">Uchovávat historii</string>
     <string name="dictate__history_enable_summary">Zaznamenávat diktování pro pozdější vložení nebo prohlížení.</string>
     <string name="dictate__history_audio_title">Uchovávat zvuk</string>

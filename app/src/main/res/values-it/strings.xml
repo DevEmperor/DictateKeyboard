@@ -1728,6 +1728,7 @@
     <string name="dictate__history_hold_for_original">tieni premuto per l\'originale</string>
     <string name="dictate__history_menu_summary">Riproduci, reinserisci e gestisci le dettature passate</string>
     <string name="dictate__history_empty">Ancora nessuna dettatura — le tue dettature recenti appariranno qui.</string>
+    <string name="dictate__history_search_no_results">Nessuna dettatura contiene questo</string>
     <string name="dictate__history_enable_title">Mantieni una cronologia</string>
     <string name="dictate__history_enable_summary">Registra le dettature per reinserirle o rivederle in seguito.</string>
     <string name="dictate__history_audio_title">Mantieni l\'audio</string>

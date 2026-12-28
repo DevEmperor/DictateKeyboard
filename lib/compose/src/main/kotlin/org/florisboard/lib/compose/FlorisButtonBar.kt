@@ -27,9 +27,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -91,20 +91,18 @@ class FlorisButtonBarScope(rowScope: RowScope) : RowScope by rowScope {
         }
     }
 
+    /** The way out beside the [ButtonBarButton]: quieter, but still something to press. */
     @Composable
-    fun ButtonBarTextButton(
+    fun ButtonBarOutlinedButton(
         text: String,
         modifier: Modifier = Modifier,
         enabled: Boolean = true,
         icon: ImageVector? = null,
         onClick: () -> Unit,
     ) {
-        TextButton(
+        OutlinedButton(
             modifier = modifier.padding(start = 16.dp),
             enabled = enabled,
-            colors = ButtonDefaults.textButtonColors(
-                contentColor = MaterialTheme.colorScheme.primary,
-            ),
             onClick = onClick,
         ) {
             if (icon != null) {

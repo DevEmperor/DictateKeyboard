@@ -45,7 +45,7 @@ import dev.patrickgold.florisboard.lib.ext.ExtensionComponentName
 import dev.patrickgold.florisboard.lib.ext.ExtensionMeta
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.FlorisOutlinedBox
-import org.florisboard.lib.compose.FlorisTextButton
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.stringRes
 
 @Composable
@@ -118,21 +118,21 @@ fun ExtensionComponentView(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 6.dp),
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
             ) {
                 if (onDeleteBtnClick != null) {
-                    FlorisTextButton(
+                    FlorisTonalButton(
                         onClick = onDeleteBtnClick,
                         icon = Icons.Default.Delete,
                         text = stringRes(R.string.action__delete),
-                        colors = ButtonDefaults.textButtonColors(
+                        colors = ButtonDefaults.filledTonalButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 if (onEditBtnClick != null) {
-                    FlorisTextButton(
+                    FlorisTonalButton(
                         onClick = onEditBtnClick,
                         icon = Icons.Default.Edit,
                         text = stringRes(R.string.action__edit),

@@ -59,7 +59,7 @@ import dev.patrickgold.jetpref.datastore.ui.PreferenceGroup
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
 import kotlinx.serialization.json.Json
-import org.florisboard.lib.compose.FlorisWarningCard
+import org.florisboard.lib.compose.FlorisInfoCard
 import org.florisboard.lib.compose.florisDialogScroll
 import org.florisboard.lib.compose.stringRes
 
@@ -126,7 +126,8 @@ fun LocalizationScreen() = FlorisScreen {
         PreferenceGroup(title = stringRes(R.string.settings__localization__group_subtypes__label)) {
             val subtypes by subtypeManager.subtypesFlow.collectAsState()
             if (subtypes.isEmpty()) {
-                FlorisWarningCard(
+                // Nothing is wrong here: the keyboard works, in English.
+                FlorisInfoCard(
                     modifier = Modifier.padding(all = 8.dp),
                     text = stringRes(R.string.settings__localization__subtype_no_subtypes_configured_warning),
                 )

@@ -24,6 +24,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -49,9 +50,14 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.DriveFolderUpload
 import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.FileUpload
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material3.CircularProgressIndicator
@@ -61,7 +67,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -103,7 +108,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.florisboard.lib.compose.EmptyState
 import org.florisboard.lib.compose.FlorisIconButton
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.florisDialogScroll
 import org.florisboard.lib.compose.stringRes
 
@@ -276,11 +283,12 @@ fun DictateHistoryScreen() = FlorisScreen {
 
             if (filtered.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = stringRes(R.string.dictate__history_empty),
-                        modifier = Modifier.padding(horizontal = 32.dp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    if (entries.isEmpty()) {
+                        EmptyState(Icons.Default.History, stringRes(R.string.dictate__history_empty))
+                    } else {
+                        // It is the search that found nothing. This used to say that there are no dictations.
+                        EmptyState(Icons.Default.SearchOff, stringRes(R.string.dictate__history_search_no_results))
+                    }
                 }
             } else {
                 val listState = rememberLazyListState()
@@ -508,22 +516,27 @@ private fun ExportDialog(
                     MaterialTheme.colorScheme.onSurfaceVariant
                 },
             )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onPick) {
-                    Text(
-                        stringRes(
-                            if (folderSet) {
-                                R.string.dictate__history_export_change
-                            } else {
-                                R.string.dictate__history_export_choose
-                            }
-                        )
-                    )
-                }
+            FlowRow(
+                modifier = Modifier.padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FlorisTonalButton(
+                    onClick = onPick,
+                    icon = Icons.Default.FolderOpen,
+                    text = stringRes(
+                        if (folderSet) {
+                            R.string.dictate__history_export_change
+                        } else {
+                            R.string.dictate__history_export_choose
+                        }
+                    ),
+                )
                 if (folderSet) {
-                    TextButton(onClick = onDisconnect) {
-                        Text(stringRes(R.string.dictate__history_export_disconnect))
-                    }
+                    FlorisTonalButton(
+                        onClick = onDisconnect,
+                        icon = Icons.Default.LinkOff,
+                        text = stringRes(R.string.dictate__history_export_disconnect),
+                    )
                 }
             }
 
@@ -558,9 +571,13 @@ private fun ExportDialog(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 } else {
-                    TextButton(onClick = onExportAll, enabled = folderWritable) {
-                        Text(stringRes(R.string.dictate__history_export_all))
-                    }
+                    FlorisTonalButton(
+                        onClick = onExportAll,
+                        modifier = Modifier.padding(top = 4.dp),
+                        icon = Icons.Default.FileUpload,
+                        text = stringRes(R.string.dictate__history_export_all),
+                        enabled = folderWritable,
+                    )
                 }
                 result?.let {
                     Text(

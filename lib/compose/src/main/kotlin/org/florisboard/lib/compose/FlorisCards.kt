@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -129,8 +130,8 @@ fun FlorisErrorCard(
 ) {
     FlorisSimpleCard(
         modifier = modifier,
-        backgroundColor = Color.Red,
-        contentColor = Color.White,
+        backgroundColor = MaterialTheme.colorScheme.errorContainer,
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
         onClick = onClick,
         icon = if (showIcon) ({ Icon(
             modifier = Modifier
@@ -152,10 +153,13 @@ fun FlorisWarningCard(
     contentPadding: PaddingValues = FlorisCardDefaults.ContentPadding,
     onClick: (() -> Unit)? = null,
 ) {
+    // Material has no colour for "careful". These are amber in the tones it uses for its error container, so the two
+    // cards look related; pure yellow with black on it was the brightest thing in a dark settings page.
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     FlorisSimpleCard(
         modifier = modifier,
-        backgroundColor = Color.Yellow,
-        contentColor = Color.Black,
+        backgroundColor = if (dark) Color(0xFF5C4200) else Color(0xFFFFDF9E),
+        contentColor = if (dark) Color(0xFFFFDF9E) else Color(0xFF261A00),
         onClick = onClick,
         icon = if (showIcon) ({ Icon(
             modifier = Modifier

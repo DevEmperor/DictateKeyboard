@@ -350,7 +350,7 @@ fun SubtypeEditorScreen(id: Long?) = FlorisScreen {
     bottomBar {
         FlorisButtonBar {
             ButtonBarSpacer()
-            ButtonBarTextButton(text = stringRes(R.string.action__cancel)) {
+            ButtonBarOutlinedButton(text = stringRes(R.string.action__cancel)) {
                 navController.popBackStack()
             }
             ButtonBarButton(text = stringRes(R.string.action__save)) {

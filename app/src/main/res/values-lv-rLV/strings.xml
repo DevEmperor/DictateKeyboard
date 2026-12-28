@@ -1887,6 +1887,7 @@
     <string name="dictate__history_hold_for_original">turiet, lai iegūtu oriģinālu</string>
     <string name="dictate__history_menu_summary">Atskaņot, ievietot atkārtoti un pārvaldīt iepriekšējos diktējumus</string>
     <string name="dictate__history_empty">Vēl nav diktējumu — jūsu nesenie diktējumi parādīsies šeit.</string>
+    <string name="dictate__history_search_no_results">Neviens diktējums to nesatur</string>
     <string name="dictate__history_enable_title">Saglabāt vēsturi</string>
     <string name="dictate__history_enable_summary">Reģistrē diktējumus, lai tos vēlāk ievietotu atkārtoti vai pārskatītu.</string>
     <string name="dictate__history_audio_title">Saglabāt audio</string>

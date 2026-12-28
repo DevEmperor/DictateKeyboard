@@ -20,6 +20,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -54,6 +57,8 @@ import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.florisboard.lib.compose.EmptyState
+import org.florisboard.lib.compose.FlorisTonalButton
 import org.florisboard.lib.compose.pluralsRes
 import org.florisboard.lib.compose.stringRes
 
@@ -135,11 +140,7 @@ fun LearnedWordsScreen() = FlorisScreen {
         }
 
         if (entries.isEmpty()) {
-            Text(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp),
-                text = stringRes(R.string.settings__learned__empty),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            EmptyState(Icons.AutoMirrored.Filled.MenuBook, stringRes(R.string.settings__learned__empty))
             return@content
         }
 
@@ -160,13 +161,11 @@ fun LearnedWordsScreen() = FlorisScreen {
                     .padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.End,
             ) {
-                TextButton(onClick = { confirmForgetAll = true }) {
-                    Icon(Icons.Default.DeleteSweep, contentDescription = null)
-                    Text(
-                        modifier = Modifier.padding(start = 8.dp),
-                        text = stringRes(R.string.settings__learned__forget_all),
-                    )
-                }
+                FlorisTonalButton(
+                    onClick = { confirmForgetAll = true },
+                    icon = Icons.Default.DeleteSweep,
+                    text = stringRes(R.string.settings__learned__forget_all),
+                )
             }
         }
 
@@ -238,11 +237,7 @@ fun LearnedWordsScreen() = FlorisScreen {
             // Reachable by emptying the stage you are standing in, rather than by navigating here — so
             // it needs its own wording: "nothing learned yet" is plainly false while the other stages
             // are full, and the device showed exactly that after promoting the last suggested word.
-            Text(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp),
-                text = stringRes(R.string.settings__learned__empty_stage),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            EmptyState(Icons.AutoMirrored.Filled.MenuBook, stringRes(R.string.settings__learned__empty_stage))
             return@content
         }
         Row(
@@ -251,13 +246,11 @@ fun LearnedWordsScreen() = FlorisScreen {
                 .padding(horizontal = 16.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.End,
         ) {
-            TextButton(onClick = { confirmForget = words }) {
-                Icon(Icons.Default.DeleteSweep, contentDescription = null)
-                Text(
-                    modifier = Modifier.padding(start = 8.dp),
-                    text = stringRes(R.string.settings__learned__forget_tier),
-                )
-            }
+            FlorisTonalButton(
+                onClick = { confirmForget = words },
+                icon = Icons.Default.DeleteSweep,
+                text = stringRes(R.string.settings__learned__forget_tier),
+            )
         }
         for (entry in words) {
             LearnedWordRow(
@@ -412,7 +405,8 @@ private fun LearnedWordRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        // Darker than the other cards here, or the button on it is the same grey as the card.
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
     ) {
         Row(
             modifier = Modifier
@@ -448,15 +442,21 @@ private fun LearnedWordRow(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-            if (!entry.promoted) {
-                TextButton(onClick = onPromote) {
-                    Text(stringRes(R.string.settings__learned__add_now))
+                // Below rather than beside: the label is a sentence in most languages, and left the word itself
+                // two or three letters per line.
+                if (!entry.promoted) {
+                    FlorisTonalButton(
+                        onClick = onPromote,
+                        modifier = Modifier.padding(top = 4.dp),
+                        icon = Icons.Default.Add,
+                        text = stringRes(R.string.settings__learned__add_now),
+                    )
                 }
             }
             IconButton(onClick = onForget) {
                 Icon(
-                    imageVector = Icons.Default.DeleteSweep,
+                    // One word. The sweeping one above the list takes them all.
+                    imageVector = Icons.Default.DeleteOutline,
                     contentDescription = stringRes(R.string.settings__learned__forget),
                 )
             }

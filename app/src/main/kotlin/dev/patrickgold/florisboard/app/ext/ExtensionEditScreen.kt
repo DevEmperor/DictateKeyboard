@@ -325,7 +325,7 @@ private fun EditScreen(
     bottomBar {
         FlorisButtonBar {
             ButtonBarSpacer()
-            ButtonBarTextButton(text = stringRes(R.string.action__cancel)) {
+            ButtonBarOutlinedButton(text = stringRes(R.string.action__cancel)) {
                 handleBackPress()
             }
             ButtonBarButton(text = stringRes(R.string.action__save)) {
@@ -482,7 +482,7 @@ private fun ManageMetaDataScreen(
     bottomBar {
         FlorisButtonBar {
             ButtonBarSpacer()
-            ButtonBarTextButton(text = stringRes(R.string.action__cancel)) {
+            ButtonBarOutlinedButton(text = stringRes(R.string.action__cancel)) {
                 handleBackPress()
             }
             ButtonBarButton(text = stringRes(R.string.action__apply)) {
@@ -750,7 +750,7 @@ private fun <T : ExtensionComponent> CreateComponentScreen(
     bottomBar {
         FlorisButtonBar {
             ButtonBarSpacer()
-            ButtonBarTextButton(text = stringRes(R.string.action__cancel)) {
+            ButtonBarOutlinedButton(text = stringRes(R.string.action__cancel)) {
                 handleBackPress()
             }
             ButtonBarButton(

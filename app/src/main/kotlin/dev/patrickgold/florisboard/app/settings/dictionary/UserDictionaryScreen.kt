@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
@@ -71,6 +72,7 @@ import kotlinx.coroutines.withContext
 import org.florisboard.lib.android.showLongToast
 import org.florisboard.lib.android.showLongToastSync
 import org.florisboard.lib.android.stringRes
+import org.florisboard.lib.compose.EmptyState
 import org.florisboard.lib.compose.FlorisIconButton
 import org.florisboard.lib.compose.rippleClickable
 import org.florisboard.lib.compose.florisDialogScroll
@@ -345,10 +347,9 @@ fun UserDictionaryScreen(type: UserDictionaryType) = FlorisScreen {
         LazyColumn {
             if (languageList.isEmpty()) {
                 item {
-                    Text(
-                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
+                    EmptyState(
+                        icon = Icons.AutoMirrored.Filled.MenuBook,
                         text = stringRes(R.string.settings__udm__no_words_in_dictionary),
-                        fontStyle = FontStyle.Italic,
                     )
                 }
             }

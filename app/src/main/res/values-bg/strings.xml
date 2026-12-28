@@ -1939,6 +1939,7 @@
     <string name="dictate__history_hold_for_original">задръжте за оригинала</string>
     <string name="dictate__history_menu_summary">Възпроизвеждане, повторно вмъкване и управление на минали диктовки</string>
     <string name="dictate__history_empty">Все още няма диктовки — последните ви диктовки ще се показват тук.</string>
+    <string name="dictate__history_search_no_results">Няма диктовка, която да съдържа това</string>
     <string name="dictate__history_enable_title">Пазене на история</string>
     <string name="dictate__history_enable_summary">Записване на диктовки за повторно вмъкване или преглед по-късно.</string>
     <string name="dictate__history_audio_title">Пазене на аудио</string>
