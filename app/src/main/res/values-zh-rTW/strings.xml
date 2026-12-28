@@ -2543,11 +2543,18 @@
     <string name="dictate__haptic_feedback_title" comment="Setting: vibrate on dictation state changes">觸覺回饋</string>
     <string name="dictate__haptic_feedback_summary" comment="Summary for the haptic feedback setting">開始／停止錄音、轉錄完成及改寫時震動提示。</string>
     <string name="dictate__remember_last_dictation_title" comment="Setting: keep the last dictation so it can be re-inserted">記住最後一次語音輸入</string>
-    <string name="dictate__remember_last_dictation_summary" comment="Summary explaining the re-insert safety net">保留最近一次語音輸入的內容，讓浮動按鈕可以復原，經典版面也能重新插入。</string>
+    <string name="dictate__remember_last_dictation_summary" comment="Summary explaining the re-insert safety net">方便你復原或再次插入</string>
     <string name="dictate__group_speech" comment="Group heading on the Dictate settings page: AI providers, languages, recording">語音辨識</string>
     <string name="dictate__group_text" comment="Group heading on the Dictate settings page: what happens to the recognised text (formatting, rewording, output)">你的文字</string>
     <string name="dictate__group_where" comment="Group heading on the Dictate settings page: floating button, classic layout, watch">在哪裡使用語音輸入</string>
     <string name="dictate__group_dictations" comment="Group heading on the Dictate settings page: history, statistics, transcribe a file">你的語音輸入</string>
+    <string name="dictate__recording_group_start" comment="Group heading on the Recording page: hold to record, instant recording, real-time, long-form">語音輸入</string>
+    <string name="dictate__recording_group_mic" comment="Group heading on the Recording page: audio source, Bluetooth">麥克風</string>
+    <string name="dictate__recording_group_during" comment="Group heading on the Recording page: indicator, pause other audio, screen awake, vibration">錄音時</string>
+    <string name="dictate__recording_group_prepare" comment="Group heading on the Recording page: what is done to the audio first (skip silence, trim pauses, speed up)">轉錄之前</string>
+    <string name="dictate__output_group_insert" comment="Group heading on the Output page: instant output, typing speed, auto-enter">插入</string>
+    <string name="dictate__output_group_text" comment="Group heading on the Output page: paragraphs, final full stop, first letter">句子與段落</string>
+    <string name="dictate__output_group_after" comment="Group heading on the Output page: resend button, remember last dictation">語音輸入之後</string>
 
     <!-- Dictate main screen pipeline groups -->
     <string name="dictate__transcription_group" comment="Group title for the transcription (speech-to-text) stage on the main Dictate screen">轉錄（語音 → 文字）</string>

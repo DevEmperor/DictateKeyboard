@@ -1418,11 +1418,18 @@
     <string name="dictate__floating_button_badge_new">Neu</string>
 
     <string name="dictate__providers_summary_both">Transkription: {transcription} · Umformulieren: {rewording}</string>
-    <string name="dictate__remember_last_dictation_summary">Behält dein letztes Diktat, damit der schwebende Knopf es rückgängig machen und das klassische Layout es erneut einfügen kann.</string>
+    <string name="dictate__remember_last_dictation_summary">Damit du es rückgängig machen oder noch einmal einfügen kannst</string>
     <string name="dictate__group_speech">Spracherkennung</string>
     <string name="dictate__group_text">Dein Text</string>
     <string name="dictate__group_where">Wo du diktierst</string>
     <string name="dictate__group_dictations">Deine Diktate</string>
+    <string name="dictate__recording_group_start">Diktieren</string>
+    <string name="dictate__recording_group_mic">Mikrofon</string>
+    <string name="dictate__recording_group_during">Während der Aufnahme</string>
+    <string name="dictate__recording_group_prepare">Vor dem Transkribieren</string>
+    <string name="dictate__output_group_insert">Einfügen</string>
+    <string name="dictate__output_group_text">Sätze und Absätze</string>
+    <string name="dictate__output_group_after">Nach dem Diktat</string>
     <string name="dictate__remember_last_dictation_title">Letztes Diktat merken</string>
     <string name="dictate__panel_title">KI-Prompts</string>
     <string name="dictate__panel_no_prompts">Noch keine Prompts. Füge welche in den Dictate-Einstellungen unter „Umformulieren\" hinzu.</string>
