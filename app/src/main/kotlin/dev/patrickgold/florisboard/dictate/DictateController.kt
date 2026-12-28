@@ -5694,25 +5694,18 @@ object DictateController {
         prefs.dictate.providerAccounts.get().getOrEmpty(ProviderRegistry.LOCAL.id)
 
     /**
-     * The transcription model to run for [account], resolving the on-device special case: the local
-     * provider holds two picks (#233), and if the user only installed a streaming model, batch paths —
-     * real-time off, long-form, the floating button — must use that one instead of failing with
-     * "no model downloaded".
+     * The transcription model to run for [account], which on the phone itself is one of two picks:
+     * [LocalModelManager.inUse].
      */
     private fun transcriptionModelFor(
         context: Context,
         account: ProviderAccount,
         preset: ProviderPreset,
         fallback: String = "",
-    ): String {
-        val chosen = account.transcriptionModel.takeIf { it.isNotBlank() }
-            ?: preset.defaultTranscriptionModel
-            ?: fallback
-        if (preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE) return chosen
-        if (chosen.isNotBlank() && LocalModelManager.isInstalled(context, chosen)) return chosen
-        return account.realtimeModel.takeIf {
-            it.isNotBlank() && LocalModelManager.isInstalled(context, it)
-        } ?: chosen
+    ): String = if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
+        LocalModelManager.inUse(context, account)
+    } else {
+        account.transcriptionModel.takeIf { it.isNotBlank() } ?: preset.defaultTranscriptionModel ?: fallback
     }
 
     /** The active rewording provider's stored credentials (keyring). */

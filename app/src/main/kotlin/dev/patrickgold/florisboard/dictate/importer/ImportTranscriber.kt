@@ -23,6 +23,7 @@ import dev.patrickgold.florisboard.dictate.audio.SpeechGate
 import dev.patrickgold.florisboard.dictate.customWordList
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.dictateProxyConfig
+import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.LocalTranscriptionProvider
 import dev.patrickgold.florisboard.dictate.provider.OpenAiCompatibleClient
 import dev.patrickgold.florisboard.dictate.provider.ProviderAccount
@@ -119,7 +120,7 @@ object ImportTranscriber {
         val account = accountFor(prefs)
         val preset = presetFor(account)
         val onDevice = preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE
-        val model = account.transcriptionModel.ifBlank { preset.defaultTranscriptionModel ?: "" }
+        val model = modelFor(appContext, account)
 
         // Only announced when it is really about to happen: a short voice note has nothing to unpack,
         // and naming a step that takes no time is how "Preparing…" got its reputation.
@@ -365,6 +366,13 @@ object ImportTranscriber {
     /** The provider this import uses: the one configured for transcription, like every other path. */
     fun accountFor(prefs: FlorisPreferenceModel): ProviderAccount =
         prefs.dictate.providerAccounts.get().getOrEmpty(prefs.dictate.transcriptionProviderId.get())
+
+    /** The model it transcribes with, which on the phone itself depends on what is on disk. */
+    fun modelFor(context: Context, account: ProviderAccount): String {
+        val preset = presetFor(account)
+        if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) return LocalModelManager.inUse(context, account)
+        return account.transcriptionModel.ifBlank { preset.defaultTranscriptionModel ?: "" }
+    }
 
     fun presetFor(account: ProviderAccount) = when {
         account.isCustom -> ProviderRegistry.custom(account.customBaseUrl, realtime = account.customRealtime)

@@ -86,6 +86,16 @@ class LocalModelActivationTest {
     }
 
     @Test
+    fun `the model in use is the one-shot one, or the live one where that is all there is`() {
+        val account = ProviderAccount(providerId = local, transcriptionModel = batch, realtimeModel = live)
+        assertEquals(batch, LocalModelActivation.modelInUse(account, installed(batch, live)))
+        assertEquals(live, LocalModelActivation.modelInUse(account, installed(live)))
+        assertEquals(batch, LocalModelActivation.modelInUse(account, installed()))
+        val default = ProviderRegistry.LOCAL.defaultTranscriptionModel
+        assertEquals(default, LocalModelActivation.modelInUse(ProviderAccount(providerId = local), installed()))
+    }
+
+    @Test
     fun `a blank pick counts as the default model when that is on disk`() {
         val default = ProviderRegistry.LOCAL.defaultTranscriptionModel!!
         val other = LocalModelCatalog.all.first { !it.isStreaming && it.id != default }.id

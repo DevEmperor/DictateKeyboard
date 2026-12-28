@@ -44,6 +44,10 @@ object LocalModelManager {
     fun isInstalled(context: Context, modelId: String): Boolean =
         LocalTranscriptionProvider.isInstalled(context, modelId)
 
+    /** The model a recording is read with when the on-device engine transcribes; see [LocalModelActivation.modelInUse]. */
+    fun inUse(context: Context, account: ProviderAccount): String =
+        LocalModelActivation.modelInUse(account) { isInstalled(context, it) }
+
     /** Ids of all catalog models currently installed on disk. */
     fun installedIds(context: Context): List<String> =
         LocalModelCatalog.all.map { it.id }.filter { isInstalled(context, it) }

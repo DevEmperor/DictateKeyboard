@@ -50,6 +50,20 @@ object LocalModelActivation {
     }
 
     /**
+     * The model that reads a finished recording on the phone, [account] being the on-device one.
+     *
+     * It holds two picks (#233), and someone who only has the live model still records in one go: with real-time
+     * off, from the floating button, from a shared file, from the watch. All of those then use the live one, rather
+     * than reporting that no model is there. The one-shot pick is the answer when neither is on disk, being the
+     * one an error message should name.
+     */
+    fun modelInUse(account: ProviderAccount, isModelInstalled: (String) -> Boolean): String {
+        val oneShot = account.transcriptionModel.ifBlank { ProviderRegistry.LOCAL.defaultTranscriptionModel.orEmpty() }
+        if (oneShot.isNotBlank() && isModelInstalled(oneShot)) return oneShot
+        return account.realtimeModel.takeIf { it.isNotBlank() && isModelInstalled(it) } ?: oneShot
+    }
+
+    /**
      * What changes now that [modelId] has been downloaded, or null when everything stays as it is.
      * [isModelInstalled] answers for the models that were there before it.
      *
