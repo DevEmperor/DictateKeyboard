@@ -2553,6 +2553,12 @@
     <string name="dictate__remember_last_dictation_title" comment="Setting: keep the last dictation so it can be re-inserted">Remember last dictation</string>
     <string name="dictate__remember_last_dictation_summary" comment="Summary explaining the re-insert safety net">Keep your last dictation so the floating button can undo it and the classic layout can re-insert it.</string>
 
+    <!-- Group headings on the Dictate, Recording and Output settings pages -->
+    <string name="dictate__group_speech" comment="Group heading on the Dictate settings page: AI providers, languages, recording">Speech recognition</string>
+    <string name="dictate__group_text" comment="Group heading on the Dictate settings page: what happens to the recognised text (formatting, rewording, output)">Your text</string>
+    <string name="dictate__group_where" comment="Group heading on the Dictate settings page: floating button, classic layout, watch">Where you dictate</string>
+    <string name="dictate__group_dictations" comment="Group heading on the Dictate settings page: history, statistics, transcribe a file">Your dictations</string>
+
     <!-- Dictate main screen pipeline groups -->
     <string name="dictate__transcription_group" comment="Group title for the transcription (speech-to-text) stage on the main Dictate screen">Transcription (speech → text)</string>
     <string name="dictate__formatting_title" comment="Title for the formatting &amp; vocabulary settings sub-screen">Formatting &amp; vocabulary</string>

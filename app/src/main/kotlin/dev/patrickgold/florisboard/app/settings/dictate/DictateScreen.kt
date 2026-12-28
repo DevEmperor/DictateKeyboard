@@ -101,6 +101,9 @@ import dev.patrickgold.florisboard.dictate.provider.LocalModelDownloads
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.provider.ProviderAccounts
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
+import dev.patrickgold.florisboard.dictate.provider.RewordingBlocker
+import dev.patrickgold.florisboard.dictate.provider.rewordingBlocker
+import dev.patrickgold.florisboard.dictate.provider.rewordingKeyFor
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import org.florisboard.lib.compose.florisDialogScroll
 import org.florisboard.lib.compose.stringRes
@@ -137,138 +140,160 @@ fun DictateScreen() = FlorisScreen {
         val rewordingName = remember(rewordingProviderId, accounts) {
             providerDisplayName(rewordingProviderId, accounts)
         }
-
-        Preference(
-            icon = Icons.Default.Insights,
-            modifier = Modifier.settingsSearchAnchor("dictate__stats_title"),
-            title = stringRes(R.string.dictate__stats_title),
-            summary = stringRes(R.string.dictate__stats_menu_summary),
-            onClick = { navController.navigate(Routes.Settings.DictateStats) },
-        )
-        Preference(
-            icon = Icons.Default.History,
-            modifier = Modifier.settingsSearchAnchor("dictate__history_title"),
-            title = stringRes(R.string.dictate__history_title),
-            summary = stringRes(R.string.dictate__history_menu_summary),
-            onClick = { navController.navigate(Routes.Settings.DictateHistory) },
-        )
-
-        // "Transcribe a file" (issue #301): the same screen a share lands on, reached from inside.
-        // Deliberately the system picker rather than a browser of our own — SAF is better at it than
-        // we would ever be, and it reopens where it was last used, which was the actual request in
-        // discussion #300 (a folder of Signal voice messages).
-        val importContext = LocalContext.current
-        val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) importContext.startActivity(TranscribeShareActivity.intentFor(importContext, uri))
+        val rewordingSetUp = remember(rewordingProviderId, transcriptionProviderId, accounts) {
+            isRewordingSetUp(rewordingProviderId, transcriptionProviderId, accounts)
         }
-        Preference(
-            icon = Icons.Default.AudioFile,
-            modifier = Modifier.settingsSearchAnchor("dictate__import_menu"),
-            title = stringRes(R.string.dictate__import_menu),
-            summary = stringRes(R.string.dictate__import_menu_summary),
-            onClick = { importPicker.launch(TranscribeShareActivity.MIME_TYPES) },
-        )
 
         // Hub: each row opens a dedicated sub-screen (issue #153), keeping this landing page short and
         // scannable instead of one long list of every setting.
         //
-        // Who dictates and in which language comes first: those two are what somebody sets up once and
-        // then changes when something is wrong, while the layout is a matter of taste that most people
-        // never touch.
-        Preference(
-            icon = Icons.Default.Cloud,
-            modifier = Modifier.settingsSearchAnchor("dictate__providers_title"),
-            title = stringRes(R.string.dictate__providers_title),
-            summary = if (rewordingEnabled && transcriptionName != rewordingName) {
-                stringRes(
-                    R.string.dictate__providers_summary_both,
-                    "transcription" to transcriptionName,
-                    "rewording" to rewordingName,
-                )
-            } else {
-                stringRes(R.string.dictate__providers_summary, "provider" to transcriptionName)
-            },
-            onClick = { navController.navigate(Routes.Settings.DictateProviders) },
-        )
+        // In the order a dictation runs through them: what hears it, what becomes of the text, where else it can
+        // be started, and what is left of it afterwards. The last group used to come first, although nobody has a
+        // history before setting up who listens.
+        PreferenceGroup(title = stringRes(R.string.dictate__group_speech)) {
+            Preference(
+                icon = Icons.Default.Cloud,
+                modifier = Modifier.settingsSearchAnchor("dictate__providers_title"),
+                title = stringRes(R.string.dictate__providers_title),
+                summary = if (rewordingEnabled && rewordingSetUp && transcriptionName != rewordingName) {
+                    stringRes(
+                        R.string.dictate__providers_summary_both,
+                        "transcription" to transcriptionName,
+                        "rewording" to rewordingName,
+                    )
+                } else {
+                    stringRes(R.string.dictate__providers_summary, "provider" to transcriptionName)
+                },
+                onClick = { navController.navigate(Routes.Settings.DictateProviders) },
+            )
 
-        val selectionRaw by prefs.dictate.inputLanguages.collectAsState()
-        val detectLabel = stringRes(R.string.dictate__language_detect)
-        val languagesSummary = remember(selectionRaw, detectLabel) {
-            DictateLanguages.parseSelection(selectionRaw).joinToString(", ") {
-                if (it.code == DictateLanguages.DETECT) detectLabel else it.displayName()
+            val selectionRaw by prefs.dictate.inputLanguages.collectAsState()
+            val detectLabel = stringRes(R.string.dictate__language_detect)
+            val languagesSummary = remember(selectionRaw, detectLabel) {
+                DictateLanguages.parseSelection(selectionRaw).joinToString(", ") {
+                    if (it.code == DictateLanguages.DETECT) detectLabel else it.displayName()
+                }
             }
+            Preference(
+                icon = Icons.Default.Translate,
+                modifier = Modifier.settingsSearchAnchor("dictate__languages_title"),
+                title = stringRes(R.string.dictate__languages_title),
+                summary = languagesSummary,
+                onClick = { navController.navigate(Routes.Settings.DictateLanguages) },
+            )
+            Preference(
+                icon = Icons.Default.Mic,
+                modifier = Modifier.settingsSearchAnchor("dictate__recording_group"),
+                title = stringRes(R.string.dictate__recording_group),
+                summary = stringRes(R.string.dictate__recording_menu_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateRecording) },
+            )
         }
-        Preference(
-            icon = Icons.Default.Translate,
-            modifier = Modifier.settingsSearchAnchor("dictate__languages_title"),
-            title = stringRes(R.string.dictate__languages_title),
-            summary = languagesSummary,
-            onClick = { navController.navigate(Routes.Settings.DictateLanguages) },
-        )
 
-        // Dictation layout: its own category (issue #199) — the classic keyboard-less layout toggle
-        // today, with more layout options to follow. Kept out of Output, because it changes the whole
-        // keyboard rather than how text is inserted.
-        Preference(
-            icon = Icons.Default.Dialpad,
-            modifier = Modifier.settingsSearchAnchor("dictate__layout_title"),
-            title = stringRes(R.string.dictate__layout_title),
-            summary = stringRes(R.string.dictate__layout_menu_summary),
-            onClick = { navController.navigate(Routes.Settings.DictateLayout) },
-        )
+        PreferenceGroup(title = stringRes(R.string.dictate__group_text)) {
+            Preference(
+                icon = Icons.Default.Spellcheck,
+                modifier = Modifier.settingsSearchAnchor("dictate__formatting_title"),
+                title = stringRes(R.string.dictate__formatting_title),
+                summary = stringRes(R.string.dictate__formatting_menu_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateFormatting) },
+            )
+            Preference(
+                icon = Icons.Default.AutoAwesome,
+                modifier = Modifier.settingsSearchAnchor("dictate__rewording_title"),
+                title = stringRes(R.string.dictate__rewording_title),
+                summary = stringRes(
+                    when {
+                        !rewordingEnabled -> R.string.dictate__rewording_summary_off
+                        // Someone who dictates offline has no provider that could reword. "On" was not true there.
+                        !rewordingSetUp -> R.string.dictate__providers_status_unconfigured
+                        else -> R.string.dictate__rewording_summary_on
+                    },
+                ),
+                onClick = { navController.navigate(Routes.Settings.DictateRewording) },
+            )
+            Preference(
+                icon = Icons.Default.Keyboard,
+                modifier = Modifier.settingsSearchAnchor("dictate__output_group"),
+                title = stringRes(R.string.dictate__output_group),
+                summary = stringRes(R.string.dictate__output_menu_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateOutput) },
+            )
+        }
 
-        Preference(
-            icon = Icons.Default.Spellcheck,
-            modifier = Modifier.settingsSearchAnchor("dictate__formatting_title"),
-            title = stringRes(R.string.dictate__formatting_title),
-            summary = stringRes(R.string.dictate__formatting_menu_summary),
-            onClick = { navController.navigate(Routes.Settings.DictateFormatting) },
-        )
+        PreferenceGroup(title = stringRes(R.string.dictate__group_where)) {
+            // The floating button keeps its own screen (issue #88).
+            Preference(
+                icon = Icons.Default.Adjust,
+                modifier = Modifier.settingsSearchAnchor("dictate__floating_button_enable_title"),
+                title = stringRes(R.string.dictate__floating_button_enable_title),
+                summary = stringRes(R.string.dictate__floating_button_enable_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateFloatingButton) },
+            )
+            // Its own category (issue #199), kept out of Output because it changes the whole keyboard rather than
+            // how text is inserted.
+            Preference(
+                icon = Icons.Default.Dialpad,
+                modifier = Modifier.settingsSearchAnchor("dictate__layout_title"),
+                title = stringRes(R.string.dictate__layout_title),
+                summary = stringRes(R.string.dictate__layout_menu_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateLayout) },
+            )
+            Preference(
+                icon = Icons.Default.Watch,
+                modifier = Modifier.settingsSearchAnchor("dictate__wear_title"),
+                title = stringRes(R.string.dictate__wear_title),
+                summary = stringRes(R.string.dictate__wear_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateWear) },
+            )
+        }
 
-        Preference(
-            icon = Icons.Default.AutoAwesome,
-            modifier = Modifier.settingsSearchAnchor("dictate__rewording_title"),
-            title = stringRes(R.string.dictate__rewording_title),
-            summary = stringRes(
-                if (rewordingEnabled) R.string.dictate__rewording_summary_on
-                else R.string.dictate__rewording_summary_off,
-            ),
-            onClick = { navController.navigate(Routes.Settings.DictateRewording) },
-        )
-
-        Preference(
-            icon = Icons.Default.Mic,
-            modifier = Modifier.settingsSearchAnchor("dictate__recording_group"),
-            title = stringRes(R.string.dictate__recording_group),
-            summary = stringRes(R.string.dictate__recording_menu_summary),
-            onClick = { navController.navigate(Routes.Settings.DictateRecording) },
-        )
-
-        Preference(
-            icon = Icons.Default.Keyboard,
-            modifier = Modifier.settingsSearchAnchor("dictate__output_group"),
-            title = stringRes(R.string.dictate__output_group),
-            summary = stringRes(R.string.dictate__output_menu_summary),
-            onClick = { navController.navigate(Routes.Settings.DictateOutput) },
-        )
-
-        // The floating button keeps its own screen (issue #88).
-        Preference(
-            icon = Icons.Default.Adjust,
-            modifier = Modifier.settingsSearchAnchor("dictate__floating_button_enable_title"),
-            title = stringRes(R.string.dictate__floating_button_enable_title),
-            summary = stringRes(R.string.dictate__floating_button_enable_summary),
-            onClick = { navController.navigate(Routes.Settings.DictateFloatingButton) },
-        )
-
-        Preference(
-            icon = Icons.Default.Watch,
-            modifier = Modifier.settingsSearchAnchor("dictate__wear_title"),
-            title = stringRes(R.string.dictate__wear_title),
-            summary = stringRes(R.string.dictate__wear_summary),
-            onClick = { navController.navigate(Routes.Settings.DictateWear) },
-        )
+        PreferenceGroup(title = stringRes(R.string.dictate__group_dictations)) {
+            Preference(
+                icon = Icons.Default.History,
+                modifier = Modifier.settingsSearchAnchor("dictate__history_title"),
+                title = stringRes(R.string.dictate__history_title),
+                summary = stringRes(R.string.dictate__history_menu_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateHistory) },
+            )
+            Preference(
+                icon = Icons.Default.Insights,
+                modifier = Modifier.settingsSearchAnchor("dictate__stats_title"),
+                title = stringRes(R.string.dictate__stats_title),
+                summary = stringRes(R.string.dictate__stats_menu_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateStats) },
+            )
+            // "Transcribe a file" (issue #301): the same screen a share lands on, reached from inside.
+            // Deliberately the system picker rather than a browser of our own — SAF is better at it than
+            // we would ever be, and it reopens where it was last used, which was the actual request in
+            // discussion #300 (a folder of Signal voice messages).
+            val importContext = LocalContext.current
+            val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                if (uri != null) importContext.startActivity(TranscribeShareActivity.intentFor(importContext, uri))
+            }
+            Preference(
+                icon = Icons.Default.AudioFile,
+                modifier = Modifier.settingsSearchAnchor("dictate__import_menu"),
+                title = stringRes(R.string.dictate__import_menu),
+                summary = stringRes(R.string.dictate__import_menu_summary),
+                onClick = { importPicker.launch(TranscribeShareActivity.MIME_TYPES) },
+            )
+        }
     }
+}
+
+/**
+ * Whether the rewording provider has the key it needs. Without one it is only the default nobody chose, and naming
+ * it in the settings ("Rewording: OpenAI") told people who dictate offline that something runs which does not.
+ */
+internal fun isRewordingSetUp(rewordingId: String, transcriptionId: String, accounts: ProviderAccounts): Boolean {
+    val account = accounts.getOrEmpty(rewordingId)
+    val preset = when {
+        account.isCustom -> ProviderRegistry.custom(account.customBaseUrl, realtime = account.customRealtime)
+        else -> ProviderRegistry.byId(account.providerId) ?: ProviderRegistry.OPENAI
+    }
+    val key = rewordingKeyFor(account, accounts.getOrEmpty(transcriptionId))
+    return rewordingBlocker(account, preset, key) != RewordingBlocker.NO_KEY
 }
 
 /**

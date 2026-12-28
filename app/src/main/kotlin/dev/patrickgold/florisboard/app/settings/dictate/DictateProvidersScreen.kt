@@ -198,6 +198,11 @@ fun DictateProvidersScreen() = FlorisScreen {
             ProviderListing.transcriptionChoices(accounts, selectedId = "", isInstalled).map { it.first },
         )
 
+        // Someone who dictates offline never chose a rewording provider: the default has no key and is not theirs.
+        val rewordingSetUp = remember(activeRewordingId, activeTranscriptionId, accounts) {
+            isRewordingSetUp(activeRewordingId, activeTranscriptionId, accounts)
+        }
+
         // The provider currently being edited in the dialog (null = closed).
         var editingId by remember { mutableStateOf<String?>(null) }
         // Set when the editor was opened by the setup wizard to *create* an endpoint. Someone who adds a
@@ -259,20 +264,26 @@ fun DictateProvidersScreen() = FlorisScreen {
             // trailing info "i" on this row (same pattern as the Punctuation/Style prompt info).
             RewordingProviderPreference(
                 entries = buildList {
+                    val selected = activeRewordingId.takeIf { rewordingSetUp }.orEmpty()
                     ProviderRegistry.presets
                         .filter { it.capabilities.chat }
-                        .filter { ProviderListing.isPickable(it, accounts, activeRewordingId, isInstalled) }
+                        .filter { ProviderListing.isPickable(it, accounts, selected, isInstalled) }
                         .forEach { add(it.id to it.displayName) }
                     customAccounts.forEach { add(it.providerId to ProviderListing.customLabel(it)) }
                 },
                 showInfo = accounts.getOrEmpty(activeTranscriptionId).transcriptionViaChat,
+                setUp = rewordingSetUp,
             )
         }
 
         PreferenceGroup(title = stringRes(R.string.dictate__providers_manage_group)) {
             val keySet = stringRes(R.string.dictate__providers_status_key_set)
             val noKey = stringRes(R.string.dictate__providers_status_no_key)
-            val activeIds = setOfNotNull(activeTranscriptionId, activeRewordingId, effectiveFallbackId)
+            val activeIds = setOfNotNull(
+                activeTranscriptionId,
+                activeRewordingId.takeIf { rewordingSetUp },
+                effectiveFallbackId,
+            )
 
             // The user's own providers only, with on-device and Dictate Cloud always among them (see
             // [ProviderListing.isListed]); the other presets wait behind "Add a provider" at the end.
@@ -451,7 +462,7 @@ fun DictateProvidersScreen() = FlorisScreen {
 
 
 @Composable
-private fun RewordingProviderPreference(entries: List<Pair<String, String>>, showInfo: Boolean) {
+private fun RewordingProviderPreference(entries: List<Pair<String, String>>, showInfo: Boolean, setUp: Boolean) {
     val prefs by FlorisPreferenceStore
     val navController = LocalNavController.current
     val scope = rememberCoroutineScope()
@@ -463,7 +474,11 @@ private fun RewordingProviderPreference(entries: List<Pair<String, String>>, sho
         icon = Icons.Default.SmartToy,
         modifier = Modifier.settingsSearchAnchor("dictate__providers_active_rewording"),
         title = stringRes(R.string.dictate__providers_active_rewording),
-        summary = entries.firstOrNull { it.first == selectedId }?.second ?: selectedId,
+        summary = if (setUp) {
+            entries.firstOrNull { it.first == selectedId }?.second ?: selectedId
+        } else {
+            stringRes(R.string.dictate__providers_status_unconfigured)
+        },
         // Trailing info "i" (only while single-call is active), mirroring the Punctuation/Style prompt.
         trailing = if (showInfo) {
             {
@@ -481,13 +496,14 @@ private fun RewordingProviderPreference(entries: List<Pair<String, String>>, sho
     )
 
     if (open) {
-        var sel by remember { mutableStateOf(selectedId) }
+        // Nothing is ticked while the default nobody set up is all there is.
+        var sel by remember { mutableStateOf(if (setUp) selectedId else "") }
         JetPrefAlertDialog(
             title = stringRes(R.string.dictate__providers_active_rewording),
             confirmLabel = stringRes(R.string.action__ok),
             dismissLabel = stringRes(R.string.action__cancel),
             onConfirm = {
-                scope.launch { prefs.dictate.rewordingProviderId.set(sel) }
+                if (sel.isNotEmpty()) scope.launch { prefs.dictate.rewordingProviderId.set(sel) }
                 open = false
             },
             onDismiss = { open = false },

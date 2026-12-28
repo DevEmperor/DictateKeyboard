@@ -1242,6 +1242,10 @@
     <string name="dictate__longform_incomplete_in_history">Texte incomplet, enregistrement dans l’Historique</string>
     <string name="dictate__providers_summary_both">Transcription : {transcription} · Reformulation : {rewording}</string>
     <string name="dictate__remember_last_dictation_summary">Conserve votre dernière dictée pour que le bouton flottant puisse l’annuler et que la disposition classique puisse la réinsérer.</string>
+    <string name="dictate__group_speech">Reconnaissance vocale</string>
+    <string name="dictate__group_text">Votre texte</string>
+    <string name="dictate__group_where">Où vous dictez</string>
+    <string name="dictate__group_dictations">Vos dictées</string>
     <string name="dictate__remember_last_dictation_title">Mémoriser la dernière dictée</string>
     <string name="changelog__v4_2_0">• NOUVEAU : bouton de dictée flottant — dictez directement dans n’importe quelle appli, même avec un autre clavier actif. Choisissez parmi trois styles (Pilule, Anneau, Sphère), regardez une forme d’onde en direct pendant que vous parlez, déplacez-le partout avec l’alignement sur les bords, définissez sa couleur et sa taille, et appuyez longuement pour reformuler. Activez-le dans Réglages ▸ Dictate ▸ Bouton flottant.\n• NOUVEAU : Google Gemini — utilisez votre propre clé API AI Studio pour la transcription et la reformulation.\n• Les prompts apparaissent désormais par défaut dans une rangée permanente au-dessus des touches.\n• Insertion de texte plus fiable dans les applis, y compris les navigateurs et autres claviers.</string>
     <string name="setup__floating_button__btn">Configurer le bouton flottant</string>

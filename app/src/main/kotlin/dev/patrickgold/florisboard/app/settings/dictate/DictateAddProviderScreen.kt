@@ -85,7 +85,11 @@ fun DictateAddProviderScreen() = FlorisScreen {
         var filters by remember { mutableStateOf(emptySet<ProviderListing.Filter>()) }
         var editingId by remember { mutableStateOf<String?>(null) }
 
-        val activeIds = setOf(transcriptionId, rewordingId)
+        // The same rule as on the providers page, or a preset that is only the unused default would be on neither.
+        val activeIds = setOfNotNull(
+            transcriptionId,
+            rewordingId.takeIf { isRewordingSetUp(rewordingId, transcriptionId, accounts) },
+        )
         val shown = ProviderRegistry.presets
             .filterNot { ProviderListing.isListed(it, accounts, activeIds, isInstalled) }
             .filter { ProviderListing.matches(it, query, filters) }
