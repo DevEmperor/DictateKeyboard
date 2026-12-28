@@ -88,11 +88,14 @@ fun SnyggText(
     // (issue #342). Plain auto-size takes the largest size that fits in any number of lines, which breaks
     // "mfg" into "mf" over "g".
     autoSizeOneLineRatio: Float? = null,
+    // With [autoSizeMinRatio]: the text shrinks until no word of it is broken over two lines, which plain
+    // auto-size does not mind — a tile then says "Transcriptio" over "n provider".
+    autoSizeWholeWords: Boolean = false,
     text: String,
 ) {
     ProvideSnyggStyle(elementName, attributes, selector) { style ->
         val themedSize = style.fontSize().scaledBy(fontSizeMultiplier)
-        val autoSize = autoSizeFor(themedSize, autoSizeMinRatio, autoSizeOneLineRatio)
+        val autoSize = autoSizeFor(themedSize, autoSizeMinRatio, autoSizeOneLineRatio, autoSizeWholeWords)
         Text(
             modifier = modifier
                 .snyggMargin(style)
@@ -146,12 +149,18 @@ private fun TextUnit.scaledBy(factor: Float): TextUnit {
  * because the theme resolved a size the arithmetic cannot use (the same malformed-theme case
  * [finiteOrUnspecified] exists for; a NaN bound would crash Compose on measure).
  */
-internal fun autoSizeFor(size: TextUnit, minRatio: Float?, oneLineRatio: Float? = null): TextAutoSize? {
+internal fun autoSizeFor(
+    size: TextUnit,
+    minRatio: Float?,
+    oneLineRatio: Float? = null,
+    wholeWords: Boolean = false,
+): TextAutoSize? {
     if (minRatio == null || minRatio <= 0f || minRatio >= 1f) return null
     val max = size.finiteOrUnspecified()
     if (!max.isSpecified) return null
     val min = (max * minRatio).finiteOrUnspecified()
     if (!min.isSpecified) return null
+    if (wholeWords && max.isSp) return WholeWordsAutoSize(maxFontSize = max, minFontSize = min)
     if (oneLineRatio != null && oneLineRatio > minRatio && oneLineRatio < 1f && max.isSp) {
         return OneLineFirstAutoSize(maxFontSize = max, oneLineMinFontSize = max * oneLineRatio, minFontSize = min)
     }
@@ -181,28 +190,69 @@ class OneLineFirstAutoSize(
         } ?: minFontSize.value).sp
     }
 
-    /** The largest half-point size in [low]..[high] that [fits], or null if not even [low] does. */
-    private inline fun largestFitting(low: Float, high: Float, fits: (Float) -> Boolean): Float? {
-        var lo = 0
-        var hi = ((high - low) / STEP).toInt()
-        if (!fits(low)) return null
-        while (lo < hi) {
-            val mid = (lo + hi + 1) / 2
-            if (fits(low + mid * STEP)) lo = mid else hi = mid - 1
-        }
-        return low + lo * STEP
-    }
-
     override fun equals(other: Any?): Boolean = other is OneLineFirstAutoSize &&
         other.maxFontSize == maxFontSize && other.oneLineMinFontSize == oneLineMinFontSize &&
         other.minFontSize == minFontSize
 
     override fun hashCode(): Int = (maxFontSize.hashCode() * 31 + oneLineMinFontSize.hashCode()) * 31 + minFontSize.hashCode()
-
-    private companion object {
-        const val STEP = 0.5f
-    }
 }
+
+/**
+ * Auto-size that shrinks a text until every line of it ends between two words. Where not even
+ * [minFontSize] manages that, the text is as big as it can be without being cut off: smaller letters
+ * that are broken all the same would have been for nothing. Sizes in sp only.
+ */
+class WholeWordsAutoSize(
+    private val maxFontSize: TextUnit,
+    private val minFontSize: TextUnit,
+) : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
+        largestFitting(minFontSize.value, maxFontSize.value) { size ->
+            val layout = performLayout(constraints, text, size.sp)
+            !layout.hasVisualOverflow &&
+                (0 until layout.lineCount - 1).none { breaksWord(text.text, layout.getLineEnd(it)) }
+        }?.let { return it.sp }
+        return (largestFitting(minFontSize.value, maxFontSize.value) { size ->
+            !performLayout(constraints, text, size.sp).hasVisualOverflow
+        } ?: minFontSize.value).sp
+    }
+
+    override fun equals(other: Any?): Boolean = other is WholeWordsAutoSize &&
+        other.maxFontSize == maxFontSize && other.minFontSize == minFontSize
+
+    override fun hashCode(): Int = maxFontSize.hashCode() * 31 + minFontSize.hashCode()
+}
+
+private const val AUTO_SIZE_STEP = 0.5f
+
+/** The largest half-point size in [low]..[high] that [fits], or null if not even [low] does. */
+private inline fun largestFitting(low: Float, high: Float, fits: (Float) -> Boolean): Float? {
+    var lo = 0
+    var hi = ((high - low) / AUTO_SIZE_STEP).toInt()
+    if (!fits(low)) return null
+    while (lo < hi) {
+        val mid = (lo + hi + 1) / 2
+        if (fits(low + mid * AUTO_SIZE_STEP)) lo = mid else hi = mid - 1
+    }
+    return low + lo * AUTO_SIZE_STEP
+}
+
+/** Whether a line ending at [offset] of [text] tears a word apart, in a script that has words to tear. */
+internal fun breaksWord(text: String, offset: Int): Boolean {
+    if (offset <= 0 || offset >= text.length) return false
+    val before = text.codePointBefore(offset)
+    val after = text.codePointAt(offset)
+    return Character.isLetterOrDigit(before) && Character.isLetterOrDigit(after) &&
+        Character.UnicodeScript.of(before) !in ScriptsWithoutSpaces &&
+        Character.UnicodeScript.of(after) !in ScriptsWithoutSpaces
+}
+
+/** These may end a line after any letter, or do so between words nobody marked. */
+private val ScriptsWithoutSpaces = setOf(
+    Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA,
+    Character.UnicodeScript.HANGUL, Character.UnicodeScript.BOPOMOFO, Character.UnicodeScript.THAI,
+    Character.UnicodeScript.LAO, Character.UnicodeScript.KHMER, Character.UnicodeScript.MYANMAR,
+)
 
 @Preview
 @Composable

@@ -15,7 +15,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * The shrink-to-fit range a themed size turns into (issue #346).
@@ -69,6 +71,35 @@ class SnyggTextAutoSizeTest {
             TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = 20.sp, stepSize = 0.5.sp),
             autoSizeFor(20.sp, 0.3f, oneLineRatio = 1f),
         )
+    }
+
+    @Test
+    fun `whole words are a search of their own`() {
+        assertEquals(
+            WholeWordsAutoSize(maxFontSize = 12.sp, minFontSize = 9.sp),
+            autoSizeFor(12.sp, 0.75f, wholeWords = true),
+        )
+        assertNull(autoSizeFor(12.sp, null, wholeWords = true))
+        assertNull(autoSizeFor(Float.NaN.sp, 0.75f, wholeWords = true))
+    }
+
+    @Test
+    fun `a word is broken where a line ends inside it`() {
+        val label = "Transcription provider"
+        assertTrue(breaksWord(label, "Transcriptio".length))
+        assertFalse(breaksWord(label, "Transcription".length))
+        assertFalse(breaksWord(label, "Transcription ".length))
+        assertFalse(breaksWord(label, label.length))
+        // A hyphen is a place to break at.
+        assertFalse(breaksWord("Spracheingabe-Anbieter", "Spracheingabe-".length))
+        assertTrue(breaksWord("Поставщик", 4))
+    }
+
+    @Test
+    fun `scripts without spaces have no words to break`() {
+        assertFalse(breaksWord("语音转写服务", 2))
+        assertFalse(breaksWord("文字起こし", 3))
+        assertFalse(breaksWord("ผู้ให้บริการ", 6))
     }
 
     @Test

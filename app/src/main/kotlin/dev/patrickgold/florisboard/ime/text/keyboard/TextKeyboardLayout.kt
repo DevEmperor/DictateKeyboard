@@ -348,6 +348,12 @@ fun TextKeyboardLayout(
     }
 }
 
+/** How far the label of a key that switches layouts ("?123") may shrink to fit a narrow key. */
+private const val SWITCH_LABEL_MIN_RATIO = 0.55f
+
+/** The same for the language on the space bar, which is small to begin with. */
+private const val SPACE_LABEL_MIN_RATIO = 0.75f
+
 @Composable
 private fun TextKeyButton(
     key: TextKey,
@@ -396,17 +402,20 @@ private fun TextKeyButton(
                     }
                 }
             }
-            // Only a character key's label: the space bar's language name keeps ellipsizing as before.
-            val shrink = if (key.computedData.type == KeyType.CHARACTER && key.computedData.code != KeyCode.SPACE) {
-                labelShrinkRatio(customLabel)
-            } else {
-                null
+            val isCharacter = key.computedData.type == KeyType.CHARACTER && key.computedData.code != KeyCode.SPACE
+            val shrink = when {
+                // The language name gives way a little on a narrow space bar, and ellipsizes only after that.
+                key.computedData.code == KeyCode.SPACE -> SPACE_LABEL_MIN_RATIO.takeIf { customLabel.length > 1 }
+                // "?123" and its kind get smaller where the key is narrow — the floating and the one-handed
+                // keyboard said "?" there — and stay on one line, they are too short to be told apart by half.
+                !isCharacter -> SWITCH_LABEL_MIN_RATIO.takeIf { customLabel.length > 1 }
+                else -> labelShrinkRatio(customLabel)
             }
             SnyggText(
                 modifier = Modifier
                     .wrapContentSize()
                     .align(if (isTelPadKey) BiasAlignment(-0.5f, 0f) else Alignment.Center),
-                maxLines = shrink?.let { LONG_LABEL_MAX_LINES },
+                maxLines = shrink?.let { if (isCharacter) LONG_LABEL_MAX_LINES else 1 },
                 autoSizeMinRatio = shrink,
                 autoSizeOneLineRatio = shrink?.let { LONG_LABEL_ONE_LINE_RATIO },
                 textAlign = shrink?.let { TextAlign.Center },
