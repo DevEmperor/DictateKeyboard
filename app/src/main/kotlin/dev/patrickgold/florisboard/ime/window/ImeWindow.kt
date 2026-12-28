@@ -74,8 +74,8 @@ import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.clipboard.ClipboardInputLayout
 import dev.patrickgold.florisboard.ime.editor.EditingPanel
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
+import dev.patrickgold.florisboard.ime.keyboard.PanelEntrance
 import dev.patrickgold.florisboard.ime.keyboard.ProvideKeyboardRowBaseHeight
-import dev.patrickgold.florisboard.ime.keyboard.panelEntrance
 import dev.patrickgold.florisboard.ime.media.MediaInputLayout
 import dev.patrickgold.florisboard.ime.sheet.BottomSheetWindow
 import dev.patrickgold.florisboard.ime.text.TextInputLayout
@@ -314,7 +314,7 @@ private fun ImeInnerWindow() {
 @Composable
 private fun PanelSlot(content: @Composable () -> Unit) {
     ProvideActualLayoutDirection {
-        Box(modifier = Modifier.panelEntrance()) { content() }
+        PanelEntrance(content)
     }
 }
 

@@ -12,11 +12,16 @@ package dev.patrickgold.florisboard.ime.keyboard
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
@@ -61,6 +66,12 @@ private fun rememberEntrance(durationMs: Int): State<Float> {
 }
 
 /**
+ * Whether the panel this stands in has come to rest. For what a panel does not need to be seen, but would
+ * stand still for on its way up if it were done right away.
+ */
+val LocalPanelArrived = staticCompositionLocalOf<State<Boolean>> { mutableStateOf(true) }
+
+/**
  * A panel comes up over the keys it replaces instead of being there from one frame to the next. Only the
  * way in: back at the letters somebody wants to type, and a keyboard that takes its time about appearing
  * is slow, however nicely it does it.
@@ -69,12 +80,19 @@ private fun rememberEntrance(durationMs: Int): State<Float> {
  * never quite invisible, so that a first frame that stands for long is not an empty keyboard.
  */
 @Composable
-fun Modifier.panelEntrance(): Modifier {
+fun PanelEntrance(content: @Composable () -> Unit) {
     val entrance = rememberEntrance(PANEL_ENTRANCE_MS)
-    return graphicsLayer {
-        val shown = LinearOutSlowInEasing.transform(entrance.value)
-        alpha = 0.35f + 0.65f * shown
-        translationY = (1f - shown) * 32.dp.toPx()
+    val arrived = remember(entrance) { derivedStateOf { entrance.value >= 1f } }
+    CompositionLocalProvider(LocalPanelArrived provides arrived) {
+        Box(
+            modifier = Modifier.graphicsLayer {
+                val shown = LinearOutSlowInEasing.transform(entrance.value)
+                alpha = 0.35f + 0.65f * shown
+                translationY = (1f - shown) * 32.dp.toPx()
+            },
+        ) {
+            content()
+        }
     }
 }
 
@@ -86,7 +104,7 @@ fun rememberTileEntrance(): State<Float> = rememberEntrance(TILE_ENTRANCE_MS)
 fun Modifier.tileEntrance(entrance: State<Float>, turn: Float): Modifier = graphicsLayer {
     val start = (1f - TILE_SHARE) * turn.coerceIn(0f, 1f)
     val shown = FastOutSlowInEasing.transform(((entrance.value - start) / TILE_SHARE).coerceIn(0f, 1f))
-    // Faint before its turn rather than absent, for the same reason as [panelEntrance].
+    // Faint before its turn rather than absent, for the same reason as [PanelEntrance].
     alpha = 0.25f + 0.75f * shown
     scaleX = 0.7f + 0.3f * shown
     scaleY = scaleX

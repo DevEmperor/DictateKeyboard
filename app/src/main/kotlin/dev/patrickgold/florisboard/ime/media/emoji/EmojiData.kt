@@ -65,6 +65,9 @@ data class EmojiData(
             }
         }
 
+        /** The inventory if it has been loaded before, without waiting for it. The keyboard sees to that early on. */
+        fun loaded(path: String): EmojiData? = cache.get(path)
+
         /**
          * The inventory with the names and keywords of [locale]'s language filled in, so it can be
          * searched and suggested against (issue #274). Emojis the language has no annotation for keep an

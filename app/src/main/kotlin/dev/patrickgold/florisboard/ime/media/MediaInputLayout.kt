@@ -67,7 +67,11 @@ fun MediaInputLayout(
     val context = LocalContext.current
     val keyboardManager by context.keyboardManager()
 
-    var emojiLayoutDataMap by remember { mutableStateOf(EmojiData.Fallback) }
+    // At hand as a rule, see [EmojiData.loaded]. Arriving a frame later they had the whole panel built twice,
+    // the second time in the middle of its way up.
+    var emojiLayoutDataMap by remember {
+        mutableStateOf(EmojiData.loaded(EmojiData.RootPath) ?: EmojiData.Fallback)
+    }
     LaunchedEffect(Unit) {
         emojiLayoutDataMap = EmojiData.get(context, EmojiData.RootPath)
     }

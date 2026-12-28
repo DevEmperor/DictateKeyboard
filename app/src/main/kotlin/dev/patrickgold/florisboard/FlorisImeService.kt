@@ -45,6 +45,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import android.view.WindowManager
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.DictateScreenAwake
@@ -59,6 +61,7 @@ import dev.patrickgold.florisboard.ime.landscapeinput.ExtractedInputRootView
 import dev.patrickgold.florisboard.ime.landscapeinput.LandscapeInputUiMode
 import dev.patrickgold.florisboard.ime.landscapeinput.showsFullscreenInput
 import dev.patrickgold.florisboard.ime.lifecycle.LifecycleInputMethodService
+import dev.patrickgold.florisboard.ime.media.emoji.EmojiData
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
 import dev.patrickgold.florisboard.ime.theme.WallpaperChangeReceiver
 import dev.patrickgold.florisboard.ime.window.ImeFormFactor
@@ -276,6 +279,13 @@ class FlorisImeService : LifecycleInputMethodService() {
         // field tap never reaches here, because the service is already alive by then.
         dev.patrickgold.florisboard.dictate.InstantRecordingArm.arm(this)
         systemLocalesFlow.value = resources.configuration.locales
+
+        // For the emoji panel, which has to be there at once when it is asked for. Not in the way of the
+        // keyboard itself coming up, hence the wait.
+        lifecycleScope.launch(Dispatchers.Default) {
+            delay(1500)
+            EmojiData.get(this@FlorisImeService, EmojiData.RootPath)
+        }
 
         WindowCompat.setDecorFitsSystemWindows(window.window!!, false)
         windowController.onConfigurationChanged(resources.configuration)

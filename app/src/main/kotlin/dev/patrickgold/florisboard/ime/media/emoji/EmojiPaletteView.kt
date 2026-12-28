@@ -18,8 +18,8 @@ package dev.patrickgold.florisboard.ime.media.emoji
 
 import android.graphics.Paint
 import android.graphics.Typeface
-import android.util.TypedValue
-import android.widget.TextView
+import android.text.StaticLayout
+import android.text.TextPaint
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -79,27 +79,34 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Popup
 import androidx.emoji2.text.EmojiCompat
-import androidx.emoji2.widget.EmojiTextView
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.editorInstance
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
+import dev.patrickgold.florisboard.ime.keyboard.LocalPanelArrived
 import dev.patrickgold.florisboard.ime.keyboard.PanelNotice
 import dev.patrickgold.florisboard.ime.keyboard.PrivateSession
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
@@ -108,6 +115,7 @@ import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import kotlinx.coroutines.launch
 import org.florisboard.lib.android.AndroidKeyguardManager
+import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.showShortToast
 import org.florisboard.lib.android.systemService
 import org.florisboard.lib.compose.florisScrollbar
@@ -123,6 +131,7 @@ import org.florisboard.lib.snygg.ui.SnyggText
 import org.florisboard.lib.snygg.ui.rememberSnyggThemeQuery
 import kotlin.math.abs
 import kotlin.math.ceil
+import android.text.Layout as AndroidLayout
 
 private val EmojiCategoryValues = EmojiCategory.entries
 // Tighter cells + a larger glyph so emojis look bigger with less gap between them (issue #148).
@@ -160,31 +169,33 @@ data class EmojiMappingForView(
  * although the answer only changes with the EmojiCompat instance, the emoji data or the app's metadata
  * version. Compared by identity: the data is one instance per load, and comparing it by value would walk
  * the whole palette to save walking the whole palette.
+ *
+ * One category at a time, when it is first looked at: an opening shows one of them, and used to wait for all.
  */
 private object DrawableEmojiCache {
     private var compat: EmojiCompat? = null
     private var data: EmojiData? = null
     private var metadataVersion = 0
-    private var value: Map<EmojiCategory, List<EmojiSet>>? = null
+    private val value = HashMap<EmojiCategory, List<EmojiSet>>()
 
     fun get(
         compat: EmojiCompat?,
         data: EmojiData,
         metadataVersion: Int,
-        compute: () -> Map<EmojiCategory, List<EmojiSet>>,
-    ): Map<EmojiCategory, List<EmojiSet>> {
+        category: EmojiCategory,
+        compute: (List<EmojiSet>) -> List<EmojiSet>,
+    ): List<EmojiSet> {
+        val all = data.byCategory[category].orEmpty()
         // The empty set the panel shows for the moment the real data takes to arrive costs nothing to
-        // filter. Kept, it would push the real one out on every opening, and the cache would never hit.
-        if (data === EmojiData.Fallback) return compute()
-        value?.let { cached ->
-            if (compat === this.compat && data === this.data && metadataVersion == this.metadataVersion) return cached
-        }
-        return compute().also {
+        // filter. Kept, it would push the real one out, and the cache would never hit.
+        if (data === EmojiData.Fallback) return all
+        if (compat !== this.compat || data !== this.data || metadataVersion != this.metadataVersion) {
             this.compat = compat
             this.data = data
             this.metadataVersion = metadataVersion
-            value = it
+            value.clear()
         }
+        return value.getOrPut(category) { compute(all) }
     }
 }
 
@@ -207,15 +218,13 @@ fun EmojiPaletteView(
     val metadataVersion = activeEditorInfo.emojiCompatMetadataVersion
     val replaceAll = activeEditorInfo.emojiCompatReplaceAll
     val emojiCompatInstance by FlorisEmojiCompat.getAsFlow(replaceAll).collectAsState()
-    val emojiMappings = remember(emojiCompatInstance, fullEmojiMappings, metadataVersion, systemFontPaint) {
-        DrawableEmojiCache.get(emojiCompatInstance, fullEmojiMappings, metadataVersion) {
-            fullEmojiMappings.byCategory.mapValues { (_, emojiSetList) ->
-                emojiSetList.mapNotNull { emojiSet ->
-                    emojiSet.emojis.filter { emoji ->
-                        emojiCompatInstance?.getEmojiMatch(emoji.value, metadataVersion) == EmojiCompat.EMOJI_SUPPORTED ||
-                            systemFontPaint.hasGlyph(emoji.value)
-                    }.let { if (it.isEmpty()) null else EmojiSet(it) }
-                }
+    fun drawableEmojis(category: EmojiCategory): List<EmojiSet> {
+        return DrawableEmojiCache.get(emojiCompatInstance, fullEmojiMappings, metadataVersion, category) { all ->
+            all.mapNotNull { emojiSet ->
+                emojiSet.emojis.filter { emoji ->
+                    emojiCompatInstance?.getEmojiMatch(emoji.value, metadataVersion) == EmojiCompat.EMOJI_SUPPORTED ||
+                        systemFontPaint.hasGlyph(emoji.value)
+                }.let { if (it.isEmpty()) null else EmojiSet(it) }
             }
         }
     }
@@ -462,7 +471,10 @@ fun EmojiPaletteView(
                 }
             },
         )
-        HorizontalPager(pagerState, beyondViewportPageCount = 1) { page ->
+        // The pages to either side are made ready for a swipe once the panel stands: built along with the one
+        // that is seen, they were most of what the panel came to a halt over on its way up.
+        val hasArrived by LocalPanelArrived.current
+        HorizontalPager(pagerState, beyondViewportPageCount = if (hasArrived) 1 else 0) { page ->
             // Every page needs its own lazyGridState in order to scroll correctly
             val lazyGridState = rememberLazyGridState()
 
@@ -486,11 +498,13 @@ fun EmojiPaletteView(
                     )
                 }
             } else {
-                EmojiMappingForView(
-                    pinned = emptyList(),
-                    recent = emptyList(),
-                    simple = emojiMappings[category]!!,
-                )
+                remember(emojiCompatInstance, fullEmojiMappings, metadataVersion, systemFontPaint) {
+                    EmojiMappingForView(
+                        pinned = emptyList(),
+                        recent = emptyList(),
+                        simple = drawableEmojis(category),
+                    )
+                }
             }
 
             val isEmojiHistoryEmpty = emojiMapping.pinned.isEmpty() && emojiMapping.recent.isEmpty()
@@ -818,30 +832,26 @@ fun EmojiText(
     color: Color = Color.Black,
     fontSize: TextUnit = EmojiDefaultFontSize,
 ) {
-    // `onReset` lets a scrolling grid hand a cell's view on to the next emoji instead of inflating a new
-    // one for every cell that scrolls into view (issue #394) — a view per emoji is what these grids are
-    // made of. Size and colour are set on every update, since a reused view may come from another cell.
-    if (emojiCompatInstance != null) {
-        AndroidView(
-            modifier = modifier,
-            factory = { context -> EmojiTextView(context) },
-            onReset = { },
-            update = { view ->
-                view.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSize.value)
-                view.setTextColor(color.toArgb())
-                view.text = text
-            },
-        )
-    } else {
-        AndroidView(
-            modifier = modifier,
-            factory = { context -> TextView(context) },
-            onReset = { },
-            update = { view ->
-                view.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSize.value)
-                view.setTextColor(color.toArgb())
-                view.text = text
-            },
-        )
+    // Drawn, and not a TextView of its own as it used to be: a panel full of them took longer to put up than
+    // its way in lasts. Laid out just as a TextView does it, so that every glyph stays where it was.
+    val density = LocalDensity.current
+    val glyph = remember(text, emojiCompatInstance, color, fontSize, density) {
+        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).also {
+            it.density = density.density
+            it.textSize = with(density) { fontSize.toPx() }
+            it.color = color.toArgb()
+        }
+        val shown = emojiCompatInstance?.process(text) ?: text
+        val width = ceil(AndroidLayout.getDesiredWidth(shown, paint)).toInt()
+        StaticLayout.Builder.obtain(shown, 0, shown.length, paint, width).also {
+            if (AndroidVersion.ATLEAST_API28_P) it.setUseLineSpacingFromFallbacks(true)
+        }.build()
+    }
+    Layout(
+        modifier = modifier
+            .semantics { this.text = AnnotatedString(text) }
+            .drawBehind { drawIntoCanvas { glyph.draw(it.nativeCanvas) } },
+    ) { _, constraints ->
+        layout(constraints.constrainWidth(glyph.width), constraints.constrainHeight(glyph.height)) { }
     }
 }
