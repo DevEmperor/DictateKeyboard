@@ -49,6 +49,10 @@ object SpeechGate {
     private const val VAD_MODEL_BYTES = 643_854L
     /** Silero v5 processes fixed 512-sample windows at 16 kHz. */
     private const val WINDOW = 512
+    /** The shortest sound the VAD reports as speech. At a quarter of a second it missed a brisk "¡Hola!". */
+    private const val MIN_SEGMENT_SECONDS = 0.1f
+    /** A quarter of a second of speech; sherpa's segments start two windows before it. */
+    internal const val MIN_SPEECH_SAMPLES = 4_000 + 2 * WINDOW
     private const val LOG_TAG = "DictateLatency"
     private val vadMutex = Mutex()
     private var cachedVad: Vad? = null
@@ -89,6 +93,7 @@ object SpeechGate {
             val runStartedNanos = System.nanoTime()
             try {
                 vad.reset()
+                val segments = ArrayList<IntRange>()
                 val window = FloatArray(WINDOW)
                 var i = 0
                 while (i < samples.size) {
@@ -101,7 +106,8 @@ object SpeechGate {
                     }
                     vad.acceptWaveform(chunk)
                     i = end
-                    if (!vad.empty()) {
+                    drainSegments(vad, segments)
+                    if (countsAsSpeech(segments)) {
                         Log.i(
                             LOG_TAG,
                             "speechGate decodeMs=$decodeMs createMs=$createMs " +
@@ -112,7 +118,8 @@ object SpeechGate {
                 }
                 // No segment closed mid-stream (e.g. speech ran right up to the end): flush and re-check.
                 vad.flush()
-                val speech = !vad.empty()
+                drainSegments(vad, segments)
+                val speech = countsAsSpeech(segments)
                 Log.i(
                     LOG_TAG,
                     "speechGate decodeMs=$decodeMs createMs=$createMs " +
@@ -139,8 +146,17 @@ object SpeechGate {
         val sampleRate: Int,
         val segments: List<IntRange>,
     ) {
-        val hasSpeech: Boolean get() = segments.isNotEmpty()
+        val hasSpeech: Boolean get() = countsAsSpeech(segments)
     }
+
+    /**
+     * Whether [segments] are more than a click or a cough. The VAD reports everything from [MIN_SEGMENT_SECONDS]
+     * on, so that trimming does not throw a short word away with the pause around it: a "Yes." said on its own,
+     * or the "Hello!" the setup asks people to read. But a recording needs one stretch as long as the gate has
+     * always asked for, or a tap on the table would be uploaded and come back as ghost text.
+     */
+    internal fun countsAsSpeech(segments: List<IntRange>): Boolean =
+        segments.any { it.last - it.first + 1 >= MIN_SPEECH_SAMPLES }
 
     /**
      * Runs the local VAD over [audioFile] and returns its speech segments (issue #232), or null if the
@@ -269,7 +285,7 @@ object SpeechGate {
                     model = model.absolutePath,
                     threshold = 0.5f,
                     minSilenceDuration = 0.25f,
-                    minSpeechDuration = 0.25f,
+                    minSpeechDuration = MIN_SEGMENT_SECONDS,
                     windowSize = WINDOW,
                     maxSpeechDuration = 20f,
                 )
