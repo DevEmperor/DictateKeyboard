@@ -24,7 +24,7 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.times
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
+import dev.patrickgold.florisboard.ime.keyboard.rememberTileEntrance
+import dev.patrickgold.florisboard.ime.keyboard.tileEntrance
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
@@ -84,11 +86,11 @@ fun QuickActionsOverflowPanel() {
             .height(FlorisImeSizing.keyboardUiHeight()),
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val minTileWidth = FlorisImeSizing.smartbarHeight.coerceAtLeast(1.dp) * 2.2f
-            val neededHeight = with(LocalDensity.current) {
-                OverflowTileInsets + OverflowTileIconSize.toDp() + OverflowTileLabelSize.toDp() * OverflowTileLabelLines
-            }
-            val tileHeight = overflowTileHeight(maxHeight, neededHeight, minTileWidth)
+            val columns = overflowColumns(maxWidth)
+            val tileHeight = overflowTileHeight(maxHeight, overflowTileNeededHeight(), overflowTileMinWidth())
+            // The tiles come in from the corner the button sits in, one just after the other.
+            val entrance = rememberTileEntrance()
+            val lastTurn = (columns + (maxHeight / tileHeight).toInt()).coerceAtLeast(1)
             LazyVerticalGrid(
                 state = gridState,
                 modifier = Modifier
@@ -97,13 +99,16 @@ fun QuickActionsOverflowPanel() {
                     // more below. The bar does.
                     .panelScrollbar(gridState, accentColor),
                 // Counted on the full width: the few dp of the scrollbar must not cost a column.
-                columns = GridCells.Fixed((maxWidth / minTileWidth).toInt().coerceAtLeast(1)),
+                columns = GridCells.Fixed(columns),
             ) {
-                items(visibleActions) { action ->
+                itemsIndexed(visibleActions) { index, action ->
+                    val turn = (columns - 1 - index % columns) + index / columns
                     QuickActionButton(
                         action = action,
                         evaluator = evaluator,
-                        modifier = Modifier.height(tileHeight),
+                        modifier = Modifier
+                            .tileEntrance(entrance, turn.toFloat() / lastTurn)
+                            .height(tileHeight),
                         type = QuickActionBarType.INTERACTIVE_TILE,
                         secondAction = secondActions.childOf(action.keyData().code),
                     )
@@ -123,6 +128,20 @@ fun QuickActionsOverflowPanel() {
             }
         }
     }
+}
+
+/** The width a tile is not to fall below, in the overflow grid and in the editor that sorts it. */
+@Composable
+internal fun overflowTileMinWidth(): Dp = FlorisImeSizing.smartbarHeight.coerceAtLeast(1.dp) * 2.2f
+
+/** How many tiles stand next to each other in [width]. */
+@Composable
+internal fun overflowColumns(width: Dp): Int = (width / overflowTileMinWidth()).toInt().coerceAtLeast(1)
+
+/** What a tile needs for its icon over two lines of label, its margin included. */
+@Composable
+internal fun overflowTileNeededHeight(): Dp = with(LocalDensity.current) {
+    OverflowTileInsets + OverflowTileIconSize.toDp() + OverflowTileLabelSize.toDp() * OverflowTileLabelLines
 }
 
 /** What the bundled themes give an overflow tile: 4 dp of margin and 4 dp of padding on either side. */

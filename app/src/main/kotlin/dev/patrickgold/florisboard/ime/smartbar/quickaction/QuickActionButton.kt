@@ -254,12 +254,14 @@ fun QuickActionButton(
     // never releases the press it had begun, so the key stayed drawn as pressed.
     val tapEnabled by rememberUpdatedState(isEnabled)
     val holdEnabled by rememberUpdatedState(isSecondEnabled)
+    // The editor shows the very tiles that are being sorted. It had a look of its own, small bare icons over
+    // broken words, in which one had to find again what the menu a tap earlier had shown as a tile.
     val elementName = when (type) {
         QuickActionBarType.INTERACTIVE_BUTTON -> FlorisImeUi.SmartbarActionKey
-        QuickActionBarType.INTERACTIVE_TILE -> FlorisImeUi.SmartbarActionTile
-        QuickActionBarType.EDITOR_TILE -> FlorisImeUi.SmartbarActionsEditorTile
+        QuickActionBarType.INTERACTIVE_TILE,
+        QuickActionBarType.EDITOR_TILE -> FlorisImeUi.SmartbarActionTile
     }.elementName
-    val isTile = type == QuickActionBarType.INTERACTIVE_TILE
+    val isTile = type != QuickActionBarType.INTERACTIVE_BUTTON
     // The themes put 8 dp under a tile's icon, which a flat tile has no room for. The margin belongs to the
     // box around the icon, so there the icon takes the themed size and colour itself and the box takes none.
     val iconElementName = "$elementName-icon"
@@ -409,7 +411,7 @@ fun QuickActionButton(
                         Modifier
                     },
                 )
-                // A square, except in the overflow grid, which decides the height itself.
+                // A square, except in the two grids, which decide the height themselves.
                 .then(if (isTile) Modifier.fillMaxSize() else Modifier.aspectRatio(1f))
                 .then(a11yModifier)
                 .indication(interactionSource, LocalIndication.current)
@@ -609,12 +611,15 @@ fun QuickActionButton(
                     }
 
                     // Render additional info if this is a tile
-                    if (type != QuickActionBarType.INTERACTIVE_BUTTON) {
+                    if (isTile) {
                         SnyggText(
                             elementName = "$elementName-text",
                             attributes = attributes,
                             selector = selector,
-                            fontSizeMultiplier = if (isTile) OverflowTileLabelScale else 1f,
+                            fontSizeMultiplier = OverflowTileLabelScale,
+                            // "Transcription provider" is wider than a column of the floating keyboard.
+                            autoSizeMinRatio = 0.7f,
+                            autoSizeWholeWords = true,
                             text = action.computeDisplayName(evaluator = evaluator),
                         )
                     }
