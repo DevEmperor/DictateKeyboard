@@ -1157,6 +1157,43 @@
     <string name="apptour65__outro_eyebrow">6.5 就是這樣</string>
     <string name="apptour65__outro_title">無論在哪裡語音輸入，都更穩定</string>
     <string name="apptour65__outro_body">Fluid Speech Pro 不需要連線也能運作，伺服器不在時有備援頂上，其他一切仍照你設定的方式運作 —— 你自己的金鑰、自架伺服器，或裝置上的模型。你可以隨時在設定 › 關於中重看導覽。</string>
+    <!-- 6.6 -->
+    <string name="apptour66__intro_eyebrow">Dictate 6.6</string>
+    <string name="apptour66__intro_title">就算服務商說不，你的語音輸入也會送達</string>
+    <string name="apptour66__intro_body">被服務商拒絕的語音輸入不再遺失，自動更正也能抓到更多打錯的字。鍵盤的外觀更現代，設定也整理過了。</string>
+    <string name="apptour66__kept_eyebrow">語音輸入</string>
+    <string name="apptour66__kept_title">被拒絕的語音輸入不再遺失</string>
+    <string name="apptour66__kept_body" comment="“Try again” is the label of dictate__action_resend; “AI providers” and “Transcription” are settings names, as in apptour65__fallback_body">當服務商因為達到上限、金鑰被拒或點數用完而拒絕語音輸入時，現在會由你的備援接手。沒有設定備援的話，「重試」會把同一段錄音再送出一次。備援可在「AI 服務商 › 轉錄」中選擇。</string>
+    <string name="apptour66__look_eyebrow">外觀與手感</string>
+    <string name="apptour66__look_title">鍵盤更現代，設定更整齊</string>
+    <string name="apptour66__look_body" comment="Dictate Glass and Dictate Glass Clear are theme names">表情符號、剪貼簿、紀錄與提示面板現在有一致的外觀，佈景主題 Dictate Glass 與 Dictate Glass Clear 會以你的強調色發出柔和的光。設定中的 Dictate 頁面依照語音輸入的流程排序，每一列都有圖示。</string>
+    <string name="apptour66__typing_eyebrow">輸入</string>
+    <string name="apptour66__typing_title">自動更正能抓到更多打錯的字</string>
+    <string name="apptour66__typing_body" comment="“Typing” and “Auto-correct strength” are settings names (settings__typing__title, pref__correction__auto_correct_strength__label)">不小心按到隔壁的按鍵，現在會被認出來，因此能更正的失誤多了很多。含有撇號的字詞即使打錯也找得到，選取建議之前還能用 Shift 切換大小寫。如果覺得更正得太多，可在「輸入 › 自動更正強度」中選擇較溫和的設定。</string>
+    <string name="apptour66__more_title">6.6 的其他所有內容</string>
+    <string name="apptour66__more_dictation_indicator" comment="“Dictate” and “Recording” are settings pages; the wave and the dot are the other choices of dictate__recording_animation_title">錄音時換上新外觀：一個脈動的圓點，時間顯示在列的中央。跟隨聲音的波形與圓點仍可在「Dictate › 錄音」中選擇。</string>
+    <string name="apptour66__more_dictation_long" comment="“Try again” is the label of dictate__action_resend">分享到 Dictate 的錄音與影片會完整轉錄，就算長達數小時也一樣。如果其中一段失敗，「重試」只會送出缺少的部分。</string>
+    <string name="apptour66__more_dictation_headset">藍牙耳機一直沒有聲音傳來時，會改由手機本身的麥克風接手。</string>
+    <string name="apptour66__more_dictation_switch">浮動按鈕新增一個額外按鈕：錄音時可在手機與耳機的麥克風之間切換。</string>
+    <string name="apptour66__more_dictation_edges">停頓之前簡短的第一個字詞不再被切掉，裝置端即時模型也會把句尾寫完整。</string>
+    <string name="apptour66__more_dictation_longform">長篇語音輸入中有一段沒能完成時，整份錄音會保留在紀錄中。</string>
+    <string name="apptour66__more_dictation_awake">其他應用程式呼叫 Dictate 作為語音輸入時，螢幕也會保持喚醒。</string>
+    <string name="apptour66__more_models" comment="Heading of a list of small changes">模型</string>
+    <string name="apptour66__more_models_cohere" comment="Cohere Transcribe 2 Nano is a model name">新的裝置端模型：Cohere Transcribe 2 Nano（517 MB），支援英文、德文、法文、西班牙文、義大利文、葡萄牙文、荷蘭文、日文、韓文與越南文。可在裝置端模型清單中下載。</string>
+    <string name="apptour66__more_models_openrouter" comment="Cohere Transcribe 2 is a model name, OpenRouter a provider">透過 OpenRouter 使用時，Cohere Transcribe 2 會略去「嗯」、「呃」這類贅詞。</string>
+    <string name="apptour66__more_models_quiet" comment="Fluid Speech Pro and Parakeet Ultra are model names">Fluid Speech Pro 與 Parakeet Ultra 現在聽得懂小聲的錄音，以往這類錄音只會得到空白結果。</string>
+    <string name="apptour66__more_prompts_notext">送出提示卻沒有任何文字時，現在會直接告訴你，而不是怪罪模型。</string>
+    <string name="apptour66__more_prompts_web">在網頁編輯器中，提示也會改寫整份文字。</string>
+    <string name="apptour66__more_typing_classic" comment="“Classic layout, swipe for keyboard” is the label of dictate__legacy_layout_swipe_label">使用「經典版面，滑動切換至鍵盤」時，鍵盤鍵現在會開啟 Dictate 自己的鍵盤。長按它可列出你的其他鍵盤。</string>
+    <string name="apptour66__more_typing_french" comment="The French words are examples and stay French">法文中，「j’irai」與「t’inquiète」這類口語形式會補回撇號。</string>
+    <string name="apptour66__more_typing_glide">滑行輸入會保留長滑動的結尾，旋轉手機後也能重新辨識你的字詞。</string>
+    <string name="apptour66__more_typing_popup">長按按鍵時，額外的字元會更快出現。</string>
+    <string name="apptour66__more_typing_actions" comment="“Reorder actions” is the label of quick_actions_overflow__customize_actions_button">動作選單一眼就能看到更多，「重新排列動作」現在也能在智慧列設定中找到。</string>
+    <string name="apptour66__more_settings" comment="Heading of a list of small changes">設定</string>
+    <string name="apptour66__more_settings_search">設定以什麼語言顯示，就能用什麼語言搜尋到。</string>
+    <string name="apptour66__outro_eyebrow">6.6 就是這樣</string>
+    <string name="apptour66__outro_title">你說的話，都會送達</string>
+    <string name="apptour66__outro_body">這些變更有許多來自你們的回報，謝謝大家。一切仍照你設定的方式運作：你自己的金鑰、自架伺服器，或裝置上的模型。你可以隨時在設定 › 關於中重看導覽。</string>
     <string name="about__website__title" comment="Preference title linking to the marketing website">網站</string>
     <string name="about__repository__title" comment="Preference title">程式碼倉庫（GitHub）</string>
     <string name="about__repository__summary" comment="Preference summary">原始碼、討論、問題與資訊</string>

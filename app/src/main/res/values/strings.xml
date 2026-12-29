@@ -1159,6 +1159,43 @@
     <string name="apptour65__outro_eyebrow">That is 6.5</string>
     <string name="apptour65__outro_title">Steadier, wherever you dictate</string>
     <string name="apptour65__outro_body">Fluid Speech Pro works without a connection, the fallback steps in when your server is away, and everything still runs the way you set it up — your own key, your own server, or a model on the device. You can revisit any tour under Settings › About.</string>
+    <!-- 6.6 -->
+    <string name="apptour66__intro_eyebrow">Dictate 6.6</string>
+    <string name="apptour66__intro_title">Your dictation arrives, even when the provider says no</string>
+    <string name="apptour66__intro_body">A dictation your provider turns down is no longer lost, and autocorrect catches more typos. The keyboard looks more modern, and the settings have been tidied up.</string>
+    <string name="apptour66__kept_eyebrow">Dictation</string>
+    <string name="apptour66__kept_title">A refused dictation is no longer lost</string>
+    <string name="apptour66__kept_body" comment="“Try again” is the label of dictate__action_resend; “AI providers” and “Transcription” are settings names, as in apptour65__fallback_body">When your provider turns a dictation down, because a limit is reached, the key is rejected or the credit is used up, your fallback now takes it. Without a fallback, “Try again” sends the same recording once more. You choose the fallback under AI providers › Transcription.</string>
+    <string name="apptour66__look_eyebrow">Look and feel</string>
+    <string name="apptour66__look_title">A more modern keyboard, tidier settings</string>
+    <string name="apptour66__look_body" comment="Dictate Glass and Dictate Glass Clear are theme names">The emoji, clipboard, history and prompt panels now share one look, and the themes Dictate Glass and Dictate Glass Clear glow softly in your accent colour. In the settings, the Dictate page is sorted by how a dictation runs, and every row has an icon.</string>
+    <string name="apptour66__typing_eyebrow">Typing</string>
+    <string name="apptour66__typing_title">Autocorrect catches more of your typos</string>
+    <string name="apptour66__typing_body" comment="“Typing” and “Auto-correct strength” are settings names (settings__typing__title, pref__correction__auto_correct_strength__label)">A tap on the key next door is now recognised for what it is, so many more slips are corrected. Words with an apostrophe are found through a typo as well, and Shift changes the case of the suggestions before you pick one. If it corrects too much for you, choose a gentler setting under Typing › Auto-correct strength.</string>
+    <string name="apptour66__more_title">Everything else in 6.6</string>
+    <string name="apptour66__more_dictation_indicator" comment="“Dictate” and “Recording” are settings pages; the wave and the dot are the other choices of dictate__recording_animation_title">New look while recording: a pulsing dot, with the time in the middle of the bar. The wave and the dot that follow your voice are still there under Dictate › Recording.</string>
+    <string name="apptour66__more_dictation_long" comment="“Try again” is the label of dictate__action_resend">Recordings and videos you share to Dictate are transcribed in full, even when they last for hours. If a part fails, “Try again” sends only what is missing.</string>
+    <string name="apptour66__more_dictation_headset">When a Bluetooth headset stays silent, the phone’s own microphone takes over.</string>
+    <string name="apptour66__more_dictation_switch">New extra button for the floating button: switch between the phone and the headset microphone while you record.</string>
+    <string name="apptour66__more_dictation_edges">A short first word before a pause is no longer cut off, and on-device live models write the end of your sentence.</string>
+    <string name="apptour66__more_dictation_longform">When a part of a long-form dictation does not come through, the whole recording stays in the history.</string>
+    <string name="apptour66__more_dictation_awake">The screen also stays awake when another app calls Dictate as its voice input.</string>
+    <string name="apptour66__more_models" comment="Heading of a list of small changes">Models</string>
+    <string name="apptour66__more_models_cohere" comment="Cohere Transcribe 2 Nano is a model name">New on-device model: Cohere Transcribe 2 Nano (517 MB) for English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese, Korean and Vietnamese. Download it in the list of on-device models.</string>
+    <string name="apptour66__more_models_openrouter" comment="Cohere Transcribe 2 is a model name, OpenRouter a provider">Through OpenRouter, Cohere Transcribe 2 leaves out the “um”s.</string>
+    <string name="apptour66__more_models_quiet" comment="Fluid Speech Pro and Parakeet Ultra are model names">Fluid Speech Pro and Parakeet Ultra now understand quiet recordings that used to come back empty.</string>
+    <string name="apptour66__more_prompts_notext">A prompt sent without any text says so, instead of blaming the model.</string>
+    <string name="apptour66__more_prompts_web">Prompts also reword the whole text in web editors.</string>
+    <string name="apptour66__more_typing_classic" comment="“Classic layout, swipe for keyboard” is the label of dictate__legacy_layout_swipe_label">With “Classic layout, swipe for keyboard”, the keyboard key now opens Dictate’s own keyboard. Hold it for the list of your other keyboards.</string>
+    <string name="apptour66__more_typing_french" comment="The French words are examples and stay French">In French, spoken forms such as “j’irai” and “t’inquiète” get their apostrophe back.</string>
+    <string name="apptour66__more_typing_glide">Glide typing keeps the end of long swipes, and recognises your words again after you turn the phone.</string>
+    <string name="apptour66__more_typing_popup">The extra characters of a held key appear faster.</string>
+    <string name="apptour66__more_typing_actions" comment="“Reorder actions” is the label of quick_actions_overflow__customize_actions_button">The action menu shows more at a glance, and “Reorder actions” is now in the Smartbar settings too.</string>
+    <string name="apptour66__more_settings" comment="Heading of a list of small changes">Settings</string>
+    <string name="apptour66__more_settings_search">The search finds settings in the language they are shown in.</string>
+    <string name="apptour66__outro_eyebrow">That is 6.6</string>
+    <string name="apptour66__outro_title">What you say gets there</string>
+    <string name="apptour66__outro_body">Many of these changes come from your reports, thank you for them. Everything still runs the way you set it up: your own key, your own server, or a model on the device. You can revisit the tours under Settings › About.</string>
     <string name="about__website__title" comment="Preference title linking to the marketing website">Website</string>
     <string name="about__repository__title" comment="Preference title">Repository (GitHub)</string>
     <string name="about__repository__summary" comment="Preference summary">Source code, discussions, issues and info</string>

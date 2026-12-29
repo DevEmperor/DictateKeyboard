@@ -66,10 +66,13 @@ import androidx.compose.material.icons.filled.Gesture
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.IosShare
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.KeyboardCapslock
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelectAll
@@ -107,6 +110,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -308,6 +312,18 @@ internal enum class TourArt {
 
     /** SayOVA's store banner, the one picture in the tours that is not drawn at runtime (6.5). */
     SAYOVA_BANNER,
+
+    /** A keyboard lit from behind by two slow lights in the accent colour — the opening page (6.6). */
+    GLOW_KEYS,
+
+    /** A recording the provider turns down, kept, and sent once more (6.6). */
+    KEPT_RECORDING,
+
+    /** Three settings rows finding their places and getting their icons (6.6). */
+    TIDY_ROWS,
+
+    /** Shift and caps lock changing the case of the suggested word (6.6). */
+    SHIFT_CASES,
 }
 
 /**
@@ -944,6 +960,120 @@ private val WhatsNewPages65: List<WhatsNewPage> = listOf(
     ),
 )
 
+/**
+ * 6.6: three pages and the list. Most of the release is things that now simply work, and those are read
+ * once in a list; a page is for what somebody would otherwise look for or wonder about. The new on-device
+ * model is in the list too: it adds languages and a little accuracy, not another way of using Dictate.
+ *
+ * What an update changes without being asked, the look while recording and the keyboard key of the classic
+ * layout, is named in the list with the way back.
+ */
+private val WhatsNewPages66: List<WhatsNewPage> = listOf(
+    WhatsNewPage(
+        icon = Icons.Filled.AutoAwesome,
+        eyebrow = R.string.apptour66__intro_eyebrow,
+        title = R.string.apptour66__intro_title,
+        body = R.string.apptour66__intro_body,
+        cta = R.string.apptour__start,
+        route = null,
+        kind = PageKind.INTRO,
+        art = TourArt.GLOW_KEYS,
+    ),
+    WhatsNewPage(
+        icon = Icons.Filled.Refresh,
+        eyebrow = R.string.apptour66__kept_eyebrow,
+        title = R.string.apptour66__kept_title,
+        body = R.string.apptour66__kept_body,
+        cta = R.string.apptour64__cta_providers,
+        route = Routes.Settings.DictateProviders,
+        highlight = true,
+        art = TourArt.KEPT_RECORDING,
+    ),
+    WhatsNewPage(
+        icon = Icons.Filled.AutoAwesome,
+        eyebrow = R.string.apptour66__look_eyebrow,
+        title = R.string.apptour66__look_title,
+        body = R.string.apptour66__look_body,
+        // No route: there is nothing to set up, the new look is simply there.
+        cta = R.string.apptour__next,
+        route = null,
+        art = TourArt.TIDY_ROWS,
+    ),
+    WhatsNewPage(
+        icon = Icons.Filled.Spellcheck,
+        eyebrow = R.string.apptour66__typing_eyebrow,
+        title = R.string.apptour66__typing_title,
+        body = R.string.apptour66__typing_body,
+        cta = R.string.apptour63__cta_try,
+        route = Routes.Settings.Typing,
+        art = TourArt.SHIFT_CASES,
+    ),
+    WhatsNewPage(
+        icon = Icons.Filled.Bolt,
+        eyebrow = R.string.apptour64__more_eyebrow,
+        title = R.string.apptour66__more_title,
+        body = R.string.apptour64__more_body,
+        cta = R.string.apptour__next,
+        route = null,
+        art = TourArt.SMALL_THINGS,
+        sections = listOf(
+            TourListSection(
+                R.string.apptour64__more_dictation,
+                listOf(
+                    R.string.apptour66__more_dictation_indicator,
+                    R.string.apptour66__more_dictation_long,
+                    R.string.apptour66__more_dictation_headset,
+                    R.string.apptour66__more_dictation_switch,
+                    R.string.apptour66__more_dictation_edges,
+                    R.string.apptour66__more_dictation_longform,
+                    R.string.apptour66__more_dictation_awake,
+                ),
+            ),
+            TourListSection(
+                R.string.apptour66__more_models,
+                listOf(
+                    R.string.apptour66__more_models_cohere,
+                    R.string.apptour66__more_models_openrouter,
+                    R.string.apptour66__more_models_quiet,
+                ),
+            ),
+            TourListSection(
+                R.string.apptour65__more_prompts,
+                listOf(
+                    R.string.apptour66__more_prompts_notext,
+                    R.string.apptour66__more_prompts_web,
+                ),
+            ),
+            TourListSection(
+                R.string.apptour64__more_typing,
+                listOf(
+                    R.string.apptour66__more_typing_classic,
+                    R.string.apptour66__more_typing_french,
+                    R.string.apptour66__more_typing_glide,
+                    R.string.apptour66__more_typing_popup,
+                    R.string.apptour66__more_typing_actions,
+                ),
+            ),
+            TourListSection(
+                R.string.apptour66__more_settings,
+                listOf(
+                    R.string.apptour66__more_settings_search,
+                ),
+            ),
+        ),
+    ),
+    WhatsNewPage(
+        icon = Icons.Filled.Celebration,
+        eyebrow = R.string.apptour66__outro_eyebrow,
+        title = R.string.apptour66__outro_title,
+        body = R.string.apptour66__outro_body,
+        cta = R.string.apptour__done,
+        route = null,
+        kind = PageKind.OUTRO,
+        art = TourArt.DONE_RING,
+    ),
+)
+
 internal val WHATS_NEW_TOURS: List<WhatsNewTourDef> = listOf(
     WhatsNewTourDef(VersionName(6, 0, 0), WhatsNewPages60),
     WhatsNewTourDef(VersionName(6, 1, 0), WhatsNewPages61),
@@ -951,6 +1081,7 @@ internal val WHATS_NEW_TOURS: List<WhatsNewTourDef> = listOf(
     WhatsNewTourDef(VersionName(6, 3, 0), WhatsNewPages63),
     WhatsNewTourDef(VersionName(6, 4, 0), WhatsNewPages64),
     WhatsNewTourDef(VersionName(6, 5, 0), WhatsNewPages65),
+    WhatsNewTourDef(VersionName(6, 6, 0), WhatsNewPages66),
 )
 
 /**
@@ -4387,6 +4518,376 @@ private fun TourModelTurn() {
 }
 
 /**
+ * The opening page of 6.6: the keyboard with the lights the glass themes now carry, two of them wandering
+ * along its upper edge, and the microphone in the bar above the keys breathing with them.
+ *
+ * Only the accent colour, never a second hue, because that is the rule of the themes themselves.
+ */
+@Composable
+private fun TourGlowKeys() {
+    val accent = MaterialTheme.colorScheme.primary
+    val surface = MaterialTheme.colorScheme.surface
+    val transition = rememberInfiniteTransition(label = "glow")
+    val drift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(8000, easing = LinearEasing), RepeatMode.Restart),
+        label = "glow-drift",
+    )
+    val turn = 2f * PI.toFloat() * drift
+    val breath = 0.5f + 0.5f * sin(turn * 2f)
+
+    Box(
+        modifier = Modifier
+            .size(width = 212.dp, height = 148.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(accent.copy(alpha = 0.10f)),
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            fun light(x: Float, strength: Float) {
+                val center = Offset(size.width * x, 0f)
+                val radius = size.width * 0.52f
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(accent.copy(alpha = strength), Color.Transparent),
+                        center = center,
+                        radius = radius,
+                    ),
+                    radius = radius,
+                    center = center,
+                )
+            }
+            light(x = 0.24f + 0.14f * sin(turn), strength = 0.80f)
+            light(x = 0.78f + 0.12f * sin(turn + 2f), strength = 0.55f)
+        }
+        Column(
+            modifier = Modifier.fillMaxSize().padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp),
+        ) {
+            Box(modifier = Modifier.fillMaxWidth().height(34.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .graphicsLayer {
+                            scaleX = 1f + 0.07f * breath
+                            scaleY = 1f + 0.07f * breath
+                        }
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(accent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Mic,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+            repeat(3) { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = (row * 6).dp),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    repeat(8 - row) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(surface.copy(alpha = 0.62f)),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * A recording going to the provider, being turned down, and staying whole: the arrow of "Try again" turns
+ * once, the same recording goes out a second time, and the text arrives under it.
+ *
+ * The recording is the same row of bars from beginning to end. That it does not disappear is the news.
+ */
+@Composable
+private fun TourKeptRecording() {
+    val accent = MaterialTheme.colorScheme.primary
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val transition = rememberInfiniteTransition(label = "kept")
+    val cycle by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(7200, easing = LinearEasing), RepeatMode.Restart),
+        label = "kept-cycle",
+    )
+    fun phase(from: Float, length: Float) = ease(((cycle - from) / length).coerceIn(0f, 1f))
+    val reset = phase(0.93f, 0.07f)
+    val firstTry = phase(0.06f, 0.12f) - phase(0.24f, 0.10f)
+    val secondTry = phase(0.52f, 0.12f) - phase(0.70f, 0.10f)
+    val refused = phase(0.18f, 0.05f) - phase(0.50f, 0.06f)
+    val retry = phase(0.32f, 0.06f) - phase(0.60f, 0.06f)
+    val taken = phase(0.64f, 0.05f) * (1f - reset)
+    val written = phase(0.72f, 0.16f) * (1f - reset)
+
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(212.dp)) {
+        Box(modifier = Modifier.fillMaxWidth().height(92.dp)) {
+            // The provider: struck through while it refuses, ticked once it has taken the recording.
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .size(50.dp)
+                    .clip(CircleShape)
+                    .background(lerp(accent.copy(alpha = 0.16f), muted.copy(alpha = 0.10f), refused)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = if (taken > 0.5f) Icons.Filled.Check else Icons.Filled.Cloud,
+                    contentDescription = null,
+                    tint = lerp(accent, muted.copy(alpha = 0.45f), refused),
+                    modifier = Modifier.size(24.dp),
+                )
+                Canvas(modifier = Modifier.size(32.dp)) {
+                    // From a visible length on: a line of no length is a dot with round ends.
+                    if (refused > 0.1f) {
+                        drawLine(
+                            color = muted,
+                            start = Offset(0f, 0f),
+                            end = Offset(size.width * refused, size.height * refused),
+                            strokeWidth = 2.5.dp.toPx(),
+                            cap = StrokeCap.Round,
+                        )
+                    }
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .offset(x = 34.dp * (firstTry + secondTry)),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .padding(top = 8.dp, end = 8.dp)
+                        .size(width = 104.dp, height = 46.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(accent.copy(alpha = 0.18f))
+                        .padding(horizontal = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    listOf(8, 16, 26, 14, 22, 30, 18, 24, 10).forEach { height ->
+                        Box(
+                            modifier = Modifier
+                                .size(width = 4.dp, height = height.dp)
+                                .clip(RoundedCornerShape(percent = 50))
+                                .background(accent),
+                        )
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .graphicsLayer {
+                            alpha = retry
+                            scaleX = 0.6f + 0.4f * retry
+                            scaleY = 0.6f + 0.4f * retry
+                            rotationZ = 360f * phase(0.42f, 0.12f)
+                        }
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(accent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Refresh,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(14.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.height(8.dp)) {
+            listOf(52f, 38f, 66f).forEachIndexed { index, width ->
+                val grow = ((written - index * 0.28f) / 0.30f).coerceIn(0f, 1f)
+                Box(
+                    modifier = Modifier
+                        .size(width = (width * grow).dp, height = 7.dp)
+                        .clip(RoundedCornerShape(percent = 50))
+                        .background(accent.copy(alpha = 0.55f)),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Three settings rows out of order that find their places, and then their icons light up — the page about the
+ * new look and the tidied settings.
+ */
+@Composable
+private fun TourTidyRows() {
+    val accent = MaterialTheme.colorScheme.primary
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val transition = rememberInfiniteTransition(label = "tidy")
+    val cycle by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(6400, easing = LinearEasing), RepeatMode.Restart),
+        label = "tidy-cycle",
+    )
+    fun phase(from: Float, length: Float) = ease(((cycle - from) / length).coerceIn(0f, 1f))
+    // Gone at both ends of the cycle, so the rows are never seen jumping back into disorder.
+    val shown = phase(0f, 0.06f) - phase(0.93f, 0.06f)
+    val icons = listOf(Icons.Filled.Mic, Icons.Filled.Translate, Icons.Filled.Tune)
+    val startSlots = listOf(1, 2, 0)
+    val startAsides = listOf(12f, -14f, 8f)
+    val startTilts = listOf(-4f, 3f, 5f)
+    val barWidths = listOf(104f, 82f, 94f)
+
+    Box(modifier = Modifier.size(width = 216.dp, height = 142.dp).alpha(shown)) {
+        icons.forEachIndexed { slot, icon ->
+            val settled = phase(0.16f + slot * 0.08f, 0.18f)
+            val lit = phase(0.50f + slot * 0.06f, 0.08f)
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(
+                        x = (startAsides[slot] * (1f - settled)).dp,
+                        y = 50.dp * (startSlots[slot] + (slot - startSlots[slot]) * settled),
+                    )
+                    .graphicsLayer { rotationZ = startTilts[slot] * (1f - settled) }
+                    .size(width = 184.dp, height = 42.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(muted.copy(alpha = 0.10f))
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(modifier = Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(CircleShape)
+                            .background(muted.copy(alpha = 0.16f)),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .graphicsLayer {
+                                alpha = lit
+                                scaleX = 0.6f + 0.4f * lit
+                                scaleY = 0.6f + 0.4f * lit
+                            }
+                            .fillMaxSize()
+                            .clip(CircleShape)
+                            .background(accent),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Box(
+                    modifier = Modifier
+                        .size(width = barWidths[slot].dp, height = 8.dp)
+                        .clip(RoundedCornerShape(percent = 50))
+                        .background(muted.copy(alpha = 0.22f + 0.16f * settled)),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The suggestion strip answering the Shift key: small letters, a capital, all capitals.
+ *
+ * The word is the app's own name, the one word that needs no translation, and it is written in Latin
+ * letters in every language Dictate speaks. Its neighbours are bars that grow with the case.
+ */
+@Composable
+private fun TourShiftCases() {
+    val accent = MaterialTheme.colorScheme.primary
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val transition = rememberInfiniteTransition(label = "shift")
+    val cycle by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 3f,
+        animationSpec = infiniteRepeatable(tween(6000, easing = LinearEasing), RepeatMode.Restart),
+        label = "shift-cycle",
+    )
+    val step = cycle.toInt().coerceIn(0, 2)
+    // Pressed for the last moment of every step, so the key is seen to cause what follows.
+    val pressed = cycle - step > 0.86f
+
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(216.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(muted.copy(alpha = 0.10f)),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val bar: @Composable (Float) -> Unit = { width ->
+                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    Box(
+                        modifier = Modifier
+                            .size(width = width.dp, height = (6 + 2 * step).dp)
+                            .clip(RoundedCornerShape(percent = 50))
+                            .background(muted.copy(alpha = 0.35f)),
+                    )
+                }
+            }
+            bar(34f)
+            Text(
+                text = listOf("dictate", "Dictate", "DICTATE")[step],
+                modifier = Modifier.width(100.dp),
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = accent,
+            )
+            bar(28f)
+        }
+        Spacer(modifier = Modifier.height(20.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .graphicsLayer {
+                        scaleX = if (pressed) 0.90f else 1f
+                        scaleY = if (pressed) 0.90f else 1f
+                    }
+                    .size(width = 52.dp, height = 42.dp)
+                    .clip(RoundedCornerShape(9.dp))
+                    .background(if (step == 0) accent.copy(alpha = 0.18f) else accent),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = if (step == 2) Icons.Filled.KeyboardCapslock else Icons.Filled.KeyboardArrowUp,
+                    contentDescription = null,
+                    tint = if (step == 0) accent else MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            repeat(4) {
+                Box(
+                    modifier = Modifier
+                        .size(width = 32.dp, height = 42.dp)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(muted.copy(alpha = 0.12f)),
+                )
+            }
+        }
+    }
+}
+
+/**
  * SayOVA's store banner (6.5). The one picture in the tours that is not drawn here: the page is about
  * another app, and its own picture is what people will meet in the store. English, like the banner on
  * the More apps page — Jannis's rule for SayOVA's pictures; the text around it is translated.
@@ -4537,6 +5038,10 @@ private fun PageContent(page: WhatsNewPage) {
                 TourArt.BUBBLE_SEGMENTS -> TourBubbleSegments()
                 TourArt.MODEL_TURN -> TourModelTurn()
                 TourArt.SAYOVA_BANNER -> TourSayovaBanner()
+                TourArt.GLOW_KEYS -> TourGlowKeys()
+                TourArt.KEPT_RECORDING -> TourKeptRecording()
+                TourArt.TIDY_ROWS -> TourTidyRows()
+                TourArt.SHIFT_CASES -> TourShiftCases()
             }
         } else {
             Box(

@@ -19,7 +19,8 @@ import kotlin.test.assertTrue
  * What an update is allowed to say for itself.
  *
  * Two surfaces read this bookkeeping: the "Dictate was updated" nudge in the Smartbar
- * ([AppVersionUtils.shouldShowChangelog]) and the full-screen What's-new tour ([AppVersionUtils.pendingTourVersions]). The rule that ties them together is that a
+ * ([AppVersionUtils.shouldShowChangelog]) and the full-screen What's-new tour
+ * ([AppVersionUtils.pendingTourVersions]). The rule that ties them together is that a
  * patch release is a repair and stays quiet, while a feature release introduces itself.
  *
  * The version arithmetic behind that is easy to get subtly wrong in a way nobody notices until a
