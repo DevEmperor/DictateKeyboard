@@ -85,13 +85,6 @@ interface DictationSink {
     fun performEnter(): Boolean
 
     /**
-     * Removes the last inserted [text] from the field again (undo, issue #133). Only deletes when the
-     * text immediately before the cursor still matches [text], so the user's own edits are never eaten.
-     * Returns true when the field accepted the removal.
-     */
-    fun deleteLastText(text: String): Boolean
-
-    /**
      * Live real-time dictation preview (issue #128): reflect [newText] (the growing transcript) in the
      * field, applying only the minimal diff from the [prevText] already shown — so streaming words appear
      * in place, committed to the field. The overlay path has no cheap in-place update, so it skips the
@@ -201,22 +194,6 @@ class ImeDictationSink(context: Context) : DictationSink {
         // newline, …) rather than committing a literal "\n". A key event is delivered unconditionally,
         // so unlike the overlay there is nothing here that can refuse it.
         keyboardManager.inputEventDispatcher.sendDownUp(EnterKeyData)
-        return true
-    }
-
-    override fun deleteLastText(text: String): Boolean {
-        if (text.isEmpty()) return false
-        field()?.let { field ->
-            val current = keyboardManager.fieldText(field) ?: return false
-            if (!current.text.substring(0, current.cursor).endsWith(text)) return false
-            keyboardManager.setFieldText(field, current.replaceBeforeCursor(text.length, ""))
-            return true
-        }
-        // Only undo when the characters right before the cursor are exactly what we inserted.
-        if (!editorInstance.activeContent.textBeforeSelection.endsWith(text)) return false
-        val keyboardManager by appContext.keyboardManager()
-        // Reuse the keyboard's own delete handling (one backspace per character).
-        repeat(text.length) { keyboardManager.inputEventDispatcher.sendDownUp(TextKeyData.DELETE) }
         return true
     }
 

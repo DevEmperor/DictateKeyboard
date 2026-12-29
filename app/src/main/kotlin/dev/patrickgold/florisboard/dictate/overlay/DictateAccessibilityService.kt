@@ -40,6 +40,7 @@ import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
+import dev.patrickgold.florisboard.dictate.field.LastInsertion
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -418,7 +419,7 @@ class DictateAccessibilityService : AccessibilityService() {
 
     /**
      * The field's content and caret as far as they could be **proven**, and where that proof came from
-     * ([source], for the log line only).
+     * ([source], for the log line, and for whether positions in it are the input connection's).
      *
      * There is deliberately no "unknown" value: unknown is `null`, and keeping that apart from an empty
      * field is the whole of issue #314. A placeholder read as content prepends a word the user never
@@ -694,7 +695,7 @@ class DictateAccessibilityService : AccessibilityService() {
             // offset -1 (unknown), so requiring offset == 0 threw away every app that does not implement
             // the call itself — most of them.
             if (text.length >= FIELD_READ_WINDOW) return null
-            FieldContent(text, window.selectionStart, window.selectionEnd, "ic")
+            FieldContent(text, window.selectionStart, window.selectionEnd, SOURCE_CONNECTION)
         }.getOrNull()
     }
 
@@ -1059,42 +1060,69 @@ class DictateAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Removes the last inserted [text] from the focused field again (undo, issue #133). Prefers the
-     * accessibility input connection (API 33+) when the characters right before the cursor are exactly
-     * [text]; otherwise removes the matching region — the window ending at the cursor if it matches,
-     * else the last occurrence — via [AccessibilityNodeInfo.ACTION_SET_TEXT]. Returns true on success.
+     * Takes [insertion] back out of the focused field and puts what it replaced in its place (undo, #133,
+     * #482). Returns false, with the field left alone, when it is no longer there to be found.
+     */
+    private fun takeBackFromFocused(insertion: LastInsertion): Boolean {
+        val node = dictationTarget() ?: return false
+        val content = contentToTakeFrom(node)
+        val range = insertion.findIn(content.text, content.end) ?: return false
+        return replaceViaInputConnection(content, range, insertion.replaced) ||
+            setTextOnFocused(node, insertion.replaced, content.copy(start = range.first, end = range.last + 1))
+    }
+
+    /**
+     * Puts [text] in the place of [range] as a keyboard would: selects it and writes over it. A web editor
+     * keeps its paragraphs that way and learns of the change, while [setTextOnFocused] leaves it with one
+     * plain text its page knows nothing about.
+     *
+     * False when there is no input connection, or when the field does not read as it should afterwards. A
+     * keyboard that is still composing a word can cause that, since a commit replaces that word and not the
+     * selection; it lets go of it once it sees the selection, which is what [COMPOSING_SETTLE_MS] waits for.
+     */
+    private fun replaceViaInputConnection(content: FieldContent, range: IntRange, text: String): Boolean {
+        if (content.source != SOURCE_CONNECTION || !inputConnectionUsable()) return false
+        val connection = inputMethod?.currentInputConnection ?: return false
+        val end = range.last + 1
+        if (runCatching { connection.setSelection(range.first, end) }.isFailure) return false
+        if (!awaitField { it.start == range.first && it.end == end }) return false
+        SystemClock.sleep(COMPOSING_SETTLE_MS)
+        if (!commitViaInputConnection(text)) return false
+        // Without the white space: a web editor makes paragraphs of the line breaks and reports them as more.
+        val expected = content.text.replaceRange(range, text).filterNot { it.isWhitespace() }
+        return awaitField { field -> field.text.filterNot { it.isWhitespace() } == expected }
+    }
+
+    /** Waits up to [VERIFY_WAIT_MS] for the field, as the input connection reads it, to be as [expected]. */
+    private fun awaitField(expected: (FieldContent) -> Boolean): Boolean {
+        val deadline = SystemClock.uptimeMillis() + VERIFY_WAIT_MS
+        while (true) {
+            if (readWholeFieldFromConnection()?.let(expected) == true) return true
+            if (SystemClock.uptimeMillis() >= deadline) return false
+            SystemClock.sleep(VERIFY_POLL_MS)
+        }
+    }
+
+    /**
+     * The preview's own retraction: takes [text] out again, in front of the cursor or, when the field reports
+     * the cursor late, where it last stands.
      */
     private fun deleteLastTextFromFocused(text: String): Boolean {
         if (text.isEmpty()) return false
-        // Reconstruct the field without the inserted text via ACTION_SET_TEXT (works pre-API-33 too and
-        // lets us verify the match first, so the user's own edits are never eaten).
         val node = dictationTarget() ?: return false
-        node.refresh()
-        // Prefer content we could prove (the editor's own, on API 33+) over what the node claims — same
-        // reason as in [setTextOnFocused]. Falling back to the node stays safe here because the match
-        // below is its own guard: a placeholder never contains the text we are trying to remove.
-        val proven = resolveFieldContent(node, readWholeFieldFromConnection())
-        val existing = proven?.text ?: node.editableText()
-        val cursor = proven?.end ?: node.textSelectionEnd.coerceForText(existing)
-        val start = when {
-            cursor >= text.length && existing.regionMatches(cursor - text.length, text, 0, text.length) ->
-                cursor - text.length
-            existing.contains(text) -> existing.lastIndexOf(text)
-            else -> return false
-        }
-        val newText = existing.removeRange(start, start + text.length)
-        val setArgs = Bundle().apply {
-            putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, newText)
-        }
-        if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, setArgs)) return false
-        val selArgs = Bundle().apply {
-            putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, start)
-            putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, start)
-        }
-        node.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, selArgs)
-        flogDebug { "deleteLastText via setText len=${text.length}" }
-        return true
+        val content = contentToTakeFrom(node)
+        val atCursor = content.text.regionMatches(content.end - text.length, text, 0, text.length)
+        val start = if (atCursor) content.end - text.length else content.text.lastIndexOf(text)
+        return start >= 0 && setTextOnFocused(node, "", content.copy(start = start, end = start + text.length))
     }
+
+    /**
+     * What is in the field, for taking something out again. Prefers content we could prove (the editor's own,
+     * on API 33+) over what the node claims — same reason as in [setTextOnFocused]. Falling back to the node
+     * stays safe here because the match is its own guard: a placeholder never contains the text to remove.
+     */
+    private fun contentToTakeFrom(node: AccessibilityNodeInfo): FieldContent =
+        resolveFieldContent(node, readWholeFieldFromConnection()) ?: guessedContent(node)
 
     // --- Real-time dictation preview via the overlay (issue #128) ---------------------------------
     // Live streaming into another app's field over AccessibilityService. Each accessibility write costs a
@@ -1363,6 +1391,10 @@ class DictateAccessibilityService : AccessibilityService() {
         // path and writes the text a second time.
         private const val VERIFY_WAIT_MS = 250L
         private const val VERIFY_POLL_MS = 40L
+        // How long the keyboard in use gets to end the word it is composing once the selection has moved.
+        private const val COMPOSING_SETTLE_MS = 120L
+        /** [FieldContent.source] of a reading through the input connection. */
+        private const val SOURCE_CONNECTION = "ic"
         // The ceiling on all of a commit's waiting together. This runs on the main thread, so the
         // per-write waits above must not simply multiply with the paths tried and the retry.
         private const val COMMIT_BUDGET_MS = 900L
@@ -1587,8 +1619,8 @@ class DictateAccessibilityService : AccessibilityService() {
         /** Presses Enter / the editor action on the focused field; false when unavailable. */
         fun performEnter(): Boolean = instance?.performEnterOnFocused() ?: false
 
-        /** Removes the last inserted [text] from the focused field (undo, #133); false when unavailable. */
-        fun deleteLastText(text: String): Boolean = instance?.deleteLastTextFromFocused(text) ?: false
+        /** Undoes [insertion] in the focused field (#133, #482); false when it is not there any more. */
+        fun takeBack(insertion: LastInsertion): Boolean = instance?.takeBackFromFocused(insertion) ?: false
 
         /** Real-time overlay preview (#128): throttled live update of the streamed text into the field. */
         fun setPreview(full: String) { instance?.setPreviewThrottled(full) }

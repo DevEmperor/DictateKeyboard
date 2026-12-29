@@ -88,6 +88,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -206,8 +207,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * the button inside that halo exactly when it was on screen.
      */
     private val sideButtonGap get() = sdp(14)
-    /** True from when a dictation just finished until the next recording starts or undo is tapped. */
-    private var justDictated = false
+
+    /** True from when a dictation or a prompt has written its text until the next recording starts or undo is tapped. */
+    private var justInserted = false
 
     /** Long-press rewording menu window. */
     private var menuView: View? = null
@@ -336,6 +338,14 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         scope.launch { DictateController.micSwitched.collect { route -> onMicSwitched(route) } }
         // A handover to another route mid-recording (#411) changes the icon, or takes the button away.
         scope.launch { DictateController.micRoute.collect { refreshMicSwitch() } }
+        // The undo is offered for what is written from now on, and only until the next recording. A snippet
+        // never leaves the idle state, so the state alone would not tell.
+        scope.launch {
+            DictateController.lastInsertion.drop(1).collect { insertion ->
+                justInserted = insertion != null
+                manageUndo(DictateController.state.value, added)
+            }
+        }
         scope.launch {
             val base = combine(
                 prefs.dictate.floatingButtonEnabled.asFlow(),
@@ -426,15 +436,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 manageCancel(state, show)
                 managePause(state, show)
                 refreshMicSwitch()
-                // Track when a dictation just finished so the undo button is offered only in that
-                // window (until the next recording), not perpetually from a stale cached result.
-                if (state is DictateController.UiState.Recording) {
-                    justDictated = false
-                } else if (state is DictateController.UiState.Idle &&
-                    (prevState is DictateController.UiState.Transcribing || prevState is DictateController.UiState.Rewording)
-                ) {
-                    justDictated = true
-                }
+                if (state is DictateController.UiState.Recording) justInserted = false
                 manageUndo(state, show)
                 reportTerminalState(state, wasShown, dictateKeyboardShown)
                 // Auto-dim only while idle and shown; restore (and stop the timer) otherwise.
@@ -1114,8 +1116,8 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     private fun manageUndo(state: DictateController.UiState, shown: Boolean) {
         // Not while the bubble has auto-dimmed to a dot — the undo button would otherwise be left
         // standing at full size next to a shrunken bubble (issue #133 follow-up).
-        val canUndo = shown && !dimmed && state is DictateController.UiState.Idle && justDictated &&
-            prefs.dictate.floatingButtonUndoEnabled.get() && DictateController.hasLastDictation()
+        val canUndo = shown && !dimmed && state is DictateController.UiState.Idle && justInserted &&
+            prefs.dictate.floatingButtonUndoEnabled.get()
         if (canUndo) showUndo() else hideUndo()
     }
 
@@ -1147,15 +1149,16 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         return sideButtonHost(icon, size).apply {
             setOnClickListener {
                 if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
-                val ok = DictateController.undoLastDictation(context)
-                justDictated = false
+                justInserted = false
                 hideUndo()
-                if (!ok) {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.dictate__floating_button_undo_failed),
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                scope.launch {
+                    if (!DictateController.undoLastInsertion()) {
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.dictate__floating_button_undo_failed),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
                 }
             }
         }

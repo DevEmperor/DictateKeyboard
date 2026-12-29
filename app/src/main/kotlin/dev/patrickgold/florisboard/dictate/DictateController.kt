@@ -64,6 +64,7 @@ import dev.patrickgold.florisboard.dictate.data.history.DictateHistorySource
 import dev.patrickgold.florisboard.dictate.data.history.DictateHistoryStore
 import dev.patrickgold.florisboard.dictate.data.history.HistoryEngine
 import dev.patrickgold.florisboard.dictate.data.stats.DictateStats
+import dev.patrickgold.florisboard.dictate.field.LastInsertion
 import dev.patrickgold.florisboard.dictate.field.SEAM_CASE_CONTEXT
 import dev.patrickgold.florisboard.dictate.field.SeamCase
 import dev.patrickgold.florisboard.dictate.field.TranscriptHandover
@@ -401,11 +402,12 @@ object DictateController {
      */
     private var dictationSeam = Seam.NONE
 
-    /** The separator in front of the last committed dictation, so the bubble's undo takes it back too. */
-    private var lastDictationLead = ""
-
-    /** The space behind the last committed dictation (#476), likewise. */
-    private var lastDictationTrail = ""
+    /**
+     * What the last dictation, prompt or snippet wrote into a field and what stood there before, for the
+     * floating button's undo ([undoLastInsertion]). In memory only, and only until the next one.
+     */
+    private val _lastInsertion = MutableStateFlow<LastInsertion?>(null)
+    val lastInsertion: StateFlow<LastInsertion?> = _lastInsertion.asStateFlow()
 
     /**
      * The last dictation as it went into the field, separator included, when its full stop was left off
@@ -2948,6 +2950,8 @@ object DictateController {
         var continues = false
         // What the field now ends in, separator included, when it is this dictation as written (#468).
         var inField = ""
+        // A live preview has written over the selection long ago, and what it was is not known any more.
+        val replaced = if (realtimeShown.isEmpty()) selectionToReplace(sink(appContext)) else ""
         if (finalizeViaComposing) {
             // Realtime (#128): replace the live-streamed preview with the finished (reworded) result via the
             // minimal diff, then honor auto-enter — instead of committing on top of the preview.
@@ -3051,8 +3055,12 @@ object DictateController {
         }
         // Re-insert safety net (issue #111) + lifetime stats (issue #142) + history log (issue #140).
         rememberLastDictation(appContext, dictated)
-        lastDictationLead = lead
-        lastDictationTrail = trail
+        // Without the space behind it, and then without the one in front (#443), for a field the user has
+        // edited since.
+        rememberInsertion(
+            appContext, listOf(lead + dictated + trail, lead + dictated, dictated), replaced,
+            wanted = prefs.dictate.rememberLastDictation.get(),
+        )
         previewUnseen = null
         // For the next dictation to put the stop back (#468), and only where it can: the field ends in this
         // one, and not in a mark of its own, which a mapping may have written. Not inside a sentence that
@@ -4724,12 +4732,34 @@ object DictateController {
     }
 
     /**
-     * Whether a re-insertable last dictation exists (feature enabled and a non-empty cache). Read
-     * synchronously by the Smartbar action's enabled-state evaluation, so the button greys out when
-     * there is nothing to re-insert.
+     * The field's selection, which the write that follows takes the place of. Asked of the field and not
+     * taken from what a prompt was sent: the user may have selected something else while it was running.
      */
-    fun hasLastDictation(): Boolean =
-        prefs.dictate.rememberLastDictation.get() && prefs.dictate.lastDictation.get().isNotEmpty()
+    private suspend fun selectionToReplace(sink: DictationSink): String =
+        if (outputTarget == OutputTarget.OVERLAY) {
+            withContext(Dispatchers.IO) { sink.selectedText() }
+        } else {
+            sink.selectedText()
+        }
+
+    /**
+     * Keeps [forms] and [replaced] for the floating button's undo, see [LastInsertion]. Nothing is kept of a
+     * sensitive field, nor when it is not [wanted]; the insertion before it goes either way, as an undo of
+     * that one would now take out the wrong text.
+     */
+    private suspend fun rememberInsertion(
+        appContext: Context,
+        forms: List<String>,
+        replaced: String,
+        wanted: Boolean = true,
+    ) {
+        _lastInsertion.value =
+            if (wanted && forms.first().isNotBlank() && !isSensitiveDictationField(appContext)) {
+                LastInsertion(forms, replaced)
+            } else {
+                null
+            }
+    }
 
     /** Whether the history feature is enabled — gates the history Smartbar button's enabled state (#140). */
     fun isHistoryEnabled(): Boolean = prefs.dictate.historyEnabled.get()
@@ -4753,33 +4783,20 @@ object DictateController {
     }
 
     /**
-     * Undo (issue #133): removes the last successful dictation from the focused field again — the
-     * inverse of [reinsertLastDictation]. Used by the floating button's optional undo control, so it
-     * outputs through the overlay sink. No-op while a recording/transcription/rewording is in flight,
-     * or when nothing is cached. On success the cache is cleared so a second tap can't delete unrelated
-     * text. Returns true when the field accepted the removal.
+     * Undo for the floating button: takes the last dictation (issue #133) or the last prompt's answer (#482)
+     * back out of the focused field and puts what it replaced in its place. The keyboard needs none of this,
+     * its Undo key asks the app itself.
+     *
+     * No-op while a recording/transcription/rewording is in flight, or when nothing is kept. Returns true
+     * when the field was put back; it is then forgotten, so a second tap can't delete unrelated text.
      */
-    fun undoLastDictation(context: Context): Boolean {
+    suspend fun undoLastInsertion(): Boolean {
         if (_state.value is UiState.Recording || _state.value is UiState.Transcribing ||
             _state.value is UiState.Rewording
         ) return false
-        if (!prefs.dictate.rememberLastDictation.get()) return false
-        val text = prefs.dictate.lastDictation.get()
-        if (text.isEmpty()) return false
-        outputTarget = OutputTarget.OVERLAY
-        // The space put in front of it (#443) goes with it; the bare text is the fallback for a field the
-        // user has edited in between, and for a dictation from before the process last restarted.
-        val sink = sink(context)
-        val lead = lastDictationLead
-        val trail = lastDictationTrail
-        if (!(trail.isNotEmpty() && sink.deleteLastText(lead + text + trail)) &&
-            !(lead.isNotEmpty() && sink.deleteLastText(lead + text)) && !sink.deleteLastText(text)
-        ) {
-            return false
-        }
-        lastDictationLead = ""
-        lastDictationTrail = ""
-        scope.launch { prefs.dictate.lastDictation.set("") }
+        val insertion = _lastInsertion.value ?: return false
+        if (!withContext(Dispatchers.IO) { DictateAccessibilityService.takeBack(insertion) }) return false
+        _lastInsertion.value = null
         clearError()
         return true
     }
@@ -5269,7 +5286,11 @@ object DictateController {
             // A refused write here used to end in a green check as well (issue #277). Launched rather
             // than called: for the overlay the write goes off the main thread (see [writeToSink]).
             scope.launch {
-                reportOverlayInsertFailure(appContext, writeToSink(sink, snippet), snippet)
+                val replaced = selectionToReplace(sink)
+                val committed = writeToSink(sink, snippet)
+                if (!reportOverlayInsertFailure(appContext, committed, snippet)) {
+                    rememberInsertion(appContext, listOf(snippet), replaced)
+                }
             }
             return
         }
@@ -5338,10 +5359,14 @@ object DictateController {
                 }
                 val text = requestReword(raw, source, prompt.reasoning)
                 // commitText replaces the active selection if any, else inserts at the cursor.
+                val replaced = selectionToReplace(sink)
                 val committed = writeToSink(sink, text)
                 // Don't declare success over a write the field refused (issue #277) — the reworded text
                 // is the expensive part, and it goes to the clipboard rather than nowhere.
-                if (!reportOverlayInsertFailure(appContext, committed, text)) _state.value = UiState.Idle
+                if (!reportOverlayInsertFailure(appContext, committed, text)) {
+                    rememberInsertion(appContext, listOf(text), replaced)
+                    _state.value = UiState.Idle
+                }
             } catch (e: CancellationException) {
                 throw e // stop button pressed: cancelRewording already reset the state, leave the field as-is
             } catch (e: DictateApiException) {

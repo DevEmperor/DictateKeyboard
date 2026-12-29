@@ -41,8 +41,6 @@ class RecognitionSink : DictationSink {
 
     override fun performEnter(): Boolean = true
 
-    override fun deleteLastText(text: String): Boolean = false
-
     override fun setDictationPreview(newText: String, prevText: String) {
         RecognitionBridge.deliverPartial(newText)
     }
