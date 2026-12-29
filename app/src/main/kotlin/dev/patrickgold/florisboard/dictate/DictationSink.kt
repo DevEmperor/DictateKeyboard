@@ -45,22 +45,12 @@ interface DictationSink {
      */
     fun fullText(): String
 
-    /** Selects the whole field so a subsequent [commitText] replaces its content. */
-    fun selectAll()
-
     /**
      * Selects the whole field and returns all of its text: what a prompt with nothing selected rewords,
      * and what the result then replaces. Null when the field is empty or cannot be read in full — a part
      * of the field taken for the whole of it would have the rest deleted by the commit (issue #473).
-     *
-     * The default suits sinks whose [fullText] is the whole field: the overlay, which refuses a field it
-     * cannot prove (issue #314), and the keyboard's own fields, held whole in memory.
      */
-    suspend fun selectWholeField(): String? {
-        val whole = fullText().takeIf { it.isNotBlank() } ?: return null
-        selectAll()
-        return whole
-    }
+    suspend fun selectWholeField(): String?
 
     /**
      * Up to [length] characters in front of the cursor (in front of the selection, when there is one),
@@ -156,20 +146,17 @@ class ImeDictationSink(context: Context) : DictationSink {
     override fun fullText(): String =
         field()?.let { keyboardManager.fieldText(it)?.text.orEmpty() } ?: editorInstance.activeContent.text
 
-    override fun selectAll() {
-        field()?.let { field ->
-            keyboardManager.fieldText(field)?.let { keyboardManager.setFieldText(field, it.selectAll()) }
-            return
-        }
-        editorInstance.performClipboardSelectAll()
-    }
-
     /**
      * An app's field is read back from the app once it has selected everything; see
-     * [dev.patrickgold.florisboard.ime.editor.EditorInstance.selectAllAndRead].
+     * [dev.patrickgold.florisboard.ime.editor.EditorInstance.selectAllAndRead]. The keyboard's own fields are
+     * held whole in memory.
      */
-    override suspend fun selectWholeField(): String? =
-        if (field() != null) super.selectWholeField() else editorInstance.selectAllAndRead()
+    override suspend fun selectWholeField(): String? {
+        val field = field() ?: return editorInstance.selectAllAndRead()
+        val current = keyboardManager.fieldText(field)?.takeIf { it.text.isNotBlank() } ?: return null
+        keyboardManager.setFieldText(field, current.selectAll())
+        return current.text
+    }
 
     override fun textBeforeCursor(length: Int): String? {
         field()?.let { field ->

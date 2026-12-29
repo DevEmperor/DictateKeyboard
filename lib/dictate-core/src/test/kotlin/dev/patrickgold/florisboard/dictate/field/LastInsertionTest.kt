@@ -54,6 +54,15 @@ class LastInsertionTest : FunSpec({
         LastInsertion(listOf("aa"), replaced = "b").undoIn("|aaa") shouldBe null
     }
 
+    test("paragraphs are found again in a web editor that puts more line breaks between them") {
+        val rewrite = LastInsertion(listOf("ONE (1).\nTWO."), replaced = "one\ntwo")
+        rewrite.undoIn("ONE (1).\n\n\nTWO.|\n\n") shouldBe "one\ntwo\n\n"
+        rewrite.undoIn("|ONE (1).\n\nTWO.\n\n") shouldBe "one\ntwo\n\n"
+        // The user's own line break in front of it, and a gap they closed.
+        LastInsertion(listOf("\nTWO."), replaced = "").undoIn("ONE.\n\nTWO.|") shouldBe "ONE.\n"
+        rewrite.undoIn("ONE (1). TWO.|") shouldBe null
+    }
+
     test("a text the user has changed since, or another field, is left alone") {
         val rewrite = LastInsertion(listOf("Buy milk today."), replaced = "buy milc today")
         rewrite.undoIn("Buy oat milk today.|") shouldBe null

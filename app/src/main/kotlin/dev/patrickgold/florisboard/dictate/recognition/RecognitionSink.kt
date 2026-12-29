@@ -32,7 +32,7 @@ class RecognitionSink : DictationSink {
 
     override fun fullText(): String = ""
 
-    override fun selectAll() = Unit
+    override suspend fun selectWholeField(): String? = null
 
     // The calling app owns its field and joins our result into it itself.
     override fun textBeforeCursor(length: Int): String? = null

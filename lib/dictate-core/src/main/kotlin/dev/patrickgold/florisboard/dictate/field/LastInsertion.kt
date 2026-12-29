@@ -18,7 +18,10 @@ package dev.patrickgold.florisboard.dictate.field
  * spaces put around it, and without them once the user has edited its surroundings.
  */
 class LastInsertion(forms: List<String>, val replaced: String) {
-    private val forms = forms.filter { it.isNotEmpty() }.distinct()
+    /** The forms as they were written, then with any number of line breaks between their paragraphs. */
+    private val patterns = forms.filter { it.isNotEmpty() }.distinct().let { written ->
+        written.map { Regex.escape(it) } + written.map { form -> form.split(GAP).joinToString("\n+") { Regex.escape(it) } }
+    }
 
     /**
      * Where the insertion stands in a field holding [text], or null when it is not there to be found, because
@@ -26,12 +29,22 @@ class LastInsertion(forms: List<String>, val replaced: String) {
      *
      * It is looked for in front of the [cursor], where it was written. With the cursor moved away it has to
      * stand in the field exactly once: of two places, one is the user's own text, and nothing says which.
+     *
+     * The line breaks between its paragraphs may have become more: a web editor makes a paragraph of each and
+     * reports the gap between two as two line breaks (#528).
      */
     fun findIn(text: String, cursor: Int): IntRange? {
-        val end = cursor.coerceIn(0, text.length)
-        forms.firstOrNull { text.startsWith(it, end - it.length) }?.let { return end - it.length until end }
-        val form = forms.firstOrNull { it in text } ?: return null
-        val start = text.indexOf(form)
-        return (start until start + form.length).takeIf { text.indexOf(form, start + 1) < 0 }
+        val before = text.substring(0, cursor.coerceIn(0, text.length))
+        patterns.firstNotNullOfOrNull { Regex("$it\\z").find(before) }?.let { return it.range }
+        for (pattern in patterns.map(::Regex)) {
+            val first = pattern.find(text) ?: continue
+            return first.range.takeIf { pattern.find(text, it.first + 1) == null }
+        }
+        return null
+    }
+
+    private companion object {
+        /** The line breaks between two paragraphs, not the ones an insertion starts or ends with. */
+        val GAP = Regex("(?<=[^\n])\n+(?=[^\n])")
     }
 }
