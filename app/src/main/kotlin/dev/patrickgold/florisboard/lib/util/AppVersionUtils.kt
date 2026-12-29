@@ -29,15 +29,14 @@ object AppVersionUtils {
     }
 
     /**
-     * Whether this launch should announce the update — the changelog dialog in the app and the
-     * "Dictate was updated" nudge in the Smartbar, which share this one gate.
+     * Whether the "Dictate was updated" nudge in the Smartbar is due. The app's own changelog dialog shared this
+     * gate until 6.6; the tours say all of it since 5.0.
      *
      * Only a *feature* release announces itself. A patch bump (x.y.Z) is a fix that was already
      * described where it was reported; a user who never noticed the bug has nothing to read, and
      * interrupting them to say a background repair happened is worse than saying nothing. Comparing
      * [VersionName.featureVersion] rather than the full version is what keeps 6.1.0 → 6.1.1 silent
-     * while 6.1.x → 6.2.0 still speaks up. Note the mark itself stays untouched by a silent patch, so
-     * the next feature release still lists everything since the last release the user actually read.
+     * while 6.1.x → 6.2.0 still speaks up.
      */
     fun shouldShowChangelog(context: Context, prefs: FlorisPreferenceModel): Boolean {
         val installVersion =
@@ -68,8 +67,8 @@ object AppVersionUtils {
      * Both "already shown" marks start at 0.0.0, which reads as *has seen no release ever*. For a user
      * who installed at 6.1.0 that is false in a way the next update pays for: nothing is shown on a
      * fresh install (there is nothing to catch up on), so the mark is never written, and the first
-     * update afterwards replays every tour in the registry and a changelog listing every release since
-     * 5.0. A patch meant to install unnoticed is exactly where that would be unmissable.
+     * update afterwards replays every tour in the registry. A patch meant to install unnoticed is exactly
+     * where that would be unmissable.
      *
      * Reading `versionLastUse` *before* it is overwritten is what makes this safe to apply to installs
      * that already exist: it distinguishes someone who has only ever run their install version — who
@@ -129,7 +128,7 @@ object AppVersionUtils {
     /**
      * The ascending list of tour versions from [candidates] that should auto-show now: only on a real
      * update (not a fresh install), only those newer than the last-seen high-water mark, and only those the
-     * current build has actually reached. Empty means nothing auto-shows (fall back to the changelog).
+     * current build has actually reached. Empty means nothing auto-shows.
      */
     fun pendingTourVersions(
         context: Context,

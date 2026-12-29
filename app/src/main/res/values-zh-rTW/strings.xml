@@ -929,137 +929,13 @@
     <string name="about__whats_new__summary" comment="Preference summary">再次瀏覽功能導覽</string>
     <string name="about__changelog__title" comment="Preference title">變更紀錄</string>
     <string name="about__changelog__summary" comment="Preference summary">最新功能</string>
-    <!-- What's-new tour (in-app 5.0 feature carousel) -->
+    <!-- What's-new tour: what every tour shares -->
     <string name="apptour__skip" comment="Button to dismiss the What\'s new tour">略過</string>
     <string name="apptour__next" comment="Button to advance to the next tour page">下一步</string>
     <string name="apptour__start" comment="Button on the intro page to start the tour">開始吧</string>
     <string name="apptour__done" comment="Button on the last tour page to finish">完成</string>
     <string name="apptour__badge_highlight" comment="Small badge marking a headline feature">★ 重點</string>
-    <string name="apptour__intro_eyebrow">版本 5.0</string>
-    <string name="apptour__intro_title">快速導覽</string>
-    <string name="apptour__intro_body">以下是 Dictate 5.0 的新功能 —— 一分鐘內看完重點。在任一頁點一下「試試看」即可直接跳到該設定。</string>
-    <string name="apptour__glide_eyebrow">鍵盤</string>
-    <string name="apptour__glide_title">滑動就能打字</string>
-    <string name="apptour__glide_body">用手指從一個鍵滑到下一個鍵，Dictate 就會把路徑變成完整的字。每種語言都有自己的字典，會依需求下載 —— 可在手勢設定中開啟。</string>
-    <string name="apptour__glide_cta">設定滑行輸入</string>
-    <string name="apptour__suggestions_eyebrow">鍵盤</string>
-    <string name="apptour__suggestions_title">自動更正與建議</string>
-    <string name="apptour__suggestions_body">在你輸入時，Dictate 會建議合適的字，並悄悄修正打錯的字。你實際打出的字會留在建議列中，點一下就能取消任何更正。</string>
-    <string name="apptour__suggestions_cta">調整建議</string>
-    <string name="apptour__realtime_eyebrow">轉錄</string>
-    <string name="apptour__realtime_title">即時轉錄</string>
-    <string name="apptour__realtime_body">你還在說話時就看見文字出現，不必等錄音結束。支援 OpenAI、Deepgram、Soniox、AssemblyAI 與 ElevenLabs。</string>
-    <string name="apptour__realtime_cta">啟用即時轉錄</string>
-    <string name="apptour__providers_eyebrow">轉錄</string>
-    <string name="apptour__providers_title">三家新的雲端服務</string>
-    <string name="apptour__providers_body">ElevenLabs Scribe、Deepgram 與 AssemblyAI 加入轉錄服務陣容 —— 依你的語言、準確度、速度與需求挑選最合適的一個。</string>
-    <string name="apptour__providers_cta">選擇服務</string>
-    <string name="apptour__legacy_eyebrow">經典回歸</string>
-    <string name="apptour__legacy_title">經典語音輸入版面</string>
-    <string name="apptour__legacy_body">比起打字更喜歡說話？Dictate 3 那個沒有鍵盤的畫面回來了 —— 可以設為預設，也可以讓它只是往完整鍵盤滑一下就能到。</string>
-    <string name="apptour__legacy_cta">選擇版面</string>
-    <string name="apptour__library_eyebrow">社群</string>
-    <string name="apptour__library_title">提示庫</string>
-    <string name="apptour__library_body">瀏覽社群分享的改寫提示，一鍵安裝 —— 或把你自己的提示發布給大家使用。</string>
-    <string name="apptour__library_cta">開啟提示庫</string>
-    <string name="apptour__stats_eyebrow">洞察</string>
-    <string name="apptour__stats_title">你的語音輸入統計</string>
-    <string name="apptour__stats_body">追蹤你隨時間累積的語音輸入與打字量、達成里程碑，並在首頁直接看到快速摘要。</string>
-    <string name="apptour__stats_cta">查看統計</string>
-    <string name="apptour__offline_eyebrow">不需雲端</string>
-    <string name="apptour__offline_title">離線轉錄</string>
-    <string name="apptour__offline_body">完全在你的手機上執行 NVIDIA Parakeet 模型 —— 不需要網路，資料不會離開裝置。另有靜音過濾可略過空白錄音，不會出現多餘文字。</string>
-    <string name="apptour__offline_cta">取得離線模型</string>
-    <string name="apptour__outro_eyebrow">還有更多</string>
-    <string name="apptour__outro_title">處處打磨</string>
-    <string name="apptour__outro_body">底層更多改進：更穩定的浮動按鈕、改寫用的推理強度控制、觸覺回饋、新的電子書閱讀器佈景主題，以及數十項修正。</string>
-    <!-- What's-new tour (in-app 5.1 feature carousel) -->
-    <string name="apptour51__cta_try" comment="Button on a 5.1 tour page to jump straight to that feature">試試看</string>
     <string name="apptour51__continue_to" comment="Button bridging from one tour to the next; {version} is e.g. 5.1">繼續前往 {version}</string>
-    <string name="apptour51__intro_eyebrow">版本 5.1</string>
-    <string name="apptour51__intro_title">5.1 的新功能</string>
-    <string name="apptour51__intro_body">Dictate 自 5.0 以來成長了非常多。以下是 5.1 的重點 —— 在任一頁點一下「試試看」即可直接跳到該功能。</string>
-    <string name="apptour51__history_eyebrow">轉錄</string>
-    <string name="apptour51__history_title">轉錄紀錄</string>
-    <string name="apptour51__history_body">現在每次語音輸入都會保留在可搜尋的紀錄裡。點一下就能重新插入過去的轉錄、重播原始音訊、重新轉錄，或把你最常用的幾筆釘選起來。另有專屬畫面可管理全部內容，包括音訊錄音保留多久。</string>
-    <string name="apptour51__longform_eyebrow">轉錄</string>
-    <string name="apptour51__longform_title">長篇語音輸入</string>
-    <string name="apptour51__longform_body">想說多久就說多久。長錄音會自動切成片段，並在你說話的同時於背景轉錄，讓你更快拿到文字，也永遠不會碰到長度上限。你可以自行切段，或讓 Dictate 偵測自然的停頓。</string>
-    <string name="apptour51__gif_eyebrow">鍵盤</string>
-    <string name="apptour51__gif_title">GIF 搜尋</string>
-    <string name="apptour51__gif_body">不必離開 Dictate 就能找到並傳送 GIF。開啟 GIF 面板、搜尋任何內容，再直接丟進你的聊天視窗 —— 內建的快速選擇器，風格類似 Gboard。</string>
-    <string name="apptour51__classic_eyebrow">經典版面</string>
-    <string name="apptour51__classic_title">重新打造的經典版面</string>
-    <string name="apptour51__classic_body">沒有鍵盤的語音輸入畫面大幅改版：可自由排列的動作列（以拖放方式組建）、長篇錄音控制、一到兩列提示、隨時可用的退格鍵、Enter 鍵上的字元彈出視窗，以及選用的第二個「切換鍵盤」按鈕，讓單手操作更方便。</string>
-    <string name="apptour51__search_eyebrow">設定</string>
-    <string name="apptour51__search_title">搜尋設定</string>
-    <string name="apptour51__search_body">不記得某個選項在哪裡？直接搜尋就好。新的設定搜尋可依名稱找到任何設定，直接跳到該處並短暫標示該列 —— 不用再翻選單。</string>
-    <string name="apptour51__models_eyebrow">模型與服務</string>
-    <string name="apptour51__models_title">德文離線模型與 Claude</string>
-    <string name="apptour51__models_body">關於語音處理有兩項新增：專為德文打造的裝置端模型（primeline 的 Parakeet German），完全在你的手機上離線轉錄；以及 Anthropic 的 Claude 加入成為新的改寫與格式化服務。</string>
-    <string name="apptour51__more_eyebrow">還有更多</string>
-    <string name="apptour51__more_title">許多其他改進</string>
-    <string name="apptour51__more_body">還有許多想當然的小升級：在設定中選擇要使用的轉錄語言、停止按鈕現在真的會取消執行中的請求、API 金鑰的顯示或隱藏切換，以及跨語言不互相干擾的多語輸入 —— 外加經典版面、數字鍵盤等等地方的許多修正。</string>
-    <string name="apptour51__outro_eyebrow">5.1 就到這裡</string>
-    <string name="apptour51__outro_title">享受這次更新</string>
-    <string name="apptour51__outro_body">感謝你使用 Dictate！若它每天都能幫上忙，一點小額捐款能讓這個專案持續下去。你隨時可以在設定 › 關於中重看這些導覽。</string>
-    <!-- What's new tour 5.2 -->
-    <string name="apptour52__cta_try" comment="Button on a 5.2 tour page to jump straight to that feature">試試看</string>
-    <string name="apptour52__intro_eyebrow">Dictate 5.2</string>
-    <string name="apptour52__intro_title">Dictate 處處可用</string>
-    <string name="apptour52__intro_body">這次發行讓 Dictate 走出自己的鍵盤：把它當成手機的語音輸入、從任何地方下達語音命令，並讓它替你整理長篇語音輸入。以下是本次的新功能。</string>
-    <string name="apptour52__voiceinput_eyebrow">全系統語音輸入</string>
-    <string name="apptour52__voiceinput_title">在任何鍵盤中使用 Dictate</string>
-    <string name="apptour52__voiceinput_body">Dictate 現在會註冊為系統語音輸入，其他鍵盤與應用程式的麥克風鍵都可以透過 Dictate 轉錄 —— 使用你的服務、你的提示與你的裝置端模型。在鍵盤清單中開啟「Dictate 語音輸入」並選為你的語音輸入方式。（Gboard 的麥克風會固定連到 Google，請改用支援系統設定的鍵盤。）</string>
-    <string name="apptour52__liveprompt_eyebrow">自由形式的語音命令</string>
-    <string name="apptour52__liveprompt_title">到處都能告訴 AI 要做什麼</string>
-    <string name="apptour52__liveprompt_body">長按浮動按鈕開啟選單，點一下「即時提示」然後直接說出你想做的事：「幫我寫一段婉拒明天會議的說法」、「把上面的文字翻成西班牙文」。選取的文字會作為上下文；若沒有選取任何文字，AI 就從頭寫起。</string>
-    <string name="apptour52__ondevice_eyebrow">隨時可用的離線模式</string>
-    <string name="apptour52__ondevice_title">長按傳送鍵使用裝置端模型</string>
-    <string name="apptour52__ondevice_body">需要某一次語音輸入留在裝置上嗎？錄音時長按傳送按鈕，就會改用你下載的模型而非雲端來轉錄 —— 不必切換服務。可在裝置端模型對話框中開啟，該對話框現在位於服務清單最上方。</string>
-    <string name="apptour52__trim_eyebrow">上傳更快、更省</string>
-    <string name="apptour52__trim_title">長暫停會被自動修剪</string>
-    <string name="apptour52__trim_body">句中思考？超過數秒的靜音現在會在音訊傳送前自動剪掉 —— 每個說出的字都保留，冗長的空白則消失了。上傳更短意味著等待更少、花費更低。</string>
-    <string name="apptour52__paragraphs_eyebrow">易讀的長篇語音輸入</string>
-    <string name="apptour52__paragraphs_title">自動分段</string>
-    <string name="apptour52__paragraphs_body">長篇語音輸入不再是一整片文字。設定一個字數，Dictate 就會在下一個句末開始新段落 —— 判斷明確，而且只套用於純轉錄文字，AI 排版過的內容絕不會被改動。</string>
-    <string name="apptour52__smartturn_eyebrow">更聰明的長篇輸入</string>
-    <string name="apptour52__smartturn_title">在想法結束處切段</string>
-    <string name="apptour52__smartturn_body">長篇語音輸入現在可以使用裝置端的 Smart Turn v3 模型，判斷你何時真正說完一個想法，而不是每逢停頓就切。可選功能，會依需求下載。</string>
-    <string name="apptour52__orb_eyebrow">新外觀</string>
-    <string name="apptour52__orb_title">雲朵球</string>
-    <string name="apptour52__orb_body">浮動按鈕的第四種外觀：一朵會隨你的聲音起伏、旋轉的柔軟雲朵，並顯示每個階段 —— 聆聽中、思考中、完成。可在浮動按鈕設定中挑選。</string>
-    <string name="apptour52__outro_eyebrow">5.2 就到這裡</string>
-    <string name="apptour52__outro_title">祝語音輸入愉快</string>
-    <string name="apptour52__outro_body">還有許多底層改進：整段語音輸入期間螢幕保持開啟、裝置端模型閒置時會釋放記憶體、手錶語音輸入能度過連線中斷，以及德文自動更正學會了變音符。你可以隨時在設定 › 關於中重看導覽。</string>
-    <string name="apptour53__cta_try" comment="Button on a 5.3 tour page to jump straight to that feature">試試看</string>
-    <string name="apptour53__intro_eyebrow">Dictate 5.3</string>
-    <string name="apptour53__intro_title">按住、說話、完成</string>
-    <string name="apptour53__intro_body">這次發行圍繞你最常做的兩件事：跟手機說話，以及在手機上打字。兩者都變快了，也都更懂得不打擾你。</string>
-    <string name="apptour53__pushtotalk_eyebrow">按住說話</string>
-    <string name="apptour53__pushtotalk_title">按住麥克風，放開就送出</string>
-    <string name="apptour53__pushtotalk_body">就像語音訊息：按住麥克風鍵說話，放開就會送出。向左滑可丟棄錄音，向上拖曳則可鎖定為免手持。輕觸一下仍然維持原本的用法。可在 Dictate 設定中開啟。</string>
-    <string name="apptour53__autocorrect_eyebrow">重新打造的自動更正</string>
-    <string name="apptour53__autocorrect_title">它讀的是你的手指，不是你的錯字</string>
-    <string name="apptour53__autocorrect_body">現在的更正是依據你實際觸碰到哪些按鍵來判斷，一邊輸入一邊尋找可能的字，而不是從打完的字去猜。在我們的測試集上，準確率從 88% 提高到 98% —— 差異在快速而隨意的打字時最明顯。</string>
-    <string name="apptour53__offline_eyebrow">離線，即時</string>
-    <string name="apptour53__offline_title">說話時文字就出現 —— 不需連線</string>
-    <string name="apptour53__offline_body">裝置端模型現在可以在你說話時就開始轉錄，不必等說完，支援十種語言。另外加入兩個模型：Canary 以三分之一的空間涵蓋英文、德文、法文與西班牙文，GigaAM 則專精俄文。</string>
-    <string name="apptour53__languages_eyebrow">多 45 種語言</string>
-    <string name="apptour53__languages_title">克羅埃西亞文、孟加拉文、斯瓦希利文等 42 種以上</string>
-    <string name="apptour53__languages_body">語言清單中有一些缺口，與服務實際支援的程度無關。現在是依據服務真正能做的來建立 —— 如果你的語言之前缺席，請再找一次。</string>
-    <string name="apptour53__designs_eyebrow">兩種新外觀</string>
-    <string name="apptour53__designs_title">Aurora 與 Lattice</string>
-    <string name="apptour53__designs_body">浮動按鈕的兩種新設計，兩者都是活著的而非插畫：光在球體內流動，以及由光點構成、會自行串連、隨你的聲音泛起漣漪並在運作時扭轉的球體。兩者都會跟隨你的強調色。</string>
-    <string name="apptour53__prediction_eyebrow">更少的按鍵</string>
-    <string name="apptour53__prediction_title">下一個字，在你打出來之前</string>
-    <string name="apptour53__prediction_body">建議列現在會依你的寫作習慣提供接下來常出現的字。而任何長按的字都可以加入你的字典，讓你的姓名與專用術語不再被更正。</string>
-    <string name="apptour53__ownserver_eyebrow">你自己的伺服器</string>
-    <string name="apptour53__ownserver_title">自架，現在也支援即時轉錄</string>
-    <string name="apptour53__ownserver_body">你自己的伺服器也能驅動即時轉錄，只要它支援 OpenAI 即時通訊協定。若它位於一台會休眠的機器前面，Dictate 可以提早喚醒它，讓第一個請求不會卡在等待開機。</string>
-    <string name="apptour53__outro_eyebrow">5.3 就到這裡</string>
-    <string name="apptour53__outro_title">祝語音輸入愉快</string>
-    <string name="apptour53__outro_body">還有許多小改進：每個服務都有自己的標誌、錄音指示可設定為靜止、脈動或隨語音反應、提示輸出可以保留原始轉錄並排顯示，以及段落不會在縮寫之後就斷行。你可以隨時在設定 › 關於中重看導覽。</string>
 
     <!-- What's new tour for 6.0 -->
     <string name="apptour60__cta_try" comment="Button on a what's-new page that opens the settings screen for the feature just described">試試看</string>
@@ -2917,20 +2793,7 @@
     <string name="setup__grant_mic_permission__description" comment="Onboarding: ask for microphone permission for dictation">Dictate 需要麥克風權限才能錄製你的聲音並進行轉錄。</string>
     <string name="setup__grant_mic_permission__btn" comment="Onboarding button to grant the microphone permission">授予麥克風權限</string>
 
-    <!-- ============================== Changelog ============================== -->
-    <string name="changelog__dialog_title" comment="Title of the what's-new dialog shown after an update">最新功能</string>
-    <string name="changelog__view_all" comment="Button that opens the full changelog/releases page online">檢視所有變更</string>
-    <string name="changelog__intro" comment="Brief intro line at the top of the what's-new dialog, before the per-version notes">Dictate 已更新。以下是最新內容：</string>
-    <string name="changelog__version_header" comment="Header shown above one release's notes. {version} is e.g. 4.0.0">版本 {version}</string>
-    <string name="changelog__donate" comment="Tappable invitation to donate, shown at the bottom of the what's-new dialog">喜歡 Dictate 嗎？點這裡贊助開發 ♥</string>
-    <!-- Per-release notes. To announce a new version, add a changelog__vX_Y_Z string here and a matching
-         entry in DictateChangelog.kt. changelog__current holds the notes for the initial 4.0.0 release. -->
-    <string name="changelog__current" comment="What's-new text for the 4.0.0 release. One change per line.">• 全新鍵盤：Dictate 現已進化為完整的多語言配置鍵盤，並附帶專用的麥克風鍵以開啟語音面板。\n• 自備 AI 服務：選擇任何相容於 OpenAI 的服務商，並在「設定 → Dictate」中輸入你的 API 金鑰。\n• 由你所選的模型驅動的智慧格式化與改寫功能。\n• 自動匯入你在舊版 Dictate 應用程式中的設定。</string>
-    <string name="changelog__v4_1_0" comment="What's-new text for the 4.1.0 release. One change per line.">• 新增：直接從鍵盤搜尋表情符號。\n• 新增轉錄服務商：Soniox。\n• 重新插入上次語音輸入，並可恢復鍵盤關閉時中斷的錄音。\n• 提示列現可即時更新 —— 長按提示即可編輯。\n• 「AI 服務商」畫面現在會同時顯示目前使用的轉錄與改寫服務商。\n• 更大、更容易點擊的錄音按鈕。\n• 修正：部分語言下贊助提示可能卡住並擋住操作列的問題；同時勾選提示、鍵盤或佈景主題時備份不再失敗；升級時保留已儲存的 API 金鑰。</string>
-    <string name="changelog__v5_0_0" comment="What\'s-new text for the 5.0.0 release. One change per line.">• 新增：滑動輸入 —— 在按鍵上滑動即可輸入整個單字，並支援按需下載的各語言字典。👆\n• 新增：單字建議與自動更正 —— 自動修正錯字，你原本輸入的字也只需點一下即可保留。✨\n• 新增：即時轉錄 —— 支援 OpenAI、Deepgram、Soniox、AssemblyAI 與 ElevenLabs，說話時文字即時浮現。⚡\n• 新增：三家轉錄服務商 —— ElevenLabs Scribe、Deepgram 與 AssemblyAI。☁️\n• 新增：經典語音輸入版面 —— Dictate 3 的純語音無鍵盤畫面回來了，可固定使用或滑動切換。🎙️\n• 新增：社群提示庫 —— 瀏覽並分享改寫提示。📚\n• 新增：含里程碑的語音輸入統計資料。📊\n• 新增：離線模型 NVIDIA Parakeet，以及自動略過無聲錄音的靜音過濾器。📴\n• 更多改進：更穩定的浮動按鈕、推理深度控制、觸覺回饋、全新電子書閱讀器佈景主題與數十項修正。🛠️</string>
-    <string name="changelog__v4_3_0" comment="What\'s-new text for the 4.3.0 release. One change per line.">• 新增：裝置端轉錄 —— 完全離線進行語音輸入，不需網路連線，資料絕不離開手機。在「設定 ▸ Dictate ▸ 服務商」下載一次語音模型即可使用。📴\n• 新增：Wear OS 鍵盤 —— 直接從手錶進行語音輸入，可透過手機轉傳或完全獨立運作。⌚\n• 新增：尋找與取代規則 —— 在每次轉錄結果中自動修正反覆出現的字詞、姓名或片語。在「設定 ▸ Dictate ▸ 自訂替換規則」設定。🔁\n• 新增：單次呼叫模式 —— 讓單一強大的 AI 模型在同一次請求中完成轉錄與格式化，更快也往往更省錢。可在各服務商設定中開啟。⚡\n• 新增：智慧列動作，可快速跳回上一個鍵盤或開啟系統鍵盤選擇器。⌨️\n• 鍵盤的強調色現在會跟隨你在「設定 ▸ 佈景主題」中選取的顏色。🎨\n• 為浮動語音輸入按鈕新增可選的復原按鈕。↩️\n• 多項錯誤修正與穩定性改進。🛠️</string>
-    <string name="changelog__v4_2_0" comment="What's-new text for the 4.2.0 release. One change per line.">• 新增：浮動語音輸入按鈕 —— 即使正在使用其他鍵盤，也能直接語音輸入到任何應用程式。提供三種樣式（藥丸、環、球體）、說話時顯示即時波形、支援任意拖曳並貼齊邊緣、可自訂顏色與大小，並可長按進行改寫。在「設定 ▸ Dictate ▸ 浮動按鈕」中開啟。\n• 新增：Google Gemini —— 可自備 AI Studio API 金鑰進行轉錄與改寫。\n• 提示現在預設顯示在按鍵上方的常駐列中。\n• 提升跨應用程式（包括瀏覽器與其他鍵盤）插入文字的可靠度。</string>
-    <string name="changelog__v4_1_1" comment="What's-new text for the 4.1.1 release. One change per line.">• 修正：強調色在部分裝置上可能顯示為綠色的問題 —— 按鍵與按鈕已恢復為 Dictate 藍色。</string>
+    <string name="changelog__donate" comment="Tappable invitation to donate, shown on the last page of the what's-new tour">喜歡 Dictate 嗎？點這裡贊助開發 ♥</string>
 
     <!-- On-device translation (issue #424). Language names come from the system and need no strings. -->
     <string name="settings__translation__title" comment="Title of the translation settings screen and its entry on the settings home">翻譯</string>

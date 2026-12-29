@@ -931,137 +931,13 @@
     <string name="about__whats_new__summary" comment="Preference summary">Take the feature tour again</string>
     <string name="about__changelog__title" comment="Preference title">Changelog</string>
     <string name="about__changelog__summary" comment="Preference summary">What\'s new</string>
-    <!-- What's-new tour (in-app 5.0 feature carousel) -->
+    <!-- What's-new tour: what every tour shares -->
     <string name="apptour__skip" comment="Button to dismiss the What\'s new tour">Skip</string>
     <string name="apptour__next" comment="Button to advance to the next tour page">Next</string>
     <string name="apptour__start" comment="Button on the intro page to start the tour">Let’s go</string>
     <string name="apptour__done" comment="Button on the last tour page to finish">Done</string>
     <string name="apptour__badge_highlight" comment="Small badge marking a headline feature">★ Highlight</string>
-    <string name="apptour__intro_eyebrow">Version 5.0</string>
-    <string name="apptour__intro_title">A quick tour</string>
-    <string name="apptour__intro_body">Here’s what’s new in Dictate 5.0 — the highlights in under a minute. Tap “Try it” on any page to jump straight to that setting.</string>
-    <string name="apptour__glide_eyebrow">Keyboard</string>
-    <string name="apptour__glide_title">Swipe to type</string>
-    <string name="apptour__glide_body">Slide your finger from key to key and Dictate turns the path into whole words. Each language brings its own dictionary that downloads on demand — switch it on under Gestures.</string>
-    <string name="apptour__glide_cta">Set up glide typing</string>
-    <string name="apptour__suggestions_eyebrow">Keyboard</string>
-    <string name="apptour__suggestions_title">Autocorrect &amp; suggestions</string>
-    <string name="apptour__suggestions_body">As you type, Dictate suggests fitting words and quietly fixes typos. The word you actually typed stays in the suggestion bar, so a single tap undoes any correction.</string>
-    <string name="apptour__suggestions_cta">Adjust suggestions</string>
-    <string name="apptour__realtime_eyebrow">Transcription</string>
-    <string name="apptour__realtime_title">Real-time transcription</string>
-    <string name="apptour__realtime_body">Watch your words appear live while you’re still speaking, instead of waiting for the recording to finish. Works with OpenAI, Deepgram, Soniox, AssemblyAI and ElevenLabs.</string>
-    <string name="apptour__realtime_cta">Enable real-time</string>
-    <string name="apptour__providers_eyebrow">Transcription</string>
-    <string name="apptour__providers_title">Three new cloud providers</string>
-    <string name="apptour__providers_body">ElevenLabs Scribe, Deepgram and AssemblyAI join the transcription line-up — pick whichever fits your language, accuracy, speed and budget best.</string>
-    <string name="apptour__providers_cta">Choose a provider</string>
-    <string name="apptour__legacy_eyebrow">A classic returns</string>
-    <string name="apptour__legacy_title">Classic dictation layout</string>
-    <string name="apptour__legacy_body">Prefer voice over keys? The keyboard-free screen from Dictate 3 is back — make it your default, or keep it just one swipe away from the full keyboard.</string>
-    <string name="apptour__legacy_cta">Choose a layout</string>
-    <string name="apptour__library_eyebrow">Community</string>
-    <string name="apptour__library_title">Prompt library</string>
-    <string name="apptour__library_body">Browse rewording prompts shared by the community and install them with one tap — or publish your own for others to use.</string>
-    <string name="apptour__library_cta">Open the library</string>
-    <string name="apptour__stats_eyebrow">Insights</string>
-    <string name="apptour__stats_title">Your dictation stats</string>
-    <string name="apptour__stats_body">Track how much you’ve dictated and typed over time, reach milestones, and see a quick summary right on the home screen.</string>
-    <string name="apptour__stats_cta">View statistics</string>
-    <string name="apptour__offline_eyebrow">No cloud</string>
-    <string name="apptour__offline_title">Transcribe offline</string>
-    <string name="apptour__offline_body">Run the NVIDIA Parakeet model entirely on your phone — no internet, nothing leaves the device. A silence filter also skips empty recordings, so you never get stray text.</string>
-    <string name="apptour__offline_cta">Get the offline model</string>
-    <string name="apptour__outro_eyebrow">And more</string>
-    <string name="apptour__outro_title">Polish everywhere</string>
-    <string name="apptour__outro_body">More under the hood: a steadier floating button, a reasoning-effort control for rewording, haptic feedback, a new E-Reader theme and dozens of fixes.</string>
-    <!-- What's-new tour (in-app 5.1 feature carousel) -->
-    <string name="apptour51__cta_try" comment="Button on a 5.1 tour page to jump straight to that feature">Try it</string>
     <string name="apptour51__continue_to" comment="Button bridging from one tour to the next; {version} is e.g. 5.1">Continue to {version}</string>
-    <string name="apptour51__intro_eyebrow">Version 5.1</string>
-    <string name="apptour51__intro_title">What’s new in 5.1</string>
-    <string name="apptour51__intro_body">Dictate has grown a lot since 5.0. Here are the highlights of 5.1 — tap “Try it” on any page to jump straight to that feature.</string>
-    <string name="apptour51__history_eyebrow">Transcription</string>
-    <string name="apptour51__history_title">Transcription history</string>
-    <string name="apptour51__history_body">Every dictation is now kept in a searchable history. Re-insert any past transcript with a tap, replay the original audio, re-transcribe it, or pin the ones you reuse most. A dedicated screen lets you manage everything, including how long audio recordings are retained.</string>
-    <string name="apptour51__longform_eyebrow">Transcription</string>
-    <string name="apptour51__longform_title">Long-form dictation</string>
-    <string name="apptour51__longform_body">Speak for as long as you like. Long recordings are automatically split into segments and transcribed in the background while you keep going, so you get your text sooner and never run into a length limit. Cut a segment yourself, or let Dictate detect natural pauses.</string>
-    <string name="apptour51__gif_eyebrow">Keyboard</string>
-    <string name="apptour51__gif_title">GIF search</string>
-    <string name="apptour51__gif_body">Find and send GIFs without ever leaving Dictate. Open the GIF panel, search for anything, and drop it straight into your chat — a fast, Gboard-style picker built right in.</string>
-    <string name="apptour51__classic_eyebrow">Classic layout</string>
-    <string name="apptour51__classic_title">Classic layout, reworked</string>
-    <string name="apptour51__classic_body">The keyboard-free dictation screen got a big upgrade: a freely arrangeable action row you build by drag &amp; drop, long-form recording controls, one or two prompt rows, an always-available backspace, a character popup on the Enter key, and an optional second “switch keyboard” button for easier one-handed use.</string>
-    <string name="apptour51__search_eyebrow">Settings</string>
-    <string name="apptour51__search_title">Search the settings</string>
-    <string name="apptour51__search_body">Can’t remember where an option lives? Just search for it. The new settings search finds any setting by name, jumps straight to it and briefly highlights the row — no more digging through menus.</string>
-    <string name="apptour51__models_eyebrow">Models &amp; providers</string>
-    <string name="apptour51__models_title">German offline model &amp; Claude</string>
-    <string name="apptour51__models_body">Two additions for how your speech is handled: a German-specialised on-device model (Parakeet German by primeline) that transcribes entirely offline on your phone, and Anthropic’s Claude joins as a new provider for rewording and formatting your dictations.</string>
-    <string name="apptour51__more_eyebrow">And more</string>
-    <string name="apptour51__more_title">Many more improvements</string>
-    <string name="apptour51__more_body">Plenty of smaller upgrades too: choose the active transcription language in settings, the stop button now truly cancels a running request, a show/hide toggle for API keys, and multilingual typing without cross-language autocorrect — plus many fixes across the classic layout, the number pad and beyond.</string>
-    <string name="apptour51__outro_eyebrow">That’s 5.1</string>
-    <string name="apptour51__outro_title">Enjoy the update</string>
-    <string name="apptour51__outro_body">Thanks for using Dictate! If it helps you every day, a small donation keeps the project going. You can revisit any of these tours anytime under Settings › About.</string>
-    <!-- What's new tour 5.2 -->
-    <string name="apptour52__cta_try" comment="Button on a 5.2 tour page to jump straight to that feature">Try it</string>
-    <string name="apptour52__intro_eyebrow">Dictate 5.2</string>
-    <string name="apptour52__intro_title">Dictate everywhere</string>
-    <string name="apptour52__intro_body">This release takes Dictate beyond its own keyboard: use it as your phone\'s voice input, run a spoken command from anywhere, and let it clean up long dictations for you. Here\'s what\'s new.</string>
-    <string name="apptour52__voiceinput_eyebrow">System-wide voice input</string>
-    <string name="apptour52__voiceinput_title">Use Dictate from any keyboard</string>
-    <string name="apptour52__voiceinput_body">Dictate now registers as a system voice input, so the mic key in other keyboards and apps can transcribe through Dictate — with your provider, your prompts and your on-device models. Enable “Dictate voice input” in your keyboard list and pick it as your voice input method. (Gboard keeps its mic tied to Google, so use a keyboard that honours the system setting.)</string>
-    <string name="apptour52__liveprompt_eyebrow">Freeform voice command</string>
-    <string name="apptour52__liveprompt_title">Tell the AI what to do — anywhere</string>
-    <string name="apptour52__liveprompt_body">Press and hold the floating button to open its menu, then tap “Live prompt” and just say what you want: “write a polite decline for tomorrow\'s meeting”, “translate the text above to Spanish”. Selected text is used as context; with nothing selected the AI writes from scratch.</string>
-    <string name="apptour52__ondevice_eyebrow">Offline on demand</string>
-    <string name="apptour52__ondevice_title">Hold send for the on-device model</string>
-    <string name="apptour52__ondevice_body">Need one dictation to stay on your device? Hold the send button while recording and it is transcribed by your downloaded model instead of the cloud — no switching providers. Turn it on in the on-device model dialog, which now sits at the top of the provider list.</string>
-    <string name="apptour52__trim_eyebrow">Faster, cheaper uploads</string>
-    <string name="apptour52__trim_title">Long pauses get trimmed</string>
-    <string name="apptour52__trim_body">Thinking mid-sentence? Silences longer than a couple of seconds are now cut out before the audio is sent — every spoken word is kept, but the dead air is gone. Shorter uploads mean less waiting and lower cost.</string>
-    <string name="apptour52__paragraphs_eyebrow">Readable long dictations</string>
-    <string name="apptour52__paragraphs_title">Automatic paragraphs</string>
-    <string name="apptour52__paragraphs_body">Long dictations no longer arrive as one wall of text. Set a word count and Dictate starts a new paragraph at the next sentence end — deterministic, and only for plain transcripts, so AI-formatted text is never second-guessed.</string>
-    <string name="apptour52__smartturn_eyebrow">Smarter long-form</string>
-    <string name="apptour52__smartturn_title">Cuts at finished thoughts</string>
-    <string name="apptour52__smartturn_body">Long-form dictation can now use the on-device Smart Turn v3 model to decide when you have actually finished a thought, instead of cutting at every pause. Optional and downloaded on demand.</string>
-    <string name="apptour52__orb_eyebrow">New look</string>
-    <string name="apptour52__orb_title">The cloud orb</string>
-    <string name="apptour52__orb_body">A fourth skin for the floating button: a soft cloud that grows and swirls with your voice, and shows every stage — listening, thinking, done. Pick it under the floating button settings.</string>
-    <string name="apptour52__outro_eyebrow">That\'s 5.2</string>
-    <string name="apptour52__outro_title">Happy dictating</string>
-    <string name="apptour52__outro_body">Plus plenty under the hood: the screen stays awake through a whole dictation, on-device models free their memory when idle, watch dictations survive dropouts, and German autocorrect learned umlauts. You can revisit any tour under Settings › About.</string>
-    <string name="apptour53__cta_try" comment="Button on a 5.3 tour page to jump straight to that feature">Try it</string>
-    <string name="apptour53__intro_eyebrow">Dictate 5.3</string>
-    <string name="apptour53__intro_title">Hold, speak, done</string>
-    <string name="apptour53__intro_body">This release is about the two things you do most: talking to your phone and typing on it. Both got faster, and both got better at staying out of your way.</string>
-    <string name="apptour53__pushtotalk_eyebrow">Push to talk</string>
-    <string name="apptour53__pushtotalk_title">Hold the mic, release to send</string>
-    <string name="apptour53__pushtotalk_body">Like a voice message: hold the mic key and talk, let go and it is sent. Slide left to throw the recording away, or drag up to lock it hands-free. A quick tap still works the way it always did. Turn it on in the Dictate settings.</string>
-    <string name="apptour53__autocorrect_eyebrow">Autocorrect, rebuilt</string>
-    <string name="apptour53__autocorrect_title">It reads your fingers, not your typos</string>
-    <string name="apptour53__autocorrect_body">Corrections are now decided from where you actually touched the keys, searching the likely words as you go, instead of guessing from the finished word. On our test set it went from 88% correct to 98% — the difference shows up most on fast, sloppy typing.</string>
-    <string name="apptour53__offline_eyebrow">Offline, live</string>
-    <string name="apptour53__offline_title">Words appear while you speak — with no connection</string>
-    <string name="apptour53__offline_body">On-device models can now transcribe as you talk, not just when you finish, in ten languages. And two new models joined: Canary covers English, German, French and Spanish in a third of the space, and GigaAM is specialised in Russian.</string>
-    <string name="apptour53__languages_eyebrow">45 more languages</string>
-    <string name="apptour53__languages_title">Croatian, Bengali, Swahili and 42 more</string>
-    <string name="apptour53__languages_body">The language list had gaps that had nothing to do with what the providers actually support. It is now built from what they can really do — so if your language was missing, look again.</string>
-    <string name="apptour53__designs_eyebrow">Two new looks</string>
-    <string name="apptour53__designs_title">Aurora and Lattice</string>
-    <string name="apptour53__designs_body">Two new designs for the floating button, both alive rather than illustrated: light moving inside a sphere, and a sphere built from dots that wires itself together, ripples with your voice and twists while it works. Both follow your accent colour.</string>
-    <string name="apptour53__prediction_eyebrow">Fewer keystrokes</string>
-    <string name="apptour53__prediction_title">The next word, before you type it</string>
-    <string name="apptour53__prediction_body">The suggestion strip now offers what usually comes next, learned from how you write. And any word you long-press can be added to your dictionary, so your names and jargon stop being corrected.</string>
-    <string name="apptour53__ownserver_eyebrow">Your own server</string>
-    <string name="apptour53__ownserver_title">Self-hosted, now with live transcription</string>
-    <string name="apptour53__ownserver_body">A server of your own can drive live transcription too, if it speaks the OpenAI realtime protocol. And if it sits in front of a machine that sleeps, Dictate can wake it early so the first request is not stuck waiting for it to boot.</string>
-    <string name="apptour53__outro_eyebrow">That\'s 5.3</string>
-    <string name="apptour53__outro_title">Happy dictating</string>
-    <string name="apptour53__outro_body">Plus plenty of smaller things: every provider now carries its own logo, the recording indicator can be still, pulsing or voice-reactive, prompt output can keep the original transcript beside it, and paragraphs stop breaking after abbreviations. You can revisit any tour under Settings › About.</string>
 
     <!-- What's new tour for 6.0 -->
     <string name="apptour60__cta_try" comment="Button on a what's-new page that opens the settings screen for the feature just described">Try it</string>
@@ -2927,20 +2803,7 @@
     <string name="setup__grant_mic_permission__description" comment="Onboarding: ask for microphone permission for dictation">Dictate needs microphone access to record your voice for transcription.</string>
     <string name="setup__grant_mic_permission__btn" comment="Onboarding button to grant the microphone permission">Grant microphone permission</string>
 
-    <!-- ============================== Changelog ============================== -->
-    <string name="changelog__dialog_title" comment="Title of the what's-new dialog shown after an update">What\'s new</string>
-    <string name="changelog__view_all" comment="Button that opens the full changelog/releases page online">View all changes</string>
-    <string name="changelog__intro" comment="Brief intro line at the top of the what's-new dialog, before the per-version notes">Dictate has been updated. Here\'s what\'s new:</string>
-    <string name="changelog__version_header" comment="Header shown above one release's notes. {version} is e.g. 4.0.0">Version {version}</string>
-    <string name="changelog__donate" comment="Tappable invitation to donate, shown at the bottom of the what's-new dialog">Enjoying Dictate? Tap here to support development ♥</string>
-    <!-- Per-release notes. To announce a new version, add a changelog__vX_Y_Z string here and a matching
-         entry in DictateChangelog.kt. changelog__current holds the notes for the initial 4.0.0 release. -->
-    <string name="changelog__current" comment="What's-new text for the 4.0.0 release. One change per line.">• Brand-new keyboard: Dictate now ships as a full multi-language layout keyboard with a dedicated mic key that opens the voice panel.\n• Bring your own AI: pick any OpenAI-compatible provider and enter your API key under Settings → Dictate.\n• Smart formatting and rewording powered by your chosen model.\n• Your settings from the previous Dictate app are imported automatically.</string>
-    <string name="changelog__v4_1_0" comment="What's-new text for the 4.1.0 release. One change per line.">• New: search emoji right from the keyboard.\n• New transcription provider: Soniox.\n• Re-insert your last dictation, and recover recordings interrupted when the keyboard closed.\n• The prompt bar now refreshes live — long-press a prompt to edit it.\n• The AI providers screen now shows both your active transcription and rewording providers.\n• Bigger, easier-to-hit record button.\n• Fixes: a support prompt could get stuck and block the bar in some languages; backup no longer fails when prompts, keyboard or theme are selected; saved API keys are kept when upgrading.</string>
-    <string name="changelog__v5_0_0" comment="What\'s-new text for the 5.0.0 release. One change per line.">• NEW: Glide typing — swipe across the keys to type whole words, with per-language dictionaries that download on demand. 👆\n• NEW: Word suggestions &amp; autocorrect — typos get fixed automatically and the word you typed stays one tap away. ✨\n• NEW: Real-time transcription — watch your words appear as you speak, with OpenAI, Deepgram, Soniox, AssemblyAI and ElevenLabs. ⚡\n• NEW: Three more transcription providers — ElevenLabs Scribe, Deepgram and AssemblyAI. ☁️\n• NEW: Classic dictation layout — the keyboard-free voice screen from Dictate 3 is back, locked or just a swipe away. 🎙️\n• NEW: Community prompt library — browse and share rewording prompts. 📚\n• NEW: Dictation statistics with milestones. 📊\n• NEW: Offline model NVIDIA Parakeet, plus a silence filter that skips empty recordings. 📴\n• More: a steadier floating button, reasoning-effort control, haptic feedback, a new E-Reader theme and dozens of fixes. 🛠️</string>
-    <string name="changelog__v4_3_0" comment="What\'s-new text for the 4.3.0 release. One change per line.">• NEW: On-device transcription — dictate completely offline. No internet needed and nothing leaves your phone. Download a speech model once in Settings ▸ Dictate ▸ Providers. 📴\n• NEW: Wear OS keyboard — dictate straight from your watch, through your phone or fully on its own. ⌚\n• NEW: Find &amp; replace rules — automatically fix recurring words, names or phrases in every transcript. Set them up in Settings ▸ Dictate ▸ Custom mappings. 🔁\n• NEW: Single-call mode — let one capable AI model transcribe and format in a single request, faster and often cheaper. Turn it on per provider. ⚡\n• NEW: Smartbar actions to jump back to your previous keyboard or open the system keyboard picker. ⌨️\n• The keyboard\'s accent color now follows the color you pick in Settings ▸ Theme. 🎨\n• Added an optional undo button to the floating dictation button. ↩️\n• Various fixes and stability improvements. 🛠️</string>
-    <string name="changelog__v4_2_0" comment="What's-new text for the 4.2.0 release. One change per line.">• NEW: Floating dictation button — dictate straight into any app, even when another keyboard is active. Pick from three styles (Pill, Ring, Orb), watch a live waveform while you speak, drag it anywhere with edge-snapping, set its color and size, and long-press to reword. Turn it on in Settings ▸ Dictate ▸ Floating button.\n• NEW: Google Gemini — bring your own AI Studio API key for both transcription and rewording.\n• Prompts now appear in an always-on row above the keys by default.\n• More reliable text insertion across apps, including browsers and other keyboards.</string>
-    <string name="changelog__v4_1_1" comment="What's-new text for the 4.1.1 release. One change per line.">• Fix: the accent color could appear green on some devices — keys and buttons are back to the Dictate blue.</string>
+    <string name="changelog__donate" comment="Tappable invitation to donate, shown on the last page of the what's-new tour">Enjoying Dictate? Tap here to support development ♥</string>
 
     <!-- On-device translation (issue #424). Language names come from the system and need no strings. -->
     <string name="settings__translation__title" comment="Title of the translation settings screen and its entry on the settings home">Translation</string>

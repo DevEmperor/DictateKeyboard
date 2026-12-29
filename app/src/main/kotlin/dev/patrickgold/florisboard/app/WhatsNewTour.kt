@@ -13,12 +13,8 @@ package dev.patrickgold.florisboard.app
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.ui.viewinterop.AndroidView
 import dev.patrickgold.florisboard.dictate.cloud.DictateCloudPack
-import dev.patrickgold.florisboard.dictate.ui.AudioReactiveCloudOrbView
-import dev.patrickgold.florisboard.dictate.ui.DictateAuroraOrbView
 import dev.patrickgold.florisboard.dictate.ui.DictateWaveform
-import dev.patrickgold.florisboard.dictate.ui.DictateLatticeSphereView
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -53,7 +49,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.AltRoute
-import androidx.compose.material.icons.automirrored.filled.Segment
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -64,18 +59,14 @@ import androidx.compose.material.icons.filled.ContactPage
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.filled.EmojiEmotions
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Gesture
-import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.IosShare
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.RecordVoiceOver
@@ -85,7 +76,6 @@ import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Dns
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Spellcheck
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.TouchApp
@@ -93,7 +83,6 @@ import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.VerticalSplit
 import androidx.compose.material.icons.filled.Watch
-import androidx.compose.material.icons.outlined.Gif
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -124,7 +113,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -151,12 +139,12 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.sin
 
-/** PayPal donation link, kept in sync with the changelog dialog's donate invite. */
+/** PayPal donation link, kept in sync with the in-keyboard donate promo (see DictateController). */
 private const val DONATE_URL = "https://paypal.me/DevEmperor"
 
 /**
  * One versioned "What's new" tour. The app keeps an ordered registry ([WHATS_NEW_TOURS]) so that a user
- * who skips several releases (e.g. 4.x → 5.1) is shown every tour they missed, in order, while a user who
+ * who skips several releases (e.g. 6.3 → 6.5) is shown every tour they missed, in order, while a user who
  * already saw an earlier one only gets the newer ones. Each tour auto-shows at most once (tracked by the
  * `versionLastWhatsNew` high-water mark) and stays re-openable from Settings › About forever.
  */
@@ -207,12 +195,6 @@ internal data class TourListSection(
  * variant, and the three with writing in them would need twenty-one.
  */
 internal enum class TourArt {
-    /** The audio-reactive cloud orb (5.2). */
-    CLOUD_ORB,
-
-    /** Aurora and Lattice side by side, both idle, as the button actually sits there (5.3). */
-    DESIGN_ORBS,
-
     /** A credit pack filling up, minutes counting on (6.0). */
     CREDIT_METER,
 
@@ -328,350 +310,9 @@ internal enum class TourArt {
     SAYOVA_BANNER,
 }
 
-private val WhatsNewPages50: List<WhatsNewPage> = listOf(
-    WhatsNewPage(
-        icon = Icons.Filled.AutoAwesome,
-        eyebrow = R.string.apptour__intro_eyebrow,
-        title = R.string.apptour__intro_title,
-        body = R.string.apptour__intro_body,
-        cta = R.string.apptour__start,
-        route = null,
-        kind = PageKind.INTRO,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Gesture,
-        eyebrow = R.string.apptour__glide_eyebrow,
-        title = R.string.apptour__glide_title,
-        body = R.string.apptour__glide_body,
-        cta = R.string.apptour__glide_cta,
-        route = Routes.Settings.Gestures,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Spellcheck,
-        eyebrow = R.string.apptour__suggestions_eyebrow,
-        title = R.string.apptour__suggestions_title,
-        body = R.string.apptour__suggestions_body,
-        cta = R.string.apptour__suggestions_cta,
-        route = Routes.Settings.Typing,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.GraphicEq,
-        eyebrow = R.string.apptour__realtime_eyebrow,
-        title = R.string.apptour__realtime_title,
-        body = R.string.apptour__realtime_body,
-        cta = R.string.apptour__realtime_cta,
-        route = Routes.Settings.DictateRecording,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Cloud,
-        eyebrow = R.string.apptour__providers_eyebrow,
-        title = R.string.apptour__providers_title,
-        body = R.string.apptour__providers_body,
-        cta = R.string.apptour__providers_cta,
-        route = Routes.Settings.DictateProviders,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Mic,
-        eyebrow = R.string.apptour__legacy_eyebrow,
-        title = R.string.apptour__legacy_title,
-        body = R.string.apptour__legacy_body,
-        cta = R.string.apptour__legacy_cta,
-        route = Routes.Settings.DictateOutput,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.MenuBook,
-        eyebrow = R.string.apptour__library_eyebrow,
-        title = R.string.apptour__library_title,
-        body = R.string.apptour__library_body,
-        cta = R.string.apptour__library_cta,
-        route = Routes.Settings.DictatePromptLibrary,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Insights,
-        eyebrow = R.string.apptour__stats_eyebrow,
-        title = R.string.apptour__stats_title,
-        body = R.string.apptour__stats_body,
-        cta = R.string.apptour__stats_cta,
-        route = Routes.Settings.DictateStats,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.CloudDownload,
-        eyebrow = R.string.apptour__offline_eyebrow,
-        title = R.string.apptour__offline_title,
-        body = R.string.apptour__offline_body,
-        cta = R.string.apptour__offline_cta,
-        route = Routes.Settings.DictateProviders,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Celebration,
-        eyebrow = R.string.apptour__outro_eyebrow,
-        title = R.string.apptour__outro_title,
-        body = R.string.apptour__outro_body,
-        cta = R.string.apptour__done,
-        route = null,
-        kind = PageKind.OUTRO,
-    ),
-)
-
-/** The 5.1 tour: the release's headline features, with the smaller changes folded into one closing page. */
-private val WhatsNewPages51: List<WhatsNewPage> = listOf(
-    WhatsNewPage(
-        icon = Icons.Filled.AutoAwesome,
-        eyebrow = R.string.apptour51__intro_eyebrow,
-        title = R.string.apptour51__intro_title,
-        body = R.string.apptour51__intro_body,
-        cta = R.string.apptour__start,
-        route = null,
-        kind = PageKind.INTRO,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.History,
-        eyebrow = R.string.apptour51__history_eyebrow,
-        title = R.string.apptour51__history_title,
-        body = R.string.apptour51__history_body,
-        cta = R.string.apptour51__cta_try,
-        route = Routes.Settings.DictateHistory,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.AutoMirrored.Filled.Segment,
-        eyebrow = R.string.apptour51__longform_eyebrow,
-        title = R.string.apptour51__longform_title,
-        body = R.string.apptour51__longform_body,
-        cta = R.string.apptour51__cta_try,
-        route = Routes.Settings.DictateRecording,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Outlined.Gif,
-        eyebrow = R.string.apptour51__gif_eyebrow,
-        title = R.string.apptour51__gif_title,
-        body = R.string.apptour51__gif_body,
-        cta = R.string.apptour__next,
-        route = null,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Dialpad,
-        eyebrow = R.string.apptour51__classic_eyebrow,
-        title = R.string.apptour51__classic_title,
-        body = R.string.apptour51__classic_body,
-        cta = R.string.apptour51__cta_try,
-        route = Routes.Settings.DictateLayout,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Search,
-        eyebrow = R.string.apptour51__search_eyebrow,
-        title = R.string.apptour51__search_title,
-        body = R.string.apptour51__search_body,
-        cta = R.string.apptour51__cta_try,
-        route = Routes.Settings.Search,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Language,
-        eyebrow = R.string.apptour51__models_eyebrow,
-        title = R.string.apptour51__models_title,
-        body = R.string.apptour51__models_body,
-        cta = R.string.apptour51__cta_try,
-        route = Routes.Settings.DictateProviders,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Tune,
-        eyebrow = R.string.apptour51__more_eyebrow,
-        title = R.string.apptour51__more_title,
-        body = R.string.apptour51__more_body,
-        cta = R.string.apptour__next,
-        route = null,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Celebration,
-        eyebrow = R.string.apptour51__outro_eyebrow,
-        title = R.string.apptour51__outro_title,
-        body = R.string.apptour51__outro_body,
-        cta = R.string.apptour__done,
-        route = null,
-        kind = PageKind.OUTRO,
-    ),
-)
-
-
-private val WhatsNewPages52: List<WhatsNewPage> = listOf(
-    WhatsNewPage(
-        icon = Icons.Filled.AutoAwesome,
-        eyebrow = R.string.apptour52__intro_eyebrow,
-        title = R.string.apptour52__intro_title,
-        body = R.string.apptour52__intro_body,
-        cta = R.string.apptour__start,
-        route = null,
-        kind = PageKind.INTRO,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.RecordVoiceOver,
-        eyebrow = R.string.apptour52__voiceinput_eyebrow,
-        title = R.string.apptour52__voiceinput_title,
-        body = R.string.apptour52__voiceinput_body,
-        cta = R.string.apptour52__cta_try,
-        route = Routes.Settings.Dictate,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Bolt,
-        eyebrow = R.string.apptour52__liveprompt_eyebrow,
-        title = R.string.apptour52__liveprompt_title,
-        body = R.string.apptour52__liveprompt_body,
-        cta = R.string.apptour52__cta_try,
-        route = Routes.Settings.DictateFloatingButton,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.PhoneAndroid,
-        eyebrow = R.string.apptour52__ondevice_eyebrow,
-        title = R.string.apptour52__ondevice_title,
-        body = R.string.apptour52__ondevice_body,
-        cta = R.string.apptour52__cta_try,
-        route = Routes.Settings.DictateProviders,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.ContentCut,
-        eyebrow = R.string.apptour52__trim_eyebrow,
-        title = R.string.apptour52__trim_title,
-        body = R.string.apptour52__trim_body,
-        cta = R.string.apptour52__cta_try,
-        route = Routes.Settings.DictateRecording,
-    ),
-    WhatsNewPage(
-        icon = Icons.AutoMirrored.Filled.Segment,
-        eyebrow = R.string.apptour52__paragraphs_eyebrow,
-        title = R.string.apptour52__paragraphs_title,
-        body = R.string.apptour52__paragraphs_body,
-        cta = R.string.apptour52__cta_try,
-        route = Routes.Settings.DictateOutput,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Psychology,
-        eyebrow = R.string.apptour52__smartturn_eyebrow,
-        title = R.string.apptour52__smartturn_title,
-        body = R.string.apptour52__smartturn_body,
-        cta = R.string.apptour52__cta_try,
-        route = Routes.Settings.DictateRecording,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Cloud,
-        eyebrow = R.string.apptour52__orb_eyebrow,
-        title = R.string.apptour52__orb_title,
-        body = R.string.apptour52__orb_body,
-        cta = R.string.apptour52__cta_try,
-        route = Routes.Settings.DictateFloatingButton,
-        highlight = true,
-        art = TourArt.CLOUD_ORB,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Celebration,
-        eyebrow = R.string.apptour52__outro_eyebrow,
-        title = R.string.apptour52__outro_title,
-        body = R.string.apptour52__outro_body,
-        cta = R.string.apptour__done,
-        route = null,
-        kind = PageKind.OUTRO,
-    ),
-)
-
-private val WhatsNewPages53: List<WhatsNewPage> = listOf(
-    WhatsNewPage(
-        icon = Icons.Filled.AutoAwesome,
-        eyebrow = R.string.apptour53__intro_eyebrow,
-        title = R.string.apptour53__intro_title,
-        body = R.string.apptour53__intro_body,
-        cta = R.string.apptour__start,
-        route = null,
-        kind = PageKind.INTRO,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.TouchApp,
-        eyebrow = R.string.apptour53__pushtotalk_eyebrow,
-        title = R.string.apptour53__pushtotalk_title,
-        body = R.string.apptour53__pushtotalk_body,
-        cta = R.string.apptour53__cta_try,
-        route = Routes.Settings.Dictate,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Spellcheck,
-        eyebrow = R.string.apptour53__autocorrect_eyebrow,
-        title = R.string.apptour53__autocorrect_title,
-        body = R.string.apptour53__autocorrect_body,
-        cta = R.string.apptour53__cta_try,
-        route = Routes.Settings.Typing,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.CloudOff,
-        eyebrow = R.string.apptour53__offline_eyebrow,
-        title = R.string.apptour53__offline_title,
-        body = R.string.apptour53__offline_body,
-        cta = R.string.apptour53__cta_try,
-        route = Routes.Settings.DictateProviders,
-        highlight = true,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Translate,
-        eyebrow = R.string.apptour53__languages_eyebrow,
-        title = R.string.apptour53__languages_title,
-        body = R.string.apptour53__languages_body,
-        cta = R.string.apptour53__cta_try,
-        route = Routes.Settings.DictateLanguages,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Brush,
-        eyebrow = R.string.apptour53__designs_eyebrow,
-        title = R.string.apptour53__designs_title,
-        body = R.string.apptour53__designs_body,
-        cta = R.string.apptour53__cta_try,
-        route = Routes.Settings.DictateFloatingButton,
-        highlight = true,
-        art = TourArt.DESIGN_ORBS,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Lightbulb,
-        eyebrow = R.string.apptour53__prediction_eyebrow,
-        title = R.string.apptour53__prediction_title,
-        body = R.string.apptour53__prediction_body,
-        cta = R.string.apptour53__cta_try,
-        route = Routes.Settings.Typing,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Dns,
-        eyebrow = R.string.apptour53__ownserver_eyebrow,
-        title = R.string.apptour53__ownserver_title,
-        body = R.string.apptour53__ownserver_body,
-        cta = R.string.apptour53__cta_try,
-        route = Routes.Settings.DictateProviders,
-    ),
-    WhatsNewPage(
-        icon = Icons.Filled.Celebration,
-        eyebrow = R.string.apptour53__outro_eyebrow,
-        title = R.string.apptour53__outro_title,
-        body = R.string.apptour53__outro_body,
-        cta = R.string.apptour__done,
-        route = null,
-        kind = PageKind.OUTRO,
-    ),
-)
-
 /**
- * The ordered registry of all "What's new" tours (ascending by version). The auto-show logic queues every
- * tour a user hasn't seen yet; Settings › About lists them all for re-viewing. Append the next release's
- * tour here.
- */
-/**
- * The 6.0 tour. Shorter than 5.0's ten pages on purpose: the release is wide, but only a handful of
- * the changes are things a user has to be *told* about rather than simply run into.
+ * The 6.0 tour. Short on purpose: the release is wide, but only a handful of the changes are things a
+ * user has to be *told* about rather than simply run into.
  */
 private val WhatsNewPages60: List<WhatsNewPage> = listOf(
     WhatsNewPage(
@@ -1304,10 +945,6 @@ private val WhatsNewPages65: List<WhatsNewPage> = listOf(
 )
 
 internal val WHATS_NEW_TOURS: List<WhatsNewTourDef> = listOf(
-    WhatsNewTourDef(VersionName(5, 0, 0), WhatsNewPages50),
-    WhatsNewTourDef(VersionName(5, 1, 0), WhatsNewPages51),
-    WhatsNewTourDef(VersionName(5, 2, 0), WhatsNewPages52),
-    WhatsNewTourDef(VersionName(5, 3, 0), WhatsNewPages53),
     WhatsNewTourDef(VersionName(6, 0, 0), WhatsNewPages60),
     WhatsNewTourDef(VersionName(6, 1, 0), WhatsNewPages61),
     WhatsNewTourDef(VersionName(6, 2, 0), WhatsNewPages62),
@@ -1318,13 +955,13 @@ internal val WHATS_NEW_TOURS: List<WhatsNewTourDef> = listOf(
 
 /**
  * A full-screen, swipeable "What's new" tour. Auto-shows every tour a user hasn't seen yet (see
- * [WHATS_NEW_TOURS]), one after another — so a 4.x → 5.1 jumper gets 5.0 then 5.1, while a 5.0 → 5.1
- * updater only gets 5.1 — and stays re-openable per version from Settings › About via [WhatsNewTourState].
+ * [WHATS_NEW_TOURS]), one after another — so a 6.3 → 6.5 jumper gets 6.4 then 6.5, while a 6.4 → 6.5
+ * updater only gets 6.5 — and stays re-openable per version from Settings › About via [WhatsNewTourState].
  * Each feature page has an "Ausprobieren" button that deep-links into the relevant settings screen,
  * turning the announcement into immediate use. All accents derive from the app's theme accent.
  *
  * @param autoQueue the ascending list of unseen tour versions to auto-show now, computed once by the
- *   caller (via [AppVersionUtils.pendingTourVersions]) so it can suppress the regular [ChangelogDialog].
+ *   caller (via [AppVersionUtils.pendingTourVersions]).
  */
 @Composable
 fun WhatsNewTour(autoQueue: List<VersionName>) {
@@ -1380,7 +1017,7 @@ fun WhatsNewTour(autoQueue: List<VersionName>) {
         queueIndex = autoTours.size
     }
 
-    // Fresh pager per tour, so advancing from 5.0 to 5.1 starts back on the intro page.
+    // Fresh pager per tour, so advancing from 6.4 to 6.5 starts back on the intro page.
     val pagerState = key(activeTour.version, isManual) { rememberPagerState(pageCount = { pages.size }) }
 
     // "Try it" navigation hides the tour without marking it seen, then restores it (on the same page)
@@ -1481,7 +1118,7 @@ fun WhatsNewTour(autoQueue: List<VersionName>) {
                 // Primary action: deep-link into the feature, advance, or finish (→ next tour or close).
                 val page = pages[pagerState.currentPage]
                 val isLast = pagerState.currentPage == pages.lastIndex
-                // On the outro, if another tour is queued, the button bridges over to it ("Weiter zu 5.1").
+                // On the outro, if another tour is queued, the button bridges over to it ("Weiter zu 6.5").
                 val buttonText = if (isLast && nextAutoTour != null) {
                     stringRes(R.string.apptour51__continue_to)
                         .replace("{version}", nextAutoTour.version.toString().substringBeforeLast(".0"))
@@ -1528,63 +1165,6 @@ fun WhatsNewTour(autoQueue: List<VersionName>) {
                 Spacer(modifier = Modifier.height(6.dp))
             }
         }
-    }
-}
-
-/**
- * A live preview of the cloud orb skin (issue #231 follow-up / 5.2 tour). Drives a slow synthetic level
- * so the orb visibly pulses the way it does while dictating, instead of sitting still.
- */
-@Composable
-private fun TourCloudOrb() {
-    val transition = rememberInfiniteTransition(label = "orb-preview")
-    val level by transition.animateFloat(
-        initialValue = 0.15f,
-        targetValue = 0.85f,
-        animationSpec = infiniteRepeatable(tween(1400), RepeatMode.Reverse),
-        label = "orb-level",
-    )
-    Box(modifier = Modifier.size(132.dp), contentAlignment = Alignment.Center) {
-        AndroidView(
-            factory = { ctx ->
-                AudioReactiveCloudOrbView(ctx).apply {
-                    setMode(AudioReactiveCloudOrbView.Mode.LISTENING)
-                }
-            },
-            update = { it.setLevel(level) },
-            modifier = Modifier.size(132.dp),
-        )
-    }
-}
-
-/**
- * Aurora and Lattice side by side, exactly as they sit on the floating button when nothing is happening:
- * the aurora drifting, the dot sphere wiring itself together. Both are the shipping views rather than a
- * screenshot, so what the tour shows is what the user gets — and both follow the accent colour.
- */
-@Composable
-private fun TourDesignOrbs() {
-    val accent = MaterialTheme.colorScheme.primary.toArgb()
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(20.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        AndroidView(
-            factory = { ctx ->
-                DictateAuroraOrbView(ctx).apply { setMood(DictateAuroraOrbView.Mood.IDLE, accent) }
-            },
-            update = { it.setMood(DictateAuroraOrbView.Mood.IDLE, accent) },
-            modifier = Modifier.size(96.dp),
-        )
-        AndroidView(
-            factory = { ctx ->
-                DictateLatticeSphereView(ctx).apply {
-                    setMode(DictateLatticeSphereView.Mode.WEB, accent)
-                }
-            },
-            update = { it.setMode(DictateLatticeSphereView.Mode.WEB, accent) },
-            modifier = Modifier.size(96.dp),
-        )
     }
 }
 
@@ -4919,8 +4499,6 @@ private fun PageContent(page: WhatsNewPage) {
         if (page.art != null) {
             // Show the real thing instead of an icon, so the user can see the new design right here.
             when (page.art) {
-                TourArt.CLOUD_ORB -> TourCloudOrb()
-                TourArt.DESIGN_ORBS -> TourDesignOrbs()
                 TourArt.CREDIT_METER -> TourCreditMeter()
                 TourArt.WAVE_COMPRESS -> TourWaveCompress()
                 TourArt.PINYIN_STRIP -> TourPinyinStrip()

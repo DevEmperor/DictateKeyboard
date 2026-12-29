@@ -18,9 +18,8 @@ import kotlin.test.assertTrue
 /**
  * What an update is allowed to say for itself.
  *
- * Three surfaces read this bookkeeping: the changelog dialog in the app, the "Dictate was updated"
- * nudge in the Smartbar (both through [AppVersionUtils.shouldShowChangelog]), and the full-screen
- * What's-new tour ([AppVersionUtils.pendingTourVersions]). The rule that ties them together is that a
+ * Two surfaces read this bookkeeping: the "Dictate was updated" nudge in the Smartbar
+ * ([AppVersionUtils.shouldShowChangelog]) and the full-screen What's-new tour ([AppVersionUtils.pendingTourVersions]). The rule that ties them together is that a
  * patch release is a repair and stays quiet, while a feature release introduces itself.
  *
  * The version arithmetic behind that is easy to get subtly wrong in a way nobody notices until a
@@ -32,7 +31,7 @@ class UpdateAnnouncementTest {
 
     private val tours = listOf(v("5.0.0"), v("5.1.0"), v("5.2.0"), v("5.3.0"), v("6.0.0"), v("6.1.0"))
 
-    // --- the changelog dialog and the Smartbar nudge ------------------------------------------------
+    // --- the Smartbar nudge -------------------------------------------------------------------------
 
     @Test
     fun `a feature release announces itself`() {
