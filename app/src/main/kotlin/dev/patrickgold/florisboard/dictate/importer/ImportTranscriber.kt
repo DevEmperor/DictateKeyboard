@@ -11,7 +11,9 @@
 package dev.patrickgold.florisboard.dictate.importer
 
 import android.content.Context
+import android.media.MediaMetadataRetriever
 import android.util.Log
+import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.dictate.TranscriptJoin
@@ -37,15 +39,16 @@ import dev.patrickgold.florisboard.dictate.transcriptionStylePrompt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.IOException
 
 /**
  * Transcribing a file the user shared or picked (issue #301).
  *
- * A sibling of `wear/PhoneTranscriber`, and stateless for the same reason: `DictateController` is a
- * process-wide singleton with one state and one latched output target, so a share screen running
- * through it would fight the keyboard for both — its stop button would cancel our work, and its
- * commit could land in whatever field it happens to be attached to (see #293). The screen writes
- * into no editor at all, so it needs none of that machinery.
+ * A sibling of `wear/PhoneTranscriber`, and but for [unfinished] stateless for the same reason:
+ * `DictateController` is a process-wide singleton with one state and one latched output target, so a
+ * share screen running through it would fight the keyboard for both — its stop button would cancel our
+ * work, and its commit could land in whatever field it happens to be attached to (see #293). The screen
+ * writes into no editor at all, so it needs none of that machinery.
  */
 object ImportTranscriber {
 
@@ -84,6 +87,17 @@ object ImportTranscriber {
 
     class NoSpeechException : Exception()
 
+    /** The pieces of an import that came back before a later one failed; [job] says what they belong to. */
+    private class Unfinished(val job: List<Any?>, val texts: List<String>)
+
+    /**
+     * What "Try again" goes on from (issue #537). A long recording is a dozen minutes of audio per request, paid
+     * for and counted against the provider's hourly allowance. Started over each time, half an hour of speech could
+     * never get through a free account that allows half an hour per hour, however often it was tried.
+     */
+    @Volatile
+    private var unfinished: Unfinished? = null
+
     /**
      * Throws away everything an import left in the cache.
      *
@@ -93,6 +107,7 @@ object ImportTranscriber {
      * `FlorisApplication` wipes the cache anyway) is a lot of somebody's storage for nothing.
      */
     fun clearCache(context: Context) {
+        unfinished = null
         runCatching { File(context.cacheDir, SHARE_DIR).deleteRecursively() }
         runCatching { File(context.cacheDir, PARTS_DIR).deleteRecursively() }
     }
@@ -128,11 +143,17 @@ object ImportTranscriber {
             onProgress(ImportProgress(ImportStage.PREPARE))
         }
         val pieces = split(appContext, audio, account.providerId, onDevice)
-        val parts = ArrayList<String>(pieces.size)
+        val partCount = pieces.size
+        val job = listOf(
+            audio.path, audio.length(), audio.lastModified(), partCount,
+            account.providerId, account.customBaseUrl, model, language, prefs.dictate.audioSpeedUpPercent.get(),
+        )
+        val parts = ArrayList(unfinished?.takeIf { it.job == job }?.texts.orEmpty())
+        if (parts.isNotEmpty()) Log.i(LOG_TAG, "import resumes after ${parts.size} of $partCount piece(s)")
         try {
             for ((index, piece) in pieces.withIndex()) {
+                if (index < parts.size) continue
                 val part = index + 1
-                val partCount = pieces.size
                 // Reporting the upload as it goes, and the moment its last byte is out the wait for the
                 // answer begins — which is the other half of the honesty here: 100 % uploaded is not
                 // 100 % transcribed, and saying so is the difference between waiting and wondering.
@@ -162,8 +183,11 @@ object ImportTranscriber {
                 val text = transcribeOne(
                     appContext, prefs, account, preset, model, piece, language, onDevice, onUpload,
                 )
-                if (text.isNotBlank()) parts.add(text)
+                // A silent piece is kept too: the count of what is done is the place to go on from.
+                parts.add(text)
+                unfinished = Unfinished(job, parts.toList())
             }
+            unfinished = null
         } finally {
             // Only the pieces we made ourselves; the original belongs to the caller, which still needs
             // it for playback and for the history entry.
@@ -173,6 +197,7 @@ object ImportTranscriber {
         // mark that closes the previous one (issue #356).
         val tightening = appContext.transcriptTighteningSymbols()
         val joined = parts
+            .filter { it.isNotBlank() }
             .fold(StringBuilder()) { acc, part -> TranscriptJoin.appendPiece(acc, part, tightening) }
             .toString()
             .trim()
@@ -223,6 +248,16 @@ object ImportTranscriber {
             Log.i(LOG_TAG, "import split: no analysis, passing through (overLimit=$overLimit)")
             return listOf(audio)
         }
+        return analysis.use { cut(appContext, audio, it, limit) }
+    }
+
+    /** Cuts the analysed audio into WAV pieces that fit [limit]; empty when nobody speaks in it. */
+    private fun cut(
+        appContext: Context,
+        audio: File,
+        analysis: SpeechGate.SpeechAnalysis,
+        limit: Long,
+    ): List<File> {
         if (!analysis.hasSpeech) return emptyList()
 
         // Budget in samples, from the byte budget: 16 kHz mono PCM16 is two bytes a sample. Without a
@@ -230,22 +265,24 @@ object ImportTranscriber {
         val budgetBytes = if (limit > 0L) limit - WAV_OVERHEAD_BYTES else Long.MAX_VALUE
         val maxSamples = if (budgetBytes >= Int.MAX_VALUE.toLong() * 2) Int.MAX_VALUE
         else (budgetBytes / 2).toInt().coerceAtLeast(AudioDecode.TARGET_SAMPLE_RATE)
-        val ranges = ImportChunkPlanner.plan(analysis.segments, analysis.samples.size, maxSamples)
+        val ranges = ImportChunkPlanner.plan(analysis.segments, analysis.audio.size, maxSamples)
         if (ranges.isEmpty()) return emptyList()
 
         val dir = File(appContext.cacheDir, PARTS_DIR).apply { deleteRecursively(); mkdirs() }
         val out = ArrayList<File>(ranges.size)
         for ((i, range) in ranges.withIndex()) {
             val file = File(dir, "part_${i + 1}.wav")
-            if (writeSlice(analysis.samples, analysis.sampleRate, range, file)) out.add(file)
+            // All of them or none: a piece that could not be written (a full disk) is text that would be missing
+            // from the transcript without a word about it.
+            if (!AudioWav.write(analysis.audio, file, listOf(intArrayOf(range.first, range.last + 1)))) {
+                dir.deleteRecursively()
+                throw IOException(appContext.getString(R.string.dictate__file_read_error))
+            }
+            out.add(file)
         }
         Log.i(LOG_TAG, "import split: ${out.size} piece(s) from ${audio.length()} bytes, limit=$limit")
-        return out.ifEmpty { listOf(audio) }
+        return out
     }
-
-    /** Writes one sample range as 16 kHz mono PCM16 WAV. */
-    private fun writeSlice(samples: FloatArray, sampleRate: Int, range: IntRange, outFile: File): Boolean =
-        AudioWav.write(samples, sampleRate, outFile, listOf(intArrayOf(range.first, range.last + 1)))
 
     private suspend fun transcribeOne(
         appContext: Context,
@@ -328,11 +365,14 @@ object ImportTranscriber {
                 LocalTranscriptionProvider.modelDir(appContext, model),
                 // Bounded like every other on-device decode (#354), on the same upwards-only terms as the
                 // cloud branch below: a piece of a shared file is a bigger job than a dictation, so the
-                // default two minutes would cut short work that is going perfectly well.
+                // default two minutes would cut short work that is going perfectly well. Here the file is
+                // not cut, so the budget grows with it (#537): time and a half, which is what fifteen
+                // minutes are for the ten-minute piece they were chosen for.
                 timeoutMillis = maxOf(
-                    IMPORT_CALL_TIMEOUT_SECONDS,
-                    prefs.dictate.requestTimeout.get().toLong(),
-                ) * 1000L,
+                    IMPORT_CALL_TIMEOUT_SECONDS * 1000L,
+                    prefs.dictate.requestTimeout.get() * 1000L,
+                    durationMillis(audio) * 3 / 2,
+                ),
                 tighteningSymbols = appContext.transcriptTighteningSymbols(),
             ).transcribe(request).text.trim()
         } else {
@@ -361,6 +401,19 @@ object ImportTranscriber {
         // A silent piece can come back as the sample sentence, as on the keyboard (#77): it is nothing said.
         val echo = DictatePromptDefaults.looksLikeStylePromptEcho(text, transcriptionStyleBasePrompt(prefs, language))
         return if (echo) "" else text
+    }
+
+    /** How long [audio] plays, or 0 when it does not say. */
+    private fun durationMillis(audio: File): Long {
+        val retriever = MediaMetadataRetriever()
+        return try {
+            retriever.setDataSource(audio.absolutePath)
+            retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+        } catch (_: RuntimeException) {
+            0L
+        } finally {
+            runCatching { retriever.release() }
+        }
     }
 
     /** The provider this import uses: the one configured for transcription, like every other path. */

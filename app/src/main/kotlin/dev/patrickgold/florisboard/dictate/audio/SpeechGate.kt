@@ -15,10 +15,13 @@ import android.util.Log
 import com.k2fsa.sherpa.onnx.SileroVadModelConfig
 import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.io.Closeable
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -80,45 +83,14 @@ object SpeechGate {
         val totalStartedNanos = System.nanoTime()
         val model = ensureVadModel(context.applicationContext) ?: return@withContext true
         val decodeStartedNanos = System.nanoTime()
-        val samples = runCatching { AudioDecode.decodeToMono16k(audioFile) }.getOrNull()
+        val audio = runCatching { AudioDecode.decode(audioFile) { ensureActive() } }.getOrNull()
             ?: return@withContext true
         val decodeMs = elapsedMillis(decodeStartedNanos)
-        if (samples.isEmpty()) return@withContext false
-
-        vadMutex.withLock {
-            val createStartedNanos = System.nanoTime()
-            val vad = cachedVad ?: createVad(model)?.also { cachedVad = it }
-                ?: return@withLock true
-            val createMs = elapsedMillis(createStartedNanos)
-            val runStartedNanos = System.nanoTime()
-            try {
-                vad.reset()
-                val segments = ArrayList<IntRange>()
-                val window = FloatArray(WINDOW)
-                var i = 0
-                while (i < samples.size) {
-                    val end = minOf(i + WINDOW, samples.size)
-                    val chunk = if (end - i == WINDOW) {
-                        samples.copyInto(window, destinationOffset = 0, startIndex = i, endIndex = end)
-                        window
-                    } else {
-                        samples.copyOfRange(i, end)
-                    }
-                    vad.acceptWaveform(chunk)
-                    i = end
-                    drainSegments(vad, segments)
-                    if (countsAsSpeech(segments)) {
-                        Log.i(
-                            LOG_TAG,
-                            "speechGate decodeMs=$decodeMs createMs=$createMs " +
-                                "runMs=${elapsedMillis(runStartedNanos)} totalMs=${elapsedMillis(totalStartedNanos)} speech=true",
-                        )
-                        return@withLock true
-                    }
-                }
-                // No segment closed mid-stream (e.g. speech ran right up to the end): flush and re-check.
-                vad.flush()
-                drainSegments(vad, segments)
+        audio.use {
+            if (audio.size == 0) return@withContext false
+            withVad(model, audio) { vad, createMs ->
+                val runStartedNanos = System.nanoTime()
+                val segments = findSpeech(vad, audio) { countsAsSpeech(it) }
                 val speech = countsAsSpeech(segments)
                 Log.i(
                     LOG_TAG,
@@ -126,27 +98,76 @@ object SpeechGate {
                         "runMs=${elapsedMillis(runStartedNanos)} totalMs=${elapsedMillis(totalStartedNanos)} speech=$speech",
                 )
                 speech
-            } catch (_: Throwable) {
-                // A native session that faulted is not reused. The next recording gets a fresh one.
-                cachedVad = null
-                runCatching { vad.release() }
-                true // fail open
-            }
+            } ?: true // fail open
         }
     }
 
     /**
-     * The result of a full VAD pass over a recording (issue #232): the decoded 16 kHz mono [samples] and
-     * the sample ranges that contain speech ([segments], each `start until endExclusive`). Unlike
-     * [hasSpeech] this does not early-exit — it collects every segment so the caller can both decide
-     * "is there speech?" ([hasSpeech]) and reconstruct a silence-trimmed clip ([writeTrimmedWav]).
+     * Runs [block] with a VAD session for [audio], or returns null if there is none or it faulted.
+     *
+     * Dictations share the one kept warm for them. A long recording gets a session of its own: going through
+     * hours of audio takes a while, and a dictation in the meantime would have to wait for it.
+     */
+    private suspend fun <T> withVad(model: File, audio: DecodedAudio, block: (vad: Vad, createMs: Long) -> T): T? {
+        val startedNanos = System.nanoTime()
+        if (audio.isLong) {
+            val vad = createVad(model) ?: return null
+            return try {
+                block(vad, elapsedMillis(startedNanos))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+                null
+            } finally {
+                runCatching { vad.release() }
+            }
+        }
+        return vadMutex.withLock {
+            val vad = cachedVad ?: createVad(model)?.also { cachedVad = it } ?: return@withLock null
+            try {
+                vad.reset()
+                block(vad, elapsedMillis(startedNanos))
+            } catch (e: CancellationException) {
+                throw e // stopped by the user, not a fault of the session
+            } catch (_: Throwable) {
+                // A native session that faulted is not reused. The next recording gets a fresh one.
+                cachedVad = null
+                runCatching { vad.release() }
+                null
+            }
+        }
+    }
+
+    /** The speech in [audio], in full, or as far as it takes for [enough] to be satisfied with it. */
+    private fun findSpeech(vad: Vad, audio: DecodedAudio, enough: (List<IntRange>) -> Boolean): List<IntRange> {
+        val segments = ArrayList<IntRange>()
+        var i = 0
+        while (i < audio.size) {
+            val window = audio.slice(i, i + WINDOW)
+            vad.acceptWaveform(window)
+            i += window.size
+            drainSegments(vad, segments)
+            if (enough(segments)) return segments
+        }
+        // Speech that ran up to the very end hasn't closed a segment yet: flush, then collect it.
+        vad.flush()
+        drainSegments(vad, segments)
+        return segments
+    }
+
+    /**
+     * The result of a full VAD pass over a recording (issue #232): the decoded [audio] and the sample ranges
+     * that contain speech ([segments], each `start until endExclusive`). Unlike [hasSpeech] this does not
+     * early-exit — it collects every segment so the caller can both decide "is there speech?" ([hasSpeech])
+     * and reconstruct a silence-trimmed clip ([writeTrimmedWav]). To be closed once the audio is done with.
      */
     internal class SpeechAnalysis(
-        val samples: FloatArray,
-        val sampleRate: Int,
+        val audio: DecodedAudio,
         val segments: List<IntRange>,
-    ) {
+    ) : Closeable {
         val hasSpeech: Boolean get() = countsAsSpeech(segments)
+
+        override fun close() = audio.close()
     }
 
     /**
@@ -167,44 +188,31 @@ object SpeechGate {
     internal suspend fun analyze(context: Context, audioFile: File): SpeechAnalysis? = withContext(Dispatchers.Default) {
         val totalStartedNanos = System.nanoTime()
         val model = ensureVadModel(context.applicationContext) ?: return@withContext null
-        val samples = runCatching { AudioDecode.decodeToMono16k(audioFile) }.getOrNull()
-            ?: return@withContext null
-        if (samples.isEmpty()) {
-            return@withContext SpeechAnalysis(samples, AudioDecode.TARGET_SAMPLE_RATE, emptyList())
+        val audio = runCatching { AudioDecode.decode(audioFile) { ensureActive() } }.getOrElse { error ->
+            if (error is CancellationException) throw error
+            Log.w(LOG_TAG, "speechGate decode failed: $error")
+            return@withContext null
         }
-        vadMutex.withLock {
-            val vad = cachedVad ?: createVad(model)?.also { cachedVad = it } ?: return@withLock null
-            try {
-                vad.reset()
-                val segments = ArrayList<IntRange>()
-                val window = FloatArray(WINDOW)
-                var i = 0
-                while (i < samples.size) {
-                    val end = minOf(i + WINDOW, samples.size)
-                    val chunk = if (end - i == WINDOW) {
-                        samples.copyInto(window, destinationOffset = 0, startIndex = i, endIndex = end)
-                        window
-                    } else {
-                        samples.copyOfRange(i, end)
+        var analysis: SpeechAnalysis? = null
+        try {
+            val segments = if (audio.size == 0) {
+                emptyList()
+            } else {
+                withVad(model, audio) { vad, _ ->
+                    findSpeech(vad, audio) {
+                        ensureActive()
+                        false
                     }
-                    vad.acceptWaveform(chunk)
-                    i = end
-                    drainSegments(vad, segments)
-                }
-                // Speech that ran up to the very end hasn't closed a segment yet: flush, then collect it.
-                vad.flush()
-                drainSegments(vad, segments)
-                Log.i(
-                    LOG_TAG,
-                    "speechGate analyze segments=${segments.size} totalMs=${elapsedMillis(totalStartedNanos)}",
-                )
-                SpeechAnalysis(samples, AudioDecode.TARGET_SAMPLE_RATE, segments)
-            } catch (_: Throwable) {
-                // A native session that faulted is not reused. Fail open (null → caller leaves audio as is).
-                cachedVad = null
-                runCatching { vad.release() }
-                null
+                } ?: return@withContext null
             }
+            Log.i(
+                LOG_TAG,
+                "speechGate analyze segments=${segments.size} totalMs=${elapsedMillis(totalStartedNanos)}",
+            )
+            analysis = SpeechAnalysis(audio, segments)
+            analysis
+        } finally {
+            if (analysis == null) audio.close()
         }
     }
 
@@ -231,10 +239,9 @@ object SpeechGate {
         maxSilenceMs: Int,
         keepSilenceMs: Int,
     ): File? = withContext(Dispatchers.Default) {
-        val samples = analysis.samples
-        val total = samples.size
-        val sr = analysis.sampleRate
-        if (analysis.segments.isEmpty() || total == 0 || sr <= 0) return@withContext null
+        val total = analysis.audio.size
+        val sr = AudioDecode.TARGET_SAMPLE_RATE
+        if (analysis.segments.isEmpty() || total == 0) return@withContext null
         val maxSilence = (maxSilenceMs.toLong() * sr / 1000L).toInt()
         val keepSilence = (keepSilenceMs.toLong() * sr / 1000L).toInt()
         val pad = keepSilence / 2
@@ -267,7 +274,7 @@ object SpeechGate {
         // Not worth re-encoding (and downsampling to 16 kHz) if we'd barely shave anything off.
         if (removed < (MIN_TRIM_MS.toLong() * sr / 1000L).toInt()) return@withContext null
 
-        if (!AudioWav.write(samples, sr, outFile, kept)) return@withContext null
+        if (!AudioWav.write(analysis.audio, outFile, kept)) return@withContext null
         Log.i(
             LOG_TAG,
             "speechGate trim removedMs=${removed * 1000L / sr} keptMs=${keptCount * 1000L / sr}",

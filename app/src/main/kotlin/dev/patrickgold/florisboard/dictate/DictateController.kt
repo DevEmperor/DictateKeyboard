@@ -2450,7 +2450,18 @@ object DictateController {
                         // One VAD pass yields both the speech decision and the segment map for trimming.
                         val analysis = SpeechGate.analyze(appContext, audioFile)
                         logLatency(latencyTrace, "speechGateCompleted", gateStartedNanos)
-                        if (skipSilent && analysis != null && !analysis.hasSpeech) {
+                        val hasSpeech = analysis?.use {
+                            if (it.hasSpeech) {
+                                SpeechGate.writeTrimmedWav(
+                                    it,
+                                    File(appContext.cacheDir, TRIMMED_AUDIO_NAME),
+                                    TRIM_MAX_SILENCE_MS,
+                                    TRIM_KEEP_SILENCE_MS,
+                                )?.let { trimmed -> uploadFile = trimmed }
+                            }
+                            it.hasSpeech
+                        }
+                        if (skipSilent && hasSpeech == false) {
                             outcome = "noSpeech"
                             _state.value = UiState.Error(
                                 message = appContext.getString(R.string.dictate__no_speech_detected),
@@ -2458,14 +2469,6 @@ object DictateController {
                                 neutral = true, // informational, not a failure → white/themed, not red
                             )
                             return@launch // audio is dropped by the finally block
-                        }
-                        if (analysis != null && analysis.hasSpeech) {
-                            SpeechGate.writeTrimmedWav(
-                                analysis,
-                                File(appContext.cacheDir, TRIMMED_AUDIO_NAME),
-                                TRIM_MAX_SILENCE_MS,
-                                TRIM_KEEP_SILENCE_MS,
-                            )?.let { uploadFile = it }
                         }
                     } else {
                         // Gate only: the cheaper early-exit check (returns as soon as the first speech closes).
@@ -2533,16 +2536,19 @@ object DictateController {
                 // Pack it for the wire (issue #281). Recording stays WAV — the raw PCM is what feeds
                 // realtime, the silence gate and Smart Turn — but WAV is 32 kB per second, so a 25 MB
                 // provider limit arrives after 13½ minutes and a 14-minute dictation is simply refused.
-                // Skipped where WAV is the point (chat-audio only accepts wav/mp3), where nothing is
-                // uploaded (on-device), and for picked files, which are the user's own and stay untouched.
+                // Skipped where WAV is the point (chat-audio only accepts wav/mp3) and where nothing is
+                // uploaded (on-device). Picked files are the user's own and stay untouched, unless they are
+                // certain to be refused for their size (#537): speech at our bitrate is usually much smaller.
+                val uploadLimit = ProviderRegistry.maxUploadBytes(preset.id)
+                val picked = source == DictateHistorySource.IMPORT
                 if (!chatAudio &&
                     preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE &&
-                    source != DictateHistorySource.IMPORT &&
-                    shouldPack(
-                        uploadFile.length(), ProviderRegistry.maxUploadBytes(preset.id), preset.acceptedAudioContainersFor(model),
-                    )
+                    (!picked || (uploadLimit > 0L && uploadFile.length() > uploadLimit)) &&
+                    shouldPack(uploadFile.length(), uploadLimit, preset.acceptedAudioContainersFor(model))
                 ) {
-                    val packed = AudioEncode.toM4a(uploadFile, File(appContext.cacheDir, PACKED_AUDIO_NAME))
+                    val target = File(appContext.cacheDir, PACKED_AUDIO_NAME)
+                    val packed =
+                        if (picked) AudioEncode.transcodeToM4a(uploadFile, target) else AudioEncode.toM4a(uploadFile, target)
                     if (packed != null) {
                         packedFrom = uploadFile
                         // The on-device fallback below wants PCM, not a re-decode of what we just encoded.

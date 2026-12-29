@@ -16,6 +16,7 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import java.io.File
 import java.io.RandomAccessFile
+import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
@@ -28,6 +29,9 @@ import java.nio.ByteOrder
  * endpoints do. The recorder already writes 16 kHz mono PCM16 WAV, which takes the direct WAV path;
  * picked compressed files still go through MediaExtractor/MediaCodec, then down-mix/resample to 16 kHz.
  *
+ * Every sample is brought to the target rate the moment it is decoded, and [DecodedAudio] keeps long results
+ * on disk, so the memory this takes does not depend on how long the recording is (issue #537).
+ *
  * Decoding is CPU-only and synchronous; run it off the main thread.
  */
 object AudioDecode {
@@ -38,16 +42,30 @@ object AudioDecode {
     private const val DEQUEUE_TIMEOUT_US = 10_000L
     private const val READ_BUFFER_SIZE = 64 * 1024
 
+    /** [decode] as one array, for a clip known to be short. */
+    fun decodeToMono16k(file: File): FloatArray = decode(file).use { it.toFloatArray() }
+
     /**
-     * Decodes [file] to mono float PCM at [TARGET_SAMPLE_RATE].
+     * Decodes [file] to mono audio at [TARGET_SAMPLE_RATE]. The caller closes the result.
+     *
+     * [checkpoint] is called again and again along the way and may throw to stop: hours of audio take a while,
+     * and somebody who cancelled should not have to wait for them.
      *
      * @throws IllegalStateException if the file has no decodable audio track or decoding fails.
      */
-    fun decodeToMono16k(file: File): FloatArray {
+    internal fun decode(file: File, checkpoint: () -> Unit = {}): DecodedAudio {
         require(file.exists() && file.length() > 0L) { "audio file missing or empty: ${file.absolutePath}" }
-        // Fast path for the recorder's own PCM16 WAV (issue #130): MediaCodec has no decoder for raw
-        // `audio/raw` WAV tracks, so parse the PCM directly instead of going through MediaExtractor.
-        decodeWavOrNull(file)?.let { return it }
+        // The recorder's own PCM16 WAV first (issue #130): MediaCodec has no decoder for raw `audio/raw`
+        // WAV tracks, so the PCM is read directly instead of going through MediaExtractor.
+        val wav = runCatching { RandomAccessFile(file, "r").use { parseWav(it) } }.getOrNull()
+        if (wav != null) return decodeWav(file, wav, checkpoint)
+        return DecodedAudio.Builder().use { audio ->
+            decodeCompressed(file, audio, checkpoint)
+            audio.build()
+        }
+    }
+
+    private fun decodeCompressed(file: File, audio: DecodedAudio.Builder, checkpoint: () -> Unit) {
         val extractor = MediaExtractor()
         try {
             extractor.setDataSource(file.absolutePath)
@@ -62,10 +80,7 @@ object AudioDecode {
             try {
                 codec.configure(inputFormat, null, null, 0)
                 codec.start()
-                val mono = drainToMonoFloat(extractor, codec, inputFormat)
-                val srcRate = mono.sampleRate
-                return if (srcRate == TARGET_SAMPLE_RATE) mono.samples
-                else resampleLinear(mono.samples, srcRate, TARGET_SAMPLE_RATE)
+                drain(extractor, codec, inputFormat, audio, checkpoint)
             } finally {
                 runCatching { codec.stop() }
                 codec.release()
@@ -76,46 +91,40 @@ object AudioDecode {
     }
 
     /**
-     * Parses a PCM WAV [file] directly into mono float samples at [TARGET_SAMPLE_RATE], or returns null
-     * if it is not a (PCM) WAV — then the caller falls back to the MediaCodec path. Handles arbitrary
-     * channel counts / sample rates / 16-bit (and 8-bit) PCM, down-mixing and resampling as needed.
+     * Reads the PCM of a WAV, down-mixing and resampling as needed: any channel count and sample rate, 16 or 8
+     * bits. One that already is what we want and too long for memory is not copied at all, only read from.
      */
-    private fun decodeWavOrNull(file: File): FloatArray? {
-        return try {
-            RandomAccessFile(file, "r").use { input ->
-                val wav = parseWav(input) ?: return null
-                if (wav.audioFormat != 1 || (wav.bitsPerSample != 16 && wav.bitsPerSample != 8)) {
-                    return null
-                }
-                val bytesPerSample = wav.bitsPerSample / 8
-                val bytesPerFrame = bytesPerSample * wav.channels
-                if (bytesPerFrame <= 0) return null
-                val framesLong = wav.dataLength / bytesPerFrame
-                if (framesLong > Int.MAX_VALUE) return null
-                val frames = framesLong.toInt()
-                val mono = FloatArray(frames)
-                input.seek(wav.dataOffset)
-                when (wav.bitsPerSample) {
-                    16 -> readPcm16Mono(input, wav.channels, frames, mono)
-                    else -> readPcm8Mono(input, wav.channels, frames, mono)
-                }
-                if (wav.sampleRate == TARGET_SAMPLE_RATE) mono
-                else resampleLinear(mono, wav.sampleRate, TARGET_SAMPLE_RATE)
+    private fun decodeWav(file: File, wav: WavInfo, checkpoint: () -> Unit): DecodedAudio {
+        val input = RandomAccessFile(file, "r")
+        var handedOver = false
+        try {
+            if (wav.sampleRate == TARGET_SAMPLE_RATE && wav.channels == 1 && wav.bitsPerSample == 16 &&
+                wav.frames > DecodedAudio.MEMORY_SAMPLES
+            ) {
+                handedOver = true
+                return DecodedAudio.over(input, wav.dataOffset, wav.frames)
             }
-        } catch (_: Throwable) {
-            null
+            return DecodedAudio.Builder().use { audio ->
+                val resampler = LinearResampler(wav.sampleRate, TARGET_SAMPLE_RATE, audio::append)
+                input.seek(wav.dataOffset)
+                readPcm(input, wav, resampler, checkpoint)
+                resampler.finish()
+                audio.build()
+            }
+        } finally {
+            if (!handedOver) input.close()
         }
     }
 
     private class WavInfo(
-        val audioFormat: Int,
         val channels: Int,
         val sampleRate: Int,
         val bitsPerSample: Int,
         val dataOffset: Long,
-        val dataLength: Long,
+        val frames: Int,
     )
 
+    /** What [input] says about itself, or null if it is not a WAV [decodeWav] can read. */
     private fun parseWav(input: RandomAccessFile): WavInfo? {
         if (input.length() < 44) return null
         val header = ByteArray(12)
@@ -146,9 +155,12 @@ object AudioDecode {
                 }
                 chunkHeader.hasTag(0, "data") -> {
                     if (!hasFormat) return null
-                    val len = size.coerceAtMost(input.length() - body)
-                    if (len <= 0L) return null
-                    return WavInfo(audioFormat, channels, sampleRate, bitsPerSample, body, len)
+                    val length = size.coerceAtMost(input.length() - body)
+                    if (length <= 0L) return null
+                    if (audioFormat != 1 || (bitsPerSample != 16 && bitsPerSample != 8)) return null
+                    val frames = length / (bitsPerSample / 8 * channels)
+                    if (frames > Int.MAX_VALUE) return null
+                    return WavInfo(channels, sampleRate, bitsPerSample, body, frames.toInt())
                 }
             }
             val next = (body + size + (size and 1L)).coerceAtMost(input.length())
@@ -157,44 +169,30 @@ object AudioDecode {
         return null
     }
 
-    private fun readPcm16Mono(input: RandomAccessFile, channels: Int, frames: Int, out: FloatArray) {
-        val bytesPerFrame = 2 * channels
+    private fun readPcm(input: RandomAccessFile, wav: WavInfo, out: LinearResampler, checkpoint: () -> Unit) {
+        val bytesPerFrame = wav.bitsPerSample / 8 * wav.channels
         val framesPerChunk = maxOf(1, READ_BUFFER_SIZE / bytesPerFrame)
         val chunk = ByteArray(framesPerChunk * bytesPerFrame)
-        var frame = 0
-        while (frame < frames) {
-            val count = minOf(framesPerChunk, frames - frame)
+        var left = wav.frames
+        while (left > 0) {
+            checkpoint()
+            val count = minOf(framesPerChunk, left)
             input.readFully(chunk, 0, count * bytesPerFrame)
             var i = 0
             repeat(count) {
                 var sum = 0
-                repeat(channels) {
-                    val sample = (chunk[i].toInt() and 0xff) or (chunk[i + 1].toInt() shl 8)
-                    sum += sample
-                    i += 2
+                repeat(wav.channels) {
+                    if (wav.bitsPerSample == 16) {
+                        sum += (chunk[i].toInt() and 0xff) or (chunk[i + 1].toInt() shl 8)
+                        i += 2
+                    } else {
+                        sum += (chunk[i].toInt() and 0xff) - 128
+                        i += 1
+                    }
                 }
-                out[frame++] = (sum / channels) / 32768.0f
+                out.push((sum / wav.channels) / if (wav.bitsPerSample == 16) 32768.0f else 128.0f)
             }
-        }
-    }
-
-    private fun readPcm8Mono(input: RandomAccessFile, channels: Int, frames: Int, out: FloatArray) {
-        val bytesPerFrame = channels
-        val framesPerChunk = maxOf(1, READ_BUFFER_SIZE / bytesPerFrame)
-        val chunk = ByteArray(framesPerChunk * bytesPerFrame)
-        var frame = 0
-        while (frame < frames) {
-            val count = minOf(framesPerChunk, frames - frame)
-            input.readFully(chunk, 0, count * bytesPerFrame)
-            var i = 0
-            repeat(count) {
-                var sum = 0
-                repeat(channels) {
-                    sum += (chunk[i].toInt() and 0xff) - 128
-                    i += 1
-                }
-                out[frame++] = (sum / channels) / 128.0f
-            }
+            left -= count
         }
     }
 
@@ -213,15 +211,14 @@ object AudioDecode {
             ((this[offset + 2].toInt() and 0xff) shl 16) or
             ((this[offset + 3].toInt() and 0xff) shl 24)
 
-    private class MonoPcm(val samples: FloatArray, val sampleRate: Int)
-
-    /** Runs the decode loop, collecting all output as mono float samples at the decoder's sample rate. */
-    private fun drainToMonoFloat(
+    /** Runs the decode loop, passing on each buffer as it comes out of the decoder. */
+    private fun drain(
         extractor: MediaExtractor,
         codec: MediaCodec,
         inputFormat: MediaFormat,
-    ): MonoPcm {
-        val out = FloatArrayBuilder()
+        audio: DecodedAudio.Builder,
+        checkpoint: () -> Unit,
+    ) {
         val bufferInfo = MediaCodec.BufferInfo()
         var sawInputEos = false
         var sawOutputEos = false
@@ -230,11 +227,16 @@ object AudioDecode {
         var channelCount = inputFormat.getIntOr(MediaFormat.KEY_CHANNEL_COUNT, 1)
         var sampleRate = inputFormat.getIntOr(MediaFormat.KEY_SAMPLE_RATE, TARGET_SAMPLE_RATE)
         var pcmEncoding = inputFormat.getIntOr(MediaFormat.KEY_PCM_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+        // Made for the first buffer, when the rate is certain, and anew should the rate change midway.
+        var resampler: LinearResampler? = null
 
         while (!sawOutputEos) {
+            checkpoint()
+            var fed = false
             if (!sawInputEos) {
-                val inIndex = codec.dequeueInputBuffer(DEQUEUE_TIMEOUT_US)
+                val inIndex = codec.dequeueInputBuffer(0L)
                 if (inIndex >= 0) {
+                    fed = true
                     val inBuf = codec.getInputBuffer(inIndex)!!
                     val size = extractor.readSampleData(inBuf, 0)
                     if (size < 0) {
@@ -247,12 +249,18 @@ object AudioDecode {
                 }
             }
 
-            when (val outIndex = codec.dequeueOutputBuffer(bufferInfo, DEQUEUE_TIMEOUT_US)) {
+            // Waited for only when the codec takes no more input: it is full then, and what frees it is output.
+            when (val outIndex = codec.dequeueOutputBuffer(bufferInfo, if (fed) 0L else DEQUEUE_TIMEOUT_US)) {
                 MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
                     val f = codec.outputFormat
                     channelCount = f.getIntOr(MediaFormat.KEY_CHANNEL_COUNT, channelCount)
-                    sampleRate = f.getIntOr(MediaFormat.KEY_SAMPLE_RATE, sampleRate)
                     pcmEncoding = f.getIntOr(MediaFormat.KEY_PCM_ENCODING, pcmEncoding)
+                    val rate = f.getIntOr(MediaFormat.KEY_SAMPLE_RATE, sampleRate)
+                    if (rate != sampleRate) {
+                        resampler?.finish()
+                        resampler = null
+                        sampleRate = rate
+                    }
                 }
                 MediaCodec.INFO_TRY_AGAIN_LATER -> Unit // no output yet; loop and feed more input
                 else -> if (outIndex >= 0) {
@@ -260,6 +268,8 @@ object AudioDecode {
                     if (outBuf != null && bufferInfo.size > 0) {
                         outBuf.position(bufferInfo.offset)
                         outBuf.limit(bufferInfo.offset + bufferInfo.size)
+                        val out = resampler
+                            ?: LinearResampler(sampleRate, TARGET_SAMPLE_RATE, audio::append).also { resampler = it }
                         appendMono(outBuf, channelCount, pcmEncoding, out)
                     }
                     codec.releaseOutputBuffer(outIndex, false)
@@ -267,16 +277,11 @@ object AudioDecode {
                 }
             }
         }
-        return MonoPcm(out.toArray(), sampleRate)
+        resampler?.finish()
     }
 
     /** Reads one decoded buffer, down-mixing interleaved channels to a single mono float track. */
-    private fun appendMono(
-        buf: java.nio.ByteBuffer,
-        channelCount: Int,
-        pcmEncoding: Int,
-        out: FloatArrayBuilder,
-    ) {
+    private fun appendMono(buf: ByteBuffer, channelCount: Int, pcmEncoding: Int, out: LinearResampler) {
         val channels = channelCount.coerceAtLeast(1)
         when (pcmEncoding) {
             AudioFormat.ENCODING_PCM_FLOAT -> {
@@ -285,7 +290,7 @@ object AudioDecode {
                 repeat(frames) {
                     var sum = 0f
                     repeat(channels) { sum += fb.get() }
-                    out.add(sum / channels)
+                    out.push(sum / channels)
                 }
             }
             else -> { // ENCODING_PCM_16BIT (the AAC decoder default)
@@ -294,43 +299,12 @@ object AudioDecode {
                 repeat(frames) {
                     var sum = 0
                     repeat(channels) { sum += sb.get().toInt() }
-                    out.add((sum / channels) / 32768.0f)
+                    out.push((sum / channels) / 32768.0f)
                 }
             }
         }
     }
 
-    /** Linear-interpolation resampler. Adequate for speech STT; avoids pulling in a DSP dependency. */
-    private fun resampleLinear(input: FloatArray, srcRate: Int, dstRate: Int): FloatArray {
-        if (input.isEmpty() || srcRate == dstRate) return input
-        val outLen = ((input.size.toLong() * dstRate) / srcRate).toInt()
-        if (outLen <= 0) return FloatArray(0)
-        val output = FloatArray(outLen)
-        val step = srcRate.toDouble() / dstRate
-        for (i in 0 until outLen) {
-            val srcPos = i * step
-            val idx = srcPos.toInt()
-            val frac = (srcPos - idx).toFloat()
-            val a = input[idx]
-            val b = if (idx + 1 < input.size) input[idx + 1] else a
-            output[i] = a + (b - a) * frac
-        }
-        return output
-    }
-
     private fun MediaFormat.getIntOr(key: String, default: Int): Int =
         if (containsKey(key)) getInteger(key) else default
-
-    /** Minimal growable float buffer to avoid boxing into a `MutableList<Float>`. */
-    private class FloatArrayBuilder(initial: Int = 16_384) {
-        private var buf = FloatArray(initial)
-        private var size = 0
-
-        fun add(value: Float) {
-            if (size == buf.size) buf = buf.copyOf(buf.size * 2)
-            buf[size++] = value
-        }
-
-        fun toArray(): FloatArray = buf.copyOf(size)
-    }
 }

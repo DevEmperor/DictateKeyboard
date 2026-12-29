@@ -16,6 +16,7 @@ import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.RandomAccessFile
@@ -60,10 +61,12 @@ object AudioEncode {
      */
     suspend fun toM4a(input: File, output: File): File? = withContext(Dispatchers.Default) {
         val startedNanos = System.nanoTime()
-        val pcm = runCatching { readWavPcm(input) }.getOrNull() ?: return@withContext null
-        if (pcm.samples.isEmpty()) return@withContext null
-
-        val encoded = runCatching { encode(pcm, output) }.getOrElse { error ->
+        val encoded = runCatching {
+            RandomAccessFile(input, "r").use { file ->
+                val pcm = wavPcm(file)
+                pcm != null && encode(pcm, output)
+            }
+        }.getOrElse { error ->
             Log.w(TAG, "AAC encode failed, uploading the WAV instead: $error")
             runCatching { output.delete() }
             return@withContext null
@@ -89,10 +92,8 @@ object AudioEncode {
      * Encodes **any** decodable container into AAC/m4a (issue #322) — not just the recorder's own WAV.
      *
      * The two halves of this have been in the tree since #104 and #281 and were never joined:
-     * [AudioDecode.decodeToMono16k] turns anything MediaCodec can open into 16 kHz mono float samples,
-     * and [encode] wants exactly that as PCM16. Going straight from one to the other means no
-     * intermediate WAV on disk, which for a long voice note is the difference between one temporary
-     * file and two.
+     * [AudioDecode.decode] turns anything MediaCodec can open into 16 kHz mono samples, and [encode] wants
+     * exactly that as PCM16. Going straight from one to the other means no intermediate WAV on disk.
      *
      * Unlike [toM4a] this does **not** refuse a result that came out larger. It is used where the
      * provider will not take the container at all, and a bigger file that is accepted beats a smaller
@@ -100,14 +101,10 @@ object AudioEncode {
      */
     suspend fun transcodeToM4a(input: File, output: File): File? = withContext(Dispatchers.Default) {
         val startedNanos = System.nanoTime()
-        val samples = runCatching { AudioDecode.decodeToMono16k(input) }.getOrElse { error ->
-            Log.w(TAG, "transcode decode failed for ${input.name}: $error")
-            return@withContext null
-        }
-        if (samples.isEmpty()) return@withContext null
-        val pcm = Pcm(AudioWav.pcm16(samples), AudioDecode.TARGET_SAMPLE_RATE, channels = 1)
-        val encoded = runCatching { encode(pcm, output) }.getOrElse { error ->
-            Log.w(TAG, "transcode encode failed for ${input.name}: $error")
+        val encoded = runCatching {
+            AudioDecode.decode(input) { ensureActive() }.use { audio -> encode(pcmOf(audio), output) }
+        }.getOrElse { error ->
+            Log.w(TAG, "transcode failed for ${input.name}: $error")
             runCatching { output.delete() }
             return@withContext null
         }
@@ -129,38 +126,55 @@ object AudioEncode {
      * multimodal path takes wav or mp3 and nothing else (#130).
      */
     suspend fun transcodeToWav(input: File, output: File): File? = withContext(Dispatchers.Default) {
-        val samples = runCatching { AudioDecode.decodeToMono16k(input) }.getOrElse { error ->
+        val written = runCatching {
+            AudioDecode.decode(input) { ensureActive() }.use { audio -> AudioWav.write(audio, output) }
+        }.getOrElse { error ->
             Log.w(TAG, "transcode decode failed for ${input.name}: $error")
             return@withContext null
         }
-        if (samples.isEmpty()) return@withContext null
-        if (!AudioWav.write(samples, AudioDecode.TARGET_SAMPLE_RATE, output)) return@withContext null
-        output
+        if (written) output else null
     }
 
-    private class Pcm(val samples: ByteArray, val sampleRate: Int, val channels: Int)
+    /**
+     * What the encoder is fed: [bytes] of PCM16, handed out piece by piece. [next] returns the following ones,
+     * at most as many as it is asked for, so a long recording is never in memory as a whole (issue #537).
+     */
+    private class Pcm(
+        val bytes: Long,
+        val sampleRate: Int,
+        val channels: Int,
+        val next: (atMost: Int) -> ByteArray,
+    )
+
+    private fun pcmOf(audio: DecodedAudio): Pcm {
+        var position = 0
+        return Pcm(audio.size * 2L, AudioDecode.TARGET_SAMPLE_RATE, channels = 1) { atMost ->
+            val samples = audio.slice(position, position + minOf(atMost / 2, audio.size - position))
+            position += samples.size
+            ByteArray(samples.size * 2).also { AudioWav.toPcm16(samples, 0, samples.size, it) }
+        }
+    }
 
     /** Reads the recorder's own WAV without decoding it — it is already the PCM the encoder wants. */
-    private fun readWavPcm(file: File): Pcm? {
-        RandomAccessFile(file, "r").use { raf ->
-            if (raf.length() <= AudioWav.HEADER_SIZE) return null
-            val header = ByteArray(AudioWav.HEADER_SIZE)
-            raf.readFully(header)
-            if (String(header, 0, 4, Charsets.US_ASCII) != "RIFF" ||
-                String(header, 8, 4, Charsets.US_ASCII) != "WAVE"
-            ) {
-                return null
-            }
-            val buffer = ByteBuffer.wrap(header).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-            val format = buffer.getShort(20).toInt()
-            val channels = buffer.getShort(22).toInt()
-            val sampleRate = buffer.getInt(24)
-            val bits = buffer.getShort(34).toInt()
-            // Only the shape the recorder writes; anything else is left to the caller's WAV upload.
-            if (format != 1 || bits != 16 || channels !in 1..2 || sampleRate <= 0) return null
-            val data = ByteArray((raf.length() - AudioWav.HEADER_SIZE).toInt())
-            raf.readFully(data)
-            return Pcm(data, sampleRate, channels)
+    private fun wavPcm(file: RandomAccessFile): Pcm? {
+        if (file.length() <= AudioWav.HEADER_SIZE) return null
+        val header = ByteArray(AudioWav.HEADER_SIZE)
+        file.readFully(header)
+        if (String(header, 0, 4, Charsets.US_ASCII) != "RIFF" ||
+            String(header, 8, 4, Charsets.US_ASCII) != "WAVE"
+        ) {
+            return null
+        }
+        val buffer = ByteBuffer.wrap(header).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        val format = buffer.getShort(20).toInt()
+        val channels = buffer.getShort(22).toInt()
+        val sampleRate = buffer.getInt(24)
+        val bits = buffer.getShort(34).toInt()
+        // Only the shape the recorder writes; anything else is left to the caller's WAV upload.
+        if (format != 1 || bits != 16 || channels !in 1..2 || sampleRate <= 0) return null
+        return Pcm(file.length() - AudioWav.HEADER_SIZE, sampleRate, channels) { atMost ->
+            val left = file.length() - file.filePointer
+            ByteArray(minOf(atMost.toLong(), left).toInt()).also { file.readFully(it) }
         }
     }
 
@@ -180,31 +194,35 @@ object AudioEncode {
             codec.start()
             val info = MediaCodec.BufferInfo()
             val bytesPerFrame = 2 * pcm.channels
-            var offset = 0
+            var offset = 0L
             var sawInputEos = false
             var sawOutputEos = false
             while (!sawOutputEos) {
+                var fed = false
                 if (!sawInputEos) {
-                    val index = codec.dequeueInputBuffer(DRAIN_TIMEOUT_US)
+                    val index = codec.dequeueInputBuffer(0L)
                     if (index >= 0) {
+                        fed = true
                         val buffer = codec.getInputBuffer(index)!!
-                        val length = minOf(buffer.capacity(), pcm.samples.size - offset)
+                        val room = buffer.capacity() / bytesPerFrame * bytesPerFrame
+                        val piece = if (offset < pcm.bytes) pcm.next(room) else ByteArray(0)
                         // Presentation time from the sample position, so the muxer writes a sane duration.
                         val timeUs = 1_000_000L * (offset / bytesPerFrame) / pcm.sampleRate
-                        if (length <= 0) {
+                        if (piece.isEmpty()) {
                             codec.queueInputBuffer(index, 0, 0, timeUs, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
                             sawInputEos = true
                         } else {
                             buffer.clear()
-                            buffer.put(pcm.samples, offset, length)
-                            codec.queueInputBuffer(index, 0, length, timeUs, 0)
-                            offset += length
+                            buffer.put(piece)
+                            codec.queueInputBuffer(index, 0, piece.size, timeUs, 0)
+                            offset += piece.size
                         }
                     }
                 }
-                // Poll while there is still PCM to hand over; only once everything is in does waiting
-                // for output make sense.
-                val outTimeout = if (sawInputEos) DRAIN_TIMEOUT_US else 0L
+                // Waited for only when the codec takes no more input: it is full then, and what frees it is
+                // output. Waiting for a free input buffer instead, while finished output lay there to be taken,
+                // cost ten milliseconds every other round and made this ten times slower on Android's own encoder.
+                val outTimeout = if (fed) 0L else DRAIN_TIMEOUT_US
                 when (val index = codec.dequeueOutputBuffer(info, outTimeout)) {
                     MediaCodec.INFO_TRY_AGAIN_LATER -> Unit
                     MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {

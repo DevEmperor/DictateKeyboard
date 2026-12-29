@@ -13,6 +13,7 @@ package dev.patrickgold.florisboard.dictate
 import dev.patrickgold.florisboard.dictate.audio.AudioConcat
 import dev.patrickgold.florisboard.dictate.audio.AudioDecode
 import dev.patrickgold.florisboard.dictate.audio.AudioWav
+import dev.patrickgold.florisboard.dictate.audio.DecodedAudio
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -80,12 +81,7 @@ class AudioWavTest {
             val output = File(dir, "trimmed.wav")
 
             // Keep 0..2 and 6..8, i.e. drop the middle the way the trimmer drops a pause.
-            assertTrue(
-                AudioWav.write(
-                    samples, AudioDecode.TARGET_SAMPLE_RATE, output,
-                    ranges = listOf(intArrayOf(0, 2), intArrayOf(6, 8)),
-                ),
-            )
+            assertTrue(AudioWav.write(audioOf(samples), output, listOf(intArrayOf(0, 2), intArrayOf(6, 8))))
             val written = AudioDecode.decodeToMono16k(output)
 
             assertEquals(4, written.size)
@@ -95,11 +91,9 @@ class AudioWavTest {
             assertQuantised(0.01f, written[1])
             assertQuantised(0.06f, written[2])
             assertQuantised(0.07f, written[3])
-            // The in-memory form the encoder is fed must agree with the file, byte for byte.
-            assertEquals(
-                written.size * 2,
-                AudioWav.pcm16(samples, listOf(intArrayOf(0, 2), intArrayOf(6, 8))).size,
-            )
+            // The length in the header is filled in afterwards; a wrong one cuts the end off elsewhere.
+            assertEquals(AudioWav.HEADER_SIZE + 8L, output.length())
+            assertEquals(8, ByteBuffer.wrap(output.readBytes()).order(ByteOrder.LITTLE_ENDIAN).getInt(40))
         } finally {
             dir.deleteRecursively()
         }
@@ -109,20 +103,23 @@ class AudioWavTest {
     fun sharedWriterClampsRangesAndRefusesAnEmptySelection() {
         val dir = Files.createTempDirectory("dictate-wav-clamp").toFile()
         try {
-            val samples = FloatArray(4) { 0.5f }
+            val audio = audioOf(FloatArray(4) { 0.5f })
             val clamped = File(dir, "clamped.wav")
             // A range running past the end is trimmed to it rather than throwing.
-            assertTrue(AudioWav.write(samples, 16_000, clamped, listOf(intArrayOf(-5, 99))))
+            assertTrue(AudioWav.write(audio, clamped, listOf(intArrayOf(-5, 99))))
             assertEquals(4, AudioDecode.decodeToMono16k(clamped).size)
 
             // Nothing to write is a false, not a zero-sample WAV the provider would have to reject.
             val empty = File(dir, "empty.wav")
-            assertTrue(!AudioWav.write(samples, 16_000, empty, listOf(intArrayOf(3, 3))))
+            assertTrue(!AudioWav.write(audio, empty, listOf(intArrayOf(3, 3))))
             assertTrue(!empty.exists() || empty.length() == 0L)
         } finally {
             dir.deleteRecursively()
         }
     }
+
+    private fun audioOf(samples: FloatArray): DecodedAudio =
+        DecodedAudio.Builder().use { it.append(samples, samples.size); it.build() }
 
     private fun assertNear(expected: Float, actual: Float) {
         assertTrue(abs(expected - actual) < 0.000001f, "expected=$expected actual=$actual")

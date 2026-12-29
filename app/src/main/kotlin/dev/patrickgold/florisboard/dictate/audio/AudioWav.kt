@@ -11,6 +11,7 @@
 package dev.patrickgold.florisboard.dictate.audio
 
 import java.io.File
+import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
@@ -29,72 +30,63 @@ internal object AudioWav {
 
     const val HEADER_SIZE = 44
 
-    /** The whole of [samples], as the single range [write] and [pcm16] take by default. */
-    fun whole(samples: FloatArray): List<IntArray> = listOf(intArrayOf(0, samples.size))
+    /** Samples written at a time, so that a recording of hours passes through without being held. */
+    private const val STEP = 65_536
 
     /**
-     * Writes [ranges] of [samples] — each `[startInclusive, endExclusive]` — as one mono PCM16 WAV at
-     * [sampleRate]. Ranges are written back to back, which is what makes cutting silence out of a
-     * recording a single pass. Returns false and removes the partial file on any failure.
+     * Writes [ranges] of [audio] — each `[startInclusive, endExclusive]` — as one mono PCM16 WAV.
+     * Ranges are written back to back, which is what makes cutting silence out of a recording a single pass.
+     * Returns false and removes the partial file on any failure, and when there is nothing to write.
      */
     fun write(
-        samples: FloatArray,
-        sampleRate: Int,
+        audio: DecodedAudio,
         output: File,
-        ranges: List<IntArray> = whole(samples),
-    ): Boolean {
-        val clamped = clamp(ranges, samples.size)
-        val count = clamped.sumOf { it[1] - it[0] }
-        if (count <= 0 || sampleRate <= 0) return false
-        return runCatching {
-            output.outputStream().buffered().use { os ->
-                os.write(header(sampleRate, channels = 1, bitsPerSample = 16, dataLen = count.toLong() * 2))
-                val buf = ByteArray(8192) // even size: two bytes per sample
-                var bi = 0
-                for (range in clamped) {
-                    for (i in range[0] until range[1]) {
-                        val v = pcm16Sample(samples[i])
-                        buf[bi++] = (v and 0xff).toByte()
-                        buf[bi++] = ((v shr 8) and 0xff).toByte()
-                        if (bi == buf.size) {
-                            os.write(buf, 0, bi)
-                            bi = 0
-                        }
-                    }
+        ranges: List<IntArray> = listOf(intArrayOf(0, audio.size)),
+    ): Boolean = write(output, AudioDecode.TARGET_SAMPLE_RATE) { append ->
+        for (range in ranges) {
+            val end = range[1].coerceIn(0, audio.size)
+            var position = range[0].coerceIn(0, audio.size)
+            while (position < end) {
+                val next = minOf(position + STEP, end)
+                append(audio.slice(position, next))
+                position = next
+            }
+        }
+    }
+
+    /**
+     * The same for samples that come into being while they are written, so nobody knows yet how many there
+     * will be: [produce] is given the function that appends some.
+     */
+    fun write(output: File, sampleRate: Int, produce: (append: (FloatArray) -> Unit) -> Unit): Boolean {
+        val written = runCatching {
+            RandomAccessFile(output, "rw").use { file ->
+                file.setLength(0)
+                file.write(ByteArray(HEADER_SIZE)) // placeholder; patched once the length is known
+                var bytes = 0L
+                produce { samples ->
+                    val pcm = ByteArray(samples.size * 2)
+                    toPcm16(samples, 0, samples.size, pcm)
+                    file.write(pcm)
+                    bytes += pcm.size
                 }
-                if (bi > 0) os.write(buf, 0, bi)
+                file.seek(0)
+                file.write(header(sampleRate, channels = 1, bitsPerSample = 16, dataLen = bytes))
+                bytes > 0L
             }
-            true
-        }.getOrElse {
-            runCatching { output.delete() }
-            false
+        }.getOrDefault(false)
+        if (!written) runCatching { output.delete() }
+        return written
+    }
+
+    /** Converts [count] of [samples], beginning at [from], to little-endian PCM16 at the start of [into]. */
+    fun toPcm16(samples: FloatArray, from: Int, count: Int, into: ByteArray) {
+        for (i in 0 until count) {
+            val v = (samples[from + i].coerceIn(-1f, 1f) * 32767f).toInt()
+            into[i * 2] = (v and 0xff).toByte()
+            into[i * 2 + 1] = ((v shr 8) and 0xff).toByte()
         }
     }
-
-    /** The same conversion into memory, for a caller that feeds an encoder rather than a file. */
-    fun pcm16(samples: FloatArray, ranges: List<IntArray> = whole(samples)): ByteArray {
-        val clamped = clamp(ranges, samples.size)
-        val count = clamped.sumOf { it[1] - it[0] }
-        if (count <= 0) return ByteArray(0)
-        val out = ByteArray(count * 2)
-        var bi = 0
-        for (range in clamped) {
-            for (i in range[0] until range[1]) {
-                val v = pcm16Sample(samples[i])
-                out[bi++] = (v and 0xff).toByte()
-                out[bi++] = ((v shr 8) and 0xff).toByte()
-            }
-        }
-        return out
-    }
-
-    private fun clamp(ranges: List<IntArray>, size: Int): List<IntArray> = ranges.mapNotNull { r ->
-        val start = r[0].coerceIn(0, size)
-        val end = r[1].coerceIn(0, size)
-        if (end > start) intArrayOf(start, end) else null
-    }
-
-    private fun pcm16Sample(sample: Float): Int = (sample.coerceIn(-1f, 1f) * 32767f).toInt()
 
     /**
      * Builds the header for [dataLen] bytes of raw little-endian PCM.

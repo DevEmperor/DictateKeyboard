@@ -46,10 +46,16 @@ object RecognizerInput {
             val a = abs(s)
             if (a > peak) peak = a
         }
-        if (peak <= 0f || peak >= target) return samples
-        val gain = minOf(target / peak, maxGain)
-        return FloatArray(samples.size) { samples[it] * gain }
+        val gain = gainFor(peak, target, maxGain)
+        return if (gain == 1f) samples else FloatArray(samples.size) { samples[it] * gain }
     }
+
+    /**
+     * What [raiseQuiet] multiplies a recording peaking at [peak] with; 1 leaves it alone. On its own for one
+     * too long to be handled as a single array (#537).
+     */
+    fun gainFor(peak: Float, target: Float = TARGET, maxGain: Float = MAX_GAIN): Float =
+        if (peak <= 0f || peak >= target) 1f else minOf(target / peak, maxGain)
 
     /**
      * [samples] followed by silence [factor] times as long, so a decoder whose output is budgeted by input

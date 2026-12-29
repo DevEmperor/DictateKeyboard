@@ -62,6 +62,7 @@ class TranscribeShareActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        openScreens++
         // Edge to edge on every Android version, as Android 15 does it anyway for an app targeting 35 (6.5.1).
         // Its screen pads itself with safeDrawingPadding.
         enableEdgeToEdge()
@@ -101,11 +102,16 @@ class TranscribeShareActivity : ComponentActivity() {
         // Finished with, one way or another: transcript read, cancelled, or backed out of. The copy in
         // the cache existed for this screen alone — the history keeps its own in filesDir — and a
         // shared video can be a hundred megabytes, so it goes with the screen rather than lying there
-        // until the next cold start clears the cache.
-        if (isFinishing) ImportTranscriber.clearCache(this)
+        // until the next cold start clears the cache. Not while another of these screens is open, though: a second
+        // file shared right after closing the first is already being copied there when this one is destroyed.
+        openScreens--
+        if (isFinishing && openScreens == 0) ImportTranscriber.clearCache(this)
     }
 
     companion object {
+        /** How many of these screens exist right now; only touched on the main thread. */
+        private var openScreens = 0
+
         /** Extra carrying an already-picked file, used by the in-app "Transcribe a file" entry. */
         const val EXTRA_PICKED_URI = "dictate.pickedUri"
 
