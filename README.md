@@ -248,5 +248,6 @@ Both projects are under the [Apache License 2.0](LICENSE), see also [NOTICE](NOT
   <a href="https://github.com/george1612"><img src="https://github.com/george1612.png" width="72" alt="george1612" title="george1612"></a>
   <a href="https://github.com/nichu42"><img src="https://github.com/nichu42.png" width="72" alt="nichu42" title="nichu42"></a>
   <a href="https://github.com/4kaimar"><img src="https://github.com/4kaimar.png" width="72" alt="4kaimar" title="4kaimar"></a>
+  <a href="https://github.com/fregogui"><img src="https://github.com/fregogui.png" width="72" alt="fregogui" title="fregogui"></a>
 </p>
 <!-- SPONSORS:END -->
