@@ -65,4 +65,5 @@
     <string name="wear_auto_send">إرسال تلقائي</string>
     <string name="wear_auto_send_on">يُرسل فور الإملاء</string>
     <string name="wear_auto_send_off">يسأل بـ ✓ أولًا</string>
+    <string name="wear_recording_stopped">توقف التسجيل</string>
 </resources>

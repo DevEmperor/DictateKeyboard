@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Automatisch versturen</string>
     <string name="wear_auto_send_on">Verstuurt direct na dicteren</string>
     <string name="wear_auto_send_off">Vraagt eerst met ✓</string>
+    <string name="wear_recording_stopped">Opname gestopt</string>
 </resources>

@@ -65,4 +65,5 @@
     <string name="wear_auto_send">自动发送</string>
     <string name="wear_auto_send_on">听写后立即发送</string>
     <string name="wear_auto_send_off">先用 ✓ 确认</string>
+    <string name="wear_recording_stopped">录音已停止</string>
 </resources>

@@ -61,12 +61,16 @@ import net.devemperor.dictate.wear.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.devemperor.dictate.wear.audio.WearAudioRecorder
+import net.devemperor.dictate.wear.audio.announceRecordingStopped
+import net.devemperor.dictate.wear.ime.WearHaptics
 import net.devemperor.dictate.wear.ime.WearKeyboardPrefs
 import net.devemperor.dictate.wear.ime.WearRecordingInfo
+import net.devemperor.dictate.wear.ime.minutesAndSeconds
 import net.devemperor.dictate.wear.ime.rememberElapsedLabel
 import net.devemperor.dictate.wear.sync.WearSettingsStore
 import net.devemperor.dictate.wear.sync.WearSyncClient
@@ -94,9 +98,13 @@ class WearSettingsActivity : ComponentActivity() {
     private var demoState by mutableStateOf(DemoState.IDLE)
     private var demoResult by mutableStateOf<String?>(null)
     private var demoError by mutableStateOf<String?>(null)
+    /** When the demo's recording began, for the time shown against [DEMO_LIMIT_MS]. */
+    private var demoRecordingSince by mutableStateOf(0L)
     /** When the wait for the demo's text began, for the seconds shown while it lasts (#363). */
     private var demoWaitSince by mutableStateOf(0L)
     private var demoJob: Job? = null
+    /** Ends the demo's recording at [DEMO_LIMIT_MS]. */
+    private var demoLimitJob: Job? = null
 
     private val recorder by lazy { WearAudioRecorder(applicationContext) }
 
@@ -140,6 +148,7 @@ class WearSettingsActivity : ComponentActivity() {
                     micGranted = micGranted,
                     imeEnabled = imeEnabled,
                     demoState = demoState,
+                    demoRecordingSince = demoRecordingSince,
                     demoWaitSince = demoWaitSince,
                     demoResult = demoResult,
                     demoError = demoError,
@@ -183,13 +192,20 @@ class WearSettingsActivity : ComponentActivity() {
 
     /**
      * Leaving the screen mid-recording ends the recording (#363). It used to run on, microphone open,
-     * until the activity was destroyed. A wait for text carries on and shows its result on return.
+     * until the activity was destroyed. The watch says so at once, and the screen still does on return.
+     * A wait for text carries on and shows its result on return.
+     *
+     * This is onPause because the app still counts as the one in front here. By onStop it no longer does, and
+     * Android drops the toast of a background app that may not post notifications, which this one never asks for.
      */
-    override fun onStop() {
-        super.onStop()
+    override fun onPause() {
+        super.onPause()
         if (demoState == DemoState.RECORDING) {
+            demoLimitJob?.cancel()
             recorder.cancel()
             demoState = DemoState.IDLE
+            demoError = getString(R.string.wear_recording_stopped)
+            announceRecordingStopped(this)
         }
     }
 
@@ -269,13 +285,22 @@ class WearSettingsActivity : ComponentActivity() {
         demoResult = null
         val started = runCatching { recorder.start() }
         if (started.isSuccess) {
+            demoRecordingSince = SystemClock.elapsedRealtime()
             demoState = DemoState.RECORDING
+            demoLimitJob = lifecycleScope.launch {
+                delay(DEMO_LIMIT_MS)
+                // What was said so far is transcribed, as if stopped by hand.
+                WearHaptics.short(this@WearSettingsActivity)
+                stopDemoAndTranscribe()
+            }
         } else {
             demoError = started.exceptionOrNull()?.shortReason() ?: getString(R.string.wear_err_mic_unavailable)
         }
     }
 
     private fun stopDemoAndTranscribe() {
+        demoLimitJob?.cancel()
+        demoLimitJob = null
         demoState = DemoState.TRANSCRIBING
         demoWaitSince = SystemClock.elapsedRealtime()
         demoJob = lifecycleScope.launch {
@@ -315,11 +340,19 @@ class WearSettingsActivity : ComponentActivity() {
 /** State of the self-contained in-app dictation demo. */
 private enum class DemoState { IDLE, RECORDING, TRANSCRIBING }
 
+/**
+ * How long *Try dictation* listens at most. It is a trial and needs no longer, and Play asks for an ongoing
+ * activity on the watch face from about a minute of recording on, while a short voice message needs none.
+ * The keyboard, where people really dictate, has no limit.
+ */
+private const val DEMO_LIMIT_MS = 60_000L
+
 @Composable
 private fun SettingsScreen(
     micGranted: Boolean,
     imeEnabled: Boolean,
     demoState: DemoState,
+    demoRecordingSince: Long,
     demoWaitSince: Long,
     demoResult: String?,
     demoError: String?,
@@ -370,8 +403,16 @@ private fun SettingsScreen(
                     label = { Text(label) },
                     secondaryLabel = when (demoState) {
                         DemoState.IDLE -> { { Text(stringResource(R.string.wear_try_hint)) } }
+                        // The time so far and where it ends, so the stop at the limit is no surprise.
+                        DemoState.RECORDING -> {
+                            {
+                                Text(
+                                    rememberElapsedLabel(WearRecordingInfo(startedAtMs = demoRecordingSince)) +
+                                        " / " + minutesAndSeconds(DEMO_LIMIT_MS),
+                                )
+                            }
+                        }
                         DemoState.TRANSCRIBING -> { { Text(stringResource(R.string.wear_try_tap_cancel)) } }
-                        else -> null
                     },
                 )
             }

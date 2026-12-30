@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Otomatik gönder</string>
     <string name="wear_auto_send_on">Dikteden hemen sonra gönderir</string>
     <string name="wear_auto_send_off">Önce ✓ ile sorar</string>
+    <string name="wear_recording_stopped">Kayıt durduruldu</string>
 </resources>

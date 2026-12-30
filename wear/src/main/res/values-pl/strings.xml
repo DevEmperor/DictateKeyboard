@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Wysyłaj automatycznie</string>
     <string name="wear_auto_send_on">Wysyła od razu po dyktowaniu</string>
     <string name="wear_auto_send_off">Najpierw pyta przez ✓</string>
+    <string name="wear_recording_stopped">Nagrywanie zatrzymane</string>
 </resources>

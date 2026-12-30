@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Kirim otomatis</string>
     <string name="wear_auto_send_on">Langsung kirim setelah dikte</string>
     <string name="wear_auto_send_off">Tanya dulu dengan ✓</string>
+    <string name="wear_recording_stopped">Perekaman dihentikan</string>
 </resources>

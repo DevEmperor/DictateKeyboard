@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Automatisch senden</string>
     <string name="wear_auto_send_on">Sendet direkt nach dem Diktat</string>
     <string name="wear_auto_send_off">Fragt erst mit ✓</string>
+    <string name="wear_recording_stopped">Aufnahme beendet</string>
 </resources>

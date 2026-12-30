@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Automaticky odeslat</string>
     <string name="wear_auto_send_on">Odešle hned po diktování</string>
     <string name="wear_auto_send_off">Nejdřív se zeptá ✓</string>
+    <string name="wear_recording_stopped">Nahrávání zastaveno</string>
 </resources>

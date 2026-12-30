@@ -45,6 +45,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import net.devemperor.dictate.wear.R
 import net.devemperor.dictate.wear.audio.WearAudioRecorder
+import net.devemperor.dictate.wear.audio.announceRecordingStopped
 import net.devemperor.dictate.wear.sync.WearSettingsStore
 import net.devemperor.dictate.wear.sync.WearSyncClient
 import net.devemperor.dictate.wear.transcribe.WearTranscription
@@ -175,11 +176,17 @@ class WearImeService :
      * #363 the recording simply ran on, microphone open, until the keyboard was next used. Now it stops, and
      * like the phone's keyboard does when it is collapsed mid-recording, the audio is kept and offered on
      * the next open rather than thrown away or typed into whatever field happens to be focused by then.
+     * The watch buzzes that it stopped, if the user wants haptics. The notice beside it only shows up to
+     * Android 12: later ones drop the toast of a keyboard, which never counts as the app in front, unless it
+     * may post notifications. There the next open says it.
      */
     override fun onFinishInputView(finishingInput: Boolean) {
         super.onFinishInputView(finishingInput)
         when (dictationState.value) {
-            WearDictationState.RECORDING -> interruptRecording()
+            WearDictationState.RECORDING -> {
+                interruptRecording()
+                announceRecordingStopped(this)
+            }
             // Closed instead of confirmed: the text stays in the field, unsent, as the user chose.
             WearDictationState.READY -> leaveReady()
             else -> Unit

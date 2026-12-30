@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Envío automático</string>
     <string name="wear_auto_send_on">Envía justo tras dictar</string>
     <string name="wear_auto_send_off">Pregunta antes con ✓</string>
+    <string name="wear_recording_stopped">Grabación detenida</string>
 </resources>

@@ -15,6 +15,8 @@
     <string name="wear_status_error">發生錯誤 — 點一下重試</string>
     <!-- The keyboard went away mid-dictation; the audio is kept and the big button sends it (#363). -->
     <string name="wear_status_interrupted">已中斷 · 點一下傳送</string>
+    <!-- Brief notice when the app or keyboard is left while it records: the microphone is off now. -->
+    <string name="wear_recording_stopped">錄音已停止</string>
 
     <!-- Content descriptions -->
     <string name="wear_cd_stop">停止</string>

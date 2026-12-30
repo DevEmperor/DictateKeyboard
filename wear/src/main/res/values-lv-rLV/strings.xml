@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Automātiski sūtīt</string>
     <string name="wear_auto_send_on">Sūta uzreiz pēc diktēšanas</string>
     <string name="wear_auto_send_off">Vispirms jautā ar ✓</string>
+    <string name="wear_recording_stopped">Ierakstīšana apturēta</string>
 </resources>

@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Envia automàticament</string>
     <string name="wear_auto_send_on">Envia just després de dictar</string>
     <string name="wear_auto_send_off">Pregunta primer amb ✓</string>
+    <string name="wear_recording_stopped">Gravació aturada</string>
 </resources>

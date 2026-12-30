@@ -490,7 +490,12 @@ internal fun rememberElapsedLabel(info: WearRecordingInfo): String {
             }
         }
     }
-    val totalSec = elapsedMs / 1000L
+    return minutesAndSeconds(elapsedMs)
+}
+
+/** A duration as m:ss, the way every timer of the watch app writes it. */
+internal fun minutesAndSeconds(durationMs: Long): String {
+    val totalSec = durationMs / 1000L
     return "%d:%02d".format(totalSec / 60L, totalSec % 60L)
 }
 

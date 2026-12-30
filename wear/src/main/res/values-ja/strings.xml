@@ -65,4 +65,5 @@
     <string name="wear_auto_send">自動送信</string>
     <string name="wear_auto_send_on">音声入力後すぐ送信</string>
     <string name="wear_auto_send_off">まず ✓ で確認</string>
+    <string name="wear_recording_stopped">録音を停止しました</string>
 </resources>

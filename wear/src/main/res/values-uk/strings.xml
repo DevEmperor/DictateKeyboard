@@ -65,4 +65,5 @@
     <string name="wear_auto_send">Автонадсилання</string>
     <string name="wear_auto_send_on">Надсилає одразу після диктування</string>
     <string name="wear_auto_send_off">Спершу питає через ✓</string>
+    <string name="wear_recording_stopped">Запис зупинено</string>
 </resources>
