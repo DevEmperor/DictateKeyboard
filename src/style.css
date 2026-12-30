@@ -320,6 +320,7 @@ button.tongue:is(:hover, .top:has(#picker:popover-open) *) { background: rgb(38 
 .look { --bg: #0d1218; --fg: #fff; --focus: var(--fg); padding-block: clamp(4rem, 8vw, 7rem) clamp(6.5rem, 10vw, 9rem); background: var(--bg); color: var(--fg); transition: background-color 0.35s, color 0.35s; }
 .look:has([value="day"]:checked) { --bg: #e0e0e0; --fg: var(--ink); }
 .look:has([value="night"]:checked), .look:has([value="orange"]:checked) { --bg: #212121; }
+.look:has([value="glass"]:checked) { --bg: #20303a; }
 .look:has([value="sand"]:checked) { --bg: #e7ded1; --fg: var(--ink); }
 .look:has([value="contrast"]:checked), .look:has([value="eink"]:checked) { --bg: #fff; --fg: var(--ink); }
 .look:has([value="purple"]:checked) { --bg: #000; }

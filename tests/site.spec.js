@@ -234,14 +234,14 @@ test("the theme picker recolours the page, by keyboard too", async ({ page }) =>
   await expect(look).toHaveCSS("background-color", "rgb(33, 33, 33)");
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByLabel("Sand")).toBeChecked();
-  await expect(look).toHaveCSS("background-color", "rgb(231, 222, 209)");
+  await expect(page.getByLabel("Glass")).toBeChecked();
+  await expect(look).toHaveCSS("background-color", "rgb(32, 48, 58)");
 });
 
 test("swiping through the looks on a phone recolours the page as well", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.getByLabel("Deep")).toBeChecked();
+  await expect(page.getByLabel("Glass")).toBeChecked();
   await page.locator(".shelf").evaluate((shelf) => { shelf.scrollLeft = shelf.scrollWidth; });
   await expect(page.getByLabel("Green")).toBeChecked();
 });
