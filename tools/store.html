@@ -64,6 +64,7 @@
   #presentation_graphic .scene { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #presentation_graphic::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #5accf6 26%, rgb(90 204 246 / 0) 62%); }
   #presentation_graphic p { position: absolute; left: 48px; top: 48px; display: flex; align-items: center; gap: 14px; margin: 0; font-size: 31px; font-weight: 700; letter-spacing: -0.01em; }
+  :lang(ja) #banner_02 .bubble { font-size: 33px; padding: 28px 38px; }   /* the kana keyboard is a row taller, so the text has to be shorter */
   :lang(ja) #presentation_graphic h2 { font-size: 70px !important; }
   figure[id]#presentation_graphic h2 { inset: 132px auto auto 46px; width: 460px; font-size: 80px; line-height: 0.98; text-wrap: balance; }
 </style>
@@ -74,7 +75,7 @@
   <img class="big" src="../public/media/k-wand.webp" alt=""><h2>[[Say it angry, send it polite.]]</h2>
   <div class="phone"><img src="@reword.png" alt=""></div>
   <p class="bubble pop" style="left: 40px; top: 836px; width: 860px">[[Hey, this is the third time the invoice is wrong. Honestly, this is getting ridiculous. Just fix the address and send it again by Friday, please.]]</p>
-  <p class="bubble out pop" style="right: 40px; top: 1106px; width: 860px">[[Hi, I noticed the invoice has an incorrect address again. Could you please update it and resend the corrected version by Friday? Thank you for your help.]]</p>
+  <p class="bubble out pop" style="right: 40px; top: 1106px; width: 860px">[[Hi, I noticed the invoice still has an incorrect address. Could you please update it and send the revised version by Friday? Thank you for your help.]]</p>
 </figure>
 
 <figure id="banner_03" class="card c-coral">
@@ -123,7 +124,7 @@
   // Keyboards on top of each other, like cards: every look shows its upper rows, the last one all of it.
   const front = new Image(); front.src = `${screens}glide-keys.png`; await front.decode();
   const apart = Math.min(190, (1850 - 440 - 1000 * front.height / front.width) / 4);   // Japanese has a row more
-  ["purple", "contrast", "orange", "deep", null].forEach((look, i) => {
+  ["purple", "contrast", "orange", "glass", null].forEach((look, i) => {
     const image = new Image(); image.src = look ? `../public/media/theme-${look}.webp` : `${screens}glide-keys.png`; image.className = "layer"; image.style.top = `${440 + i * apart}px`;
     document.querySelector("#banner_04").append(image);
   });
@@ -157,13 +158,14 @@
   fit("presentation_graphic", 470, 530);
   below("#banner_02 .bubble:not(.out)", "#banner_02 .out", 2);
   below("#banner_07 .routes", "#banner_07 .board", 40);
-  // The race when the spoken message has just been sent.
-  document.querySelectorAll("#banner_01 .lane").forEach((lane, i) => {
-    const clock = lane.querySelector(".clock");
-    const [seconds] = i ? clock.textContent.match(/\d+/) : [12];
+  // The race just before the finger lets go: everything has been said, and the held microphone glows.
+  const clocks = [...document.querySelectorAll("#banner_01 .clock")];
+  const moment = clocks[1].dataset.to - 2;
+  const seconds = Math.round(moment - clocks[1].dataset.from);
+  clocks.forEach((clock) => {
     clock.textContent = clock.textContent.replace(/\d+/, seconds);
-    lane.querySelector(".track i").style.transform = `scaleX(${seconds / 31.7})`;
-    if (i) lane.classList.add("sent");
+    clock.closest(".lane").querySelector(".track i").style.transform = `scaleX(${seconds / 31.7})`;
   });
+  document.body.dataset.moment = moment;
   document.body.dataset.ready = "";
 </script>

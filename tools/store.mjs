@@ -30,7 +30,23 @@ const page = await browser.newPage({ viewport: { width: 1300, height: 1000 }, de
 await page.goto(`http://localhost:${port}${address(code, "/tools/store.html")}?screens=${encodeURIComponent(merged)}`);
 await page.waitForSelector("body[data-ready]");
 await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((image) => image.decode()),
-  ...[...document.querySelectorAll("video")].map((video) => new Promise((done) => { video.onseeked = done; video.currentTime = 12.2; }))]));
+  ...[...document.querySelectorAll("video")].map(async (video) => {
+    if (video.readyState < 2) await new Promise((done) => video.addEventListener("loadeddata", done, { once: true }));   // a seek before that is lost
+    const moment = +document.body.dataset.moment;
+    for (let shown = -1, tries = 0; Math.abs(shown - moment) > 0.1; tries++) {
+      if (tries === 20) throw new Error(`${video.src} does not show second ${moment}`);
+      shown = await new Promise((done) => {
+        video.requestVideoFrameCallback((_, { mediaTime }) => done(mediaTime));
+        setTimeout(() => done(-1), 1000);
+        video.currentTime = moment + (tries % 2) * 0.034;   // the same time again would not draw anything
+      });
+    }
+    // While the picture is taken Chrome now and then falls back to the first frame, so the clip becomes a still.
+    const still = Object.assign(document.createElement("canvas"), { width: video.videoWidth, height: video.videoHeight });
+    still.getContext("2d").drawImage(video, 0, 0);
+    const image = new Image(); image.src = still.toDataURL(); await image.decode();
+    video.poster = image.src; video.removeAttribute("src"); video.load();
+  })]));
 await page.waitForTimeout(400);
 for (const figure of await page.locator("figure[id]").all()) {
   const name = await figure.getAttribute("id");
