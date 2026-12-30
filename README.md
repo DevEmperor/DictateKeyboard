@@ -112,10 +112,10 @@
 <br>
 
 <p align="center">
-  <a href="https://github.com/DevEmperor/DictateKeyboard/wiki/Themes-sounds-and-vibration"><img src="img/themes.webp" width="100%" alt="Nine of the looks: day, night, deep, sand, high contrast, e-ink, orange, purple and green."></a>
+  <a href="https://github.com/DevEmperor/DictateKeyboard/wiki/Themes-sounds-and-vibration"><img src="img/themes.webp" width="100%" alt="Ten of the looks: day, night, deep, glass, sand, high contrast, e-ink, orange, purple and green."></a>
 </p>
 
-<p align="center"><a href="https://github.com/DevEmperor/DictateKeyboard/wiki/Themes-sounds-and-vibration">Themes</a> for every taste, among them high contrast and e-ink, with your own accent colour and picture.</p>
+<p align="center"><a href="https://github.com/DevEmperor/DictateKeyboard/wiki/Themes-sounds-and-vibration">Themes</a> for every taste, among them glass, high contrast and e-ink, with your own accent colour and picture.</p>
 
 <br>
 
