@@ -3,6 +3,7 @@
 // The pages are written in English with every text marked: [[Get the app]], or [[Google Play|a note for the translator]].
 // languages/<code>.json holds the translations under the English text. A text that is missing there stops the build, so
 // that whoever changes the English one is reminded of all the others. `npm run strings` lists what is missing or unused.
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -35,6 +36,14 @@ export const languages = {
 };
 
 const json = (path) => (existsSync(resolve(root, path)) ? JSON.parse(readFileSync(resolve(root, path), "utf8")) : {});
+
+/** The start of a file's hash. Cloudflare and browsers keep /media/ for a week, so a clip that was recorded anew under its
+ *  old name needs a new address to be seen at once. */
+const fingerprints = new Map();
+const fingerprint = (media) => {
+  if (!fingerprints.has(media)) fingerprints.set(media, createHash("sha256").update(readFileSync(resolve(root, `public${media}`))).digest("hex").slice(0, 8));
+  return fingerprints.get(media);
+};
 
 /** Every marked text of a page: [the text as it is marked, the English one]. */
 export const marked = (html) => [...html.matchAll(/\[\[(.+?)\]\]/gs)].map(([, key]) => [key, key.split("|")[0]]);
@@ -108,7 +117,8 @@ export function localize(html, code, page, { draft = false } = {}) {
     // A picture or a clip that exists in the language of the page takes the place of the English one.
     .replace(/\/media\/([\w./-]+)/g, (path, file) => {
       const own = [code, base].find((folder) => existsSync(resolve(root, `public/media/${folder}/${file}`)));
-      return own ? `/media/${own}/${file}` : path;
+      const media = own ? `/media/${own}/${file}` : path;
+      return draft ? media : `${media}?v=${fingerprint(media)}`;
     });
   if (missing.length && !draft) throw new Error(`languages/${code}.json lacks ${missing.length} texts, the first one: ${missing[0]}`);
   return result;

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { address, languages, localize } from "../languages.js";
 
@@ -244,6 +245,14 @@ test("swiping through the looks on a phone recolours the page as well", async ({
   await expect(page.getByLabel("Glass")).toBeChecked();
   await page.locator(".shelf").evaluate((shelf) => { shelf.scrollLeft = shelf.scrollWidth; });
   await expect(page.getByLabel("Green")).toBeChecked();
+});
+
+test("a clip that was recorded anew gets a new address, because the old one is cached for a week", async () => {
+  for (const page of ["dist/index.html", "dist/de/index.html"]) {
+    const media = [...readFileSync(page, "utf8").matchAll(/(\/media\/[\w./-]+)(\?v=(\w+))?/g)];
+    expect(media.length).toBeGreaterThan(40);
+    for (const [, path, , version] of media) expect(version, path).toBe(createHash("sha256").update(readFileSync(`public${path}`)).digest("hex").slice(0, 8));
+  }
 });
 
 test("each way of listening explains itself and lights its key", async ({ page }) => {
