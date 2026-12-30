@@ -393,6 +393,17 @@ private fun VoicePage(
             }
         }
 
+        // Above the button too: why the kept dictation is not in yet. Below it, where it used to stand, the
+        // message and the X need more height than a round watch leaves there, and the text ran into the button.
+        if (resend) {
+            Box(
+                modifier = Modifier.align(Alignment.Center).offset(y = (-60).dp).padding(horizontal = 28.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                StatusLine(errorMessage ?: stringResource(R.string.wear_status_error), error = true, maxLines = 3)
+            }
+        }
+
         // Below the button: the controls while recording; the X while waiting or holding kept audio, so
         // neither can trap the user; the status line otherwise.
         Box(
@@ -418,13 +429,10 @@ private fun VoicePage(
                     Icons.Filled.Close, stringResource(R.string.wear_cd_close), actions.cancelDictation,
                     Modifier.offset(y = LONE_ACTION_DROP),
                 )
-                resend -> Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    StatusLine(errorMessage ?: stringResource(R.string.wear_status_error), error = true, maxLines = 2)
-                    SmallAction(Icons.Filled.Close, stringResource(R.string.wear_cd_discard), actions.cancelDictation)
-                }
+                resend -> SmallAction(
+                    Icons.Filled.Close, stringResource(R.string.wear_cd_discard), actions.cancelDictation,
+                    Modifier.offset(y = LONE_ACTION_DROP),
+                )
                 else -> StatusLine(
                     text = when (state) {
                         WearDictationState.ERROR -> errorMessage ?: stringResource(R.string.wear_status_error)
