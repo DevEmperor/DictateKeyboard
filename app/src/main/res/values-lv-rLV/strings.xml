@@ -161,6 +161,7 @@
     <string name="settings__search__keywords__emoji_row">emocijzīmes rinda josla nesen izmantotās virs tastatūras ātri</string>
     <string name="settings__search__keywords__request_timeout">noildze taimauts lēns gaidīšana savienojums sekundes</string>
     <string name="settings__search__keywords__floating_side_buttons">atsaukt atcelt pauze apturēt turpināt mikrofons austiņas bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatizācija saīsne poga pele tālvadība</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Valodas un izkārtojumi</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Attēlot valodu nosaukumu</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Taustiņu uzraksti tastatūras valodā</string>
@@ -1384,6 +1385,7 @@
     <string name="dictate__rewording_needs_online">Pārformulēšanai vajag tiešsaistes pakalpojumu</string>
     <string name="dictate__action_set_up">Iestatīt</string>
     <string name="dictate__error_overlay_insert_clipboard">Šī lietotne tekstu nepieņēma. Tas ir starpliktuvē — turiet lauku un ielīmējiet.</string>
+    <string name="dictate__notice_no_field_clipboard">Nav izvēlēts neviens teksta lauks. Teksts ir starpliktuvē.</string>
     <string name="dictate__error_invalid_api_key">Pārbaudiet savu API atslēgu</string>
     <string name="dictate__error_quota_exceeded">Sasniegta kvota vai ierobežojums</string>
     <string name="dictate__error_content_size_limit">Ieraksts ir pārāk garš vai liels</string>
@@ -1887,6 +1889,27 @@
     <string name="dictate__providers_rewording_single_call_note">Pašlaik netiek izmantots — jūsu transkripcijas pakalpojums veic pārformulēšanu savā vienreizējā pieprasījumā.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Diktēšanas opcijas no savienota pulksteņa</string>
+    <string name="dictate__automation_title">Vadība no citām lietotnēm</string>
+    <string name="dictate__automation_summary">Sāciet un beidziet diktēšanu ar Key Mapper vai Tasker</string>
+    <string name="dictate__automation_empty">Pievienojiet lietotni, piemēram, Key Mapper vai Tasker. Tad tā varēs sākt un beigt diktēšanu, piemēram, ar peles pogu.</string>
+    <string name="dictate__automation_add">Pievienot lietotni</string>
+    <string name="dictate__automation_needs_button">Peldošā poga ir izslēgta. Kamēr to neieslēgsiet, citas lietotnes varēs sākt diktēšanu tikai tad, kad ir atvērta Dictate tastatūra.</string>
+    <string name="dictate__automation_name">Nosaukums</string>
+    <string name="dictate__automation_group_command">Ko darīt</string>
+    <string name="dictate__automation_command_toggle">Sākt vai beigt</string>
+    <string name="dictate__automation_command_start">Sākt</string>
+    <string name="dictate__automation_command_stop">Beigt un ievietot tekstu</string>
+    <string name="dictate__automation_command_cancel">Beigt un atmest</string>
+    <string name="dictate__automation_group_values">Ievadiet otrā lietotnē</string>
+    <string name="dictate__automation_value_type">Tips</string>
+    <string name="dictate__automation_value_action">Darbība (Action)</string>
+    <string name="dictate__automation_value_package">Pakotne (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: nosaukums</string>
+    <string name="dictate__automation_value_extra_value">Extra: vērtība</string>
+    <string name="dictate__automation_value_extra_tasker">Extra lietotnei Tasker</string>
+    <string name="dictate__automation_delete_message">{name} vairs nevarēs sākt vai beigt diktēšanu.</string>
+    <string name="dictate__automation_button_off">Lai sāktu diktēšanu no šejienes, ieslēdziet Dictate peldošo pogu</string>
+    <string name="dictate__automation_app_excluded">Dictate peldošā poga šai lietotnei ir izslēgta, tāpēc diktēšana šeit nesākas</string>
     <string name="dictate__wear_install_title">Instalēt Dictate savā pulkstenī</string>
     <string name="dictate__wear_install_summary">Atver Play Store — savienotā Wear OS 3+ pulkstenī izvēlies pulksteni kā mērķi.</string>
     <string name="dictate__wear_auto_rewording_title">Pārformulēt pulksteņa diktātus</string>

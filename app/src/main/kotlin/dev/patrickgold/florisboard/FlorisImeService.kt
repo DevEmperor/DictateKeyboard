@@ -160,6 +160,9 @@ class FlorisImeService : LifecycleInputMethodService() {
             val ims = FlorisImeServiceReference.get() ?: return null
             return ims.windowController
         }
+
+        /** Whether the keyboard is open on the screen right now. */
+        fun isShown(): Boolean = FlorisImeServiceReference.get()?.isInputViewShown ?: false
     }
 
     fun hideUi() {

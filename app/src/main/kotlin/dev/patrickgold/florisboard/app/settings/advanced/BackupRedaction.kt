@@ -59,6 +59,8 @@ object BackupRedaction {
         "gif__klipy_api_key",
         "dictate__api_key",
         "dictate__rewording_api_key",
+        // The keys other apps send to start a dictation (#540). An entry is nothing without its key.
+        "dictate__automation_apps",
         // Not credentials, but they belong to the credential that is leaving. The nudge latch is keyed to
         // a Cloud account, and `DictateCloud.forget()` resets it for exactly this reason — the next account
         // must not inherit a low-credit warning it never earned. The KLIPY customer id is a stable

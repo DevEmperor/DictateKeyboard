@@ -74,6 +74,7 @@ import dev.patrickgold.florisboard.dictate.DictateFloatingButtonSize
 import dev.patrickgold.florisboard.dictate.PushToTalkPhase
 import dev.patrickgold.florisboard.dictate.audio.BluetoothMicRouter
 import dev.patrickgold.florisboard.dictate.audio.MicRoute
+import dev.patrickgold.florisboard.dictate.automation.AutomationRoute
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptModel
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptsDatabaseHelper
 import dev.patrickgold.florisboard.dictate.data.prompts.snippetBody
@@ -87,11 +88,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.hypot
 
 /**
@@ -287,6 +290,14 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      */
     private var weStartedDictation = false
 
+    /** Holds the button up for a command from another app (#540) until its recording does; see [press]. */
+    private val summoned = MutableStateFlow(false)
+    private var summonJob: Job? = null
+
+    /** Whether such a command is bringing the button up and has not started anything yet. */
+    var isAboutToStart = false
+        private set
+
     /** Inputs that decide whether the bubble is shown and how it looks, combined from prefs + service. */
     private data class Inputs(
         val enabled: Boolean,
@@ -305,12 +316,13 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val accentColor: Int,
     )
 
-    /** An [Emission] and the three signals from outside the bubble that can suppress it. */
+    /** An [Emission], the three signals from outside the bubble that can suppress it, and the one that calls it. */
     private data class Surroundings(
         val emission: Emission,
         val recognitionActive: Boolean,
         val screenOn: Boolean,
         val allowedInApp: Boolean,
+        val summoned: Boolean,
     )
 
     /** Starts observing the feature toggle + focus + design + dictation state to drive the bubble. */
@@ -380,9 +392,10 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 RecognitionBridge.active,
                 DictateAccessibilityService.screenOn,
                 allowedInApp,
-            ) { emission, recogActive, screenOn, appAllowed ->
-                Surroundings(emission, recogActive, screenOn, appAllowed)
-            }.collect { (emission, recogActive, screenOn, appAllowed) ->
+                summoned,
+            ) { emission, recogActive, screenOn, appAllowed, isSummoned ->
+                Surroundings(emission, recogActive, screenOn, appAllowed, isSummoned)
+            }.collect { (emission, recogActive, screenOn, appAllowed, isSummoned) ->
                 val (inputs, design, size, imeVisible, accent) = emission
                 val (enabled, showWhen, focused, dictateKeyboard, state) = inputs
                 if (design != currentDesign || size.scale != sizeScale || accent != accentColor) {
@@ -411,6 +424,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                     recognitionActive = recogActive,
                     screenOn = screenOn,
                     allowedInApp = appAllowed,
+                    summoned = isSummoned,
                 )
                 // Read before this emission shows or hides the button: a failure ends what pinned it, so
                 // the button may be leaving with this very state (see [reportTerminalState]).
@@ -2165,8 +2179,65 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         }
     }
 
+    /**
+     * Presses the button for another app, whether it is on screen or not (#540). With [alwaysRecord] it starts a new
+     * recording even where a tap would send a failed one again.
+     *
+     * A button that is not there is brought up first and pressed once it can be seen. The person has to see that the
+     * microphone is on, and Android asks the same: whether a foreground service may use the microphone is decided
+     * when it is promoted, by whether the app has a visible window at that moment (`ActiveServices`,
+     * `shouldAllowFgsWhileInUsePermissionLocked`). Promoted first, the service would run and record silence.
+     */
+    fun press(alwaysRecord: Boolean) {
+        if (summonJob?.isActive == true) return
+        if (added) {
+            pressNow(alwaysRecord)
+            return
+        }
+        isAboutToStart = true
+        summonJob = scope.launch {
+            try {
+                summoned.value = true
+                val visible = withTimeoutOrNull(SUMMON_TIMEOUT_MS) {
+                    while (!added || rootView?.isLaidOut != true) delay(SUMMON_POLL_MS)
+                    // Being laid out is not enough: Android counts the window as visible from its first frame on.
+                    delay(SUMMON_FIRST_FRAME_MS)
+                    true
+                }
+                isAboutToStart = false
+                if (visible != true) return@launch
+                pressNow(alwaysRecord)
+                while (DictateController.dictationForAutomation() == AutomationRoute.Dictation.STARTING) {
+                    delay(SUMMON_POLL_MS)
+                }
+            } finally {
+                isAboutToStart = false
+                summoned.value = false
+            }
+        }
+    }
+
+    /** Calls off a [press] that has not started anything yet; false when there is none. */
+    fun giveUpStart(): Boolean {
+        if (!isAboutToStart) return false
+        summonJob?.cancel()
+        return true
+    }
+
+    private fun pressNow(alwaysRecord: Boolean) {
+        if (alwaysRecord) {
+            startingDictation { DictateController.onMicClick(context, DictateController.OutputTarget.OVERLAY) }
+        } else {
+            pressMic()
+        }
+    }
+
     private fun onTap() {
         if (floatingButtonTapBuzzes(context, prefs)) vibrateTap()
+        pressMic()
+    }
+
+    private fun pressMic() {
         val current = DictateController.state.value
         // Recovery (#160): if the previous floating-button dictation failed but its recording was kept
         // (e.g. a flaky signal dropped the upload), a tap re-sends that audio instead of starting a new
@@ -3447,6 +3518,13 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
 
         /** The card's own padding, subtracted from the caps so the shares above measure the card. */
         private const val MENU_PADDING_DP = 8
+
+        /** How long [press] waits for a button it has to bring up first. Past that, something keeps it away. */
+        private const val SUMMON_TIMEOUT_MS = 1_000L
+        private const val SUMMON_POLL_MS = 16L
+
+        /** From the button's layout to its first frame on screen, with room for a slow phone. */
+        private const val SUMMON_FIRST_FRAME_MS = 80L
 
         /** How long the cancel button waits before its window is added; see [manageCancel]. */
         private const val CANCEL_SHOW_DELAY_MS = 40L

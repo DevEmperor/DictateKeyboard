@@ -602,6 +602,17 @@ class DictateAccessibilityService : AccessibilityService() {
             runCatching { inputMethod?.currentInputStarted == true }.getOrDefault(false)
 
     /**
+     * Whether the user is in any field, one we can name or one only the input connection knows. A started session
+     * alone does not say so: Android also starts one, without a connection, for a window that has no field at all,
+     * such as the home screen after the phone was unlocked.
+     */
+    private fun hasFieldNow(): Boolean {
+        val connected = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            runCatching { inputMethod?.currentInputConnection != null }.getOrDefault(false)
+        return connected || dictationTarget() != null
+    }
+
+    /**
      * The field a dictation may be written into: **the one holding input focus, and nothing else.**
      *
      * Asked twice, because the two lookups can disagree about how current they are. The service-wide
@@ -1680,6 +1691,12 @@ class DictateAccessibilityService : AccessibilityService() {
 
         /** Whether the focused field is a password field; false when the service is unavailable. */
         fun focusedFieldIsPassword(): Boolean = instance?.focusedFieldIsPasswordNow() ?: false
+
+        /** Whether there is any field a dictation could go into; false when the service is unavailable. */
+        fun hasField(): Boolean = instance?.hasFieldNow() ?: false
+
+        /** The floating button, for a command from another app (#540); null when the service is unavailable. */
+        fun bubble(): DictateBubbleController? = instance?.bubble
 
         /** Selects the whole focused field and returns its text; null when that fails or there is no service. */
         suspend fun selectWholeField(): String? = instance?.selectWholeFieldInFocused()

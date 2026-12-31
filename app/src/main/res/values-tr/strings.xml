@@ -165,6 +165,7 @@
     <string name="settings__search__keywords__emoji_row">emoji satır şerit son kullanılan klavye üstünde hızlı</string>
     <string name="settings__search__keywords__request_timeout">zaman aşımı yavaş bekleme bağlantı saniye</string>
     <string name="settings__search__keywords__floating_side_buttons">geri al iptal duraklat devam vazgeç mikrofon kulaklık bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast otomasyon kısayol tuş düğme fare uzaktan kumanda</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Diller &amp; Düzenler</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Dil adlarını şu dilde göster</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tuş etiketleri klavyenin dilinde</string>
@@ -1418,6 +1419,7 @@
     <string name="dictate__rewording_needs_online">Yeniden ifade için çevrimiçi hizmet gerekir</string>
     <string name="dictate__action_set_up">Ayarla</string>
     <string name="dictate__error_overlay_insert_clipboard">Bu uygulama metni kabul etmedi. Metin panoda — alana uzun basıp yapıştırın.</string>
+    <string name="dictate__notice_no_field_clipboard">Seçili metin alanı yok. Metin panoda.</string>
     <string name="dictate__error_invalid_api_key">API anahtarınızı kontrol edin</string>
     <string name="dictate__error_quota_exceeded">Kota veya sınıra ulaşıldı</string>
     <string name="dictate__error_content_size_limit">Kayıt çok uzun veya çok büyük</string>
@@ -1917,6 +1919,27 @@
     <string name="dictate__providers_rewording_single_call_note">Şu anda kullanılmıyor — yazıya dökme sağlayıcınız yeniden ifadeyi tek çağrısında yapıyor.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Eşleştirilmiş saatten dikte seçenekleri</string>
+    <string name="dictate__automation_title">Diğer uygulamalardan kontrol</string>
+    <string name="dictate__automation_summary">Key Mapper veya Tasker ile dikteyi başlatın ve durdurun</string>
+    <string name="dictate__automation_empty">Key Mapper veya Tasker gibi bir uygulama ekleyin. Böylece uygulama, örneğin farenizdeki bir düğmeyle dikteyi başlatıp durdurabilir.</string>
+    <string name="dictate__automation_add">Uygulama ekle</string>
+    <string name="dictate__automation_needs_button">Kayan düğme kapalı. Siz açana kadar diğer uygulamalar dikteyi yalnızca Dictate klavyesi açıkken başlatabilir.</string>
+    <string name="dictate__automation_name">Ad</string>
+    <string name="dictate__automation_group_command">Ne yapsın</string>
+    <string name="dictate__automation_command_toggle">Başlat veya durdur</string>
+    <string name="dictate__automation_command_start">Başlat</string>
+    <string name="dictate__automation_command_stop">Durdur ve metni ekle</string>
+    <string name="dictate__automation_command_cancel">Durdur ve at</string>
+    <string name="dictate__automation_group_values">Bunları diğer uygulamaya girin</string>
+    <string name="dictate__automation_value_type">Tür</string>
+    <string name="dictate__automation_value_action">Eylem (Action)</string>
+    <string name="dictate__automation_value_package">Paket (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: ad</string>
+    <string name="dictate__automation_value_extra_value">Extra: değer</string>
+    <string name="dictate__automation_value_extra_tasker">Tasker için Extra</string>
+    <string name="dictate__automation_delete_message">{name} artık dikteyi başlatamayacak ve durduramayacak.</string>
+    <string name="dictate__automation_button_off">Buradan dikte başlatmak için Dictate’in kayan düğmesini açın</string>
+    <string name="dictate__automation_app_excluded">Dictate’in kayan düğmesi bu uygulama için kapalı, bu yüzden burada dikte başlamaz</string>
     <string name="dictate__wear_install_title">Dictate\'i saatinize yükleyin</string>
     <string name="dictate__wear_install_summary">Play Store\'u açar — eşleşmiş Wear OS 3+ saatte saatinizi hedef olarak seçin.</string>
     <string name="dictate__wear_auto_rewording_title">Saat diktelerini otomatik yeniden ifade et</string>

@@ -160,6 +160,7 @@
     <string name="settings__search__keywords__emoji_row">емодзі ряд рядок панель нещодавні використані над клавіатурою швидкий</string>
     <string name="settings__search__keywords__request_timeout">час очікування таймаут повільно чекання зʼєднання секунди</string>
     <string name="settings__search__keywords__floating_side_buttons">скасувати пауза призупинити продовжити відкинути мікрофон гарнітура навушники bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast автоматизація ярлик кнопка миша пульт керування</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Мови &amp; Розкладки</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Показувати назви мов у</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language">Написи на клавішах мовою клавіатури</string>
@@ -1288,6 +1289,7 @@
     <string name="dictate__rewording_needs_online">Потрібен онлайн-сервіс</string>
     <string name="dictate__action_set_up">Налаштувати</string>
     <string name="dictate__error_overlay_insert_clipboard">Цей застосунок не прийняв текст. Він у буфері обміну — утримуйте поле й вставте.</string>
+    <string name="dictate__notice_no_field_clipboard">Текстове поле не вибрано. Текст у буфері обміну.</string>
     <string name="dictate__error_invalid_api_key">Перевірте свій ключ API</string>
     <string name="dictate__error_quota_exceeded">Досягнуто квоту або ліміт</string>
     <string name="dictate__error_content_size_limit">Запис занадто довгий або великий</string>
@@ -1795,6 +1797,27 @@
     <string name="dictate__providers_rewording_single_call_note">Зараз не використовується — ваш постачальник транскрипції виконує переформулювання у своєму єдиному запиті.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Параметри диктування з парного годинника</string>
+    <string name="dictate__automation_title">Керування з інших застосунків</string>
+    <string name="dictate__automation_summary">Починайте й завершуйте диктування через Key Mapper або Tasker</string>
+    <string name="dictate__automation_empty">Додайте застосунок, як-от Key Mapper або Tasker. Він зможе починати й завершувати диктування, наприклад кнопкою миші.</string>
+    <string name="dictate__automation_add">Додати застосунок</string>
+    <string name="dictate__automation_needs_button">Плаваючу кнопку вимкнено. Доки ви її не ввімкнете, інші застосунки можуть почати диктування лише з відкритою клавіатурою Dictate.</string>
+    <string name="dictate__automation_name">Назва</string>
+    <string name="dictate__automation_group_command">Що має статися</string>
+    <string name="dictate__automation_command_toggle">Почати або завершити</string>
+    <string name="dictate__automation_command_start">Почати</string>
+    <string name="dictate__automation_command_stop">Завершити й вставити текст</string>
+    <string name="dictate__automation_command_cancel">Завершити й відкинути</string>
+    <string name="dictate__automation_group_values">Введіть це в іншому застосунку</string>
+    <string name="dictate__automation_value_type">Тип</string>
+    <string name="dictate__automation_value_action">Дія (Action)</string>
+    <string name="dictate__automation_value_package">Пакет (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: ім’я</string>
+    <string name="dictate__automation_value_extra_value">Extra: значення</string>
+    <string name="dictate__automation_value_extra_tasker">Extra для Tasker</string>
+    <string name="dictate__automation_delete_message">{name} більше не зможе починати й завершувати диктування.</string>
+    <string name="dictate__automation_button_off">Увімкніть плаваючу кнопку Dictate, щоб почати диктування звідси</string>
+    <string name="dictate__automation_app_excluded">Плаваючу кнопку Dictate вимкнено для цього застосунку, тому диктування тут не починається</string>
     <string name="dictate__wear_install_title">Установіть Dictate на годинник</string>
     <string name="dictate__wear_install_summary">Відкриває Play Store — на парному годиннику Wear OS 3+ виберіть годинник як ціль.</string>
     <string name="dictate__wear_auto_rewording_title">Переформулювання з годинника</string>

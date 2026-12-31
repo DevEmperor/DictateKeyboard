@@ -52,6 +52,7 @@ import dev.patrickgold.florisboard.dictate.audio.Pcm16Resampler
 import dev.patrickgold.florisboard.dictate.audio.RecordingController
 import dev.patrickgold.florisboard.dictate.audio.RouteReopen
 import dev.patrickgold.florisboard.dictate.audio.SpeechGate
+import dev.patrickgold.florisboard.dictate.automation.AutomationRoute
 import dev.patrickgold.florisboard.dictate.cloud.DictateCloud
 import dev.patrickgold.florisboard.dictate.cloud.DictateCloudApi
 import dev.patrickgold.florisboard.dictate.data.prompts.CommandTrigger
@@ -1102,6 +1103,40 @@ object DictateController {
         }
     }
 
+    /** How far the current dictation is, for a command from another app (#540), whoever started it. */
+    fun dictationForAutomation(): AutomationRoute.Dictation = when {
+        startJob?.isCompleted == false && _state.value !is UiState.Recording -> AutomationRoute.Dictation.STARTING
+        else -> when (_state.value) {
+            is UiState.Recording ->
+                if (discardingBar) AutomationRoute.Dictation.NONE else AutomationRoute.Dictation.RECORDING
+            is UiState.Transcribing, is UiState.Rewording -> AutomationRoute.Dictation.SENDING
+            else -> AutomationRoute.Dictation.NONE
+        }
+    }
+
+    /**
+     * The stop command of another app (#540). One that outruns the recorder is kept until there is something to
+     * stop, like a finger lifted early: with a start on pressing a key and a stop on letting go of it, dropping it
+     * would leave the microphone open for someone who believes they closed it.
+     */
+    fun stopFromAutomation(context: Context) {
+        if (dictationForAutomation() == AutomationRoute.Dictation.STARTING) {
+            pttStopSends = true
+            pttStopPending = true
+        } else if (_state.value is UiState.Recording && !discardingBar) {
+            stopAndTranscribe(context)
+        }
+    }
+
+    /** The cancel command of another app (#540): the bin while recording, the stop button after it. */
+    fun cancelFromAutomation(context: Context) {
+        when (_state.value) {
+            is UiState.Transcribing -> stopTranscription(context)
+            is UiState.Rewording -> cancelRewording()
+            else -> cancelOrDiscardSegment(context)
+        }
+    }
+
     /**
      * Toggles a prompt in the recording-time queue (ROW layout): while a recording/transcription is in
      * flight, tapping a prompt chip enqueues it (or removes it if already queued) instead of applying it
@@ -1949,6 +1984,8 @@ object DictateController {
         // that was cancelled but is still unwinding counts as well, because its cleanup would otherwise reach
         // the recorder of the start that followed it.
         if (startJob?.isCompleted == false) return
+        // A stop meant for a start that then failed is not one for this recording.
+        pttStopPending = false
         val appContext = context.applicationContext
         // Before the credential check, not after: a missing key on the very first dictation is an error
         // a screen reader has to speak (#159), and the observer only hears what happens once it runs.
@@ -3103,12 +3140,24 @@ object DictateController {
      * Returns whether it handled a failure, so callers can `if (reportOverlayInsertFailure(...)) return`.
      * Only ever true for [OutputTarget.OVERLAY] — the keyboard writes through its own InputConnection
      * and cannot silently no-op, and the recognition service has no field of its own.
+     *
+     * Without a field there was nothing to refuse the text (#540): a dictation can be started by a key while no
+     * field is selected, and the clipboard is then where it is expected. Said as a notice, not as a failure.
      */
-    private fun reportOverlayInsertFailure(context: Context, committed: Boolean, text: String): Boolean {
+    private suspend fun reportOverlayInsertFailure(context: Context, committed: Boolean, text: String): Boolean {
         if (committed || outputTarget != OutputTarget.OVERLAY || text.isEmpty()) return false
         copyToSystemClipboard(context, text)
+        // Off the main thread like every other accessibility round trip (see [writeToSink]).
+        val hasField = withContext(Dispatchers.IO) { DictateAccessibilityService.hasField() }
         _state.value = UiState.Error(
-            message = context.getString(R.string.dictate__error_overlay_insert_clipboard),
+            message = context.getString(
+                if (hasField) {
+                    R.string.dictate__error_overlay_insert_clipboard
+                } else {
+                    R.string.dictate__notice_no_field_clipboard
+                },
+            ),
+            neutral = !hasField,
         )
         return true
     }

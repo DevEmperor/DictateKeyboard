@@ -29,6 +29,7 @@ import dev.patrickgold.florisboard.dictate.DictateFloatingButtonShowWhen
 import dev.patrickgold.florisboard.dictate.DictateLongformMode
 import dev.patrickgold.florisboard.dictate.audio.AudioSpeedUp
 import dev.patrickgold.florisboard.dictate.audio.DictateAudioSource
+import dev.patrickgold.florisboard.dictate.automation.AutomationApps
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
 import dev.patrickgold.florisboard.dictate.DictateFloatingButtonSize
 import dev.patrickgold.florisboard.dictate.DictateLegacyLayout
@@ -700,6 +701,14 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         val floatingButtonMenuSettings = boolean(
             key = "dictate__floating_button_menu_settings",
             default = false,
+        )
+        // The apps that may start and stop a dictation from outside (issue #540), each with the key it has to send.
+        // Empty by default, and empty means that no command is obeyed. Left out of a backup without credentials,
+        // see BackupRedaction.
+        val automationApps = custom(
+            key = "dictate__automation_apps",
+            default = AutomationApps.Empty,
+            serializer = AutomationApps.Serializer,
         )
         // --- Output behavior (roadmap section 10) ------------------------------------------------
         // Press Enter / trigger the editor action automatically after committing a transcription.

@@ -164,6 +164,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="settings__search__keywords__emoji_row">emoji baris deret terbaru digunakan di atas papan ketik cepat</string>
     <string name="settings__search__keywords__request_timeout">batas waktu timeout lambat menunggu koneksi detik</string>
     <string name="settings__search__keywords__floating_side_buttons">urungkan batal jeda lanjutkan buang mikrofon headset bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast otomatisasi pintasan tombol mouse kendali jarak jauh</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Tata letak Bahasa &amp;</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Tampilkan nama-nama bahasa di</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Label tombol dalam bahasa keyboard</string>
@@ -1392,6 +1393,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__rewording_needs_online">Penyusunan ulang butuh layanan online</string>
     <string name="dictate__action_set_up">Siapkan</string>
     <string name="dictate__error_overlay_insert_clipboard">Aplikasi ini tidak menerima teksnya. Teks ada di papan klip — tekan lama kolomnya lalu tempel.</string>
+    <string name="dictate__notice_no_field_clipboard">Tidak ada kolom teks yang dipilih. Teksnya ada di papan klip.</string>
     <string name="dictate__error_invalid_api_key">Periksa kunci API Anda</string>
     <string name="dictate__error_quota_exceeded">Kuota atau batas tercapai</string>
     <string name="dictate__error_content_size_limit">Rekaman terlalu panjang atau terlalu besar</string>
@@ -1887,6 +1889,27 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__providers_rewording_single_call_note">Sedang tidak digunakan — penyedia transkripsi Anda melakukan penyusunan ulang dalam panggilan tunggalnya.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Opsi untuk mendikte dari jam tangan yang dipasangkan</string>
+    <string name="dictate__automation_title">Kontrol dari aplikasi lain</string>
+    <string name="dictate__automation_summary">Mulai dan hentikan dikte dengan Key Mapper atau Tasker</string>
+    <string name="dictate__automation_empty">Tambahkan aplikasi seperti Key Mapper atau Tasker. Aplikasi itu lalu bisa memulai dan menghentikan dikte, misalnya dengan tombol di mouse Anda.</string>
+    <string name="dictate__automation_add">Tambah aplikasi</string>
+    <string name="dictate__automation_needs_button">Tombol mengambang nonaktif. Sebelum Anda mengaktifkannya, aplikasi lain hanya bisa memulai dikte saat keyboard Dictate terbuka.</string>
+    <string name="dictate__automation_name">Nama</string>
+    <string name="dictate__automation_group_command">Yang harus dilakukan</string>
+    <string name="dictate__automation_command_toggle">Mulai atau hentikan</string>
+    <string name="dictate__automation_command_start">Mulai</string>
+    <string name="dictate__automation_command_stop">Hentikan dan sisipkan teks</string>
+    <string name="dictate__automation_command_cancel">Hentikan dan buang</string>
+    <string name="dictate__automation_group_values">Masukkan ini di aplikasi lain</string>
+    <string name="dictate__automation_value_type">Jenis</string>
+    <string name="dictate__automation_value_action">Tindakan (Action)</string>
+    <string name="dictate__automation_value_package">Paket (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: nama</string>
+    <string name="dictate__automation_value_extra_value">Extra: nilai</string>
+    <string name="dictate__automation_value_extra_tasker">Extra untuk Tasker</string>
+    <string name="dictate__automation_delete_message">{name} tidak akan bisa lagi memulai atau menghentikan dikte.</string>
+    <string name="dictate__automation_button_off">Aktifkan tombol mengambang Dictate untuk memulai dikte dari sini</string>
+    <string name="dictate__automation_app_excluded">Tombol mengambang Dictate dinonaktifkan untuk aplikasi ini, jadi dikte tidak dimulai di sini</string>
     <string name="dictate__wear_install_title">Instal Dictate di jam tangan Anda</string>
     <string name="dictate__wear_install_summary">Membuka Play Store — pada jam tangan Wear OS 3+ yang dipasangkan, pilih jam tangan Anda sebagai tujuan.</string>
     <string name="dictate__wear_auto_rewording_title">Susun ulang dikte dari jam</string>

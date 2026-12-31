@@ -184,6 +184,7 @@ class BackupRedactionTest {
             "s;gif__customer_id;\"cust-42\"",
             "s;dictate__api_key;\"legacy\"",
             "s;dictate__rewording_api_key;\"legacy-reword\"",
+            "s;dictate__automation_apps;\"{\\\"entries\\\":[{\\\"key\\\":\\\"mouse-button-key\\\"}]}\"",
             "b;dictate__cloud_low_credit_nudged;true",
             "b;dictate__provider_accounts_migrated;true",
             "s;dictate__proxy_host;\"proxy.example.test\"",
@@ -191,7 +192,7 @@ class BackupRedactionTest {
 
         val redacted = BackupRedaction.redact(document)
 
-        for (gone in listOf("admin", "hunter2", "klipy-secret", "cust-42", "legacy", "legacy-reword")) {
+        for (gone in listOf("admin", "hunter2", "klipy-secret", "cust-42", "legacy", "legacy-reword", "mouse-button-key")) {
             assertFalse(redacted.contains(gone), "redacted document still contains $gone")
         }
         assertFalse(redacted.contains("dictate__cloud_low_credit_nudged"))

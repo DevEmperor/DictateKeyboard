@@ -161,6 +161,7 @@
     <string name="settings__search__keywords__emoji_row">絵文字 行 バー 最近 使った キーボード 上 クイック</string>
     <string name="settings__search__keywords__request_timeout">タイムアウト 時間切れ 遅い 待機 接続 秒</string>
     <string name="settings__search__keywords__floating_side_buttons">元に戻す キャンセル 一時停止 再開 取り消し マイク ヘッドセット bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast 自動化 ショートカット ボタン マウス リモコン 連携</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">言語と入力</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">言語名の表示形式</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">キーのラベルをキーボードの言語で表示</string>
@@ -1372,6 +1373,7 @@
     <string name="dictate__rewording_needs_online">言い換えにはオンラインサービスが必要です</string>
     <string name="dictate__action_set_up">設定</string>
     <string name="dictate__error_overlay_insert_clipboard">このアプリはテキストを受け付けませんでした。クリップボードにあります — 入力欄を長押しして貼り付けてください。</string>
+    <string name="dictate__notice_no_field_clipboard">入力欄が選択されていません。テキストはクリップボードにあります。</string>
     <string name="dictate__error_invalid_api_key">APIキーを確認してください</string>
     <string name="dictate__error_quota_exceeded">クォータまたは上限に達しました</string>
     <string name="dictate__error_content_size_limit">録音が長すぎるか大きすぎます</string>
@@ -1867,6 +1869,27 @@
     <string name="dictate__providers_rewording_single_call_note">現在は使用されていません。文字起こしプロバイダーがシングルコール内で書き換えを行います。</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">ペアリングした時計から音声入力するためのオプション</string>
+    <string name="dictate__automation_title">ほかのアプリからの操作</string>
+    <string name="dictate__automation_summary">Key Mapper や Tasker で音声入力を開始・停止します</string>
+    <string name="dictate__automation_empty">Key Mapper や Tasker などのアプリを追加してください。マウスのボタンなどで音声入力を開始・停止できるようになります。</string>
+    <string name="dictate__automation_add">アプリを追加</string>
+    <string name="dictate__automation_needs_button">フローティングボタンがオフです。オンにするまで、ほかのアプリは Dictate キーボードが開いているときだけ音声入力を開始できます。</string>
+    <string name="dictate__automation_name">名前</string>
+    <string name="dictate__automation_group_command">実行する操作</string>
+    <string name="dictate__automation_command_toggle">開始または停止</string>
+    <string name="dictate__automation_command_start">開始</string>
+    <string name="dictate__automation_command_stop">停止してテキストを挿入</string>
+    <string name="dictate__automation_command_cancel">停止して破棄</string>
+    <string name="dictate__automation_group_values">相手のアプリに入力する値</string>
+    <string name="dictate__automation_value_type">種類</string>
+    <string name="dictate__automation_value_action">アクション (Action)</string>
+    <string name="dictate__automation_value_package">パッケージ (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: 名前</string>
+    <string name="dictate__automation_value_extra_value">Extra: 値</string>
+    <string name="dictate__automation_value_extra_tasker">Tasker 用の Extra</string>
+    <string name="dictate__automation_delete_message">{name} から音声入力を開始・停止できなくなります。</string>
+    <string name="dictate__automation_button_off">ここから音声入力を始めるには、Dictate のフローティングボタンをオンにしてください</string>
+    <string name="dictate__automation_app_excluded">このアプリでは Dictate のフローティングボタンがオフのため、音声入力は始まりません</string>
     <string name="dictate__wear_install_title">時計に Dictate をインストール</string>
     <string name="dictate__wear_install_summary">Play Store を開きます — ペアリングした Wear OS 3+ の時計で、時計をインストール先に選びます。</string>
     <string name="dictate__wear_auto_rewording_title">時計の音声入力を自動で書き換える</string>

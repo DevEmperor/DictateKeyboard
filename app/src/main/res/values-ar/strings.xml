@@ -161,6 +161,7 @@
     <string name="settings__search__keywords__emoji_row">رموز تعبيرية صف شريط مؤخرا مستخدمة فوق لوحة المفاتيح سريع</string>
     <string name="settings__search__keywords__request_timeout">مهلة انتهت المهلة بطيء انتظار اتصال ثواني</string>
     <string name="settings__search__keywords__floating_side_buttons">تراجع إلغاء إيقاف مؤقت استئناف ميكروفون سماعة bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast أتمتة اختصار زر فأرة ماوس تحكم عن بعد</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">اللغات و التخطيطات</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">عرض أسم اللغة المفعلة</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language">تسميات المفاتيح بلغة لوحة المفاتيح</string>
@@ -1302,6 +1303,7 @@
     <string name="dictate__rewording_needs_online">إعادة الصياغة تحتاج إلى خدمة عبر الإنترنت</string>
     <string name="dictate__action_set_up">إعداد</string>
     <string name="dictate__error_overlay_insert_clipboard">لم يقبل هذا التطبيق النص. تم نسخه إلى الحافظة — اضغط مطولاً على الحقل والصقه.</string>
+    <string name="dictate__notice_no_field_clipboard">لم يُحدَّد أي حقل نص. النص في الحافظة.</string>
     <string name="dictate__error_invalid_api_key">تحقّق من مفتاح API الخاص بك</string>
     <string name="dictate__error_quota_exceeded">تم بلوغ الحصة أو الحد</string>
     <string name="dictate__error_content_size_limit">التسجيل طويل جدًا أو كبير جدًا</string>
@@ -1817,6 +1819,27 @@
     <string name="dictate__providers_rewording_single_call_note">غير مُستخدَم حاليًا — مزوّد النسخ لديك يقوم بإعادة الصياغة ضمن استدعائه الواحد.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">خيارات الإملاء من ساعة مقترنة</string>
+    <string name="dictate__automation_title">التحكم من تطبيقات أخرى</string>
+    <string name="dictate__automation_summary">بدء الإملاء وإيقافه عبر Key Mapper أو Tasker</string>
+    <string name="dictate__automation_empty">أضف تطبيقًا مثل Key Mapper أو Tasker. سيتمكن عندها من بدء الإملاء وإيقافه، مثلًا بزر على الفأرة.</string>
+    <string name="dictate__automation_add">إضافة تطبيق</string>
+    <string name="dictate__automation_needs_button">الزر العائم متوقف. إلى أن تشغّله، لا يمكن للتطبيقات الأخرى بدء الإملاء إلا ولوحة مفاتيح Dictate مفتوحة.</string>
+    <string name="dictate__automation_name">الاسم</string>
+    <string name="dictate__automation_group_command">ما الذي يجب أن يفعله</string>
+    <string name="dictate__automation_command_toggle">بدء أو إيقاف</string>
+    <string name="dictate__automation_command_start">بدء</string>
+    <string name="dictate__automation_command_stop">إيقاف وإدراج النص</string>
+    <string name="dictate__automation_command_cancel">إيقاف وتجاهل</string>
+    <string name="dictate__automation_group_values">أدخل هذا في التطبيق الآخر</string>
+    <string name="dictate__automation_value_type">النوع</string>
+    <string name="dictate__automation_value_action">الإجراء (Action)</string>
+    <string name="dictate__automation_value_package">الحزمة (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: الاسم</string>
+    <string name="dictate__automation_value_extra_value">Extra: القيمة</string>
+    <string name="dictate__automation_value_extra_tasker">Extra لتطبيق Tasker</string>
+    <string name="dictate__automation_delete_message">لن يتمكن {name} بعد الآن من بدء الإملاء أو إيقافه.</string>
+    <string name="dictate__automation_button_off">شغّل الزر العائم في Dictate لبدء الإملاء من هنا</string>
+    <string name="dictate__automation_app_excluded">الزر العائم في Dictate متوقف لهذا التطبيق، لذلك لا يبدأ الإملاء هنا</string>
     <string name="dictate__wear_install_title">تثبيت Dictate على ساعتك</string>
     <string name="dictate__wear_install_summary">يفتح Play Store — على ساعة Wear OS 3+ مقترنة، اختر ساعتك كوجهة.</string>
     <string name="dictate__wear_auto_rewording_title">إعادة صياغة إملاءات الساعة تلقائيًا</string>

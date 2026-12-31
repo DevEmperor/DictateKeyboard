@@ -168,6 +168,7 @@
     <string name="settings__search__keywords__emoji_row">емоджи ред лента наскоро използвани над клавиатурата бърз смайлик</string>
     <string name="settings__search__keywords__request_timeout">изчакване таймаут бавно чакане връзка секунди прекъсване</string>
     <string name="settings__search__keywords__floating_side_buttons">отмяна отказ пауза спиране продължаване микрофон слушалки bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast автоматизация пряк път бутон мишка дистанционно</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Езици и подредби</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Изписване на езиците на</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Клавиши на езика на клавиатурата</string>
@@ -1438,6 +1439,7 @@
     <string name="dictate__rewording_needs_online">Преформулирането е само онлайн</string>
     <string name="dictate__action_set_up">Настройка</string>
     <string name="dictate__error_overlay_insert_clipboard">Това приложение не прие текста. Той е в клипборда — задръжте полето и поставете.</string>
+    <string name="dictate__notice_no_field_clipboard">Не е избрано текстово поле. Текстът е в клипборда.</string>
     <string name="dictate__error_invalid_api_key">Проверете API ключа си</string>
     <string name="dictate__error_quota_exceeded">Достигнат лимит или квота</string>
     <string name="dictate__error_content_size_limit">Записът е твърде дълъг или голям</string>
@@ -1937,6 +1939,27 @@
     <string name="dictate__providers_rewording_single_call_note">В момента не се използва — вашият доставчик за транскрипция извършва преформулирането в своята единична заявка.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Опции за диктуване от сдвоен часовник</string>
+    <string name="dictate__automation_title">Управление от други приложения</string>
+    <string name="dictate__automation_summary">Старт и стоп на диктуването с Key Mapper или Tasker</string>
+    <string name="dictate__automation_empty">Добавете приложение като Key Mapper или Tasker. То ще може да започва и спира диктуването, например с бутон на мишката.</string>
+    <string name="dictate__automation_add">Добавяне на приложение</string>
+    <string name="dictate__automation_needs_button">Плаващият бутон е изключен. Докато не го включите, други приложения могат да започнат диктуване само при отворена клавиатура Dictate.</string>
+    <string name="dictate__automation_name">Име</string>
+    <string name="dictate__automation_group_command">Какво да прави</string>
+    <string name="dictate__automation_command_toggle">Старт или стоп</string>
+    <string name="dictate__automation_command_start">Старт</string>
+    <string name="dictate__automation_command_stop">Стоп и вмъкване на текста</string>
+    <string name="dictate__automation_command_cancel">Стоп и отхвърляне</string>
+    <string name="dictate__automation_group_values">Въведете това в другото приложение</string>
+    <string name="dictate__automation_value_type">Тип</string>
+    <string name="dictate__automation_value_action">Действие (Action)</string>
+    <string name="dictate__automation_value_package">Пакет (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: име</string>
+    <string name="dictate__automation_value_extra_value">Extra: стойност</string>
+    <string name="dictate__automation_value_extra_tasker">Extra за Tasker</string>
+    <string name="dictate__automation_delete_message">{name} вече няма да може да започва или спира диктуване.</string>
+    <string name="dictate__automation_button_off">Включете плаващия бутон на Dictate, за да започнете диктуване оттук</string>
+    <string name="dictate__automation_app_excluded">Плаващият бутон на Dictate е изключен за това приложение, затова тук не започва диктуване</string>
     <string name="dictate__wear_install_title">Инсталиране на Dictate на часовника ви</string>
     <string name="dictate__wear_install_summary">Отваря Play Store — на сдвоен часовник с Wear OS 3+ изберете часовника си като цел.</string>
     <string name="dictate__wear_auto_rewording_title">Преформулиране от часовника</string>

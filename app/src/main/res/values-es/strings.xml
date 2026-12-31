@@ -164,6 +164,7 @@
     <string name="settings__search__keywords__emoji_row">emoji fila barra recientes usados encima teclado rápido</string>
     <string name="settings__search__keywords__request_timeout">tiempo de espera timeout lento esperar conexión segundos</string>
     <string name="settings__search__keywords__floating_side_buttons">deshacer cancelar pausa pausar reanudar descartar micrófono auriculares bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatización atajo botón ratón mando a distancia</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Idiomas &amp; Distribuciones</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Muestra nombres de idiomas en</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Teclas en el idioma del teclado</string>
@@ -1419,6 +1420,7 @@
     <string name="dictate__rewording_needs_online">Reformular necesita un servicio en línea</string>
     <string name="dictate__action_set_up">Configurar</string>
     <string name="dictate__error_overlay_insert_clipboard">Esta aplicación no aceptó el texto. Está en el portapapeles: mantén pulsado el campo y pégalo.</string>
+    <string name="dictate__notice_no_field_clipboard">No hay ningún campo de texto seleccionado. El texto está en el portapapeles.</string>
     <string name="dictate__error_invalid_api_key">Comprueba tu clave de API</string>
     <string name="dictate__error_quota_exceeded">Cuota o límite alcanzado</string>
     <string name="dictate__error_content_size_limit">Grabación demasiado larga o grande</string>
@@ -1918,6 +1920,27 @@
     <string name="dictate__providers_rewording_single_call_note">Ahora mismo no se usa: tu proveedor de transcripción hace la reformulación en su llamada única.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Opciones para dictar desde un reloj vinculado</string>
+    <string name="dictate__automation_title">Control desde otras apps</string>
+    <string name="dictate__automation_summary">Inicia y detén un dictado con Key Mapper o Tasker</string>
+    <string name="dictate__automation_empty">Añade una app como Key Mapper o Tasker. Así podrá iniciar y detener un dictado, por ejemplo con un botón del ratón.</string>
+    <string name="dictate__automation_add">Añadir app</string>
+    <string name="dictate__automation_needs_button">El botón flotante está desactivado. Hasta que lo actives, otras apps solo pueden iniciar un dictado con el teclado Dictate abierto.</string>
+    <string name="dictate__automation_name">Nombre</string>
+    <string name="dictate__automation_group_command">Qué debe hacer</string>
+    <string name="dictate__automation_command_toggle">Iniciar o detener</string>
+    <string name="dictate__automation_command_start">Iniciar</string>
+    <string name="dictate__automation_command_stop">Detener e insertar el texto</string>
+    <string name="dictate__automation_command_cancel">Detener y descartar</string>
+    <string name="dictate__automation_group_values">Introduce esto en la otra app</string>
+    <string name="dictate__automation_value_type">Tipo</string>
+    <string name="dictate__automation_value_action">Acción</string>
+    <string name="dictate__automation_value_package">Paquete</string>
+    <string name="dictate__automation_value_extra_name">Extra: nombre</string>
+    <string name="dictate__automation_value_extra_value">Extra: valor</string>
+    <string name="dictate__automation_value_extra_tasker">Extra para Tasker</string>
+    <string name="dictate__automation_delete_message">{name} ya no podrá iniciar ni detener un dictado.</string>
+    <string name="dictate__automation_button_off">Activa el botón flotante de Dictate para iniciar un dictado desde aquí</string>
+    <string name="dictate__automation_app_excluded">El botón flotante de Dictate está desactivado en esta app, por eso aquí no se inicia ningún dictado</string>
     <string name="dictate__wear_install_title">Instala Dictate en tu reloj</string>
     <string name="dictate__wear_install_summary">Abre la Play Store — en un reloj Wear OS 3+ vinculado, elige tu reloj como destino.</string>
     <string name="dictate__wear_auto_rewording_title">Reformular los dictados del reloj</string>

@@ -46,6 +46,7 @@ class BubbleVisibilityTest {
         recognitionActive: Boolean = false,
         screenOn: Boolean = true,
         allowedInApp: Boolean = true,
+        summoned: Boolean = false,
     ) = BubbleVisibility.shouldShow(
         enabled = enabled,
         focused = focused,
@@ -56,7 +57,23 @@ class BubbleVisibilityTest {
         recognitionActive = recognitionActive,
         screenOn = screenOn,
         allowedInApp = allowedInApp,
+        summoned = summoned,
     )
+
+    @Test
+    fun `a command from another app brings the button up without a field or a keyboard`() {
+        assertTrue(shown(summoned = true))
+        assertTrue(shown(summoned = true, keyboardRequired = true))
+    }
+
+    @Test
+    fun `a command does not bring the button up where the user or the system keeps it away`() {
+        assertFalse(shown(summoned = true, enabled = false))
+        assertFalse(shown(summoned = true, allowedInApp = false))
+        assertFalse(shown(summoned = true, screenOn = false))
+        assertFalse(shown(summoned = true, recognitionActive = true))
+        assertFalse(shown(summoned = true, hiddenByOwnKeyboard = true))
+    }
 
     @Test
     fun `a parked nudge does not keep the button on a screen with no field`() {

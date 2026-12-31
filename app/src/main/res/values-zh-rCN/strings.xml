@@ -168,6 +168,7 @@
     <string name="settings__search__keywords__emoji_row">表情 emoji 行 栏 最近 使用 键盘 上方 快捷</string>
     <string name="settings__search__keywords__request_timeout">超时 等待 慢 连接 秒 断开</string>
     <string name="settings__search__keywords__floating_side_buttons">撤销 取消 暂停 继续 恢复 麦克风 耳机 bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast 自动化 快捷键 按键 鼠标 遥控 外部控制</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">语言 &amp; 键盘布局</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">语言名称的显示语言</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">按键标签使用键盘的语言</string>
@@ -1431,6 +1432,7 @@
     <string name="dictate__rewording_needs_online">改写需要在线服务</string>
     <string name="dictate__action_set_up">设置</string>
     <string name="dictate__error_overlay_insert_clipboard">该应用没有接受这段文字。它已复制到剪贴板——长按输入框粘贴即可。</string>
+    <string name="dictate__notice_no_field_clipboard">没有选中输入框。文字已在剪贴板中。</string>
     <string name="dictate__error_invalid_api_key">请检查您的 API 密钥</string>
     <string name="dictate__error_quota_exceeded">已达到配额或限额</string>
     <string name="dictate__error_content_size_limit">录音过长或过大</string>
@@ -1925,6 +1927,27 @@
     <string name="dictate__providers_rewording_single_call_note">当前未使用 — 你的转录服务商在其单次调用中完成改写。</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">从已配对手表听写的选项</string>
+    <string name="dictate__automation_title">由其他应用控制</string>
+    <string name="dictate__automation_summary">用 Key Mapper 或 Tasker 开始和停止听写</string>
+    <string name="dictate__automation_empty">添加 Key Mapper 或 Tasker 等应用。之后它就能开始和停止听写，例如用鼠标上的按键。</string>
+    <string name="dictate__automation_add">添加应用</string>
+    <string name="dictate__automation_needs_button">悬浮按钮已关闭。在你打开它之前，其他应用只能在 Dictate 键盘打开时开始听写。</string>
+    <string name="dictate__automation_name">名称</string>
+    <string name="dictate__automation_group_command">要执行的操作</string>
+    <string name="dictate__automation_command_toggle">开始或停止</string>
+    <string name="dictate__automation_command_start">开始</string>
+    <string name="dictate__automation_command_stop">停止并插入文字</string>
+    <string name="dictate__automation_command_cancel">停止并丢弃</string>
+    <string name="dictate__automation_group_values">在另一个应用中填写</string>
+    <string name="dictate__automation_value_type">类型</string>
+    <string name="dictate__automation_value_action">操作 (Action)</string>
+    <string name="dictate__automation_value_package">软件包 (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra：名称</string>
+    <string name="dictate__automation_value_extra_value">Extra：值</string>
+    <string name="dictate__automation_value_extra_tasker">用于 Tasker 的 Extra</string>
+    <string name="dictate__automation_delete_message">{name} 将无法再开始或停止听写。</string>
+    <string name="dictate__automation_button_off">请打开 Dictate 的悬浮按钮，才能从这里开始听写</string>
+    <string name="dictate__automation_app_excluded">Dictate 的悬浮按钮在此应用中已关闭，因此这里不会开始听写</string>
     <string name="dictate__wear_install_title">在手表上安装 Dictate</string>
     <string name="dictate__wear_install_summary">打开 Play Store——在已配对的 Wear OS 3+ 手表上，选择手表作为安装目标。</string>
     <string name="dictate__wear_auto_rewording_title">自动改写手表听写</string>

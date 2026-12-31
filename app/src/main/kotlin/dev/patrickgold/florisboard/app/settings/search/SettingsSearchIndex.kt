@@ -64,6 +64,9 @@ object SettingsSearchIndex {
         SettingsSearchEntry(R.string.dictate__recording_group, R.string.dictate__recording_group, Routes.Settings.DictateRecording, parentRes = R.string.dictate__title),
         SettingsSearchEntry(R.string.dictate__output_group, R.string.dictate__output_group, Routes.Settings.DictateOutput, parentRes = R.string.dictate__title),
         SettingsSearchEntry(R.string.dictate__layout_title, R.string.dictate__layout_title, Routes.Settings.DictateLayout, parentRes = R.string.dictate__title),
+        // Hand-added (#540), for its keywords: nobody looks for the page by its own name.
+        SettingsSearchEntry(R.string.dictate__automation_title, R.string.dictate__automation_title, Routes.Settings.DictateAutomation, parentRes = R.string.dictate__title,
+            keywordsRes = R.string.settings__search__keywords__automation),
         SettingsSearchEntry(R.string.dictate__stats_title, R.string.dictate__stats_title, Routes.Settings.DictateStats, parentRes = R.string.dictate__title),
         SettingsSearchEntry(R.string.dictate__wear_title, R.string.dictate__wear_title, Routes.Settings.DictateWear, parentRes = R.string.dictate__title),
         SettingsSearchEntry(R.string.settings__dictionary__title, R.string.settings__dictionary__title, Routes.Settings.Dictionary),

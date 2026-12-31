@@ -73,6 +73,9 @@ object BubbleVisibility {
      * no longer enough by itself: a messenger focuses its composer the moment a chat is opened, long before
      * anyone means to type into it. It narrows only the reason to *appear*, not [pinsBubble] — closing the
      * keyboard in the middle of a recording must not take the stop button away with it.
+     *
+     * [summoned] is a command from another app that is about to start a recording (#540). It needs no field and no
+     * keyboard, but it is no way around anything that keeps the button off this screen.
      */
     fun shouldShow(
         enabled: Boolean,
@@ -84,8 +87,9 @@ object BubbleVisibility {
         recognitionActive: Boolean,
         screenOn: Boolean,
         allowedInApp: Boolean,
+        summoned: Boolean,
     ): Boolean = enabled &&
-        ((focused && (keyboardShown || !keyboardRequired)) || pinsBubble(state)) &&
+        ((focused && (keyboardShown || !keyboardRequired)) || pinsBubble(state) || summoned) &&
         !hiddenByOwnKeyboard &&
         !recognitionActive &&
         screenOn &&

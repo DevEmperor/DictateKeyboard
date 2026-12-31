@@ -168,6 +168,7 @@
     <string name="settings__search__keywords__emoji_row">emodzsi emoji sor sáv nemrég használt billentyűzet felett gyors</string>
     <string name="settings__search__keywords__request_timeout">időkorlát időtúllépés lassú várakozás kapcsolat másodperc</string>
     <string name="settings__search__keywords__floating_side_buttons">visszavonás mégse szünet szüneteltetés folytatás elvetés mikrofon headset bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatizálás gyorsbillentyű gomb egér távirányító</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Nyelvek és elrendezések</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Nyelvek neveinek megjelenítése ebben</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Billentyűfeliratok a billentyűzet nyelvén</string>
@@ -1434,6 +1435,7 @@
     <string name="dictate__rewording_needs_online">Az átfogalmazáshoz online szolgáltatás kell</string>
     <string name="dictate__action_set_up">Beállítás</string>
     <string name="dictate__error_overlay_insert_clipboard">Ez az alkalmazás nem fogadta el a szöveget. A vágólapon van — tartsa nyomva a mezőt és illessze be.</string>
+    <string name="dictate__notice_no_field_clipboard">Nincs kijelölve szövegmező. A szöveg a vágólapon van.</string>
     <string name="dictate__error_invalid_api_key">Ellenőrizze az API-kulcsát</string>
     <string name="dictate__error_quota_exceeded">Kvóta vagy korlát elérve</string>
     <string name="dictate__error_content_size_limit">A felvétel túl hosszú vagy túl nagy</string>
@@ -1933,6 +1935,27 @@
     <string name="dictate__providers_rewording_single_call_note">Jelenleg nincs használatban — az átírási szolgáltató az újrafogalmazást az egyetlen hívásában végzi.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Diktálási beállítások párosított órához</string>
+    <string name="dictate__automation_title">Vezérlés más alkalmazásokból</string>
+    <string name="dictate__automation_summary">Diktálás indítása és leállítása a Key Mapperrel vagy a Taskerrel</string>
+    <string name="dictate__automation_empty">Adjon hozzá egy alkalmazást, például a Key Mappert vagy a Taskert. Az ezután elindíthatja és leállíthatja a diktálást, például az egér egyik gombjával.</string>
+    <string name="dictate__automation_add">Alkalmazás hozzáadása</string>
+    <string name="dictate__automation_needs_button">A lebegő gomb ki van kapcsolva. Amíg be nem kapcsolja, más alkalmazások csak nyitott Dictate billentyűzetnél indíthatnak diktálást.</string>
+    <string name="dictate__automation_name">Név</string>
+    <string name="dictate__automation_group_command">Mit tegyen</string>
+    <string name="dictate__automation_command_toggle">Indítás vagy leállítás</string>
+    <string name="dictate__automation_command_start">Indítás</string>
+    <string name="dictate__automation_command_stop">Leállítás és a szöveg beillesztése</string>
+    <string name="dictate__automation_command_cancel">Leállítás és elvetés</string>
+    <string name="dictate__automation_group_values">Ezt adja meg a másik alkalmazásban</string>
+    <string name="dictate__automation_value_type">Típus</string>
+    <string name="dictate__automation_value_action">Művelet (Action)</string>
+    <string name="dictate__automation_value_package">Csomag (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: név</string>
+    <string name="dictate__automation_value_extra_value">Extra: érték</string>
+    <string name="dictate__automation_value_extra_tasker">Extra a Taskerhez</string>
+    <string name="dictate__automation_delete_message">{name} többé nem indíthat és nem állíthat le diktálást.</string>
+    <string name="dictate__automation_button_off">Kapcsolja be a Dictate lebegő gombját, ha innen szeretne diktálni</string>
+    <string name="dictate__automation_app_excluded">A Dictate lebegő gombja ennél az alkalmazásnál ki van kapcsolva, ezért itt nem indul diktálás</string>
     <string name="dictate__wear_install_title">A Dictate telepítése az órájára</string>
     <string name="dictate__wear_install_summary">Megnyitja a Play Store-t — párosított Wear OS 3+ órán válaszd az órát célként.</string>
     <string name="dictate__wear_auto_rewording_title">Óradiktálások újrafogalmazása</string>

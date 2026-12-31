@@ -334,6 +334,7 @@
     <string name="settings__search__keywords__keyboard_size" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the Keyboard size setting (the keyboard\'s height). Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">height tall short bigger smaller larger resize</string>
     <string name="settings__search__keywords__request_timeout" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting for how long a request may take. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">timeout timed out slow waiting connection seconds gave up</string>
     <string name="settings__search__keywords__floating_side_buttons" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting choosing which small buttons appear beside the floating button: cancel, pause, the microphone switch and undo. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">undo cancel pause resume discard microphone mic headset bluetooth</string>
+    <string name="settings__search__keywords__automation" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the page where apps like Key Mapper and Tasker are allowed to start and stop a dictation. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word, and keep the names key mapper, tasker, intent and broadcast.">key mapper tasker macrodroid automate intent broadcast automation shortcut hardware button mouse remote</string>
 
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Languages &amp; Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Display language names in</string>
@@ -2062,6 +2063,7 @@
     <string name="dictate__rewording_needs_online" comment="Neutral notice on the keyboard when a prompt is tapped and no service for rewording is set up. Shares one line with the button dictate__action_set_up, so keep it short.">Rewording needs an online service</string>
     <string name="dictate__action_set_up" comment="Button next to dictate__rewording_needs_online. Opens the page that sets rewording up. One or two short words.">Set up</string>
     <string name="dictate__error_overlay_insert_clipboard" comment="Floating-button error: the app's text field didn't accept the dictation, so it was put on the clipboard to paste manually">This app wouldn\'t take the text. It\'s on your clipboard — long-press the field and paste.</string>
+    <string name="dictate__notice_no_field_clipboard" comment="Notice (not an error) after a dictation that was started by another app while no text field was selected">No text field is selected. The text is on your clipboard.</string>
 
     <!-- Dictate specific provider errors (roadmap 1.12). Kept short to fit the Smartbar; tap shows the full provider detail. -->
     <string name="dictate__error_invalid_api_key" comment="Short error: the API key is missing, wrong or rejected">Check your API key</string>
@@ -2312,6 +2314,29 @@
 
     <string name="dictate__wear_title" comment="Title of the Wear OS companion settings screen">Wear OS</string>
     <string name="dictate__wear_summary" comment="Summary of the Wear OS settings entry on the main Dictate screen">Options for dictating from a paired watch</string>
+
+    <!-- Commands from automation apps (issue #540) -->
+    <string name="dictate__automation_title" comment="Settings page, and its row on the Dictate page: apps like Key Mapper or Tasker that may start and stop a dictation">Control from other apps</string>
+    <string name="dictate__automation_summary" comment="Summary of the row dictate__automation_title. Key Mapper and Tasker are app names">Start and stop a dictation with Key Mapper or Tasker</string>
+    <string name="dictate__automation_empty" comment="Shown on the page while no app has been added">Add an app such as Key Mapper or Tasker. It can then start and stop a dictation, for example with a button on your mouse.</string>
+    <string name="dictate__automation_add" comment="Button, row and dialog title: allow one more app to send commands">Add app</string>
+    <string name="dictate__automation_needs_button" comment="Warning above the list of apps; tapping it opens the floating button settings">The floating button is off. Until you turn it on, other apps can only start a dictation while the Dictate keyboard is open.</string>
+    <string name="dictate__automation_name" comment="Label of the text field with the name of an added app">Name</string>
+    <string name="dictate__automation_group_command" comment="Group heading above the four commands to choose from">What it should do</string>
+    <string name="dictate__automation_command_toggle" comment="Command: starts a dictation, or stops the running one and inserts the text">Start or stop</string>
+    <string name="dictate__automation_command_start" comment="Command: starts a dictation">Start</string>
+    <string name="dictate__automation_command_stop" comment="Command: stops the running dictation and inserts its text">Stop and insert the text</string>
+    <string name="dictate__automation_command_cancel" comment="Command: ends the running dictation without inserting anything">Stop and discard</string>
+    <string name="dictate__automation_group_values" comment="Group heading above the values that have to be copied into the other app">Enter this in the other app</string>
+    <string name="dictate__automation_value_type" comment="Label of the value Broadcast receiver: the type of the intent">Type</string>
+    <string name="dictate__automation_value_action" comment="Label: the action of the intent. Technical term, as Key Mapper and Tasker call it">Action</string>
+    <string name="dictate__automation_value_package" comment="Label: the package of the intent. Technical term, as Key Mapper and Tasker call it">Package</string>
+    <string name="dictate__automation_value_extra_name" comment="Label: the name of the extra of the intent. Extra is a technical term">Extra: name</string>
+    <string name="dictate__automation_value_extra_value" comment="Label: the value of the extra of the intent, a secret key. Extra is a technical term">Extra: value</string>
+    <string name="dictate__automation_value_extra_tasker" comment="Label: name and value of the extra in one line, which is how the app Tasker wants it">Extra for Tasker</string>
+    <string name="dictate__automation_delete_message" comment="Question before deleting an added app; {name} is its name">{name} will no longer be able to start or stop a dictation.</string>
+    <string name="dictate__automation_button_off" comment="Toast: another app asked for a dictation, but the floating button is off and the Dictate keyboard is closed">Turn on Dictate’s floating button to start a dictation from here</string>
+    <string name="dictate__automation_app_excluded" comment="Toast: another app asked for a dictation, but the user has taken the floating button out of the app in front">Dictate’s floating button is turned off for this app, so no dictation starts here</string>
     <string name="dictate__wear_install_title" comment="Title of the button that opens the Play Store to install the Wear OS app">Install Dictate on your watch</string>
     <string name="dictate__wear_install_summary" comment="Summary explaining the install button opens the Play Store listing where a paired watch can be chosen">Opens the Play Store — on a paired Wear OS 3+ watch, pick your watch as the target.</string>
     <string name="dictate__wear_auto_rewording_title" comment="Title of the toggle that auto-rewords watch dictations">Auto-reword watch dictations</string>

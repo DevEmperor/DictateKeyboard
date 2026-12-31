@@ -70,6 +70,8 @@ import dev.patrickgold.florisboard.app.settings.dictate.DictateProxyScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateWearScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictatePromptLibraryScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictatePromptsScreen
+import dev.patrickgold.florisboard.app.settings.dictate.DictateAutomationAppScreen
+import dev.patrickgold.florisboard.app.settings.dictate.DictateAutomationScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateFloatingButtonAppsScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateFloatingButtonScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateFormattingScreen
@@ -193,6 +195,14 @@ object Routes {
         @Serializable
         @Deeplink("settings/dictate/floating-button/apps")
         object DictateFloatingButtonApps
+
+        @Serializable
+        @Deeplink("settings/dictate/automation")
+        object DictateAutomation
+
+        @Serializable
+        @Deeplink("settings/dictate/automation/app")
+        data class DictateAutomationApp(val id: String = "")
 
         @Serializable
         @Deeplink("settings/dictate/formatting")
@@ -428,6 +438,11 @@ object Routes {
             composableWithDeepLink(Settings.DictateHistory::class) { DictateHistoryScreen() }
             composableWithDeepLink(Settings.DictateFloatingButton::class) { DictateFloatingButtonScreen() }
             composableWithDeepLink(Settings.DictateFloatingButtonApps::class) { DictateFloatingButtonAppsScreen() }
+            composableWithDeepLink(Settings.DictateAutomation::class) { DictateAutomationScreen() }
+            composableWithDeepLink(Settings.DictateAutomationApp::class) { navBackStack ->
+                val payload = navBackStack.toRoute<Settings.DictateAutomationApp>()
+                DictateAutomationAppScreen(id = payload.id)
+            }
             composableWithDeepLink(Settings.DictatePrompts::class) { navBackStack ->
                 val payload = navBackStack.toRoute<Settings.DictatePrompts>()
                 DictatePromptsScreen(editPromptId = payload.editPromptId)

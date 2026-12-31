@@ -168,6 +168,7 @@
     <string name="settings__search__keywords__emoji_row">emoji rząd pasek ostatnio używane nad klawiaturą szybki</string>
     <string name="settings__search__keywords__request_timeout">limit czasu timeout wolno czekanie połączenie sekundy</string>
     <string name="settings__search__keywords__floating_side_buttons">cofnij anuluj pauza wstrzymaj wznów odrzuć mikrofon słuchawki bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatyzacja skrót przycisk mysz pilot sterowanie</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Język i układ</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Wyświetla nazwy języków w</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Etykiety klawiszy w języku klawiatury</string>
@@ -1453,6 +1454,7 @@
     <string name="dictate__rewording_needs_online">Przeformułowanie wymaga usługi online</string>
     <string name="dictate__action_set_up">Ustaw</string>
     <string name="dictate__error_overlay_insert_clipboard">Ta aplikacja nie przyjęła tekstu. Jest w schowku — przytrzymaj pole i wklej.</string>
+    <string name="dictate__notice_no_field_clipboard">Nie wybrano pola tekstowego. Tekst jest w schowku.</string>
     <string name="dictate__error_invalid_api_key">Sprawdź swój klucz API</string>
     <string name="dictate__error_quota_exceeded">Osiągnięto limit lub przydział</string>
     <string name="dictate__error_content_size_limit">Nagranie zbyt długie lub zbyt duże</string>
@@ -1960,6 +1962,27 @@
     <string name="dictate__providers_rewording_single_call_note">Obecnie nieużywany — Twój dostawca transkrypcji wykonuje przeredagowanie w swoim pojedynczym wywołaniu.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Opcje dyktowania ze sparowanego zegarka</string>
+    <string name="dictate__automation_title">Sterowanie z innych aplikacji</string>
+    <string name="dictate__automation_summary">Rozpoczynaj i kończ dyktowanie w Key Mapper lub Tasker</string>
+    <string name="dictate__automation_empty">Dodaj aplikację, na przykład Key Mapper lub Tasker. Będzie mogła rozpoczynać i kończyć dyktowanie, na przykład przyciskiem myszy.</string>
+    <string name="dictate__automation_add">Dodaj aplikację</string>
+    <string name="dictate__automation_needs_button">Pływający przycisk jest wyłączony. Dopóki go nie włączysz, inne aplikacje mogą rozpocząć dyktowanie tylko przy otwartej klawiaturze Dictate.</string>
+    <string name="dictate__automation_name">Nazwa</string>
+    <string name="dictate__automation_group_command">Co ma zrobić</string>
+    <string name="dictate__automation_command_toggle">Rozpocznij lub zakończ</string>
+    <string name="dictate__automation_command_start">Rozpocznij</string>
+    <string name="dictate__automation_command_stop">Zakończ i wstaw tekst</string>
+    <string name="dictate__automation_command_cancel">Zakończ i odrzuć</string>
+    <string name="dictate__automation_group_values">Wpisz to w drugiej aplikacji</string>
+    <string name="dictate__automation_value_type">Typ</string>
+    <string name="dictate__automation_value_action">Akcja (Action)</string>
+    <string name="dictate__automation_value_package">Pakiet (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: nazwa</string>
+    <string name="dictate__automation_value_extra_value">Extra: wartość</string>
+    <string name="dictate__automation_value_extra_tasker">Extra dla Taskera</string>
+    <string name="dictate__automation_delete_message">{name} nie będzie już mieć możliwości rozpoczynania ani kończenia dyktowania.</string>
+    <string name="dictate__automation_button_off">Włącz pływający przycisk Dictate, aby rozpocząć stąd dyktowanie</string>
+    <string name="dictate__automation_app_excluded">Pływający przycisk Dictate jest wyłączony dla tej aplikacji, dlatego dyktowanie się tu nie rozpocznie</string>
     <string name="dictate__wear_install_title">Zainstaluj Dictate na zegarku</string>
     <string name="dictate__wear_install_summary">Otwiera Play Store — na sparowanym zegarku Wear OS 3+ wybierz zegarek jako cel.</string>
     <string name="dictate__wear_auto_rewording_title">Przeredaguj dyktowania z zegarka</string>

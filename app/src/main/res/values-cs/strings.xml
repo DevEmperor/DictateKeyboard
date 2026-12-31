@@ -167,6 +167,7 @@
     <string name="settings__search__keywords__emoji_row">emodži emoji řádek lišta nedávné použité nad klávesnicí rychlý</string>
     <string name="settings__search__keywords__request_timeout">časový limit timeout pomalé čekání spojení sekundy</string>
     <string name="settings__search__keywords__floating_side_buttons">zpět zrušit pauza pozastavit pokračovat zahodit mikrofon sluchátka bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatizace zkratka tlačítko myš dálkové ovládání</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Jazyky a rozložení</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Zobrazovat názvy jazyků v</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Popisky kláves v jazyce klávesnice</string>
@@ -1452,6 +1453,7 @@
     <string name="dictate__rewording_needs_online">Přeformulování potřebuje online službu</string>
     <string name="dictate__action_set_up">Nastavit</string>
     <string name="dictate__error_overlay_insert_clipboard">Tato aplikace text nepřijala. Je ve schránce — podržte pole a vložte ho.</string>
+    <string name="dictate__notice_no_field_clipboard">Není vybráno žádné textové pole. Text je ve schránce.</string>
     <string name="dictate__error_invalid_api_key">Zkontrolujte svůj klíč API</string>
     <string name="dictate__error_quota_exceeded">Dosažen limit nebo kvóta</string>
     <string name="dictate__error_content_size_limit">Nahrávka je příliš dlouhá nebo velká</string>
@@ -1959,6 +1961,27 @@
     <string name="dictate__providers_rewording_single_call_note">Momentálně se nepoužívá — váš poskytovatel přepisu provádí přeformulování ve svém jediném požadavku.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Možnosti diktování ze spárovaných hodinek</string>
+    <string name="dictate__automation_title">Ovládání z jiných aplikací</string>
+    <string name="dictate__automation_summary">Spuštění a ukončení diktování přes Key Mapper nebo Tasker</string>
+    <string name="dictate__automation_empty">Přidejte aplikaci, jako je Key Mapper nebo Tasker. Pak může spouštět a ukončovat diktování, třeba tlačítkem na myši.</string>
+    <string name="dictate__automation_add">Přidat aplikaci</string>
+    <string name="dictate__automation_needs_button">Plovoucí tlačítko je vypnuté. Dokud ho nezapnete, mohou jiné aplikace spustit diktování jen při otevřené klávesnici Dictate.</string>
+    <string name="dictate__automation_name">Název</string>
+    <string name="dictate__automation_group_command">Co má udělat</string>
+    <string name="dictate__automation_command_toggle">Spustit nebo ukončit</string>
+    <string name="dictate__automation_command_start">Spustit</string>
+    <string name="dictate__automation_command_stop">Ukončit a vložit text</string>
+    <string name="dictate__automation_command_cancel">Ukončit a zahodit</string>
+    <string name="dictate__automation_group_values">Zadejte v druhé aplikaci</string>
+    <string name="dictate__automation_value_type">Typ</string>
+    <string name="dictate__automation_value_action">Akce (Action)</string>
+    <string name="dictate__automation_value_package">Balíček (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: název</string>
+    <string name="dictate__automation_value_extra_value">Extra: hodnota</string>
+    <string name="dictate__automation_value_extra_tasker">Extra pro Tasker</string>
+    <string name="dictate__automation_delete_message">{name} už nebude moci spouštět ani ukončovat diktování.</string>
+    <string name="dictate__automation_button_off">Chcete-li odsud spustit diktování, zapněte plovoucí tlačítko Dictate</string>
+    <string name="dictate__automation_app_excluded">Plovoucí tlačítko Dictate je pro tuto aplikaci vypnuté, proto se zde diktování nespustí</string>
     <string name="dictate__wear_install_title">Nainstalovat Dictate do hodinek</string>
     <string name="dictate__wear_install_summary">Otevře Play Store — na spárovaných hodinkách Wear OS 3+ vyberte jako cíl své hodinky.</string>
     <string name="dictate__wear_auto_rewording_title">Přeformulovat diktáty z hodinek</string>

@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Adjust
 import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.SettingsVoice
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Segment
@@ -232,6 +233,14 @@ fun DictateScreen() = FlorisScreen {
                 title = stringRes(R.string.dictate__floating_button_enable_title),
                 summary = stringRes(R.string.dictate__floating_button_enable_summary),
                 onClick = { navController.navigate(Routes.Settings.DictateFloatingButton) },
+            )
+            // Beside the button rather than on its page: the commands press the open keyboard's microphone as well.
+            Preference(
+                icon = Icons.Default.SettingsRemote,
+                modifier = Modifier.settingsSearchAnchor("dictate__automation_title"),
+                title = stringRes(R.string.dictate__automation_title),
+                summary = stringRes(R.string.dictate__automation_summary),
+                onClick = { navController.navigate(Routes.Settings.DictateAutomation) },
             )
             // Its own category (issue #199), kept out of Output because it changes the whole keyboard rather than
             // how text is inserted.

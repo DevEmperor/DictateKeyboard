@@ -161,6 +161,7 @@
     <string name="settings__search__keywords__emoji_row">emoji fila barra recents utilitzats sobre teclat ràpid</string>
     <string name="settings__search__keywords__request_timeout">temps d\'espera timeout lent esperar connexió segons</string>
     <string name="settings__search__keywords__floating_side_buttons">desfer cancel·lar pausa reprendre descartar micròfon auriculars bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatització drecera botó ratolí comandament</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Llengües &amp; Disposicions</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Mostra els noms de les llengües en</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tecles en la llengua del teclat</string>
@@ -1312,6 +1313,7 @@
     <string name="dictate__rewording_needs_online">Reformular necessita un servei en línia</string>
     <string name="dictate__action_set_up">Configura</string>
     <string name="dictate__error_overlay_insert_clipboard">Aquesta aplicació no ha acceptat el text. És al porta-retalls: manteniu premut el camp i enganxeu-lo.</string>
+    <string name="dictate__notice_no_field_clipboard">No hi ha cap camp de text seleccionat. El text és al porta-retalls.</string>
     <string name="dictate__error_invalid_api_key">Comprova la teva clau d\'API</string>
     <string name="dictate__error_quota_exceeded">Quota o límit assolit</string>
     <string name="dictate__error_content_size_limit">Gravació massa llarga o massa gran</string>
@@ -1811,6 +1813,27 @@
     <string name="dictate__providers_rewording_single_call_note">Ara mateix no s\'utilitza — el teu proveïdor de transcripció fa la reformulació en la seva crida única.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Opcions per dictar des d\'un rellotge vinculat</string>
+    <string name="dictate__automation_title">Control des d’altres aplicacions</string>
+    <string name="dictate__automation_summary">Inicia i atura un dictat amb Key Mapper o Tasker</string>
+    <string name="dictate__automation_empty">Afegeix una aplicació com Key Mapper o Tasker. Així podrà iniciar i aturar un dictat, per exemple amb un botó del ratolí.</string>
+    <string name="dictate__automation_add">Afegeix una aplicació</string>
+    <string name="dictate__automation_needs_button">El botó flotant està desactivat. Fins que no l’activis, altres aplicacions només poden iniciar un dictat amb el teclat Dictate obert.</string>
+    <string name="dictate__automation_name">Nom</string>
+    <string name="dictate__automation_group_command">Què ha de fer</string>
+    <string name="dictate__automation_command_toggle">Inicia o atura</string>
+    <string name="dictate__automation_command_start">Inicia</string>
+    <string name="dictate__automation_command_stop">Atura i insereix el text</string>
+    <string name="dictate__automation_command_cancel">Atura i descarta</string>
+    <string name="dictate__automation_group_values">Introdueix això a l’altra aplicació</string>
+    <string name="dictate__automation_value_type">Tipus</string>
+    <string name="dictate__automation_value_action">Acció</string>
+    <string name="dictate__automation_value_package">Paquet</string>
+    <string name="dictate__automation_value_extra_name">Extra: nom</string>
+    <string name="dictate__automation_value_extra_value">Extra: valor</string>
+    <string name="dictate__automation_value_extra_tasker">Extra per a Tasker</string>
+    <string name="dictate__automation_delete_message">{name} ja no podrà iniciar ni aturar cap dictat.</string>
+    <string name="dictate__automation_button_off">Activa el botó flotant de Dictate per iniciar un dictat des d’aquí</string>
+    <string name="dictate__automation_app_excluded">El botó flotant de Dictate està desactivat en aquesta aplicació, per això aquí no s’inicia cap dictat</string>
     <string name="dictate__wear_install_title">Instal\'la Dictate al teu rellotge</string>
     <string name="dictate__wear_install_summary">Obre la Play Store — en un rellotge Wear OS 3+ vinculat, tria el teu rellotge com a destinació.</string>
     <string name="dictate__wear_auto_rewording_title">Reformula els dictats del rellotge</string>

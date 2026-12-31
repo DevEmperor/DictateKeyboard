@@ -161,6 +161,7 @@
     <string name="settings__search__keywords__emoji_row">emoji rij balk recent gebruikt boven toetsenbord snel</string>
     <string name="settings__search__keywords__request_timeout">time-out verlopen traag wachten verbinding seconden</string>
     <string name="settings__search__keywords__floating_side_buttons">ongedaan annuleren pauze pauzeren hervatten microfoon headset bluetooth</string>
+    <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatisering sneltoets knop muis afstandsbediening</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Talen &amp; Indelingen</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Taalnamen weergeven in</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Toetslabels in de taal van het toetsenbord</string>
@@ -1345,6 +1346,7 @@
     <string name="dictate__rewording_needs_online">Herformuleren heeft een onlinedienst nodig</string>
     <string name="dictate__action_set_up">Instellen</string>
     <string name="dictate__error_overlay_insert_clipboard">Deze app accepteerde de tekst niet. Hij staat op het klembord — houd het veld ingedrukt en plak.</string>
+    <string name="dictate__notice_no_field_clipboard">Geen tekstveld geselecteerd. De tekst staat op het klembord.</string>
     <string name="dictate__error_invalid_api_key">Controleer je API-sleutel</string>
     <string name="dictate__error_quota_exceeded">Quotum of limiet bereikt</string>
     <string name="dictate__error_content_size_limit">Opname te lang of te groot</string>
@@ -1844,6 +1846,27 @@
     <string name="dictate__providers_rewording_single_call_note">Wordt nu niet gebruikt — je transcriptieprovider doet de herformulering in zijn enkele aanroep.</string>
     <string name="dictate__wear_title">Wear OS</string>
     <string name="dictate__wear_summary">Opties voor dicteren vanaf een gekoppeld horloge</string>
+    <string name="dictate__automation_title">Bediening door andere apps</string>
+    <string name="dictate__automation_summary">Een dictaat starten en stoppen met Key Mapper of Tasker</string>
+    <string name="dictate__automation_empty">Voeg een app zoals Key Mapper of Tasker toe. Die kan dan een dictaat starten en stoppen, bijvoorbeeld met een knop op je muis.</string>
+    <string name="dictate__automation_add">App toevoegen</string>
+    <string name="dictate__automation_needs_button">De zwevende knop staat uit. Tot je hem aanzet, kunnen andere apps alleen een dictaat starten als het Dictate-toetsenbord open is.</string>
+    <string name="dictate__automation_name">Naam</string>
+    <string name="dictate__automation_group_command">Wat er moet gebeuren</string>
+    <string name="dictate__automation_command_toggle">Starten of stoppen</string>
+    <string name="dictate__automation_command_start">Starten</string>
+    <string name="dictate__automation_command_stop">Stoppen en tekst invoegen</string>
+    <string name="dictate__automation_command_cancel">Stoppen en verwijderen</string>
+    <string name="dictate__automation_group_values">Vul dit in de andere app in</string>
+    <string name="dictate__automation_value_type">Type</string>
+    <string name="dictate__automation_value_action">Actie (Action)</string>
+    <string name="dictate__automation_value_package">Pakket (Package)</string>
+    <string name="dictate__automation_value_extra_name">Extra: naam</string>
+    <string name="dictate__automation_value_extra_value">Extra: waarde</string>
+    <string name="dictate__automation_value_extra_tasker">Extra voor Tasker</string>
+    <string name="dictate__automation_delete_message">{name} kan dan geen dictaat meer starten of stoppen.</string>
+    <string name="dictate__automation_button_off">Zet de zwevende knop van Dictate aan om hier een dictaat te starten</string>
+    <string name="dictate__automation_app_excluded">De zwevende knop van Dictate staat uit voor deze app, dus hier start geen dictaat</string>
     <string name="dictate__wear_install_title">Dictate op je horloge installeren</string>
     <string name="dictate__wear_install_summary">Opent de Play Store — kies op een gekoppeld Wear OS 3+-horloge je horloge als doel.</string>
     <string name="dictate__wear_auto_rewording_title">Horlogedictaten herformuleren</string>

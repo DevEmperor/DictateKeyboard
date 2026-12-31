@@ -334,6 +334,7 @@
     <string name="settings__search__keywords__keyboard_size" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the Keyboard size setting (the keyboard\'s height). Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">高度 高 矮 大 小 調整大小</string>
     <string name="settings__search__keywords__request_timeout" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting for how long a request may take. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">逾時 逾時錯誤 慢 等待 連線 秒 放棄</string>
     <string name="settings__search__keywords__floating_side_buttons" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting choosing which small buttons appear beside the floating button: cancel, pause, the microphone switch and undo. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">復原 取消 暫停 繼續 捨棄 麥克風 耳機 bluetooth</string>
+    <string name="settings__search__keywords__automation" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the page where apps like Key Mapper and Tasker are allowed to start and stop a dictation. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word, and keep the names key mapper, tasker, intent and broadcast.">key mapper tasker macrodroid automate intent broadcast 自動化 快速鍵 按鍵 滑鼠 遙控 外部控制</string>
 
     <string name="settings__localization__title" comment="Title of languages and Layout screen">語言與配置</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">語言名稱的顯示語言</string>
@@ -2054,6 +2055,7 @@
     <string name="dictate__rewording_needs_online" comment="Neutral notice on the keyboard when a prompt is tapped and no service for rewording is set up. Shares one line with the button dictate__action_set_up, so keep it short.">改寫需要線上服務</string>
     <string name="dictate__action_set_up" comment="Button next to dictate__rewording_needs_online. Opens the page that sets rewording up. One or two short words.">設定</string>
     <string name="dictate__error_overlay_insert_clipboard" comment="Floating-button error: the app's text field didn't accept the dictation, so it was put on the clipboard to paste manually">這個應用程式不接受插入文字，已將內容放到剪貼簿 —— 請長按欄位並貼上。</string>
+    <string name="dictate__notice_no_field_clipboard" comment="Notice (not an error) after a dictation that was started by another app while no text field was selected">沒有選取文字欄位。文字已在剪貼簿中。</string>
 
     <!-- Dictate specific provider errors (roadmap 1.12). Kept short to fit the Smartbar; tap shows the full provider detail. -->
     <string name="dictate__error_invalid_api_key" comment="Short error: the API key is missing, wrong or rejected">請檢查你的 API 金鑰</string>
@@ -2304,6 +2306,27 @@
 
     <string name="dictate__wear_title" comment="Title of the Wear OS companion settings screen">Wear OS</string>
     <string name="dictate__wear_summary" comment="Summary of the Wear OS settings entry on the main Dictate screen">從已配對的手錶進行語音輸入的相關選項</string>
+    <string name="dictate__automation_title" comment="Settings page, and its row on the Dictate page: apps like Key Mapper or Tasker that may start and stop a dictation">由其他應用程式控制</string>
+    <string name="dictate__automation_summary" comment="Summary of the row dictate__automation_title. Key Mapper and Tasker are app names">用 Key Mapper 或 Tasker 開始和停止語音輸入</string>
+    <string name="dictate__automation_empty" comment="Shown on the page while no app has been added">新增 Key Mapper 或 Tasker 等應用程式。之後它就能開始和停止語音輸入，例如用滑鼠上的按鍵。</string>
+    <string name="dictate__automation_add" comment="Button, row and dialog title: allow one more app to send commands">新增應用程式</string>
+    <string name="dictate__automation_needs_button" comment="Warning above the list of apps; tapping it opens the floating button settings">浮動按鈕已關閉。在你開啟它之前，其他應用程式只能在 Dictate 鍵盤開啟時開始語音輸入。</string>
+    <string name="dictate__automation_name" comment="Label of the text field with the name of an added app">名稱</string>
+    <string name="dictate__automation_group_command" comment="Group heading above the four commands to choose from">要執行的操作</string>
+    <string name="dictate__automation_command_toggle" comment="Command: starts a dictation, or stops the running one and inserts the text">開始或停止</string>
+    <string name="dictate__automation_command_start" comment="Command: starts a dictation">開始</string>
+    <string name="dictate__automation_command_stop" comment="Command: stops the running dictation and inserts its text">停止並插入文字</string>
+    <string name="dictate__automation_command_cancel" comment="Command: ends the running dictation without inserting anything">停止並捨棄</string>
+    <string name="dictate__automation_group_values" comment="Group heading above the values that have to be copied into the other app">在另一個應用程式中填入</string>
+    <string name="dictate__automation_value_type" comment="Label of the value Broadcast receiver: the type of the intent">類型</string>
+    <string name="dictate__automation_value_action" comment="Label: the action of the intent. Technical term, as Key Mapper and Tasker call it">動作 (Action)</string>
+    <string name="dictate__automation_value_package" comment="Label: the package of the intent. Technical term, as Key Mapper and Tasker call it">套件 (Package)</string>
+    <string name="dictate__automation_value_extra_name" comment="Label: the name of the extra of the intent. Extra is a technical term">Extra：名稱</string>
+    <string name="dictate__automation_value_extra_value" comment="Label: the value of the extra of the intent, a secret key. Extra is a technical term">Extra：值</string>
+    <string name="dictate__automation_value_extra_tasker" comment="Label: name and value of the extra in one line, which is how the app Tasker wants it">用於 Tasker 的 Extra</string>
+    <string name="dictate__automation_delete_message" comment="Question before deleting an added app; {name} is its name">{name} 將無法再開始或停止語音輸入。</string>
+    <string name="dictate__automation_button_off" comment="Toast: another app asked for a dictation, but the floating button is off and the Dictate keyboard is closed">請開啟 Dictate 的浮動按鈕，才能從這裡開始語音輸入</string>
+    <string name="dictate__automation_app_excluded" comment="Toast: another app asked for a dictation, but the user has taken the floating button out of the app in front">Dictate 的浮動按鈕在這個應用程式中已關閉，因此這裡不會開始語音輸入</string>
     <string name="dictate__wear_install_title" comment="Title of the button that opens the Play Store to install the Wear OS app">在手錶上安裝 Dictate</string>
     <string name="dictate__wear_install_summary" comment="Summary explaining the install button opens the Play Store listing where a paired watch can be chosen">開啟 Play 商店 —— 在已配對的 Wear OS 3 以上手錶時，可將手錶選為安裝目標。</string>
     <string name="dictate__wear_auto_rewording_title" comment="Title of the toggle that auto-rewords watch dictations">自動改寫手錶語音輸入</string>

@@ -170,6 +170,21 @@
                 android:resource="@xml/recognition_service" />
         </service>
 
+        <!-- Commands from automation apps such as Key Mapper and Tasker (issue #540). Exported without a
+             permission, because those apps cannot hold one of ours: every command has to carry the key of an
+             entry the user made in the settings, and there is none to begin with. -->
+        <receiver
+            android:name="dev.patrickgold.florisboard.dictate.automation.AutomationReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="net.devemperor.dictate.action.TOGGLE_DICTATION" />
+                <action android:name="net.devemperor.dictate.action.START_DICTATION" />
+                <action android:name="net.devemperor.dictate.action.STOP_DICTATION" />
+                <action android:name="net.devemperor.dictate.action.CANCEL_DICTATION" />
+            </intent-filter>
+        </receiver>
+
         <!-- Classic voice-input popup (issue #67): most keyboards/apps launch ACTION_RECOGNIZE_SPEECH for
              their mic button rather than binding the RecognitionService, so this covers the broad case. -->
         <activity
