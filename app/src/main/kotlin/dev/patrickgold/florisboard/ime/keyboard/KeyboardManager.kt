@@ -103,6 +103,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import org.florisboard.lib.android.AndroidKeyguardManager
 import org.florisboard.lib.android.showLongToast
 import org.florisboard.lib.android.showLongToastSync
@@ -611,10 +612,25 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
                 key.compute(computingEvaluator)
                 key.computeLabelsAndDrawables(computingEvaluator)
             }
-            activeEvaluator.value = computingEvaluator
-            activeSmartbarEvaluator.value = computingEvaluator.asSmartbarQuickActionsEvaluator()
-            if (computedKeyboard.mode == KeyboardMode.CHARACTERS) {
-                lastCharactersEvaluator.value = computingEvaluator
+            val isCharacters = computedKeyboard.mode == KeyboardMode.CHARACTERS
+            fun publish() {
+                activeEvaluator.value = computingEvaluator
+                activeSmartbarEvaluator.value = computingEvaluator.asSmartbarQuickActionsEvaluator()
+                if (isCharacters) {
+                    lastCharactersEvaluator.value = computingEvaluator
+                }
+            }
+            // Every subtype can have a size of its own (issue #418), and it has to change in the same frame as the
+            // keys (issue #522). One block on the main thread does that, because no frame is drawn in between. Only
+            // the letters bring a new size along: the symbols keep the height of the letters they were opened from.
+            val windowController = FlorisImeService.windowControllerOrNull()
+            if (isCharacters && windowController != null && windowController.shownSubtypeId.value != subtype.id) {
+                withContext(Dispatchers.Main) {
+                    windowController.updateShownSubtype(subtype.id)
+                    publish()
+                }
+            } else {
+                publish()
             }
         }
     }

@@ -20,6 +20,7 @@ import dev.patrickgold.jetpref.datastore.jetprefDataStoreOf
 import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldNotContain
@@ -128,6 +129,65 @@ class ImeWindowSubtypePropsTest : FunSpec({
             windowController.activeWindowSpec.first { it.hasHeight(160.dp) }
             prefs.localization.activeSubtypeId.set(english)
             windowController.activeWindowSpec.first { it.hasHeight(220.dp) }
+        }
+
+        // Issue #522: the saved subtype changes before the keys do. A size that followed it drew the old keys in the
+        // new size for a few frames.
+        test("the size waits for the keys and is there as soon as they are") {
+            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
+            prefs.keyboard.windowConfig.set(
+                mapOf(
+                    phone.formFactor.typeGuess to ImeWindowConfig(
+                        mode = ImeWindowMode.FIXED,
+                        subtypeProps = mapOf(english to props(220.dp), hindi to props(160.dp)),
+                    ),
+                ),
+            )
+            prefs.keyboard.keySpacingVertical.set(150)
+            prefs.localization.activeSubtypeId.set(english)
+            val windowController = ImeWindowController(prefs, backgroundScope)
+            windowController.updateRootInsets(phone)
+            val shownInEnglish = windowController.activeWindowSpec.first {
+                it.hasHeight(220.dp) && it.userPreferredOptions.keySpacingFactorV == 1.5f
+            }
+            windowController.updateShownSubtype(english)
+
+            prefs.localization.activeSubtypeId.set(hindi)
+            testScheduler.advanceUntilIdle()
+            windowController.activeWindowSpec.value.hasHeight(220.dp) shouldBe true
+
+            // Without anything running in between, and with the user's own spacing.
+            windowController.updateShownSubtype(hindi)
+            val shownInHindi = windowController.activeWindowSpec.value
+            shownInHindi.hasHeight(160.dp) shouldBe true
+            shownInHindi.userPreferredOptions shouldBe shownInEnglish.userPreferredOptions
+
+            testScheduler.advanceUntilIdle()
+            windowController.activeWindowSpec.value.hasHeight(160.dp) shouldBe true
+        }
+
+        test("a reset between the switch and the new keys is for the keys on screen") {
+            val prefs by jetprefDataStoreOf(FlorisPreferenceModel::class)
+            prefs.keyboard.windowConfig.set(
+                mapOf(
+                    phone.formFactor.typeGuess to ImeWindowConfig(
+                        mode = ImeWindowMode.FIXED,
+                        subtypeProps = mapOf(english to props(240.dp), hindi to props(160.dp)),
+                    ),
+                ),
+            )
+            prefs.localization.activeSubtypeId.set(english)
+            val windowController = ImeWindowController(prefs, backgroundScope)
+            windowController.updateRootInsets(phone)
+            windowController.activeWindowSpec.first { it.hasHeight(240.dp) }
+            windowController.updateShownSubtype(english)
+            prefs.localization.activeSubtypeId.set(hindi)
+
+            windowController.actions.resetFixedSize()
+
+            val defaultProps = ImeWindowConstraints.of(phone, ImeWindowMode.Fixed.NORMAL).defaultProps
+            val config = windowController.activeWindowConfig.first { it.subtypeProps[english] != props(240.dp) }
+            config.subtypeProps shouldBe mapOf(english to defaultProps, hindi to props(160.dp))
         }
 
         test("a resize is kept for the subtype it was made in") {

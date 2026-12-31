@@ -112,6 +112,15 @@ class ImeWindowController(
     val isBackdropBlurred: StateFlow<Boolean>
         field = MutableStateFlow(false)
 
+    /**
+     * The subtype whose keys are on screen, or null until the first ones are. The size follows this and not the
+     * saved active subtype, which changes well before the keys do (issue #522).
+     *
+     * @see updateShownSubtype
+     */
+    val shownSubtypeId: StateFlow<Long?>
+        field = MutableStateFlow(null)
+
     private val updateConfigMutex = Mutex()
 
     init {
@@ -145,10 +154,15 @@ class ImeWindowController(
             )
         }
 
+        val sizedSubtypeId = combine(
+            shownSubtypeId,
+            prefs.localization.activeSubtypeId.asFlow(),
+        ) { shown, saved -> shown ?: saved }
+
         combine(
             activeRootInsets,
             activeWindowConfig,
-            prefs.localization.activeSubtypeId.asFlow(),
+            sizedSubtypeId,
             userPreferredOptions,
             editor.version,
         ) { rootInsets, windowConfig, subtypeId, userConfig, _ ->
@@ -170,6 +184,24 @@ class ImeWindowController(
      */
     fun updateWindowInsets(newInsets: ImeInsets.Window) {
         activeWindowInsets.value = newInsets
+    }
+
+    /**
+     * Updates the subtype whose keys are shown. The spec for it is in place when this returns, so that the caller can
+     * put the keys on screen in the same go: the height is the size of a row times the number of rows, and when the
+     * two arrived one after the other, the old keys were drawn in the new size for a moment (issue #522).
+     *
+     * Must be called on the main thread, where the spec is computed otherwise as well.
+     */
+    fun updateShownSubtype(subtypeId: Long) {
+        if (shownSubtypeId.value == subtypeId) return
+        shownSubtypeId.value = subtypeId
+        activeWindowSpec.value = doComputeWindowSpec(
+            rootInsets = activeRootInsets.value,
+            windowConfig = activeWindowConfig.value,
+            subtypeId = subtypeId,
+            userPreferredOptions = activeWindowSpec.value.userPreferredOptions,
+        )
     }
 
     /**
@@ -279,10 +311,10 @@ class ImeWindowController(
     }
 
     /**
-     * The subtype whose size the normal keyboard is showing and saving (issue #418). Read from the pref
-     * rather than the subtype manager, so this class stays free of the Android framework.
+     * The subtype whose size the normal keyboard is showing and saving (issue #418). Before any keys are shown it is
+     * read from the pref rather than the subtype manager, so this class stays free of the Android framework.
      */
-    private fun activeSubtypeId(): Long = prefs.localization.activeSubtypeId.get()
+    private fun activeSubtypeId(): Long = shownSubtypeId.value ?: prefs.localization.activeSubtypeId.get()
 
     private fun doComputeWindowSpec(
         rootInsets: ImeInsets.Root,
