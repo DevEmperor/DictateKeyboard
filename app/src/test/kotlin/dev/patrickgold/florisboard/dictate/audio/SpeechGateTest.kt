@@ -10,7 +10,9 @@
 
 package dev.patrickgold.florisboard.dictate.audio
 
+import dev.patrickgold.florisboard.dictate.provider.SpeechFound
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -31,5 +33,12 @@ class SpeechGateTest {
     fun `a quarter of a second of speech is, wherever it stands`() {
         assertTrue(SpeechGate.countsAsSpeech(listOf(word)))
         assertTrue(SpeechGate.countsAsSpeech(listOf(click, word)))
+    }
+
+    @Test
+    fun `a sound too short for a dictation is still told from silence`() {
+        assertEquals(SpeechFound.NONE, SpeechGate.speechFoundIn(emptyList()))
+        assertEquals(SpeechFound.BRIEF, SpeechGate.speechFoundIn(listOf(click, click)))
+        assertEquals(SpeechFound.ENOUGH, SpeechGate.speechFoundIn(listOf(click, word)))
     }
 }
