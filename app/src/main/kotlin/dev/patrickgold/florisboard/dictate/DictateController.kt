@@ -724,6 +724,15 @@ object DictateController {
         val historyId: Long? = null,
     )
 
+    /**
+     * The live text an interrupted realtime dictation left in the app's field, separator included. By the
+     * time [stashRecording] runs, the keyboard has closed and let go of the field, so the text cannot be
+     * taken back there. It is replaced when the recording has been transcribed and the same words are about
+     * to be written again ([finalizeAndCommit]), and not before: an empty answer or a microphone that does
+     * not open would otherwise leave nothing of the dictation.
+     */
+    private var leftInField = ""
+
     /** The currently kept audio (failed or interrupted), or null when there is nothing to re-send. */
     private var retained: RetainedAudio? = null
 
@@ -1626,6 +1635,7 @@ object DictateController {
      */
     fun dismissRetainedAudio() {
         discardRetainedAudio()
+        leftInField = ""
         if (_state.value is UiState.Error || _state.value is UiState.Interrupted) {
             _state.value = UiState.Idle
         }
@@ -2082,6 +2092,7 @@ object DictateController {
         if (seedAccumulatedMs == 0L) {
             discardRetainedAudio()
             discardCarryOver()
+            leftInField = ""
         }
         // A server that has to be woken (#189) gets the length of this dictation to do it in: the
         // transcription server whenever its own switch is on, the rewording server when a rewording
@@ -2403,6 +2414,7 @@ object DictateController {
         if (!claimed.exists() || claimed.length() == 0L) return false
         // The keyboard is the one picking this file up, on its own field (issue #409).
         claimKeyboardOutput()
+        leftInField = "" // not this file's text
         // A deliberately picked file is transcribed as-is (no silence gate — see issue #93).
         transcribe(context, claimed, gate = false, source = DictateHistorySource.IMPORT)
         return true
@@ -3157,6 +3169,11 @@ object DictateController {
             ) {
                 copyToSystemClipboard(appContext, outputText)
             }
+            if (outputText.isNotEmpty() && outputTarget == OutputTarget.IME) {
+                val left = leftInField
+                leftInField = ""
+                ImeDictationSink(appContext).takeBackLeftText(left)
+            }
             val seam = seamFor(appContext, outputText)
             lead = seam.lead
             if (!isLive) {
@@ -3336,6 +3353,10 @@ object DictateController {
         // System voice input (#67) always records in plain batch mode — the RecognitionService callback
         // returns one final result, so there's no realtime streaming/composing to wire up here.
         if (outputTarget == OutputTarget.RECOGNITION_SERVICE) return null
+        // A continued interrupted recording is one dictation in two files, and a stream would hear only the
+        // second: the first part was never transcribed and was deleted by the next recording. Without a
+        // stream the stop merges the two and transcribes them together ([stopAndTranscribe]).
+        if (carryOverAudio != null) return null
         // On-device live model (#233) wins over the cloud lookup: the local provider has no API key, so
         // realtimeApiForActiveAccount() would reject it before ever getting here.
         val localModelDir = localStreamingModelDir(appContext)
@@ -4772,6 +4793,10 @@ object DictateController {
         realtimeSession = null
         realtimeClosed = null
         _interimText.value = ""
+        // A continued recording has no stream and shows nothing: what the first part left still stands.
+        if (carryOverAudio == null) {
+            leftInField = if (outputTarget == OutputTarget.IME) realtimeShown.toString() else ""
+        }
         realtimeContext?.let { ctx -> runCatching { sink(ctx).clearDictationPreview(realtimeShown.toString()) } }
         realtimeShown.setLength(0)
         previewUnseen = null
@@ -5148,6 +5173,7 @@ object DictateController {
         runCatching { src.copyTo(temp, overwrite = true) }.getOrElse { return }
         claimKeyboardOutput()
         clearError()
+        leftInField = "" // not this entry's text
         // A failed entry's first successful re-transcribe SHOULD count stats (it was never counted); an
         // already-successful entry's re-transcribe must not double-count → isReplay only when not failed.
         transcribe(
@@ -5763,14 +5789,15 @@ object DictateController {
      * default), and reloading Parakeet's 670 MB after the stop is what made the first dictation after a
      * pause slow. Same model and language as [transcribe] will use, so it fills the very cache entry the
      * transcription reads. Only for the batch path: a live on-device session loads its streaming model
-     * when it opens, and a cloud account has nothing to load. Fire-and-forget like [warmUp] — a model that
-     * fails to load here is loaded, and reported, by the transcription itself.
+     * when it opens (a continued recording has none), and a cloud account has nothing to load.
+     * Fire-and-forget like [warmUp] — a model that fails to load here is loaded, and reported, by the
+     * transcription itself.
      */
     private fun preloadLocalModel(appContext: Context) {
         val account = transcriptionAccount()
         val preset = presetFor(account)
         if (preset.transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE) return
-        if (localStreamingModelDir(appContext) != null) return
+        if (carryOverAudio == null && localStreamingModelDir(appContext) != null) return
         val model = transcriptionModelFor(appContext, account, preset)
         if (!LocalModelManager.isInstalled(appContext, model)) return
         val language = prefs.dictate.activeInputLanguage.get().takeIf { it != DictateLanguages.DETECT }

@@ -31,6 +31,7 @@ import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.appContext
 import dev.patrickgold.florisboard.clipboardManager
+import dev.patrickgold.florisboard.dictate.field.LeftText
 import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
@@ -276,6 +277,9 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
          * milliseconds; this only runs out where none comes, and there the prompt is refused.
          */
         private const val WholeFieldReadTimeoutMs = 2000L
+
+        /** How long [deleteLeftText] waits for [activeContent] to follow; it takes milliseconds. */
+        private const val LeftTextSettleMs = 300L
     }
 
     private val prefs by FlorisPreferenceStore
@@ -612,6 +616,32 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
         val ic = currentInputConnection() ?: return null
         if (n < 1) return null
         return if (activeInfo.isRawInputEditor) "" else ic.getTextBeforeCursor(n, 0)?.toString()
+    }
+
+    /**
+     * Deletes [left], live text an interrupted dictation left in the field, if the cursor is still at or in it
+     * ([LeftText]), and leaves the cursor in its place. Not in a field that cannot be read, or with text marked.
+     *
+     * Returns once [activeContent] shows the field without it. The seam of the text to come is read from there,
+     * and the field reports no change by itself when the cursor stood in front of [left].
+     */
+    suspend fun deleteLeftText(left: String) {
+        val ic = currentInputConnection() ?: return
+        if (left.isEmpty() || activeInfo.isRawInputEditor || !ic.getSelectedText(0).isNullOrEmpty()) return
+        val before = ic.getTextBeforeCursor(left.length, 0)?.toString() ?: return
+        val after = ic.getTextAfterCursor(left.length, 0)?.toString() ?: return
+        val inFront = LeftText.beforeCursor(left, before, after) ?: return
+        val shown = activeContentFlow.value
+        ic.beginBatchEdit()
+        ic.finishComposingText()
+        ic.deleteSurroundingText(inFront, left.length - inFront)
+        ic.endBatchEdit()
+        updateLastCommitPosition()
+        if (shown.selection.isValid) {
+            val cursor = (shown.selection.start - inFront).coerceAtLeast(0)
+            handleSelectionUpdate(EditorRange.Unspecified, EditorRange.cursor(cursor), EditorRange.Unspecified)
+        }
+        withTimeoutOrNull(LeftTextSettleMs) { activeContentFlow.first { it != shown } }
     }
 
     /** Whether the active field shows what is written into it, see [showsItsText]. True without a connection. */
