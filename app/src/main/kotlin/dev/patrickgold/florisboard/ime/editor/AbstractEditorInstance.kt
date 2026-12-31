@@ -23,6 +23,7 @@ import android.text.TextUtils
 import android.view.InputDevice
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
+import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.ime.nlp.BreakIteratorGroup
@@ -48,6 +49,36 @@ enum class OperationUnit {
 enum class OperationScope {
     BEFORE_CURSOR,
     AFTER_CURSOR;
+}
+
+/**
+ * Where the cursor or the selection is when the keyboard opens. [claimed] is what Android passes on: the position the
+ * app gave when the field was focused. When the keyboard is opened again in the same field it still says that, and the
+ * text typed since does not fit in front of it. The field is asked with [ask] then.
+ *
+ * Without an answer the text decides, but only if fewer than [maxBefore] characters of [before] were read. With that
+ * many it no longer tells where it ends, and the claim stays as it is: a guessed position would let the keyboard
+ * underline and replace the wrong part of the field.
+ */
+internal fun openedSelection(
+    claimed: EditorRange,
+    before: CharSequence,
+    after: CharSequence,
+    selected: CharSequence,
+    maxBefore: Int,
+    ask: () -> EditorRange?,
+): EditorRange {
+    fun fits(range: EditorRange) = range.length == selected.length && range.start >= before.length
+    if (before.isEmpty() && after.isEmpty() && selected.isEmpty()) return EditorRange(0, 0)
+    if (fits(claimed)) return claimed
+    val answer = ask()
+    return when {
+        answer != null && fits(answer) -> answer
+        // Some apps like to do everything but provide the correct initial selection
+        claimed.length != selected.length || (answer == null && before.length < maxBefore) ->
+            EditorRange(before.length, before.length + selected.length)
+        else -> claimed
+    }
 }
 
 @Suppress("BlockingMethodInNonBlockingContext")
@@ -116,8 +147,8 @@ abstract class AbstractEditorInstance(context: Context) {
         }
         val ic = currentInputConnection()
         activeInfo = editorInfo
-        var selection = editorInfo.initialSelection
-        if (ic == null || selection.isNotValid || editorInfo.isRawInputEditor) {
+        val claimed = editorInfo.initialSelection
+        if (ic == null || claimed.isNotValid || editorInfo.isRawInputEditor) {
             activeCursorCapsMode = InputAttributes.CapsMode.NONE
             activeContent = EditorContent.Unspecified
             keyboardManager.reevaluateInputShiftState()
@@ -129,12 +160,11 @@ abstract class AbstractEditorInstance(context: Context) {
         val textAfterSelection = ic.getTextAfterCursor(NumCharsAfterCursor, 0) ?: ""
         val selectedText = ic.getSelectedText(0) ?: ""
 
-        // Adjust initial selection issues as some apps like to do everything but provide the correct initial selection
-        if (selection.length != selectedText.length) {
-            selection = EditorRange(textBeforeSelection.length, textBeforeSelection.length + selectedText.length)
-        } else if (selection.start > 0 || selection.end > 0) {
-            if (textBeforeSelection.isEmpty() && textAfterSelection.isEmpty() && selectedText.isEmpty()) {
-                selection = EditorRange(0, 0)
+        val selection = openedSelection(
+            claimed, textBeforeSelection, textAfterSelection, selectedText, NumCharsBeforeCursor,
+        ) {
+            ic.getExtractedText(ExtractedTextRequest(), 0)?.let {
+                EditorRange.normalized(it.startOffset + it.selectionStart, it.startOffset + it.selectionEnd)
             }
         }
 
