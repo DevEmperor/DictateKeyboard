@@ -162,6 +162,7 @@
     <string name="settings__search__keywords__request_timeout">timeout tempo scaduto lento attesa connessione secondi</string>
     <string name="settings__search__keywords__floating_side_buttons">annulla pausa riprendi interrompi scarta microfono auricolare cuffie bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automazione scorciatoia tasto pulsante mouse telecomando</string>
+    <string name="settings__search__keywords__report_problem">errore bug problema segnalare non funziona arresto anomalo aiuto assistenza contatto feedback email registro</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Lingue &amp; Layout</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Visualizza i nomi delle lingue in</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tasti nella lingua della tastiera</string>
@@ -1068,9 +1069,21 @@
     <string name="about__based_on_floris__summary">Un fork di FlorisBoard di Patrick Goldinger e collaboratori, Apache 2.0. Tocca per aprirlo.</string>
     <string name="about__made_by">Fatto con ❤️ da DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Feedback e assistenza</string>
-    <string name="about__feedback__summary">Invia un\'email con domande, bug o idee</string>
+    <string name="about__feedback__summary">Invia un’email con domande o idee</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Segnala un problema</string>
+    <string name="about__report__summary">Un’email con i dati che aiutano a trovare la causa</string>
+    <string name="report__what_went_wrong">Che cosa è andato storto?</string>
+    <string name="report__what_i_said">Che cosa hai detto?</string>
+    <string name="report__what_appeared">Che cosa è apparso?</string>
+    <string name="report__added_to_email">Aggiunto all’email</string>
+    <string name="report__part_phone">Telefono e app</string>
+    <string name="report__part_dictation">Impostazioni di dettatura</string>
+    <string name="report__part_state">Che cosa è attivo</string>
+    <string name="report__part_problems">Problemi recenti</string>
+    <string name="report__write_email">Scrivi email</string>
+    <string name="report__no_mail_app">Nessuna app di posta trovata. Il rapporto è stato copiato, invialo a {address}</string>
     <string name="setup__provider__title">Scegli come Dictate trascrive</string>
     <string name="setup__provider__choice_own_title">Usare il tuo fornitore di IA</string>
     <string name="setup__provider__choice_local_title">Sul tuo dispositivo, offline</string>

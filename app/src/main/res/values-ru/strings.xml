@@ -167,6 +167,7 @@
     <string name="settings__search__keywords__request_timeout">тайм-аут время ожидания медленно ждать соединение секунды</string>
     <string name="settings__search__keywords__floating_side_buttons">отменить отмена пауза приостановить продолжить сбросить микрофон гарнитура наушники bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast автоматизация ярлык кнопка мышь пульт управление</string>
+    <string name="settings__search__keywords__report_problem">ошибка баг проблема сообщить сбой вылет не работает помощь поддержка контакт отзыв почта журнал</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Языки и раскладки</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Подписи к языкам</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Клавиши на языке клавиатуры</string>
@@ -1278,9 +1279,21 @@
     <string name="about__based_on_floris__summary">Форк FlorisBoard от Patrick Goldinger и участников, Apache 2.0. Нажмите, чтобы открыть.</string>
     <string name="about__made_by">Сделано с ❤️ DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Отзывы и поддержка</string>
-    <string name="about__feedback__summary">Отправьте письмо с вопросами, ошибками или идеями</string>
+    <string name="about__feedback__summary">Отправьте письмо с вопросами или идеями</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Сообщить о проблеме</string>
+    <string name="about__report__summary">Письмо со сведениями, которые помогают найти причину</string>
+    <string name="report__what_went_wrong">Что пошло не так?</string>
+    <string name="report__what_i_said">Что вы сказали?</string>
+    <string name="report__what_appeared">Что появилось?</string>
+    <string name="report__added_to_email">Войдёт в письмо</string>
+    <string name="report__part_phone">Телефон и приложение</string>
+    <string name="report__part_dictation">Настройки диктовки</string>
+    <string name="report__part_state">Что включено</string>
+    <string name="report__part_problems">Недавние проблемы</string>
+    <string name="report__write_email">Написать письмо</string>
+    <string name="report__no_mail_app">Почтовое приложение не найдено. Отчёт скопирован, отправьте его на {address}</string>
     <string name="setup__provider__title">Выберите, как Dictate распознаёт речь</string>
     <string name="setup__provider__choice_own_title">Использовать своего провайдера ИИ</string>
     <string name="setup__provider__choice_local_title">На вашем устройстве, офлайн</string>

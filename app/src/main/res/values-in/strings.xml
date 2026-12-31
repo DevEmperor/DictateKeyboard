@@ -165,6 +165,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="settings__search__keywords__request_timeout">batas waktu timeout lambat menunggu koneksi detik</string>
     <string name="settings__search__keywords__floating_side_buttons">urungkan batal jeda lanjutkan buang mikrofon headset bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast otomatisasi pintasan tombol mouse kendali jarak jauh</string>
+    <string name="settings__search__keywords__report_problem">kesalahan bug eror masalah lapor macet tidak berfungsi bantuan dukungan kontak masukan email log</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Tata letak Bahasa &amp;</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Tampilkan nama-nama bahasa di</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Label tombol dalam bahasa keyboard</string>
@@ -1228,9 +1229,21 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="about__based_on_floris__summary">Cabang dari FlorisBoard oleh Patrick Goldinger dan kontributor, Apache 2.0. Ketuk untuk membuka.</string>
     <string name="about__made_by">Dibuat dengan ❤️ oleh DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Masukan &amp; dukungan</string>
-    <string name="about__feedback__summary">Kirim email berisi pertanyaan, bug, atau ide</string>
+    <string name="about__feedback__summary">Kirim email berisi pertanyaan atau ide</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Laporkan masalah</string>
+    <string name="about__report__summary">Email berisi data yang membantu menemukan penyebabnya</string>
+    <string name="report__what_went_wrong">Apa yang salah?</string>
+    <string name="report__what_i_said">Apa yang Anda ucapkan?</string>
+    <string name="report__what_appeared">Apa yang muncul?</string>
+    <string name="report__added_to_email">Ditambahkan ke email</string>
+    <string name="report__part_phone">Ponsel dan aplikasi</string>
+    <string name="report__part_dictation">Setelan dikte</string>
+    <string name="report__part_state">Yang diaktifkan</string>
+    <string name="report__part_problems">Masalah terbaru</string>
+    <string name="report__write_email">Tulis email</string>
+    <string name="report__no_mail_app">Aplikasi email tidak ditemukan. Laporan telah disalin, silakan kirim ke {address}</string>
     <string name="setup__provider__title">Pilih cara Dictate menyalin suara</string>
     <string name="setup__provider__choice_own_title">Pakai penyedia AI sendiri</string>
     <string name="setup__provider__choice_local_title">Di perangkatmu, luring</string>

@@ -107,6 +107,8 @@ import dev.patrickgold.florisboard.dictate.provider.TranscriptionApi
 import dev.patrickgold.florisboard.dictate.provider.chatModelFor
 import dev.patrickgold.florisboard.dictate.provider.rewordingBlocker
 import dev.patrickgold.florisboard.dictate.provider.rewordingKeyFor
+import dev.patrickgold.florisboard.dictate.report.ProblemLog
+import dev.patrickgold.florisboard.dictate.report.engineForReport
 import dev.patrickgold.florisboard.dictate.rewordingReasoningWire
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -287,6 +289,10 @@ fun TranscribeShareScreen(uris: List<Uri>, onClose: () -> Unit) {
             } catch (e: ImportTranscriber.NoSpeechException) {
                 error = context.getString(R.string.dictate__no_speech_detected)
             } catch (e: Exception) {
+                ProblemLog.add(
+                    "transcription, shared file", e,
+                    ImportTranscriber.accountFor(prefs).let { engineForReport(it, ImportTranscriber.modelFor(context, it)) },
+                )
                 error = e.message ?: context.getString(R.string.dictate__file_read_error)
             } finally {
                 // A language switch cancels this run and starts the next before this block gets to run.

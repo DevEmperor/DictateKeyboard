@@ -19,6 +19,7 @@ import com.google.android.gms.wearable.WearableListenerService
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.audio.SpeechGate
 import dev.patrickgold.florisboard.dictate.provider.DictateApiException
+import dev.patrickgold.florisboard.dictate.report.ProblemLog
 import dev.patrickgold.florisboard.dictate.sync.DictateWearProtocol
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -207,6 +208,7 @@ class DictateWearService : WearableListenerService() {
             throw e
         } catch (e: DictateApiException) {
             Log.e(TAG, "tether: phone transcription failed (${e.kind})", e)
+            ProblemLog.add("transcription, watch", e)
             status = when (e.kind) {
                 DictateApiException.Kind.INVALID_API_KEY -> DictateWearProtocol.RESP_BAD_KEY
                 DictateApiException.Kind.QUOTA_EXCEEDED -> DictateWearProtocol.RESP_QUOTA
@@ -219,6 +221,7 @@ class DictateWearService : WearableListenerService() {
             errorDetail = e.message.orEmpty()
         } catch (e: Exception) {
             Log.e(TAG, "tether: phone transcription failed", e)
+            ProblemLog.add("transcription, watch", e)
             status = DictateWearProtocol.RESP_ERROR
             transcript = ""
             errorDetail = e.message.orEmpty()

@@ -162,6 +162,7 @@
     <string name="settings__search__keywords__request_timeout">time-out verlopen traag wachten verbinding seconden</string>
     <string name="settings__search__keywords__floating_side_buttons">ongedaan annuleren pauze pauzeren hervatten microfoon headset bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatisering sneltoets knop muis afstandsbediening</string>
+    <string name="settings__search__keywords__report_problem">fout bug probleem melden crash werkt niet hulp ondersteuning contact feedback e-mail logboek</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Talen &amp; Indelingen</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Taalnamen weergeven in</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Toetslabels in de taal van het toetsenbord</string>
@@ -1181,9 +1182,21 @@
     <string name="about__based_on_floris__summary">Een fork van FlorisBoard door Patrick Goldinger en bijdragers, Apache 2.0. Tik om te openen.</string>
     <string name="about__made_by">Gemaakt met ❤️ door DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Feedback en ondersteuning</string>
-    <string name="about__feedback__summary">Stuur een e-mail met vragen, bugs of ideeën</string>
+    <string name="about__feedback__summary">Stuur een e-mail met vragen of ideeën</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Probleem melden</string>
+    <string name="about__report__summary">Een e-mail met de gegevens die helpen de oorzaak te vinden</string>
+    <string name="report__what_went_wrong">Wat ging er mis?</string>
+    <string name="report__what_i_said">Wat heb je gezegd?</string>
+    <string name="report__what_appeared">Wat verscheen er?</string>
+    <string name="report__added_to_email">Komt in de e-mail</string>
+    <string name="report__part_phone">Telefoon en app</string>
+    <string name="report__part_dictation">Dicteerinstellingen</string>
+    <string name="report__part_state">Wat is ingeschakeld</string>
+    <string name="report__part_problems">Recente problemen</string>
+    <string name="report__write_email">E-mail schrijven</string>
+    <string name="report__no_mail_app">Geen e-mailapp gevonden. Het rapport is gekopieerd, stuur het naar {address}</string>
     <string name="setup__provider__title">Kies hoe Dictate transcribeert</string>
     <string name="setup__provider__choice_own_title">Je eigen AI-aanbieder gebruiken</string>
     <string name="setup__provider__choice_local_title">Op je toestel, offline</string>

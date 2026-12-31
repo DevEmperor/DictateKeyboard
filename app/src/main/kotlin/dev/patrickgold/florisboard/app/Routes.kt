@@ -55,6 +55,7 @@ import dev.patrickgold.florisboard.app.settings.about.AboutScreen
 import dev.patrickgold.florisboard.app.settings.about.DataAttributionsScreen
 import dev.patrickgold.florisboard.app.settings.about.MoreAppsScreen
 import dev.patrickgold.florisboard.app.settings.about.ProjectLicenseScreen
+import dev.patrickgold.florisboard.app.settings.about.ReportProblemScreen
 import dev.patrickgold.florisboard.app.settings.about.ThirdPartyLicensesScreen
 import dev.patrickgold.florisboard.app.settings.advanced.BackupScreen
 import dev.patrickgold.florisboard.app.settings.advanced.OtherScreen
@@ -341,6 +342,11 @@ object Routes {
         @Deeplink("settings/about/more-apps")
         object MoreApps
 
+        // An email about a problem, with the facts about the app already in it (issue #541).
+        @Serializable
+        @Deeplink("settings/about/report-problem")
+        object ReportProblem
+
         // On-device translation (issue #424); the translate bar deep-links here for its languages.
         @Serializable
         @Deeplink("settings/translation")
@@ -499,6 +505,7 @@ object Routes {
             composableWithDeepLink(Settings.ThirdPartyLicenses::class) { ThirdPartyLicensesScreen() }
             composableWithDeepLink(Settings.DataAttributions::class) { DataAttributionsScreen() }
             composableWithDeepLink(Settings.MoreApps::class) { MoreAppsScreen() }
+            composableWithDeepLink(Settings.ReportProblem::class) { ReportProblemScreen() }
             composableWithDeepLink(Settings.Translation::class) { TranslationScreen() }
 
             composableWithDeepLink(Devtools.Home::class) { DevtoolsScreen() }

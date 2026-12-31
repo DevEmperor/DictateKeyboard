@@ -335,6 +335,7 @@
     <string name="settings__search__keywords__request_timeout" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting for how long a request may take. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">timeout timed out slow waiting connection seconds gave up</string>
     <string name="settings__search__keywords__floating_side_buttons" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting choosing which small buttons appear beside the floating button: cancel, pause, the microphone switch and undo. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">undo cancel pause resume discard microphone mic headset bluetooth</string>
     <string name="settings__search__keywords__automation" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the page where apps like Key Mapper and Tasker are allowed to start and stop a dictation. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word, and keep the names key mapper, tasker, intent and broadcast.">key mapper tasker macrodroid automate intent broadcast automation shortcut hardware button mouse remote</string>
+    <string name="settings__search__keywords__report_problem" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the page about__report__title. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">bug error problem report crash not working help support contact feedback email log</string>
 
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Languages &amp; Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Display language names in</string>
@@ -1204,9 +1205,21 @@
     <string name="about__based_on_floris__summary" comment="Preference summary crediting the upstream project">A fork of FlorisBoard by Patrick Goldinger and contributors, Apache 2.0. Tap to open it.</string>
     <string name="about__made_by" comment="Personal signature shown under the app name in the About header" translatable="false">Made with ❤️ by DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title" comment="Preference title">Feedback &amp; support</string>
-    <string name="about__feedback__summary" comment="Preference summary">Send an email with questions, bugs or ideas</string>
+    <string name="about__feedback__summary" comment="Preference summary">Send an email with questions or ideas</string>
     <string name="about__feedback__email" translatable="false">contact@devemperor.net</string>
     <string name="about__feedback__subject" comment="Default subject line of the feedback email" translatable="false">Dictate Feedback</string>
+    <string name="about__report__title" comment="Row on the About page and title of the page behind it, where an email about a problem is put together">Report a problem</string>
+    <string name="about__report__summary" comment="Summary of the row about__report__title">An email with the details that help to find the cause</string>
+    <string name="report__what_went_wrong" comment="Label of the text field for the description of the problem">What went wrong?</string>
+    <string name="report__what_i_said" comment="Label of an optional text field: the words the user dictated">What did you say?</string>
+    <string name="report__what_appeared" comment="Label of an optional text field: the text the app wrote instead">What appeared?</string>
+    <string name="report__added_to_email" comment="Heading above the parts of the problem report the app fills in. Each has a checkbox">Added to the email</string>
+    <string name="report__part_phone" comment="Part of the problem report: phone model, Android version, app version">Phone and app</string>
+    <string name="report__part_dictation" comment="Part of the problem report: provider, model, language and modes of the dictation">Dictation settings</string>
+    <string name="report__part_state" comment="Part of the problem report: whether the microphone, the keyboard and the floating button are switched on">What is switched on</string>
+    <string name="report__part_problems" comment="Part of the problem report: the last errors with their time">Recent problems</string>
+    <string name="report__write_email" comment="Button that opens the email app of the user with the report in it. It does not send anything yet">Write email</string>
+    <string name="report__no_mail_app" comment="Message when the phone has no email app. {address} is an email address">No email app found. The report was copied, please send it to {address}</string>
     <string name="about__privacy_policy__title" comment="Preference title">Privacy policy</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">The privacy policy for this project</string>
     <string name="about__project_license__title" comment="Preference title">Project license</string>

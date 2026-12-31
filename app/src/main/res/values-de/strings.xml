@@ -169,6 +169,7 @@
     <string name="settings__search__keywords__request_timeout">Zeitlimit Timeout Zeitüberschreitung langsam warten Verbindung Sekunden abgebrochen</string>
     <string name="settings__search__keywords__floating_side_buttons">rückgängig abbrechen pause pausieren fortsetzen verwerfen mikrofon headset bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatisierung automatisch tastenkürzel hardwaretaste knopf maus maustaste fernbedienung steuerung</string>
+    <string name="settings__search__keywords__report_problem">fehler bug problem melden absturz geht nicht funktioniert nicht hilfe support kontakt feedback e-mail protokoll</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Sprachen &amp; Layouts</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Sprachnamen anzeigen in</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language">Tasten in der Tastatursprache</string>
@@ -1336,9 +1337,21 @@
     <string name="quick_action__dictate_prompts__tooltip">Die KI-Umformulierungs-Prompts öffnen</string>
     <string name="about__made_by">Mit ❤️ erstellt von DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Feedback &amp; Support</string>
-    <string name="about__feedback__summary">Eine E-Mail mit Fragen, Fehlern oder Ideen senden</string>
+    <string name="about__feedback__summary">Eine E-Mail mit Fragen oder Ideen senden</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Problem melden</string>
+    <string name="about__report__summary">Eine E-Mail mit den Angaben, die bei der Suche nach der Ursache helfen</string>
+    <string name="report__what_went_wrong">Was ist schiefgegangen?</string>
+    <string name="report__what_i_said">Was hast du gesagt?</string>
+    <string name="report__what_appeared">Was kam heraus?</string>
+    <string name="report__added_to_email">Kommt in die E-Mail</string>
+    <string name="report__part_phone">Handy und App</string>
+    <string name="report__part_dictation">Diktat-Einstellungen</string>
+    <string name="report__part_state">Was eingeschaltet ist</string>
+    <string name="report__part_problems">Letzte Probleme</string>
+    <string name="report__write_email">E-Mail schreiben</string>
+    <string name="report__no_mail_app">Keine E-Mail-App gefunden. Der Bericht wurde kopiert, bitte sende ihn an {address}</string>
     <string name="setup__provider__title">Wähle, wie Dictate transkribiert</string>
     <string name="setup__provider__choice_own_title">Eigenen KI-Anbieter nutzen</string>
     <string name="setup__provider__choice_local_title">Auf deinem Gerät, offline</string>

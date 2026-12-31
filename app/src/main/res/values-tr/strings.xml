@@ -166,6 +166,7 @@
     <string name="settings__search__keywords__request_timeout">zaman aşımı yavaş bekleme bağlantı saniye</string>
     <string name="settings__search__keywords__floating_side_buttons">geri al iptal duraklat devam vazgeç mikrofon kulaklık bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast otomasyon kısayol tuş düğme fare uzaktan kumanda</string>
+    <string name="settings__search__keywords__report_problem">hata bug sorun bildir çökme çalışmıyor yardım destek iletişim geri bildirim e-posta günlük</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Diller &amp; Düzenler</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Dil adlarını şu dilde göster</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tuş etiketleri klavyenin dilinde</string>
@@ -1254,9 +1255,21 @@
     <string name="about__based_on_floris__summary">Patrick Goldinger ve katkıda bulunanların FlorisBoard çatalı, Apache 2.0. Açmak için dokunun.</string>
     <string name="about__made_by">❤️ ile yapan: DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Geri bildirim ve destek</string>
-    <string name="about__feedback__summary">Sorular, hatalar veya fikirlerle bir e-posta gönderin</string>
+    <string name="about__feedback__summary">Sorular veya fikirlerle bir e-posta gönderin</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Sorun bildir</string>
+    <string name="about__report__summary">Nedenini bulmaya yardımcı olan bilgileri içeren bir e-posta</string>
+    <string name="report__what_went_wrong">Ne ters gitti?</string>
+    <string name="report__what_i_said">Ne söylediniz?</string>
+    <string name="report__what_appeared">Ne yazıldı?</string>
+    <string name="report__added_to_email">E-postaya eklenenler</string>
+    <string name="report__part_phone">Telefon ve uygulama</string>
+    <string name="report__part_dictation">Dikte ayarları</string>
+    <string name="report__part_state">Neler açık</string>
+    <string name="report__part_problems">Son sorunlar</string>
+    <string name="report__write_email">E-posta yaz</string>
+    <string name="report__no_mail_app">E-posta uygulaması bulunamadı. Rapor kopyalandı, lütfen {address} adresine gönderin</string>
     <string name="setup__provider__title">Dictate\'in nasıl yazıya dökeceğini seçin</string>
     <string name="setup__provider__choice_own_title">Kendi yapay zekâ sağlayıcınızı kullanın</string>
     <string name="setup__provider__choice_local_title">Cihazınızda, çevrimdışı</string>

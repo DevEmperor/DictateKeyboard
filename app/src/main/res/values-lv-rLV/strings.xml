@@ -162,6 +162,7 @@
     <string name="settings__search__keywords__request_timeout">noildze taimauts lēns gaidīšana savienojums sekundes</string>
     <string name="settings__search__keywords__floating_side_buttons">atsaukt atcelt pauze apturēt turpināt mikrofons austiņas bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatizācija saīsne poga pele tālvadība</string>
+    <string name="settings__search__keywords__report_problem">kļūda bug problēma ziņot avārija nedarbojas palīdzība atbalsts saziņa atsauksmes e-pasts žurnāls</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Valodas un izkārtojumi</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Attēlot valodu nosaukumu</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Taustiņu uzraksti tastatūras valodā</string>
@@ -1220,9 +1221,21 @@
     <string name="about__based_on_floris__summary">FlorisBoard atzars, ko izstrādājis Patrick Goldinger un līdzautori, Apache 2.0. Pieskaries, lai atvērtu.</string>
     <string name="about__made_by">Izveidoja ar ❤️ DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Atsauksmes un atbalsts</string>
-    <string name="about__feedback__summary">Nosūtiet e-pastu ar jautājumiem, kļūdām vai idejām</string>
+    <string name="about__feedback__summary">Nosūtiet e-pastu ar jautājumiem vai idejām</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Ziņot par problēmu</string>
+    <string name="about__report__summary">E-pasts ar datiem, kas palīdz atrast cēloni</string>
+    <string name="report__what_went_wrong">Kas nogāja greizi?</string>
+    <string name="report__what_i_said">Ko jūs teicāt?</string>
+    <string name="report__what_appeared">Kas parādījās?</string>
+    <string name="report__added_to_email">Tiks pievienots e-pastam</string>
+    <string name="report__part_phone">Tālrunis un lietotne</string>
+    <string name="report__part_dictation">Diktēšanas iestatījumi</string>
+    <string name="report__part_state">Kas ir ieslēgts</string>
+    <string name="report__part_problems">Nesenās problēmas</string>
+    <string name="report__write_email">Rakstīt e-pastu</string>
+    <string name="report__no_mail_app">E-pasta lietotne nav atrasta. Ziņojums ir nokopēts, lūdzu, nosūtiet to uz {address}</string>
     <string name="setup__provider__title">Izvēlieties, kā Dictate atšifrē runu</string>
     <string name="setup__provider__choice_own_title">Izmantot savu MI pakalpojuma sniedzēju</string>
     <string name="setup__provider__choice_local_title">Jūsu ierīcē, bezsaistē</string>

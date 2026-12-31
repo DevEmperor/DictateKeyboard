@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.CallSplit
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Info
@@ -212,6 +213,13 @@ fun AboutScreen() = FlorisScreen {
                     Toast.makeText(context, email, Toast.LENGTH_LONG).show()
                 }
             },
+        )
+        Preference(
+            icon = Icons.Outlined.BugReport,
+            modifier = Modifier.settingsSearchAnchor("about__report__title"),
+            title = stringRes(R.string.about__report__title),
+            summary = stringRes(R.string.about__report__summary),
+            onClick = { navController.navigate(Routes.Settings.ReportProblem) },
         )
         Preference(
             icon = Icons.Outlined.Policy,

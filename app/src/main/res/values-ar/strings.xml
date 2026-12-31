@@ -162,6 +162,7 @@
     <string name="settings__search__keywords__request_timeout">مهلة انتهت المهلة بطيء انتظار اتصال ثواني</string>
     <string name="settings__search__keywords__floating_side_buttons">تراجع إلغاء إيقاف مؤقت استئناف ميكروفون سماعة bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast أتمتة اختصار زر فأرة ماوس تحكم عن بعد</string>
+    <string name="settings__search__keywords__report_problem">خطأ مشكلة إبلاغ عطل تعطل لا يعمل مساعدة دعم تواصل ملاحظات بريد سجل</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">اللغات و التخطيطات</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">عرض أسم اللغة المفعلة</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language">تسميات المفاتيح بلغة لوحة المفاتيح</string>
@@ -1138,9 +1139,21 @@
     <string name="about__based_on_floris__summary">نسخة معدّلة من FlorisBoard من إعداد Patrick Goldinger والمساهمين، برخصة Apache 2.0. انقر لفتحه.</string>
     <string name="about__made_by">صُنع بـ ❤️ بواسطة DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">الملاحظات والدعم</string>
-    <string name="about__feedback__summary">أرسل بريدًا إلكترونيًا بأسئلة أو أخطاء أو أفكار</string>
+    <string name="about__feedback__summary">أرسل بريدًا إلكترونيًا بأسئلة أو أفكار</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">الإبلاغ عن مشكلة</string>
+    <string name="about__report__summary">بريد إلكتروني يضم البيانات التي تساعد في معرفة السبب</string>
+    <string name="report__what_went_wrong">ما الذي حدث؟</string>
+    <string name="report__what_i_said">ماذا قلت؟</string>
+    <string name="report__what_appeared">ماذا ظهر؟</string>
+    <string name="report__added_to_email">يُضاف إلى البريد</string>
+    <string name="report__part_phone">الهاتف والتطبيق</string>
+    <string name="report__part_dictation">إعدادات الإملاء</string>
+    <string name="report__part_state">ما هو مفعّل</string>
+    <string name="report__part_problems">المشكلات الأخيرة</string>
+    <string name="report__write_email">كتابة بريد إلكتروني</string>
+    <string name="report__no_mail_app">لم يُعثر على تطبيق بريد إلكتروني. نُسخ التقرير، يُرجى إرساله إلى {address}</string>
     <string name="setup__provider__title">اختر كيف يُفرِّغ Dictate كلامك</string>
     <string name="setup__provider__choice_own_title">استخدام مزوّد ذكاء اصطناعي خاص بك</string>
     <string name="setup__provider__choice_local_title">على جهازك، دون اتصال</string>

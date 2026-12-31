@@ -168,6 +168,7 @@
     <string name="settings__search__keywords__request_timeout">časový limit timeout pomalé čekání spojení sekundy</string>
     <string name="settings__search__keywords__floating_side_buttons">zpět zrušit pauza pozastavit pokračovat zahodit mikrofon sluchátka bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatizace zkratka tlačítko myš dálkové ovládání</string>
+    <string name="settings__search__keywords__report_problem">chyba bug problém nahlásit pád nefunguje pomoc podpora kontakt zpětná vazba e-mail protokol</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Jazyky a rozložení</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Zobrazovat názvy jazyků v</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Popisky kláves v jazyce klávesnice</string>
@@ -1288,9 +1289,21 @@
     <string name="about__based_on_floris__summary">Fork FlorisBoard od Patricka Goldingera a přispěvatelů, Apache 2.0. Klepnutím jej otevřete.</string>
     <string name="about__made_by">Vytvořeno s ❤️ od DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Zpětná vazba a podpora</string>
-    <string name="about__feedback__summary">Pošlete e-mail s dotazy, chybami nebo nápady</string>
+    <string name="about__feedback__summary">Pošlete e-mail s dotazy nebo nápady</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Nahlásit problém</string>
+    <string name="about__report__summary">E-mail s údaji, které pomáhají najít příčinu</string>
+    <string name="report__what_went_wrong">Co se nepovedlo?</string>
+    <string name="report__what_i_said">Co jste řekli?</string>
+    <string name="report__what_appeared">Co se objevilo?</string>
+    <string name="report__added_to_email">Přidá se do e-mailu</string>
+    <string name="report__part_phone">Telefon a aplikace</string>
+    <string name="report__part_dictation">Nastavení diktování</string>
+    <string name="report__part_state">Co je zapnuté</string>
+    <string name="report__part_problems">Poslední problémy</string>
+    <string name="report__write_email">Napsat e-mail</string>
+    <string name="report__no_mail_app">Nebyla nalezena žádná e-mailová aplikace. Hlášení bylo zkopírováno, pošlete ho na {address}</string>
     <string name="setup__provider__title">Vyberte, jak má Dictate přepisovat</string>
     <string name="setup__provider__choice_own_title">Použít vlastního poskytovatele AI</string>
     <string name="setup__provider__choice_local_title">Ve vašem zařízení, offline</string>

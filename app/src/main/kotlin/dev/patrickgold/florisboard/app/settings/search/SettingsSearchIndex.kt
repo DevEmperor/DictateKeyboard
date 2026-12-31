@@ -92,6 +92,9 @@ object SettingsSearchIndex {
         SettingsSearchEntry(R.string.about__repository__title, R.string.about__title, Routes.Settings.About, anchor = "about__repository__title"),
         SettingsSearchEntry(R.string.about__based_on_floris__title, R.string.about__title, Routes.Settings.About, anchor = "about__based_on_floris__title"),
         SettingsSearchEntry(R.string.about__feedback__title, R.string.about__title, Routes.Settings.About, anchor = "about__feedback__title"),
+        // Hand-added (#541), to the page itself and with keywords: people look for "bug" or "help".
+        SettingsSearchEntry(R.string.about__report__title, R.string.about__report__title, Routes.Settings.ReportProblem, parentRes = R.string.about__title,
+            keywordsRes = R.string.settings__search__keywords__report_problem),
         SettingsSearchEntry(R.string.about__privacy_policy__title, R.string.about__title, Routes.Settings.About, anchor = "about__privacy_policy__title"),
         SettingsSearchEntry(R.string.about__project_license__title, R.string.about__title, Routes.Settings.About, anchor = "about__project_license__title"),
         SettingsSearchEntry(R.string.about__data_attributions__title, R.string.about__title, Routes.Settings.About, anchor = "about__data_attributions__title"),

@@ -162,6 +162,7 @@
     <string name="settings__search__keywords__request_timeout">temps d\'espera timeout lent esperar connexió segons</string>
     <string name="settings__search__keywords__floating_side_buttons">desfer cancel·lar pausa reprendre descartar micròfon auriculars bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatització drecera botó ratolí comandament</string>
+    <string name="settings__search__keywords__report_problem">error bug problema informar no funciona bloqueig ajuda assistència contacte comentaris correu registre</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Llengües &amp; Disposicions</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Mostra els noms de les llengües en</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Tecles en la llengua del teclat</string>
@@ -1148,9 +1149,21 @@
     <string name="about__based_on_floris__summary">Una bifurcació de FlorisBoard de Patrick Goldinger i col·laboradors, Apache 2.0. Toca per obrir-lo.</string>
     <string name="about__made_by">Fet amb ❤️ per DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Comentaris i assistència</string>
-    <string name="about__feedback__summary">Envia un correu amb preguntes, errors o idees</string>
+    <string name="about__feedback__summary">Envia un correu amb preguntes o idees</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Informa d’un problema</string>
+    <string name="about__report__summary">Un correu amb les dades que ajuden a trobar la causa</string>
+    <string name="report__what_went_wrong">Què ha fallat?</string>
+    <string name="report__what_i_said">Què has dit?</string>
+    <string name="report__what_appeared">Què ha aparegut?</string>
+    <string name="report__added_to_email">S’afegeix al correu</string>
+    <string name="report__part_phone">Telèfon i aplicació</string>
+    <string name="report__part_dictation">Configuració del dictat</string>
+    <string name="report__part_state">Què està activat</string>
+    <string name="report__part_problems">Problemes recents</string>
+    <string name="report__write_email">Escriu el correu</string>
+    <string name="report__no_mail_app">No s’ha trobat cap aplicació de correu. L’informe s’ha copiat, envia’l a {address}</string>
     <string name="setup__provider__title">Tria com transcriu el Dictate</string>
     <string name="setup__provider__choice_own_title">Utilitzar el teu propi proveïdor d\'IA</string>
     <string name="setup__provider__choice_local_title">Al teu dispositiu, sense connexió</string>

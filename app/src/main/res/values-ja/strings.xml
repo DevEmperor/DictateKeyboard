@@ -162,6 +162,7 @@
     <string name="settings__search__keywords__request_timeout">タイムアウト 時間切れ 遅い 待機 接続 秒</string>
     <string name="settings__search__keywords__floating_side_buttons">元に戻す キャンセル 一時停止 再開 取り消し マイク ヘッドセット bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast 自動化 ショートカット ボタン マウス リモコン 連携</string>
+    <string name="settings__search__keywords__report_problem">不具合 バグ エラー 問題 報告 クラッシュ 動かない ヘルプ サポート 問い合わせ フィードバック メール ログ</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">言語と入力</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">言語名の表示形式</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">キーのラベルをキーボードの言語で表示</string>
@@ -1208,9 +1209,21 @@
     <string name="about__based_on_floris__summary">Patrick Goldinger 氏と貢献者による FlorisBoard のフォーク、Apache 2.0。タップして開きます。</string>
     <string name="about__made_by">DevEmperorが❤️を込めて制作\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">フィードバックとサポート</string>
-    <string name="about__feedback__summary">質問・不具合・アイデアをメールで送信</string>
+    <string name="about__feedback__summary">質問やアイデアをメールで送信</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">問題を報告</string>
+    <string name="about__report__summary">原因の特定に役立つ情報を添えたメール</string>
+    <string name="report__what_went_wrong">どのような問題ですか？</string>
+    <string name="report__what_i_said">何と話しましたか？</string>
+    <string name="report__what_appeared">何と表示されましたか？</string>
+    <string name="report__added_to_email">メールに追加される内容</string>
+    <string name="report__part_phone">端末とアプリ</string>
+    <string name="report__part_dictation">音声入力の設定</string>
+    <string name="report__part_state">オンになっているもの</string>
+    <string name="report__part_problems">最近の問題</string>
+    <string name="report__write_email">メールを作成</string>
+    <string name="report__no_mail_app">メールアプリが見つかりません。レポートをコピーしました。{address} 宛てにお送りください</string>
     <string name="setup__provider__title">文字起こしの方法を選ぶ</string>
     <string name="setup__provider__choice_own_title">自分の AI プロバイダーを使う</string>
     <string name="setup__provider__choice_local_title">端末上で、オフライン</string>

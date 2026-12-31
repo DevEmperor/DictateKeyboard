@@ -169,6 +169,7 @@
     <string name="settings__search__keywords__request_timeout">limit czasu timeout wolno czekanie połączenie sekundy</string>
     <string name="settings__search__keywords__floating_side_buttons">cofnij anuluj pauza wstrzymaj wznów odrzuć mikrofon słuchawki bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatyzacja skrót przycisk mysz pilot sterowanie</string>
+    <string name="settings__search__keywords__report_problem">błąd bug problem zgłoś awaria nie działa pomoc wsparcie kontakt opinia e-mail dziennik</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Język i układ</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Wyświetla nazwy języków w</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Etykiety klawiszy w języku klawiatury</string>
@@ -1289,9 +1290,21 @@
     <string name="about__based_on_floris__summary">Fork FlorisBoard autorstwa Patricka Goldingera i współtwórców, Apache 2.0. Dotknij, aby otworzyć.</string>
     <string name="about__made_by">Stworzone z ❤️ przez DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Opinie i pomoc</string>
-    <string name="about__feedback__summary">Wyślij e-mail z pytaniami, błędami lub pomysłami</string>
+    <string name="about__feedback__summary">Wyślij e-mail z pytaniami lub pomysłami</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Zgłoś problem</string>
+    <string name="about__report__summary">E-mail z danymi, które pomagają znaleźć przyczynę</string>
+    <string name="report__what_went_wrong">Co poszło nie tak?</string>
+    <string name="report__what_i_said">Co zostało powiedziane?</string>
+    <string name="report__what_appeared">Co się pojawiło?</string>
+    <string name="report__added_to_email">Zostanie dodane do e-maila</string>
+    <string name="report__part_phone">Telefon i aplikacja</string>
+    <string name="report__part_dictation">Ustawienia dyktowania</string>
+    <string name="report__part_state">Co jest włączone</string>
+    <string name="report__part_problems">Ostatnie problemy</string>
+    <string name="report__write_email">Napisz e-mail</string>
+    <string name="report__no_mail_app">Nie znaleziono aplikacji pocztowej. Raport został skopiowany, wyślij go na adres {address}</string>
     <string name="setup__provider__title">Wybierz, jak Dictate ma transkrybować</string>
     <string name="setup__provider__choice_own_title">Użyj własnego dostawcy AI</string>
     <string name="setup__provider__choice_local_title">Na twoim urządzeniu, offline</string>

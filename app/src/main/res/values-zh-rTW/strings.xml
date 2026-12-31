@@ -335,6 +335,7 @@
     <string name="settings__search__keywords__request_timeout" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting for how long a request may take. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">逾時 逾時錯誤 慢 等待 連線 秒 放棄</string>
     <string name="settings__search__keywords__floating_side_buttons" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting choosing which small buttons appear beside the floating button: cancel, pause, the microphone switch and undo. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">復原 取消 暫停 繼續 捨棄 麥克風 耳機 bluetooth</string>
     <string name="settings__search__keywords__automation" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the page where apps like Key Mapper and Tasker are allowed to start and stop a dictation. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word, and keep the names key mapper, tasker, intent and broadcast.">key mapper tasker macrodroid automate intent broadcast 自動化 快速鍵 按鍵 滑鼠 遙控 外部控制</string>
+    <string name="settings__search__keywords__report_problem" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the page about__report__title. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">錯誤 問題 回報 當機 無法使用 說明 支援 聯絡 意見回饋 電子郵件 記錄</string>
 
     <string name="settings__localization__title" comment="Title of languages and Layout screen">語言與配置</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">語言名稱的顯示語言</string>
@@ -1202,9 +1203,21 @@
     <string name="about__based_on_floris__summary" comment="Preference summary crediting the upstream project">Patrick Goldinger 與貢獻者所開發的 FlorisBoard 的分支，Apache 2.0。點一下即可開啟。</string>
     <string name="about__made_by" comment="Personal signature shown under the app name in the About header" translatable="false">由 DevEmperor 用 ❤️ 製作\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title" comment="Preference title">意見回饋與支援</string>
-    <string name="about__feedback__summary" comment="Preference summary">以電子郵件寄送問題、錯誤回報或想法</string>
+    <string name="about__feedback__summary" comment="Preference summary">以電子郵件寄送問題或想法</string>
     <string name="about__feedback__email" translatable="false">contact@devemperor.net</string>
     <string name="about__feedback__subject" comment="Default subject line of the feedback email" translatable="false">Dictate 意見回饋</string>
+    <string name="about__report__title" comment="Row on the About page and title of the page behind it, where an email about a problem is put together">回報問題</string>
+    <string name="about__report__summary" comment="Summary of the row about__report__title">一封附上有助於找出原因的資訊的電子郵件</string>
+    <string name="report__what_went_wrong" comment="Label of the text field for the description of the problem">出了什麼問題？</string>
+    <string name="report__what_i_said" comment="Label of an optional text field: the words the user dictated">您說了什麼？</string>
+    <string name="report__what_appeared" comment="Label of an optional text field: the text the app wrote instead">顯示了什麼？</string>
+    <string name="report__added_to_email" comment="Heading above the parts of the problem report the app fills in. Each has a checkbox">將加入電子郵件</string>
+    <string name="report__part_phone" comment="Part of the problem report: phone model, Android version, app version">手機與應用程式</string>
+    <string name="report__part_dictation" comment="Part of the problem report: provider, model, language and modes of the dictation">語音輸入設定</string>
+    <string name="report__part_state" comment="Part of the problem report: whether the microphone, the keyboard and the floating button are switched on">已開啟的功能</string>
+    <string name="report__part_problems" comment="Part of the problem report: the last errors with their time">最近的問題</string>
+    <string name="report__write_email" comment="Button that opens the email app of the user with the report in it. It does not send anything yet">撰寫電子郵件</string>
+    <string name="report__no_mail_app" comment="Message when the phone has no email app. {address} is an email address">找不到電子郵件應用程式。報告已複製，請寄到 {address}</string>
     <string name="about__privacy_policy__title" comment="Preference title">隱私權政策</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">本專案的隱私權政策</string>
     <string name="about__project_license__title" comment="Preference title">專案授權</string>

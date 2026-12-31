@@ -169,6 +169,7 @@
     <string name="settings__search__keywords__request_timeout">超时 等待 慢 连接 秒 断开</string>
     <string name="settings__search__keywords__floating_side_buttons">撤销 取消 暂停 继续 恢复 麦克风 耳机 bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast 自动化 快捷键 按键 鼠标 遥控 外部控制</string>
+    <string name="settings__search__keywords__report_problem">错误 漏洞 问题 报告 崩溃 无法使用 帮助 支持 联系 反馈 邮件 日志</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">语言 &amp; 键盘布局</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">语言名称的显示语言</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">按键标签使用键盘的语言</string>
@@ -1267,9 +1268,21 @@
     <string name="about__based_on_floris__summary">由 Patrick Goldinger 及贡献者开发的 FlorisBoard 分支，Apache 2.0。点按可打开。</string>
     <string name="about__made_by">由 DevEmperor 用 ❤️ 制作\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">反馈与支持</string>
-    <string name="about__feedback__summary">发送电子邮件提出问题、漏洞或建议</string>
+    <string name="about__feedback__summary">发送电子邮件提出问题或建议</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">报告问题</string>
+    <string name="about__report__summary">一封附有有助于查找原因的信息的邮件</string>
+    <string name="report__what_went_wrong">出了什么问题？</string>
+    <string name="report__what_i_said">您说了什么？</string>
+    <string name="report__what_appeared">显示了什么？</string>
+    <string name="report__added_to_email">将加入邮件</string>
+    <string name="report__part_phone">手机和应用</string>
+    <string name="report__part_dictation">听写设置</string>
+    <string name="report__part_state">已开启的功能</string>
+    <string name="report__part_problems">最近的问题</string>
+    <string name="report__write_email">写邮件</string>
+    <string name="report__no_mail_app">未找到邮件应用。报告已复制，请发送到 {address}</string>
     <string name="setup__provider__title">选择 Dictate 的转写方式</string>
     <string name="setup__provider__choice_own_title">使用你自己的 AI 服务商</string>
     <string name="setup__provider__choice_local_title">在你的设备上，离线</string>

@@ -169,6 +169,7 @@
     <string name="settings__search__keywords__request_timeout">időkorlát időtúllépés lassú várakozás kapcsolat másodperc</string>
     <string name="settings__search__keywords__floating_side_buttons">visszavonás mégse szünet szüneteltetés folytatás elvetés mikrofon headset bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast automatizálás gyorsbillentyű gomb egér távirányító</string>
+    <string name="settings__search__keywords__report_problem">hiba bug probléma bejelentés összeomlás nem működik segítség támogatás kapcsolat visszajelzés e-mail napló</string>
     <string name="settings__localization__title" comment="Title of languages and Layout screen">Nyelvek és elrendezések</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Nyelvek neveinek megjelenítése ebben</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Billentyűfeliratok a billentyűzet nyelvén</string>
@@ -1270,9 +1271,21 @@
     <string name="about__based_on_floris__summary">FlorisBoard-elágazás, Patrick Goldinger és közreműködők, Apache 2.0. Koppintson a megnyitáshoz.</string>
     <string name="about__made_by">Készítette ❤️-vel DevEmperor\nSoli deo gloria ✝️</string>
     <string name="about__feedback__title">Visszajelzés és támogatás</string>
-    <string name="about__feedback__summary">Küldjön e-mailt kérdésekkel, hibákkal vagy ötletekkel</string>
+    <string name="about__feedback__summary">Küldjön e-mailt kérdésekkel vagy ötletekkel</string>
     <string name="about__feedback__email">contact@devemperor.net</string>
     <string name="about__feedback__subject">Dictate Feedback</string>
+    <string name="about__report__title">Hiba bejelentése</string>
+    <string name="about__report__summary">E-mail azokkal az adatokkal, amelyek segítenek megtalálni az okot</string>
+    <string name="report__what_went_wrong">Mi nem sikerült?</string>
+    <string name="report__what_i_said">Mit mondott?</string>
+    <string name="report__what_appeared">Mi jelent meg?</string>
+    <string name="report__added_to_email">Bekerül az e-mailbe</string>
+    <string name="report__part_phone">Telefon és alkalmazás</string>
+    <string name="report__part_dictation">Diktálási beállítások</string>
+    <string name="report__part_state">Mi van bekapcsolva</string>
+    <string name="report__part_problems">Legutóbbi hibák</string>
+    <string name="report__write_email">E-mail írása</string>
+    <string name="report__no_mail_app">Nem található e-mail-alkalmazás. A jelentés a vágólapra került, küldje el ide: {address}</string>
     <string name="setup__provider__title">Válassza ki, hogyan írjon át a Dictate</string>
     <string name="setup__provider__choice_own_title">Saját MI-szolgáltató használata</string>
     <string name="setup__provider__choice_local_title">A készülékén, offline</string>
