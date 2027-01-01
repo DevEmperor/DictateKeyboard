@@ -174,6 +174,13 @@ open class DictateApiException(
             else -> false
         }
 
+        /**
+         * "format" in any spelling, but not the one inside "information". Apache's own page for a 500 offers "More
+         * information about this error": it read as a refused audio format, which is not sent again. A page is cut
+         * after 500 characters, possibly inside that word, so what stands in front of it counts as well.
+         */
+        private val FORMAT_WORD = Regex("(?<!in)format(?!ion)")
+
         /** Request Timeout and Too Early: the only client errors whose remedy is to send the request again. */
         private val RETRYABLE_4XX = setOf(408, 425)
 
@@ -223,7 +230,7 @@ open class DictateApiException(
                     hay.contains("too large") || hay.contains("maximum context length") ||
                     // Scaleway refuses an oversized upload with a 400, "Maximum file size exceeded" (#423).
                     hay.contains("file size") -> Kind.CONTENT_SIZE_LIMIT
-                hay.contains("format") || hay.contains("unsupported") || hay.contains("decode") ||
+                FORMAT_WORD.containsMatchIn(hay) || hay.contains("unsupported") || hay.contains("decode") ||
                     hay.contains("could not process") -> Kind.FORMAT_NOT_SUPPORTED
                 status in 500..599 -> Kind.SERVER_ERROR
                 else -> Kind.UNKNOWN
