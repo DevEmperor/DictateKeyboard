@@ -105,7 +105,7 @@ object AudioDecode {
                 return DecodedAudio.over(input, wav.dataOffset, wav.frames)
             }
             return DecodedAudio.Builder().use { audio ->
-                val resampler = LinearResampler(wav.sampleRate, TARGET_SAMPLE_RATE, audio::append)
+                val resampler = SpeechResampler(wav.sampleRate, TARGET_SAMPLE_RATE, audio::append)
                 input.seek(wav.dataOffset)
                 readPcm(input, wav, resampler, checkpoint)
                 resampler.finish()
@@ -169,7 +169,7 @@ object AudioDecode {
         return null
     }
 
-    private fun readPcm(input: RandomAccessFile, wav: WavInfo, out: LinearResampler, checkpoint: () -> Unit) {
+    private fun readPcm(input: RandomAccessFile, wav: WavInfo, out: SpeechResampler, checkpoint: () -> Unit) {
         val bytesPerFrame = wav.bitsPerSample / 8 * wav.channels
         val framesPerChunk = maxOf(1, READ_BUFFER_SIZE / bytesPerFrame)
         val chunk = ByteArray(framesPerChunk * bytesPerFrame)
@@ -228,7 +228,7 @@ object AudioDecode {
         var sampleRate = inputFormat.getIntOr(MediaFormat.KEY_SAMPLE_RATE, TARGET_SAMPLE_RATE)
         var pcmEncoding = inputFormat.getIntOr(MediaFormat.KEY_PCM_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
         // Made for the first buffer, when the rate is certain, and anew should the rate change midway.
-        var resampler: LinearResampler? = null
+        var resampler: SpeechResampler? = null
 
         while (!sawOutputEos) {
             checkpoint()
@@ -269,7 +269,7 @@ object AudioDecode {
                         outBuf.position(bufferInfo.offset)
                         outBuf.limit(bufferInfo.offset + bufferInfo.size)
                         val out = resampler
-                            ?: LinearResampler(sampleRate, TARGET_SAMPLE_RATE, audio::append).also { resampler = it }
+                            ?: SpeechResampler(sampleRate, TARGET_SAMPLE_RATE, audio::append).also { resampler = it }
                         appendMono(outBuf, channelCount, pcmEncoding, out)
                     }
                     codec.releaseOutputBuffer(outIndex, false)
@@ -281,7 +281,7 @@ object AudioDecode {
     }
 
     /** Reads one decoded buffer, down-mixing interleaved channels to a single mono float track. */
-    private fun appendMono(buf: ByteBuffer, channelCount: Int, pcmEncoding: Int, out: LinearResampler) {
+    private fun appendMono(buf: ByteBuffer, channelCount: Int, pcmEncoding: Int, out: SpeechResampler) {
         val channels = channelCount.coerceAtLeast(1)
         when (pcmEncoding) {
             AudioFormat.ENCODING_PCM_FLOAT -> {

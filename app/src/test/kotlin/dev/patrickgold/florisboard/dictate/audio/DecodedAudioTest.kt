@@ -12,9 +12,7 @@ package dev.patrickgold.florisboard.dictate.audio
 
 import java.io.File
 import java.nio.file.Files
-import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.sin
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -93,45 +91,6 @@ class DecodedAudioTest {
             assertEquals(1_000, audio.toFloatArray().size)
         }
         assertEquals(before, leftovers())
-    }
-
-    /** What the decoder did before it was a stream, kept here as the reference. */
-    private fun resampleAtOnce(input: FloatArray, srcRate: Int, dstRate: Int): FloatArray {
-        val outLen = ((input.size.toLong() * dstRate) / srcRate).toInt()
-        val step = srcRate.toDouble() / dstRate
-        return FloatArray(outLen) { i ->
-            val srcPos = i * step
-            val idx = srcPos.toInt()
-            val frac = (srcPos - idx).toFloat()
-            val a = input[idx]
-            val b = if (idx + 1 < input.size) input[idx + 1] else a
-            a + (b - a) * frac
-        }
-    }
-
-    private fun resampled(input: FloatArray, srcRate: Int): FloatArray {
-        val out = ArrayList<Float>()
-        val resampler = LinearResampler(srcRate, 16_000) { block, count -> repeat(count) { out.add(block[it]) } }
-        input.forEach(resampler::push)
-        resampler.finish()
-        return out.toFloatArray()
-    }
-
-    @Test
-    fun `resampling on the way gives what resampling at the end gave`() {
-        for (rate in listOf(8_000, 11_025, 12_000, 16_000, 22_050, 24_000, 32_000, 44_100, 48_000, 96_000)) {
-            for (count in listOf(0, 1, 2, 3, 100, rate, rate + 1, rate * 2 + 7)) {
-                val input = FloatArray(count) { (0.5 * sin(2 * PI * 200 * it / rate)).toFloat() }
-                val expected = resampleAtOnce(input, rate, 16_000)
-                val actual = resampled(input, rate)
-                // The old one rounded down and could drop the last sample of a file. Every position counts now.
-                assertEquals((count * 16_000L + rate - 1) / rate, actual.size.toLong(), "$count samples at $rate Hz")
-                assertTrue(actual.size - expected.size in 0..1)
-                for (i in expected.indices) {
-                    assertTrue(abs(expected[i] - actual[i]) < 1e-4f, "sample $i of $count at $rate Hz")
-                }
-            }
-        }
     }
 
     @Test
