@@ -1408,6 +1408,9 @@
     <string name="dictate__floating_button_snap_summary_off">Tlačítko zůstane tam, kde ho pustíte.</string>
     <string name="dictate__floating_button_snap_summary_on">Tlačítko se po přetažení přichytí k nejbližší straně.</string>
     <string name="dictate__floating_button_snap_title">Přichytit k okraji</string>
+    <string name="dictate__floating_button_dock_title">Ukotvit ke klávesnici</string>
+    <string name="dictate__floating_button_dock_summary_on">Tlačítko sedí na horním okraji klávesnice a pohybuje se s ní.</string>
+    <string name="dictate__floating_button_dock_summary_off">Tlačítko zůstává na svém místě na obrazovce.</string>
     <string name="dictate__interrupted_recording">Přerušeno ({time})</string>
     <string name="dictate__transcription_stopped">Zastaveno, nahrávka zachována</string>
     <string name="dictate__transcription_stopped_in_history">Zastaveno, nahrávka je v Historii</string>

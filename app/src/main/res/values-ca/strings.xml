@@ -1268,6 +1268,9 @@
     <string name="dictate__floating_button_snap_summary_off">El botó es queda on el deixis.</string>
     <string name="dictate__floating_button_snap_summary_on">El botó s’ajusta al costat més proper després d’arrossegar-lo.</string>
     <string name="dictate__floating_button_snap_title">Ajusta a la vora</string>
+    <string name="dictate__floating_button_dock_title">Acobla al teclat</string>
+    <string name="dictate__floating_button_dock_summary_on">El botó se situa a la vora superior del teclat i es mou amb ell.</string>
+    <string name="dictate__floating_button_dock_summary_off">El botó es queda al seu lloc a la pantalla.</string>
     <string name="dictate__interrupted_recording">Interromput ({time})</string>
     <string name="dictate__transcription_stopped">Aturat, enregistrament conservat</string>
     <string name="dictate__transcription_stopped_in_history">Aturat, enregistrament a l’Historial</string>

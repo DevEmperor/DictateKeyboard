@@ -1276,6 +1276,9 @@
     <string name="dictate__floating_button_snap_summary_off">Le bouton reste là où vous le déposez.</string>
     <string name="dictate__floating_button_snap_summary_on">Le bouton se cale sur le côté le plus proche après l’avoir déplacé.</string>
     <string name="dictate__floating_button_snap_title">Aligner sur le bord</string>
+    <string name="dictate__floating_button_dock_title">Ancrer au clavier</string>
+    <string name="dictate__floating_button_dock_summary_on">Le bouton se place sur le bord supérieur du clavier et le suit.</string>
+    <string name="dictate__floating_button_dock_summary_off">Le bouton garde sa place à l’écran.</string>
     <string name="dictate__interrupted_recording">Interrompu ({time})</string>
     <string name="dictate__transcription_stopped">Arrêté, enregistrement conservé</string>
     <string name="dictate__transcription_stopped_in_history">Arrêté, enregistrement dans l’Historique</string>

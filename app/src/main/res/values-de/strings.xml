@@ -1443,6 +1443,9 @@
     <string name="dictate__floating_button_snap_title">An Kante andocken</string>
     <string name="dictate__floating_button_snap_summary_on">Der Button springt nach dem Ziehen an die nächste Seite.</string>
     <string name="dictate__floating_button_snap_summary_off">Der Button bleibt dort, wo du ihn ablegst.</string>
+    <string name="dictate__floating_button_dock_title">An Tastatur andocken</string>
+    <string name="dictate__floating_button_dock_summary_on">Der Button sitzt an der Oberkante der Tastatur und bewegt sich mit ihr.</string>
+    <string name="dictate__floating_button_dock_summary_off">Der Button bleibt an seinem Platz auf dem Bildschirm.</string>
     <string name="dictate__floating_button_color_title">Buttonfarbe</string>
     <string name="dictate__floating_button_auto_dim_title">Bei Inaktivität ausblenden</string>
     <string name="dictate__floating_button_auto_dim_summary_on">Schrumpft nach ein paar Sekunden zu einem kleinen Punkt; tippen zum Wiederherstellen.</string>

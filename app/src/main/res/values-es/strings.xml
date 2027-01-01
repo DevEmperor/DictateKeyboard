@@ -1375,6 +1375,9 @@
     <string name="dictate__floating_button_snap_summary_off">El botón se queda donde lo sueltes.</string>
     <string name="dictate__floating_button_snap_summary_on">El botón se ajusta al lado más cercano al arrastrarlo.</string>
     <string name="dictate__floating_button_snap_title">Ajustar al borde</string>
+    <string name="dictate__floating_button_dock_title">Acoplar al teclado</string>
+    <string name="dictate__floating_button_dock_summary_on">El botón se coloca en el borde superior del teclado y se mueve con él.</string>
+    <string name="dictate__floating_button_dock_summary_off">El botón se queda en su sitio en la pantalla.</string>
     <string name="dictate__interrupted_recording">Interrumpido ({time})</string>
     <string name="dictate__transcription_stopped">Detenido, grabación guardada</string>
     <string name="dictate__transcription_stopped_in_history">Detenido, grabación en el Historial</string>

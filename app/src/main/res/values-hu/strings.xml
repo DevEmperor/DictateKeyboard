@@ -1390,6 +1390,9 @@
     <string name="dictate__floating_button_snap_summary_off">A gomb ott marad, ahol elengedi.</string>
     <string name="dictate__floating_button_snap_summary_on">Húzás után a gomb a legközelebbi oldalhoz illeszkedik.</string>
     <string name="dictate__floating_button_snap_title">Illesztés a szélhez</string>
+    <string name="dictate__floating_button_dock_title">Rögzítés a billentyűzethez</string>
+    <string name="dictate__floating_button_dock_summary_on">A gomb a billentyűzet felső szélén ül, és vele együtt mozog.</string>
+    <string name="dictate__floating_button_dock_summary_off">A gomb a saját helyén marad a képernyőn.</string>
     <string name="dictate__interrupted_recording">Megszakítva ({time})</string>
     <string name="dictate__transcription_stopped">Leállítva, felvétel megőrizve</string>
     <string name="dictate__transcription_stopped_in_history">Leállítva, felvétel az Előzményekben</string>

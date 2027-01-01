@@ -1374,6 +1374,9 @@
     <string name="dictate__floating_button_snap_summary_off">Düğme bıraktığınız yerde kalır.</string>
     <string name="dictate__floating_button_snap_summary_on">Sürükledikten sonra düğme en yakın kenara yapışır.</string>
     <string name="dictate__floating_button_snap_title">Kenara yapıştır</string>
+    <string name="dictate__floating_button_dock_title">Klavyeye sabitle</string>
+    <string name="dictate__floating_button_dock_summary_on">Düğme klavyenin üst kenarında durur ve onunla birlikte hareket eder.</string>
+    <string name="dictate__floating_button_dock_summary_off">Düğme ekrandaki kendi yerinde kalır.</string>
     <string name="dictate__interrupted_recording">Kesildi ({time})</string>
     <string name="dictate__transcription_stopped">Durduruldu, kayıt saklandı</string>
     <string name="dictate__transcription_stopped_in_history">Durduruldu, kayıt Geçmiş’te</string>

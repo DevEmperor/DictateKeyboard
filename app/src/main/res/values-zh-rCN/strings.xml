@@ -1387,6 +1387,9 @@
     <string name="dictate__floating_button_snap_summary_off">按钮停留在你松开的位置。</string>
     <string name="dictate__floating_button_snap_summary_on">拖动后按钮会吸附到最近的一侧。</string>
     <string name="dictate__floating_button_snap_title">吸附到边缘</string>
+    <string name="dictate__floating_button_dock_title">停靠到键盘</string>
+    <string name="dictate__floating_button_dock_summary_on">按钮位于键盘上边缘，并随键盘移动。</string>
+    <string name="dictate__floating_button_dock_summary_off">按钮保持在屏幕上的原位置。</string>
     <string name="dictate__interrupted_recording">已中断（{time}）</string>
     <string name="dictate__transcription_stopped">已停止，录音已保留</string>
     <string name="dictate__transcription_stopped_in_history">已停止，录音在历史中</string>

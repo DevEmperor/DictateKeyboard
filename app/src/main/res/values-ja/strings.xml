@@ -1328,6 +1328,9 @@
     <string name="dictate__floating_button_snap_summary_off">ボタンは離した場所にとどまります。</string>
     <string name="dictate__floating_button_snap_summary_on">ドラッグ後、ボタンは最も近い端に吸着します。</string>
     <string name="dictate__floating_button_snap_title">端に吸着</string>
+    <string name="dictate__floating_button_dock_title">キーボードに固定</string>
+    <string name="dictate__floating_button_dock_summary_on">ボタンはキーボードの上端に付き、一緒に動きます。</string>
+    <string name="dictate__floating_button_dock_summary_off">ボタンは画面上の元の位置にとどまります。</string>
     <string name="dictate__interrupted_recording">中断されました ({time})</string>
     <string name="dictate__transcription_stopped">停止しました。録音は保持済み</string>
     <string name="dictate__transcription_stopped_in_history">停止しました。録音は履歴にあります</string>

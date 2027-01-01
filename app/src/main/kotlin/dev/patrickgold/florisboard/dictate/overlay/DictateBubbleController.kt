@@ -23,6 +23,7 @@ import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.graphics.RadialGradient
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
@@ -99,7 +100,9 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.math.abs
 import kotlin.math.hypot
+import kotlin.math.roundToInt
 
 /**
  * Owns the floating dictation button (issue #88): a small draggable bubble shown over other apps via a
@@ -245,8 +248,30 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      */
     private var anchorIsPlaced = false
 
+    /**
+     * The keyboard the button is docked to (#541), or null while it is at its own place: docking is off, no
+     * keyboard is on screen, or this one has no edge to sit on (see [BubbleDock.keyboardFrom]).
+     */
+    private var dock: KeyboardBounds? = null
+
+    /** Where on the edge of a keyboard the button sits, the counterpart of [anchor] while there is a [dock]. */
+    private var dockAnchor: BubbleAnchor = BubbleAnchor.DockDefault
+
+    /** Carries the button over when the keyboard under it changes size, opens or closes; see [glideTo]. */
+    private var glideAnim: ValueAnimator? = null
+
+    /** A finger is moving the button. Whatever the keyboard does meanwhile waits for it to let go. */
+    private var dragging = false
+
+    /** How far [frame] was off, as measured on the window itself by [checkFrame]. */
+    private val frameError = Rect()
+    private var frameCorrections = 0
+
+    /** The place that counts right now: on the keyboard's edge while there is one, on the screen otherwise. */
+    private val activeAnchor: BubbleAnchor get() = if (dock != null) dockAnchor else anchor
+
     /** Whether the bubble is currently anchored to the right edge (drives which way the pill expands). */
-    private val anchoredToRight: Boolean get() = anchor.edge == BubbleEdge.RIGHT
+    private val anchoredToRight: Boolean get() = activeAnchor.edge == BubbleEdge.RIGHT
 
     /**
      * Set until the bubble has been placed at its default spot (right edge, vertically centered) once the
@@ -351,6 +376,20 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         scope.launch {
             DictateAccessibilityService.foregroundPackage.collect { pkg -> onForegroundPackageChanged(pkg) }
         }
+        scope.launch {
+            prefs.dictate.floatingButtonDockPosition.asFlow().collect { position ->
+                if (position == dockAnchor) return@collect // filed by the button itself, which may still be snapping
+                dockAnchor = position
+                if (dock != null && !dragging) applyAnchor()
+            }
+        }
+        scope.launch {
+            prefs.dictate.floatingButtonDockToKeyboard.asFlow().collect {
+                service.refreshKeyboard()
+                syncDock()
+            }
+        }
+        scope.launch { DictateAccessibilityService.keyboard.collect { syncDock() } }
         scope.launch { DictateController.stopCountdown.collect { showStopCountdown(it) } }
         scope.launch { DictateController.micSwitched.collect { route -> onMicSwitched(route) } }
         // A handover to another route mid-recording (#411) changes the icon, or takes the button away.
@@ -477,6 +516,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         stopTicker()
         cancelDim()
         snapAnim?.cancel()
+        glideAnim?.cancel()
         hidePromptMenu()
         hide()
         skin?.destroy()
@@ -509,6 +549,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val view = rootView
         if (added && view != null) runCatching { windowManager.removeView(view) }
         added = false
+        // On its way somewhere, or held by a finger that will never let go now: be there when it is shown again.
+        dragging = false
+        if (glideAnim?.isRunning == true) applyAnchor()
         val visual = skin?.root
         if (visualAdded && visual != null) runCatching { windowManager.removeView(visual) }
         visualAdded = false
@@ -844,7 +887,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val bubbleHeight = bubble.height.takeIf { it > 0 } ?: skin?.shapeHeight ?: 0
         val left = leftX()
         plp.x = if (sideIsRight) left + bubble.width - inset - w else left + inset
-        plp.x = plp.x.coerceIn(0, (screenWidth() - w).coerceAtLeast(0))
+        plp.x = plp.x.coerceIn(0, (rightEdge() - w).coerceAtLeast(0))
         val above = blp.y - gap - h
         val isAbove = above >= 0
         plp.y = if (isAbove) above else blp.y + bubbleHeight + gap
@@ -1022,7 +1065,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val y = (blp.y + (bubbleHeight - size) / 2).coerceIn(0, (screenHeight() - size).coerceAtLeast(0))
         val x = BubbleSideButton.slotX(
             slot = slot, sideIsRight = sideIsRight, bubbleLeft = leftX(), bubbleWidth = bubble.width,
-            inset = skin?.visualInset ?: 0, gap = sideButtonGap, size = size, screenWidth = screenWidth(),
+            inset = skin?.visualInset ?: 0, gap = sideButtonGap, size = size, screenWidth = rightEdge(),
         )
         // Asked on every refresh of a button that is already up; most of them change nothing.
         if (micSwitchAdded && mlp.x == x && mlp.y == y) return
@@ -1112,7 +1155,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val (x, y) = MicSwitch.noteOrigin(
             buttonX = mlp.x, buttonY = mlp.y, buttonSize = micSwitchSize,
             noteWidth = note.measuredWidth, noteHeight = note.measuredHeight,
-            gap = sdp(8), screenWidth = screenWidth(), screenHeight = screenHeight(),
+            gap = sdp(8), screenWidth = rightEdge(), screenHeight = screenHeight(),
         )
         lp.x = x
         lp.y = y
@@ -1206,7 +1249,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         // measured to the visible shape the same way so the two never sit at different distances.
         ulp.x = BubbleSideButton.slotX(
             slot = 0, sideIsRight = sideIsRight, bubbleLeft = leftX(), bubbleWidth = bubble.width,
-            inset = skin?.visualInset ?: 0, gap = gap, size = uw, screenWidth = screenWidth(),
+            inset = skin?.visualInset ?: 0, gap = gap, size = uw, screenWidth = rightEdge(),
         )
         if (undoAdded) runCatching { windowManager.updateViewLayout(undo, ulp) }
     }
@@ -1225,7 +1268,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         plp.y = (blp.y + (bubbleHeight - pw) / 2).coerceIn(0, (screenHeight() - pw).coerceAtLeast(0))
         plp.x = BubbleSideButton.slotX(
             slot = slot, sideIsRight = sideIsRight, bubbleLeft = leftX(), bubbleWidth = bubble.width,
-            inset = skin?.visualInset ?: 0, gap = sideButtonGap, size = pw, screenWidth = screenWidth(),
+            inset = skin?.visualInset ?: 0, gap = sideButtonGap, size = pw, screenWidth = rightEdge(),
         )
         if (pauseAdded) runCatching { windowManager.updateViewLayout(pause, plp) }
     }
@@ -1556,7 +1599,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         // Also measured to the visible shape, so the gap looks the same whichever design is on.
         clp.x = BubbleSideButton.slotX(
             slot = 0, sideIsRight = sideIsRight, bubbleLeft = leftX(), bubbleWidth = bubble.width,
-            inset = skin?.visualInset ?: 0, gap = gap, size = cw, screenWidth = screenWidth(),
+            inset = skin?.visualInset ?: 0, gap = gap, size = cw, screenWidth = rightEdge(),
         )
         if (cancelAdded) runCatching { windowManager.updateViewLayout(cancel, clp) }
     }
@@ -1684,6 +1727,13 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         var startY = 0
         var moved = false
         var longPressFired = false
+        var glideStopped = false
+        // The finger is gone: what the keyboard did meanwhile counts now, and a glide it stopped is finished.
+        fun endTouch() {
+            dragging = false
+            syncDock()
+            if (glideStopped && !moved && glideAnim?.isRunning != true) applyAnchor(glide = true)
+        }
         val longPress = Runnable {
             if (!moved) {
                 longPressFired = true
@@ -1700,7 +1750,10 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                     startY = lp.y
                     moved = false
                     longPressFired = false
+                    dragging = true
                     snapAnim?.cancel()
+                    glideStopped = glideAnim?.isRunning == true
+                    glideAnim?.cancel()
                     cancelDim()
                     applyDim(false) // wake the bubble on touch
                     v.postDelayed(longPress, longPressTimeout)
@@ -1714,15 +1767,14 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                         v.removeCallbacks(longPress) // a drag cancels the pending long-press
                     }
                     if (moved) {
-                        val maxX = (screenWidth() - v.width).coerceAtLeast(0)
-                        val maxY = (screenHeight() - v.height).coerceAtLeast(0)
-                        val left = (startLeft + dx.toInt()).coerceIn(0, maxX)
-                        lp.y = (startY + dy.toInt()).coerceIn(0, maxY)
+                        val area = area()
+                        val left = (startLeft + dx.toInt()).coerceIn(area.left, area.left + area.travelX)
+                        lp.y = (startY + dy.toInt()).coerceIn(area.top, area.top + area.travelY)
                         // Turn the row round the instant the bubble's centre crosses the middle, which is
                         // the same instant the cancel button jumps to the other side (#399). Before the new
                         // x is written, since the side is also the wall that x is measured from — and before
                         // the buttons are placed, since mirroring is what decides where their side is.
-                        setSide(left + v.width / 2 >= screenWidth() / 2)
+                        setSide(2 * (left - area.left) >= area.travelX)
                         setLeftX(left)
                         pushBubble()
                         positionSideButtons() // keep the buttons following the bubble
@@ -1739,11 +1791,13 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                         prefs.dictate.floatingButtonSnapToEdge.get() -> snapToEdge()
                     }
                     if (moved) rememberCurrentPosition()
+                    endTouch()
                     scheduleDim() // restart the idle timer after the interaction
                     true
                 }
                 MotionEvent.ACTION_CANCEL -> {
                     v.removeCallbacks(longPress)
+                    endTouch()
                     true
                 }
                 else -> false
@@ -1753,6 +1807,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
 
     /**
      * Gap between the screen edge and the shape the user actually sees when the bubble is parked at a side.
+     * On a keyboard that is the end of its edge, and the gap is small enough to reach the key in its corner.
      *
      * Every caller has to go through here. There used to be two spellings of it — one subtracting the
      * skin's [BubbleSkin.visualInset] and one not — so the same button sat at two different distances
@@ -1760,22 +1815,20 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * change. It is measured to the visible shape, so the glow designs' empty halo does not count as part
      * of the gap.
      */
-    private fun edgeMargin(maxX: Int): Int =
-        (dp(EDGE_MARGIN_DP) - (skin?.visualInset ?: 0)).coerceAtLeast(0).coerceAtMost(maxX / 2)
+    private fun edgeMargin(maxX: Int, docked: Boolean = dock != null): Int =
+        (dp(if (docked) DOCK_MARGIN_DP else EDGE_MARGIN_DP) - (skin?.visualInset ?: 0))
+            .coerceAtLeast(0).coerceAtMost(maxX / 2)
 
     /** Animates the bubble to whichever side edge is nearer, clamping the vertical position on screen. */
     private fun snapToEdge() {
         val lp = params ?: return
-        val v = rootView ?: return
-        val maxX = (screenWidth() - v.width).coerceAtLeast(0)
-        val margin = edgeMargin(maxX)
-        lp.y = lp.y.coerceIn(0, (screenHeight() - v.height).coerceAtLeast(0))
+        if (rootView == null) return
+        val area = area()
+        lp.y = lp.y.coerceIn(area.top, area.top + area.travelY)
         // The drag decided which side; read that off the dropped position before animating towards it.
         // After the clamp, so a drop past the bottom edge is anchored where it lands, not where it went.
         captureAnchor()
-        // The window is measured from the wall it is on, so the resting place is the same number on either
-        // side: the margin.
-        val targetX = margin
+        val targetX = xFromWall(parkedLeft(area))
         snapAnim?.cancel()
         snapAnim = ValueAnimator.ofInt(lp.x, targetX).apply {
             duration = 180
@@ -1786,12 +1839,26 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 positionSideButtons() // let the buttons ride along to the edge
             }
             addListener(object : AnimatorListenerAdapter() {
+                private var cut = false
+
+                // Also followed by an end. Where the button was stopped is nobody's choice, and the place it was
+                // dropped at is filed already.
+                override fun onAnimationCancel(animation: Animator) {
+                    cut = true
+                }
+
                 override fun onAnimationEnd(animation: Animator) {
-                    rememberCurrentPosition() // persist the final snapped position for this app
+                    if (!cut) rememberCurrentPosition() // persist the final snapped position for this app
                 }
             })
             start()
         }
+    }
+
+    /** The left edge of a button parked at the side it is on, on the screen or at that end of a keyboard. */
+    private fun parkedLeft(area: BubbleArea): Int {
+        val margin = edgeMargin(area.travelX)
+        return if (sideIsRight) area.left + area.travelX - margin else area.left + margin
     }
 
     /**
@@ -1806,17 +1873,22 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * at all; the left never needed moving and never juddered.
      *
      * What is left to do is the far end: a snapped bubble is put back at its margin, a free one is kept
-     * from running off the opposite edge of the screen.
+     * from running off the opposite edge of the screen. On a keyboard the height counts as well: a button
+     * that has become larger or smaller sits on the edge in another place.
      */
     private fun repositionForSize() {
         val lp = params ?: return
-        val v = rootView ?: return
-        if (!added) return
-        val maxX = (screenWidth() - v.width).coerceAtLeast(0)
-        val maxY = (screenHeight() - v.height).coerceAtLeast(0)
+        if (rootView == null || !added) return
+        if (glideAnim?.isRunning == true) return // it goes by the same walls, and settles at its end
+        val area = area()
         val snapped = prefs.dictate.floatingButtonSnapToEdge.get()
-        val nx = (if (snapped) edgeMargin(maxX) else lp.x).coerceIn(0, maxX)
-        val ny = lp.y.coerceIn(0, maxY)
+        val left = if (snapped) parkedLeft(area) else leftX().coerceIn(area.left, area.left + area.travelX)
+        val nx = xFromWall(left)
+        val ny = if (dock != null) {
+            area.top + dockAnchor.toY(area.travelY)
+        } else {
+            lp.y.coerceIn(area.top, area.top + area.travelY)
+        }
         if (nx != lp.x || ny != lp.y) {
             lp.x = nx
             lp.y = ny
@@ -1827,24 +1899,23 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     /** Places the bubble at its default spot — right edge with a margin, ~60% up from the bottom — once it
      *  has been measured. Used for the first show; the margin is applied whether or not snap-to-edge is on. */
     private fun applyInitialPlacement() {
-        val lp = params ?: return
         val v = rootView ?: return
         // A position remembered from a previous run beats the default. It was restored before the bubble
         // had a size to place it against, so this is the first moment it can actually be honoured.
-        if (anchorIsPlaced) {
-            applyAnchor()
-            return
+        if (!anchorIsPlaced) {
+            val area = screenArea()
+            // Read the anchor off the spot, rather than the other way round: the default keeps its margin to
+            // the edge, and the margin is a length that only exists once the bubble is measured.
+            anchor = BubbleAnchor.capture(
+                x = area.travelX - edgeMargin(area.travelX, docked = false),
+                // Vertically center the bubble at ~60% up from the bottom edge (≈40% down from the top).
+                y = (screenHeight() * 2 / 5 - v.height / 2).coerceIn(0, area.travelY),
+                maxX = area.travelX,
+                maxY = area.travelY,
+            )
+            anchorIsPlaced = true
         }
-        val maxX = (screenWidth() - v.width).coerceAtLeast(0)
-        val maxY = (screenHeight() - v.height).coerceAtLeast(0)
-        val margin = edgeMargin(maxX)
-        setLeftX((maxX - margin).coerceAtLeast(0))
-        // Vertically center the bubble at ~60% up from the bottom edge (≈40% down from the top).
-        lp.y = (screenHeight() * 2 / 5 - v.height / 2).coerceIn(0, maxY)
-        // Read the anchor off the spot we just placed, rather than the other way round: the default keeps
-        // its margin to the edge, and the margin is a length that only exists once the bubble is measured.
-        captureAnchor()
-        pushBubble()
+        applyAnchor()
     }
 
     /**
@@ -1885,17 +1956,117 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         return Point(dm.widthPixels, dm.heightPixels)
     }
 
-    /** How far the bubble can travel horizontally, i.e. the x of the right edge. */
-    private fun travelX(): Int = (screenWidth() - (rootView?.width ?: 0)).coerceAtLeast(0)
+    /**
+     * The frame the bubble's coordinates are measured in, in pixels of the display: its left and top are their
+     * zero, and its right is the wall a bubble on the right is measured from.
+     *
+     * It decides where a display coordinate ends up, which is what a button docked to a keyboard is placed by
+     * (#541), and it is not the same everywhere. Measured: on a Galaxy A55 the frame starts below the camera
+     * cutout, on an Android 13 without one it is the whole display, status bar and navigation bar included.
+     * Before Android 11 it starts below the status bar. Where a phone does it differently again, [checkFrame]
+     * finds out.
+     */
+    private fun frame(): Rect {
+        val frame = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val metrics = windowManager.currentWindowMetrics
+            val cutout = metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.displayCutout())
+            Rect(
+                cutout.left,
+                cutout.top,
+                metrics.bounds.width() - cutout.right,
+                metrics.bounds.height() - cutout.bottom,
+            )
+        } else {
+            val dm = context.resources.displayMetrics
+            Rect(0, statusBarHeight(), dm.widthPixels, dm.heightPixels)
+        }
+        frame.left += frameError.left
+        frame.top += frameError.top
+        frame.right += frameError.right
+        return frame
+    }
 
-    /** How far the bubble can travel vertically, i.e. the y of the bottom edge. */
-    private fun travelY(): Int = (screenHeight() - (rootView?.height ?: 0)).coerceAtLeast(0)
+    private fun displayHeight(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        windowManager.currentWindowMetrics.bounds.height()
+    } else {
+        context.resources.displayMetrics.heightPixels
+    }
 
-    /** Reads the anchor back out of wherever the window currently sits. */
+    @SuppressLint("InternalInsetResource", "DiscouragedApi") // only below Android 11, which has insets for it
+    private fun statusBarHeight(): Int {
+        val id = context.resources.getIdentifier("status_bar_height", "dimen", "android")
+        return if (id != 0) context.resources.getDimensionPixelSize(id) else 0
+    }
+
+    /** The part of the display no system bar and no cutout takes, in the coordinates of [frame]. */
+    private fun safeArea(frame: Rect): Rect {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return Rect(0, 0, frame.width(), frame.height())
+        val metrics = windowManager.currentWindowMetrics
+        val insets = metrics.windowInsets.getInsetsIgnoringVisibility(
+            WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()
+        )
+        return Rect(
+            insets.left - frame.left,
+            insets.top - frame.top,
+            metrics.bounds.width() - insets.right - frame.left,
+            metrics.bounds.height() - insets.bottom - frame.top,
+        )
+    }
+
+    /** How far right anything may go. Not [screenWidth], which is a width, where a navigation bar is on the left. */
+    private fun rightEdge(): Int = safeArea(frame()).right
+
+    /** The bubble's size. The shape's own until the window has been laid out for the first time. */
+    private fun bubbleWidth(): Int = rootView?.width?.takeIf { it > 0 } ?: skin?.shapeWidth ?: 0
+
+    private fun bubbleHeight(): Int = rootView?.height?.takeIf { it > 0 } ?: skin?.shapeHeight ?: 0
+
+    /**
+     * The width of a bubble that has nothing to show, which for every design is its height; only the pill is
+     * ever wider. Anchors are about this one. An open pill has grown away from its wall, so the gap to that
+     * wall is the same for both, while the share of the way is not: read off the open pill, or applied to it,
+     * it would put the closed one somewhere else.
+     */
+    private fun restingWidth(): Int = bubbleHeight()
+
+    /** Where the bubble can go right now: along the edge of the keyboard it is docked to, or anywhere. */
+    private fun area(width: Int = bubbleWidth()): BubbleArea = dock?.let { dockArea(it, width) } ?: screenArea(width)
+
+    private fun screenArea(width: Int = bubbleWidth()): BubbleArea = BubbleArea(
+        left = safeArea(frame()).left.coerceAtLeast(0),
+        top = 0,
+        travelX = (screenWidth() - width).coerceAtLeast(0),
+        travelY = (screenHeight() - bubbleHeight()).coerceAtLeast(0),
+    )
+
+    private fun dockArea(keyboard: KeyboardBounds, width: Int): BubbleArea {
+        val frame = frame()
+        val safe = safeArea(frame)
+        return BubbleDock.area(
+            left = keyboard.left - frame.left,
+            top = keyboard.top - frame.top,
+            right = keyboard.right - frame.left,
+            bubbleWidth = width,
+            bubbleHeight = bubbleHeight(),
+            inset = skin?.visualInset ?: 0,
+            gap = dp(DOCK_GAP_DP),
+            maxX = (safe.right - width).coerceAtLeast(0),
+            maxY = (safe.bottom - bubbleHeight()).coerceAtLeast(0),
+        )
+    }
+
+    /** Reads the anchor that counts right now back out of wherever the window currently sits. */
     private fun captureAnchor() {
         val lp = params ?: return
-        anchor = BubbleAnchor.capture(leftX(), lp.y, travelX(), travelY())
-        anchorIsPlaced = true
+        val area = area(restingWidth())
+        val left = xFromWall(lp.x, restingWidth())
+        val here = BubbleAnchor.capture(left - area.left, lp.y - area.top, area.travelX, area.travelY)
+        if (dock != null) {
+            dockAnchor = here
+        } else {
+            anchor = here
+            anchorIsPlaced = true
+        }
         syncSkinToAnchor()
     }
 
@@ -1933,18 +2104,18 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      *
      * The controller keeps thinking in left edges — the anchor, the drag and the side buttons all do —
      * and only the params speak in gaps to the wall. [bubbleXFromWall] translates, and is its own inverse,
-     * so [setLeftX] is the same conversion the other way round.
+     * so [setLeftX] is the same conversion the other way round. The wall is the one of [frame]: a navigation
+     * bar at the side takes room from the bubble, but the window is measured from behind it.
      */
-    private fun leftX(): Int {
-        val lp = params ?: return 0
-        return bubbleXFromWall(lp.x, rootView?.width ?: 0, screenWidth(), sideIsRight)
-    }
+    private fun leftX(): Int = params?.let { xFromWall(it.x) } ?: 0
 
     /** Writes a left edge into the params in the terms of the wall they measure from; not pushed to the window. */
     private fun setLeftX(left: Int) {
-        val lp = params ?: return
-        lp.x = bubbleXFromWall(left, rootView?.width ?: 0, screenWidth(), sideIsRight)
+        params?.x = xFromWall(left)
     }
+
+    private fun xFromWall(x: Int, width: Int = bubbleWidth()): Int =
+        bubbleXFromWall(x, width, frame().width(), sideIsRight)
 
     /** Pushes the touch window's params to the window manager, and moves the canvas with it. */
     private fun pushBubble() {
@@ -2033,8 +2204,8 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
 
     /**
      * Tells the skin which wall the bubble is parked at, so a design that grows can grow the right way
-     * (#399). Called from every place the anchor is set — read back off the screen, or restored for an
-     * app — and once for each freshly built skin, which is the whole of it: nothing else assigns [anchor].
+     * (#399). Called wherever the anchor is read back off the screen or put into effect, and once for each
+     * freshly built skin.
      */
     private fun syncSkinToAnchor() {
         setSide(anchoredToRight)
@@ -2047,13 +2218,22 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * geometry is in flux — a hinge delivers several configuration changes for one movement — and an
      * apply that also captured would fold each intermediate state into the anchor and walk the bubble
      * across the screen.
+     *
+     * With [glide] a button that is on screen is carried over instead of jumping.
      */
-    private fun applyAnchor() {
+    private fun applyAnchor(glide: Boolean = false) {
         val lp = params ?: return
-        val maxX = travelX()
-        val maxY = travelY()
-        val nx = anchor.toX(maxX, edgeMargin(maxX), prefs.dictate.floatingButtonSnapToEdge.get())
-        val ny = anchor.toY(maxY)
+        glideAnim?.cancel()
+        syncSkinToAnchor()
+        val area = area(restingWidth())
+        val place = activeAnchor
+        val snapped = prefs.dictate.floatingButtonSnapToEdge.get()
+        val restingLeft = area.left + place.toX(area.travelX, edgeMargin(area.travelX), snapped)
+        // The gap to the wall, which an open pill keeps; then held on the screen or the edge as wide as it is.
+        val room = area()
+        val left = xFromWall(xFromWall(restingLeft, restingWidth())).coerceIn(room.left, room.left + room.travelX)
+        val nx = xFromWall(left)
+        val ny = area.top + place.toY(area.travelY)
         // The only way to observe where the bubble ended up without guessing at a screenshot. Debug builds
         // only; flog compiles out of a release.
         flogDebug {
@@ -2062,15 +2242,87 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
             } else {
                 "?"
             }
-            "Bubble anchor ${anchor.edge} x=${anchor.xFraction} y=${anchor.yFraction} " +
-                "-> ($nx, $ny) travel ${maxX}x$maxY in frame ${screenWidth()}x${screenHeight()} " +
-                "of display $display"
+            "Bubble anchor ${place.edge} x=${place.xFraction} y=${place.yFraction} -> (${xFromWall(nx)}, $ny) " +
+                "in $area, frame ${frame()} of display $display, docked to $dock"
         }
-        if (nx == leftX() && ny == lp.y) return
-        setLeftX(nx)
+        if (dock != null) rootView?.let {
+            it.removeCallbacks(frameCheck)
+            it.postDelayed(frameCheck, FRAME_CHECK_MS)
+        }
+        if (nx == lp.x && ny == lp.y) return
+        if (glide && added && !needsInitialPlacement) {
+            glideTo(nx, ny)
+            return
+        }
+        lp.x = nx
         lp.y = ny
         pushBubble()
         positionSideButtons()
+    }
+
+    /** Carries the button to ([x], [y]), which are the window's own numbers, so x is the gap to its wall. */
+    private fun glideTo(x: Int, y: Int) {
+        val lp = params ?: return
+        snapAnim?.cancel()
+        val fromX = lp.x
+        val fromY = lp.y
+        glideAnim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = GLIDE_MS
+            interpolator = DecelerateInterpolator()
+            addUpdateListener {
+                lp.x = fromX + ((x - fromX) * it.animatedFraction).roundToInt()
+                lp.y = fromY + ((y - fromY) * it.animatedFraction).roundToInt()
+                pushBubble()
+                positionSideButtons()
+            }
+            start()
+        }
+    }
+
+    // --- Docked to the keyboard (#541) -----------------------------------------------------------
+
+    /** The size of the display [dock] was found on. A keyboard from before a rotation says nothing any more. */
+    private var dockScreen = Point()
+
+    /** Takes over what the service last reported about the keyboard, and moves the button there or back. */
+    private fun syncDock() {
+        if (dragging) return
+        val reported = DictateAccessibilityService.keyboard.value
+            .takeIf { prefs.dictate.floatingButtonDockToKeyboard.get() }
+        val screen = screenSize()
+        val before = dock.takeIf { screen == dockScreen }
+        val now = BubbleDock.keyboardFrom(reported, before, displayHeight())
+        dockScreen = screen
+        if (now == dock) return
+        dock = now
+        applyAnchor(glide = true)
+    }
+
+    private val frameCheck = Runnable { checkFrame() }
+
+    /**
+     * Makes sure that [frame] is right about where the window's coordinates begin, by asking the window where
+     * it has landed once it has come to rest. Parked at the side of a screen nobody sees such an error, but on
+     * the edge of a keyboard it would be a button that hangs in the air by the height of a status bar.
+     */
+    private fun checkFrame() {
+        val v = rootView ?: return
+        val lp = params ?: return
+        if (!added || dragging || dock == null) return
+        if (glideAnim?.isRunning == true || snapAnim?.isRunning == true || v.width != lp.width) return
+        val at = IntArray(2)
+        v.getLocationOnScreen(at)
+        val frame = frame()
+        val offX = at[0] - (frame.left + leftX())
+        val offY = at[1] - (frame.top + lp.y)
+        if (abs(offX) <= 1 && abs(offY) <= 1) return
+        // A screen still on its way to another shape can give a wrong answer, which the next check takes back.
+        // One that never agrees must not have the button chasing it.
+        if (++frameCorrections > MAX_FRAME_CORRECTIONS) return
+        flogDebug { "Bubble frame $frame is off by ($offX, $offY)" }
+        if (sideIsRight) frameError.right += offX else frameError.left += offX
+        frameError.top += offY
+        applyAnchor(glide = true)
     }
 
     /**
@@ -2086,6 +2338,8 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * is filed under a package, not whether the bubble is allowed to stay on screen.
      */
     fun onScreenGeometryChanged() {
+        frameError.setEmpty()
+        frameCorrections = 0
         applyAnchor()
         // The metrics can still describe the old screen when the callback arrives. One trip through the
         // view's own queue lands after the window has been laid out again; applying twice costs nothing
@@ -2099,13 +2353,13 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
             currentPackage = pkg
             return
         }
-        rememberCurrentPosition()
+        // Only a button at its own place says where that is, not one on a keyboard or on its way back from it.
+        if (dock == null && glideAnim?.isRunning != true) rememberCurrentPosition()
         currentPackage = pkg
         val saved = pkg?.let { prefs.dictate.floatingButtonPositions.get().toMap()[it] } ?: return
         anchor = saved
         anchorIsPlaced = true
-        syncSkinToAnchor()
-        applyAnchor()
+        if (dock == null) applyAnchor()
     }
 
     /**
@@ -2119,10 +2373,17 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * connected long before the preference store has finished loading — at boot, for instance — and a
      * position for a bubble that has never been on screen would only overwrite the real ones with a
      * default.
+     *
+     * A place on the keyboard's edge is filed once for all apps: it is the same keyboard in all of them.
      */
     private fun rememberCurrentPosition() {
         if (needsInitialPlacement) return
         captureAnchor()
+        if (dock != null) {
+            val position = dockAnchor
+            scope.launch { prefs.dictate.floatingButtonDockPosition.set(position) }
+            return
+        }
         if (!prefs.dictate.floatingButtonRememberPosition.get()) return
         val pkg = currentPackage ?: return
         val stored = prefs.dictate.floatingButtonPositions.get().toMap()
@@ -3567,6 +3828,16 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
          * system had shoved aside rather than something placed there.
          */
         private const val EDGE_MARGIN_DP = 16
+
+        /** The same gap to the end of a keyboard's edge, and how far off the edge itself a docked button sits. */
+        private const val DOCK_MARGIN_DP = 4
+        private const val DOCK_GAP_DP = 2
+
+        private const val GLIDE_MS = 160L
+
+        /** When [checkFrame] looks: past the glide, and past the window manager's answer to its last step. */
+        private const val FRAME_CHECK_MS = 400L
+        private const val MAX_FRAME_CORRECTIONS = 4
 
         /** How much of the screen the hold menu may take before its rows wrap / it scrolls (#408). */
         private const val MENU_MAX_WIDTH = 0.8f

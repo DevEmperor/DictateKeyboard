@@ -1968,6 +1968,9 @@
     <string name="dictate__floating_button_snap_title" comment="Toggle: snap the floating button to the screen edge after dragging">貼齊邊緣</string>
     <string name="dictate__floating_button_snap_summary_on" comment="Summary when edge-snapping is on">拖曳後按鈕會自動貼齊到最近的一側螢幕邊緣。</string>
     <string name="dictate__floating_button_snap_summary_off" comment="Summary when edge-snapping is off">按鈕會停留在你放開的位置。</string>
+    <string name="dictate__floating_button_dock_title" comment="Toggle: the floating button sits on the top edge of whatever keyboard is open, instead of at its own place on the screen">停靠在鍵盤上</string>
+    <string name="dictate__floating_button_dock_summary_on" comment="Summary when docking to the keyboard is on">按鈕會停在鍵盤上緣，並隨鍵盤移動。</string>
+    <string name="dictate__floating_button_dock_summary_off" comment="Summary when docking to the keyboard is off">按鈕會留在螢幕上的原位置。</string>
     <string name="dictate__floating_button_color_title" comment="Title of the floating-button color picker">按鈕顏色</string>
     <string name="dictate__floating_button_auto_dim_title" comment="Toggle: fade the floating button to a dot when idle">閒置時淡化縮小</string>
     <string name="dictate__floating_button_auto_dim_summary_on" comment="Summary when idle-fade is on">幾秒未操作後會縮小成小圓點；點一下即可恢復。</string>

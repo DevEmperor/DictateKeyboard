@@ -1976,6 +1976,9 @@
     <string name="dictate__floating_button_snap_title" comment="Toggle: snap the floating button to the screen edge after dragging">Snap to edge</string>
     <string name="dictate__floating_button_snap_summary_on" comment="Summary when edge-snapping is on">The button snaps to the nearest side after you drag it.</string>
     <string name="dictate__floating_button_snap_summary_off" comment="Summary when edge-snapping is off">The button stays wherever you drop it.</string>
+    <string name="dictate__floating_button_dock_title" comment="Toggle: the floating button sits on the top edge of whatever keyboard is open, instead of at its own place on the screen">Dock to keyboard</string>
+    <string name="dictate__floating_button_dock_summary_on" comment="Summary when docking to the keyboard is on">The button sits on the top edge of the keyboard and moves with it.</string>
+    <string name="dictate__floating_button_dock_summary_off" comment="Summary when docking to the keyboard is off">The button keeps its own place on the screen.</string>
     <string name="dictate__floating_button_color_title" comment="Title of the floating-button color picker">Button color</string>
     <string name="dictate__floating_button_auto_dim_title" comment="Toggle: fade the floating button to a dot when idle">Fade when idle</string>
     <string name="dictate__floating_button_auto_dim_summary_on" comment="Summary when idle-fade is on">Shrinks to a small dot after a few seconds; tap to restore.</string>

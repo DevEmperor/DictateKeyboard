@@ -1409,6 +1409,9 @@
     <string name="dictate__floating_button_snap_summary_off">Przycisk zostaje tam, gdzie go upuścisz.</string>
     <string name="dictate__floating_button_snap_summary_on">Po przeciągnięciu przycisk przyczepia się do najbliższej krawędzi.</string>
     <string name="dictate__floating_button_snap_title">Przyciągaj do krawędzi</string>
+    <string name="dictate__floating_button_dock_title">Dokuj do klawiatury</string>
+    <string name="dictate__floating_button_dock_summary_on">Przycisk znajduje się na górnej krawędzi klawiatury i porusza się razem z nią.</string>
+    <string name="dictate__floating_button_dock_summary_off">Przycisk pozostaje na swoim miejscu na ekranie.</string>
     <string name="dictate__interrupted_recording">Przerwano ({time})</string>
     <string name="dictate__transcription_stopped">Zatrzymano, nagranie zachowane</string>
     <string name="dictate__transcription_stopped_in_history">Zatrzymano, nagranie jest w Historii</string>

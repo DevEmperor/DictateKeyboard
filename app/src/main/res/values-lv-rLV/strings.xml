@@ -1340,6 +1340,9 @@
     <string name="dictate__floating_button_snap_summary_off">Poga paliek tur, kur to atlaižat.</string>
     <string name="dictate__floating_button_snap_summary_on">Pēc vilkšanas poga pieķeras tuvākajai malai.</string>
     <string name="dictate__floating_button_snap_title">Pieķerties malai</string>
+    <string name="dictate__floating_button_dock_title">Piestiprināt tastatūrai</string>
+    <string name="dictate__floating_button_dock_summary_on">Poga atrodas pie tastatūras augšmalas un pārvietojas kopā ar to.</string>
+    <string name="dictate__floating_button_dock_summary_off">Poga paliek savā vietā ekrānā.</string>
     <string name="dictate__interrupted_recording">Pārtraukts ({time})</string>
     <string name="dictate__transcription_stopped">Apturēts, ieraksts saglabāts</string>
     <string name="dictate__transcription_stopped_in_history">Apturēts, ieraksts ir Vēsturē</string>

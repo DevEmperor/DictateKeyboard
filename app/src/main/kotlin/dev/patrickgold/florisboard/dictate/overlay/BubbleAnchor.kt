@@ -10,7 +10,10 @@
 
 package dev.patrickgold.florisboard.dictate.overlay
 
+import dev.patrickgold.florisboard.lib.devtools.flogError
+import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import kotlin.math.roundToInt
 
 /** Which side of the screen the bubble is parked at. */
@@ -99,6 +102,19 @@ data class BubbleAnchor(
         return (yFraction * maxY).roundToInt().coerceIn(0, maxY.coerceAtLeast(0))
     }
 
+    object Serializer : PreferenceSerializer<BubbleAnchor> {
+        override fun serialize(value: BubbleAnchor): String = Json.encodeToString(value)
+
+        override fun deserialize(value: String): BubbleAnchor? {
+            return try {
+                Json.decodeFromString<BubbleAnchor>(value)
+            } catch (e: Throwable) {
+                flogError { "Failed to deserialize BubbleAnchor: ${e.message}" }
+                null
+            }
+        }
+    }
+
     companion object {
         /**
          * Reads the anchor back out of a placement that has just been made by hand.
@@ -130,6 +146,13 @@ data class BubbleAnchor(
          * change arriving in that window puts the bubble where it was going to go anyway.
          */
         val Default = BubbleAnchor(BubbleEdge.RIGHT, xFraction = 1f, yFraction = 0.4f)
+
+        /**
+         * Where a button docked to the keyboard sits until it is dragged (issue #541): at the right end, just
+         * below the edge. Most keyboards have a toolbar there, often with a microphone in that very corner.
+         * Above the edge it would stand on the send button of every messenger.
+         */
+        val DockDefault = BubbleAnchor(BubbleEdge.RIGHT, xFraction = 1f, yFraction = 1f)
 
         /**
          * A position as a share of the room it had to move in. A screen with no room left (the bubble is

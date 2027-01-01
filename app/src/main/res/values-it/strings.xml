@@ -1188,6 +1188,9 @@
     <string name="dictate__floating_button_snap_summary_off">Il pulsante resta dove lo lasci.</string>
     <string name="dictate__floating_button_snap_summary_on">Il pulsante si aggancia al lato più vicino dopo averlo trascinato.</string>
     <string name="dictate__floating_button_snap_title">Aggancia al bordo</string>
+    <string name="dictate__floating_button_dock_title">Aggancia alla tastiera</string>
+    <string name="dictate__floating_button_dock_summary_on">Il pulsante sta sul bordo superiore della tastiera e si muove con essa.</string>
+    <string name="dictate__floating_button_dock_summary_off">Il pulsante resta al suo posto sullo schermo.</string>
     <string name="dictate__interrupted_recording">Interrotto ({time})</string>
     <string name="dictate__transcription_stopped">Fermato, registrazione conservata</string>
     <string name="dictate__transcription_stopped_in_history">Fermato, registrazione in Cronologia</string>

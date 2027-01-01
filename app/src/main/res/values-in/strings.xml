@@ -1348,6 +1348,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__floating_button_snap_summary_off">Tombol tetap di tempat Anda melepaskannya.</string>
     <string name="dictate__floating_button_snap_summary_on">Tombol menempel ke sisi terdekat setelah Anda menyeretnya.</string>
     <string name="dictate__floating_button_snap_title">Tempel ke tepi</string>
+    <string name="dictate__floating_button_dock_title">Tempelkan ke keyboard</string>
+    <string name="dictate__floating_button_dock_summary_on">Tombol berada di tepi atas keyboard dan bergerak bersamanya.</string>
+    <string name="dictate__floating_button_dock_summary_off">Tombol tetap di tempatnya di layar.</string>
     <string name="dictate__interrupted_recording">Terputus ({time})</string>
     <string name="dictate__transcription_stopped">Dihentikan, rekaman disimpan</string>
     <string name="dictate__transcription_stopped_in_history">Dihentikan, rekaman ada di Riwayat</string>

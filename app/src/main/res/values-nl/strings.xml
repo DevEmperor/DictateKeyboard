@@ -1301,6 +1301,9 @@
     <string name="dictate__floating_button_snap_summary_off">De knop blijft waar je hem loslaat.</string>
     <string name="dictate__floating_button_snap_summary_on">De knop klikt na het slepen vast aan de dichtstbijzijnde zijde.</string>
     <string name="dictate__floating_button_snap_title">Aan rand vastklikken</string>
+    <string name="dictate__floating_button_dock_title">Aan toetsenbord vastmaken</string>
+    <string name="dictate__floating_button_dock_summary_on">De knop zit op de bovenrand van het toetsenbord en beweegt mee.</string>
+    <string name="dictate__floating_button_dock_summary_off">De knop blijft op zijn eigen plek op het scherm.</string>
     <string name="dictate__interrupted_recording">Onderbroken ({time})</string>
     <string name="dictate__transcription_stopped">Gestopt, opname bewaard</string>
     <string name="dictate__transcription_stopped_in_history">Gestopt, opname staat in Geschiedenis</string>

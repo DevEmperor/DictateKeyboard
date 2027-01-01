@@ -39,6 +39,7 @@ import dev.patrickgold.florisboard.dictate.DictateReasoningEffort
 import dev.patrickgold.florisboard.dictate.data.mappings.DictateMappings
 import dev.patrickgold.florisboard.dictate.gif.GifContentFilter
 import dev.patrickgold.florisboard.dictate.gif.GifHistory
+import dev.patrickgold.florisboard.dictate.overlay.BubbleAnchor
 import dev.patrickgold.florisboard.dictate.overlay.BubbleAnchors
 import dev.patrickgold.florisboard.dictate.overlay.BubbleApps
 import dev.patrickgold.florisboard.dictate.provider.DictateProxyType
@@ -628,6 +629,18 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "dictate__floating_button_positions",
             default = BubbleAnchors.Empty,
             serializer = BubbleAnchors.Serializer,
+        )
+        // While a keyboard is on screen, the button sits on its top edge and goes where that goes (issue
+        // #541). Without one it is back at its own place.
+        val floatingButtonDockToKeyboard = boolean(
+            key = "dictate__floating_button_dock_to_keyboard",
+            default = false,
+        )
+        // Where on that edge: one place for all apps, since the keyboard is the same one in all of them.
+        val floatingButtonDockPosition = custom(
+            key = "dictate__floating_button_dock_position",
+            default = BubbleAnchor.DockDefault,
+            serializer = BubbleAnchor.Serializer,
         )
         // Which apps the button may appear over (issue #392). ALL by default, so the setting changes
         // nothing until someone opens it. Note the load order: the accessibility service can connect

@@ -1394,6 +1394,9 @@
     <string name="dictate__floating_button_snap_summary_off">Бутонът остава там, където го пуснете.</string>
     <string name="dictate__floating_button_snap_summary_on">След плъзгане бутонът прилепва към най-близката страна.</string>
     <string name="dictate__floating_button_snap_title">Прилепване към ръба</string>
+    <string name="dictate__floating_button_dock_title">Закачане към клавиатурата</string>
+    <string name="dictate__floating_button_dock_summary_on">Бутонът стои на горния ръб на клавиатурата и се движи с нея.</string>
+    <string name="dictate__floating_button_dock_summary_off">Бутонът остава на своето място на екрана.</string>
     <string name="dictate__interrupted_recording">Прекъснато ({time})</string>
     <string name="dictate__transcription_stopped">Спряно, записът е запазен</string>
     <string name="dictate__transcription_stopped_in_history">Спряно, записът е в История</string>
