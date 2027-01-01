@@ -222,6 +222,15 @@ class ImeDictationSink(context: Context) : DictationSink {
         }
     }
 
+    /**
+     * Takes back [left], the live text an interrupted dictation left in the app's field. Stricter than
+     * [clearDictationPreview]: the keyboard was closed in between and this may be another field, so one that
+     * cannot be read is left alone.
+     */
+    suspend fun takeBackLeftText(left: String) {
+        if (field() == null) editorInstance.deleteLeftText(left)
+    }
+
     override fun holdsPreview(prevText: String): Boolean {
         if (prevText.isEmpty()) return true
         return when (val surface = activePreview ?: field()?.let { PreviewSurface.Field(it) } ?: PreviewSurface.App) {
