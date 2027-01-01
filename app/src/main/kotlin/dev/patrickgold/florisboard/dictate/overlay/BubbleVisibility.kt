@@ -96,6 +96,25 @@ object BubbleVisibility {
         allowedInApp
 
     /**
+     * Whether a text field is all that keeps the button on screen.
+     *
+     * Then somebody has to look now and then whether the field is still there, because nothing announces that it is
+     * gone. An app that has all its screens in one window can take a chat away and put the list of chats in its place,
+     * and no focus, click or window event comes of it: the list of a Telegram client kept the button of the chat one
+     * had just left.
+     *
+     * With a keyboard on screen there is no need to look. It is reason enough to be there, its closing is an event, and
+     * it is when people type, which is no time for asking the app questions (#222). Work in flight keeps the button
+     * whether there is a field or not.
+     */
+    fun restsOnField(
+        shown: Boolean,
+        focused: Boolean,
+        keyboardShown: Boolean,
+        state: DictateController.UiState,
+    ): Boolean = shown && focused && !keyboardShown && !pinsBubble(state)
+
+    /**
      * Whether the button has to report a dictation that has just ended in [state], an error or a notice.
      * It has no text of its own, so it reports with a toast.
      *

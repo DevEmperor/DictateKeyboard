@@ -173,6 +173,38 @@ class BubbleVisibilityTest {
         keyboardShown: Boolean = false,
     ) = BubbleVisibility.reportsEnd(state, previous, startedHere, wasShown, keyboardShown)
 
+    private fun restsOnField(
+        shown: Boolean = true,
+        focused: Boolean = true,
+        keyboardShown: Boolean = false,
+        state: DictateController.UiState = DictateController.UiState.Idle,
+    ) = BubbleVisibility.restsOnField(shown, focused, keyboardShown, state)
+
+    /** Nothing tells when such a field is gone, so these are the cases in which it has to be looked for. */
+    @Test
+    fun `a button up for a field alone rests on that field`() {
+        assertTrue(restsOnField())
+        // What is merely offered does not keep the button there, so the field is still all it has.
+        for (state in listOf(nudge, interrupted, failed)) assertTrue(restsOnField(state = state), "$state")
+    }
+
+    /** While a keyboard is up people type, and every look is a question to the app they type into. */
+    @Test
+    fun `with a keyboard on screen nobody has to look for the field`() {
+        assertFalse(restsOnField(keyboardShown = true))
+    }
+
+    @Test
+    fun `work in flight does not rest on a field`() {
+        for (state in listOf(recording, transcribing, rewording)) assertFalse(restsOnField(state = state), "$state")
+    }
+
+    @Test
+    fun `a button that is not there or has no field rests on none`() {
+        assertFalse(restsOnField(shown = false))
+        assertFalse(restsOnField(focused = false))
+    }
+
     /**
      * The case from #437: a dictation started in the keyboard, the user left for another app while it was
      * sent, and the button showed the spinner. The failure used to end in silence, because only a dictation
