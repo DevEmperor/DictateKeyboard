@@ -24,6 +24,8 @@ import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.content.res.Configuration
 import android.graphics.Rect
+import android.graphics.Region
+import android.graphics.RegionIterator
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
@@ -302,12 +304,23 @@ class DictateAccessibilityService : AccessibilityService() {
      * the keyboard claims for touches, so the transparent part most keyboards have above their keys is not in it.
      */
     private fun boundsOf(imeWindows: List<AccessibilityWindowInfo>): KeyboardBounds? = imeWindows
-        .map { window -> window to Rect().also { window.getBoundsInScreen(it) } }
-        .filter { (_, bounds) -> !bounds.isEmpty }
-        .minByOrNull { (window, _) -> window.layer }
-        ?.let { (window, bounds) ->
-            KeyboardBounds(window.id, bounds.left, bounds.top, bounds.right, bounds.bottom)
+        .mapNotNull { window -> window.keyboardBounds()?.let { window.layer to it } }
+        .minByOrNull { (layer, _) -> layer }
+        ?.second
+
+    /** What the window takes touches in: part by part where Android tells, or else all of it in one rectangle. */
+    private fun AccessibilityWindowInfo.keyboardBounds(): KeyboardBounds? {
+        val windowId = id
+        val rect = Rect()
+        fun Rect.toBounds() = KeyboardBounds(windowId, left, top, right, bottom)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val rects = RegionIterator(Region().also { getRegionInScreen(it) })
+            val parts = generateSequence { if (rects.next(rect)) rect.toBounds() else null }.toList()
+            KeyboardBounds.of(parts)?.let { return it }
         }
+        getBoundsInScreen(rect)
+        return if (rect.isEmpty) null else rect.toBounds()
+    }
 
     /**
      * Keeps [keyboard] up to date on the window changes that cannot move the focus and are not looked at

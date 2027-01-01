@@ -12,6 +12,7 @@ package dev.patrickgold.florisboard.dictate.overlay
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -91,6 +92,130 @@ class BubbleDockTest {
     fun `a window without an extent is nothing to dock to`() {
         assertNull(BubbleDock.keyboardFrom(gboard.copy(bottom = 1430), current = null, screenHeight = 2340))
         assertNull(BubbleDock.keyboardFrom(gboard.copy(right = 0), current = null, screenHeight = 2340))
+    }
+
+    // --- What belongs to it ----------------------------------------------------------------------
+
+    /**
+     * What Gboard's window takes touches in while it floats on Android 15: itself, and the strip at the bottom of the
+     * screen with the navigation handle. The two together are as wide as the screen.
+     */
+    @Test
+    fun `the strip for the navigation is no part of a floating keyboard`() {
+        val floating = KeyboardBounds(windowId = 7, left = 103, top = 1392, right = 1080, bottom = 2169)
+        val navigation = KeyboardBounds(windowId = 7, left = 0, top = 2337, right = 1080, bottom = 2400)
+
+        assertEquals(floating, KeyboardBounds.of(listOf(floating, navigation)))
+    }
+
+    /** A hint over the keys widens the window upwards, and the button is not to lie on the hint. */
+    @Test
+    fun `parts that touch are one keyboard`() {
+        val hint = KeyboardBounds(windowId = 7, left = 660, top = 1396, right = 1072, bottom = 1500)
+        val tip = KeyboardBounds(windowId = 7, left = 990, top = 1500, right = 1050, bottom = 1517)
+        val keys = KeyboardBounds(windowId = 7, left = 0, top = 1517, right = 1080, bottom = 2400)
+
+        assertEquals(keys.copy(top = 1396), KeyboardBounds.of(listOf(hint, tip, keys)))
+        assertEquals(keys, KeyboardBounds.of(listOf(keys)))
+        assertNull(KeyboardBounds.of(emptyList()))
+    }
+
+    /** A strip along the side of the screen is taller than the keys, and still not where the button belongs. */
+    @Test
+    fun `a part away from the keys does not move the edge`() {
+        val strip = KeyboardBounds(windowId = 7, left = 1060, top = 63, right = 1080, bottom = 1400)
+        val keys = KeyboardBounds(windowId = 7, left = 0, top = 1517, right = 1080, bottom = 2400)
+
+        assertEquals(keys, KeyboardBounds.of(listOf(strip, keys)))
+    }
+
+    // --- Sliding in and out ----------------------------------------------------------------------
+
+    private fun fold(top: Int, height: Int = 879, windowId: Int = 7) =
+        KeyboardBounds(windowId, left = 0, top = top, right = 1080, bottom = top + height)
+
+    /** What [KeyboardSlide] makes of each report in turn. */
+    private fun KeyboardSlide.placesFor(vararg reports: KeyboardBounds?, displayHeight: Int = 2520) =
+        reports.map { see(it, displayHeight); keyboard }
+
+    /** Gboard on a 2400 px display: reported at full height all the way up, its lower part below the display. */
+    @Test
+    fun `a keyboard sliding in counts as if it were in its place`() {
+        val slide = KeyboardSlide()
+        val places = slide.placesFor(
+            fold(2362, 883), fold(1684, 883), fold(1565, 883), fold(1518, 883),
+            displayHeight = 2400,
+        )
+
+        assertEquals(List(4) { fold(1517, 883) }, places)
+        assertFalse(slide.see(fold(1517, 883), displayHeight = 2400), "it has arrived")
+        assertEquals(fold(1517, 883), slide.keyboard)
+    }
+
+    /** As recorded: Samsung's rests 150 px above the bottom, and is gone for a moment before it slides in. */
+    @Test
+    fun `a keyboard seen before goes straight to where it stood the last time`() {
+        val slide = KeyboardSlide()
+        slide.placesFor(fold(1491), null)
+
+        val places = slide.placesFor(fold(2482), null, fold(1670), fold(1635), fold(1491))
+
+        assertEquals(List(5) { fold(1491) }, places)
+    }
+
+    /** A keyboard gets a new window with every start, and must still be found again by its place. */
+    @Test
+    fun `the place is kept for the same keyboard in a new window`() {
+        val slide = KeyboardSlide()
+        slide.placesFor(fold(1491), null)
+
+        assertEquals(listOf<KeyboardBounds?>(fold(1491, windowId = 8)), slide.placesFor(fold(1800, windowId = 8)))
+    }
+
+    @Test
+    fun `a keyboard that has stood there and is gone is closed`() {
+        val slide = KeyboardSlide()
+
+        assertEquals(listOf(fold(1491), fold(1491), null), slide.placesFor(fold(1491), fold(2494), null))
+        assertFalse(slide.see(null, 2520), "nothing left to wait for")
+    }
+
+    /** It was opened and closed again before it was up. */
+    @Test
+    fun `a keyboard that stays away is closed after all`() {
+        val slide = KeyboardSlide()
+        slide.placesFor(fold(1491), null, fold(2482))
+
+        assertTrue(slide.see(null, 2520))
+        slide.settle(null)
+
+        assertNull(slide.keyboard)
+        assertFalse(slide.see(null, 2520))
+    }
+
+    /** A floating keyboard put down further below looks the same as one on its way up, except that it stays there. */
+    @Test
+    fun `a keyboard that stays lower is there after all`() {
+        val slide = KeyboardSlide()
+        slide.placesFor(fold(700))
+
+        assertTrue(slide.see(fold(1200), 2520))
+        slide.settle(fold(1200))
+
+        assertEquals(fold(1200), slide.keyboard)
+        assertFalse(slide.see(fold(1200), 2520), "it was waited for already")
+    }
+
+    /** The emoji panel, a row of suggestions: nothing slides, the keyboard is another one in size. */
+    @Test
+    fun `a keyboard that changes its height is followed at once`() {
+        val slide = KeyboardSlide()
+        slide.placesFor(fold(1491))
+
+        assertFalse(slide.see(fold(1591, 779), 2520))
+        assertEquals(fold(1591, 779), slide.keyboard)
+        assertFalse(slide.see(fold(1391, 979), 2520))
+        assertEquals(fold(1391, 979), slide.keyboard)
     }
 
     // --- Where on it -----------------------------------------------------------------------------

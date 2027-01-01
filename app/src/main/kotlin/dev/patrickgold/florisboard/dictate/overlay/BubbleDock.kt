@@ -26,7 +26,92 @@ data class KeyboardBounds(
     val top: Int,
     val right: Int,
     val bottom: Int,
-)
+) {
+    private val area: Long get() = (right - left).toLong() * (bottom - top)
+
+    /** Whether this is the same spot on the display as [other], whatever window it is of. */
+    fun samePlaceAs(other: KeyboardBounds?): Boolean = other != null &&
+        left == other.left && top == other.top && right == other.right && bottom == other.bottom
+
+    /** Whether this could be the keyboard at [place], further down. */
+    fun isBelow(place: KeyboardBounds): Boolean =
+        top > place.top && left == place.left && right == place.right && bottom - top == place.bottom - place.top
+
+    companion object {
+        /**
+         * The keyboard among the [parts] its window takes touches in: the largest one, and whatever joins it above
+         * or below. A floating keyboard has another part at the bottom of the screen on Android 15, for the
+         * navigation handle, and with that one included it would seem to be as wide as the screen.
+         */
+        fun of(parts: List<KeyboardBounds>): KeyboardBounds? {
+            var keyboard = parts.maxByOrNull { it.area } ?: return null
+            val others = (parts - keyboard).toMutableList()
+            while (true) {
+                val next = others.find { it.top <= keyboard.bottom && it.bottom >= keyboard.top } ?: return keyboard
+                others -= next
+                keyboard = keyboard.copy(
+                    left = minOf(keyboard.left, next.left),
+                    top = minOf(keyboard.top, next.top),
+                    right = maxOf(keyboard.right, next.right),
+                    bottom = maxOf(keyboard.bottom, next.bottom),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Tells where a keyboard that is sliding in or out belongs (issue #541).
+ *
+ * A keyboard reports its window all the way up, at full height and in steps of up to a quarter of a second. The button
+ * is to go to the keyboard's place in one move and not to follow it there. Where that place is, a keyboard on its way
+ * does not say: Gboard ends at the bottom of the display, Samsung's 150 px above it. But it is where a keyboard of the
+ * same size stood the last time, and until one has, the bottom of the display is a fair guess.
+ */
+class KeyboardSlide {
+    /** The keyboard in its place, or null when there is none. */
+    var keyboard: KeyboardBounds? = null
+        private set
+
+    /** The last place a keyboard has come to a stand at. */
+    private var stood: KeyboardBounds? = null
+
+    /** Whether [keyboard] has come to a stand, and is not just expected to. */
+    private var arrived = false
+
+    /**
+     * Takes in what the keyboard reports, on a display of [displayHeight].
+     *
+     * Returns true when that is most likely not the last word, and [keyboard] is where it should end up. If nothing
+     * else is reported for a while, it was the last word after all, and is to be passed to [settle].
+     */
+    fun see(seen: KeyboardBounds?, displayHeight: Int): Boolean {
+        val last = stood
+        when {
+            // Samsung's keyboard is gone again for a moment right after it has appeared.
+            seen == null -> if (keyboard != null && !arrived) return true
+            seen.samePlaceAs(last) -> Unit
+            last != null && seen.isBelow(last) -> {
+                keyboard = last.copy(windowId = seen.windowId)
+                return true
+            }
+            seen.bottom > displayHeight -> {
+                val below = seen.bottom - displayHeight
+                keyboard = seen.copy(top = seen.top - below, bottom = seen.bottom - below)
+                return true
+            }
+        }
+        settle(seen)
+        return false
+    }
+
+    /** Takes [seen] for what it is: this is where the keyboard stands, or that there is none. */
+    fun settle(seen: KeyboardBounds?) {
+        keyboard = seen
+        arrived = seen != null
+        if (seen != null) stood = seen
+    }
+}
 
 /**
  * Where the floating button can be: its top left corner goes from ([left], [top]) as far as [travelX] and

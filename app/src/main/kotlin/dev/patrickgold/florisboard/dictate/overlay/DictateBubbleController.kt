@@ -20,11 +20,13 @@ import android.net.Uri
 import android.graphics.Canvas
 import android.graphics.ColorFilter
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.graphics.RadialGradient
 import android.graphics.Rect
 import android.graphics.RectF
+import android.graphics.Region
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
@@ -549,6 +551,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val view = rootView
         if (added && view != null) runCatching { windowManager.removeView(view) }
         added = false
+        touchArea = null // it belongs to the window that was just removed
         // On its way somewhere, or held by a finger that will never let go now: be there when it is shown again.
         dragging = false
         if (glideAnim?.isRunning == true) applyAnchor()
@@ -1646,6 +1649,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 // it ended up sitting slightly high beside the pill until something else nudged it.
                 positionSideButtons()
             }
+            syncTouchArea()
         }
         newSkin.applyState(DictateController.state.value)
         return root
@@ -2284,18 +2288,64 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     /** The size of the display [dock] was found on. A keyboard from before a rotation says nothing any more. */
     private var dockScreen = Point()
 
+    /** The keyboard in its place, even while it is still sliding there. */
+    private val keyboardSlide = KeyboardSlide()
+
+    /** Waits for a sliding keyboard to fall silent, which means that it has arrived. */
+    private var keyboardSlideJob: Job? = null
+
     /** Takes over what the service last reported about the keyboard, and moves the button there or back. */
     private fun syncDock() {
+        keyboardSlideJob?.cancel()
         if (dragging) return
         val reported = DictateAccessibilityService.keyboard.value
             .takeIf { prefs.dictate.floatingButtonDockToKeyboard.get() }
         val screen = screenSize()
-        val before = dock.takeIf { screen == dockScreen }
-        val now = BubbleDock.keyboardFrom(reported, before, displayHeight())
+        val before = keyboardSlide.keyboard.takeIf { screen == dockScreen }
+        val seen = BubbleDock.keyboardFrom(reported, before, displayHeight())
         dockScreen = screen
-        if (now == dock) return
-        dock = now
+        if (keyboardSlide.see(seen, displayHeight())) {
+            keyboardSlideJob = scope.launch {
+                delay(KEYBOARD_SLIDE_MS) // cut short by the next report
+                keyboardSlide.settle(seen)
+                dockTo(keyboardSlide.keyboard)
+            }
+        }
+        dockTo(keyboardSlide.keyboard)
+    }
+
+    private fun dockTo(keyboard: KeyboardBounds?) {
+        if (keyboard == dock) return
+        dock = keyboard
         applyAnchor(glide = true)
+        syncTouchArea()
+    }
+
+    /** The part of the touch window that takes touches, or null for all of it. */
+    private var touchArea: Region? = null
+
+    /**
+     * Makes a docked button take touches only in the shape one sees.
+     *
+     * Its window is a rectangle, and docked it lies on the keyboard, where the next key or tool is right beside the
+     * round button. A tap on that one must not start a recording. Before Android 13 a window cannot be told.
+     */
+    private fun syncTouchArea() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val view = rootView ?: return
+        val surface = view.rootSurfaceControl ?: return
+        val area = if (dock == null || view.width == 0) {
+            null
+        } else {
+            val inset = (skin?.visualInset ?: 0).toFloat()
+            val shape = RectF(inset, inset, view.width - inset, view.height - inset)
+            val radius = shape.height() / 2
+            val outline = Path().apply { addRoundRect(shape, radius, radius, Path.Direction.CW) }
+            Region().apply { setPath(outline, Region(0, 0, view.width, view.height)) }
+        }
+        if (area == touchArea) return
+        touchArea = area
+        surface.setTouchableRegion(area)
     }
 
     private val frameCheck = Runnable { checkFrame() }
@@ -3834,6 +3884,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         private const val DOCK_GAP_DP = 2
 
         private const val GLIDE_MS = 160L
+
+        /** How long a sliding keyboard may go without a report before it counts as arrived. Samsung's took 364 ms. */
+        private const val KEYBOARD_SLIDE_MS = 600L
 
         /** When [checkFrame] looks: past the glide, and past the window manager's answer to its last step. */
         private const val FRAME_CHECK_MS = 400L
