@@ -84,8 +84,10 @@ import dev.patrickgold.florisboard.dictate.provider.OpenAiCompatibleClient
 import dev.patrickgold.florisboard.dictate.provider.RealtimeApi
 import dev.patrickgold.florisboard.dictate.provider.RealtimeCallbacks
 import dev.patrickgold.florisboard.dictate.provider.RealtimeClient
+import dev.patrickgold.florisboard.dictate.provider.RealtimeEnding
 import dev.patrickgold.florisboard.dictate.provider.RealtimeSession
 import dev.patrickgold.florisboard.dictate.provider.RealtimeTailWatch
+import dev.patrickgold.florisboard.dictate.provider.SpeechFound
 import dev.patrickgold.florisboard.dictate.provider.AudioContainer
 import dev.patrickgold.florisboard.dictate.provider.ModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.PromptReasoning
@@ -124,6 +126,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -867,6 +870,8 @@ object DictateController {
     // recording silent and sent nothing, or it was sent and nothing came back.
     private const val PROBLEM_SILENT_RECORDING = "no speech found in the recording, nothing sent"
     private const val PROBLEM_EMPTY_ANSWER = "sent, but the answer was empty"
+    // The realtime stream has the audio before the check can run (#542).
+    private const val PROBLEM_SILENT_STREAM = "no speech found in the recording, the text of the stream dropped"
     // Realtime (#128, #372, #447): how often the wait after finish() reads the session's backlog and the
     // time of the last text. The rules themselves are RealtimeTailWatch's; the session's own close wakes
     // the wait at once, so this only sets how promptly silence and a drained queue are noticed.
@@ -3656,6 +3661,8 @@ object DictateController {
      * Stops a realtime recording: finalizes the stream, then commits the accumulated transcript through the
      * shared [finalizeAndCommit]. Keeps the recorded WAV so any stream failure (or an empty transcript)
      * falls back to a normal batch [transcribe] of the audio — the user never loses their dictation.
+     *
+     * A recording without speech ends in neither (#542): see [RealtimeEnding.SILENT].
      */
     private fun stopRealtimeAndFinalize(context: Context) {
         val session = realtimeSession
@@ -3677,6 +3684,19 @@ object DictateController {
         transcribeJob = scope.launch {
             try {
                 runCatching { session?.finish() }
+                // The silence gate (#93) for a recording that was streamed (#542): the provider has heard it
+                // already, but what it makes of silence does not have to end up in the field. Runs while the
+                // tail is waited for, so an ordinary dictation does not take longer for it.
+                val speech = async {
+                    if (prefs.dictate.skipSilentRecordings.get() &&
+                        wavFile != null && wavFile.exists() && wavFile.length() > 0L
+                    ) {
+                        // Caught in here: a failed child would take this whole job down with it.
+                        runCatching { SpeechGate.speechFound(appContext, wavFile) }.getOrDefault(SpeechFound.ENOUGH)
+                    } else {
+                        SpeechFound.ENOUGH
+                    }
+                }
                 // Wait for the provider to flush the last words, then force-close the socket — several
                 // providers keep it open after finish, which otherwise stalls us until the timeout and
                 // later trips a ping/pong failure.
@@ -3688,7 +3708,6 @@ object DictateController {
                 // the clock is restarted by every piece of text and only silence ends it early — and on an
                 // uplink that fell behind, not even silence until the backlog has left the phone (#447).
                 val tail = awaitRealtimeTail(session, closed)
-                val tailComplete = tail.complete
                 runCatching { session?.cancel() }
                 // From here the transcript is read, and nothing that arrives later may touch the field.
                 // `close(1000)` keeps frames coming until the server's own close, and a final that lands
@@ -3705,16 +3724,30 @@ object DictateController {
                 // buffer only if the stream produced nothing at all.
                 val transcript = realtimeTranscript.toString().trim().ifEmpty { realtimeFinal.toString().trim() }
                 _interimText.value = ""
+                val ending = RealtimeEnding.of(speech.await(), realtimeFailed, tail, transcript)
+                if (ending == RealtimeEnding.SILENT) {
+                    Log.i(LATENCY_LOG_TAG, "phase=realtimeSilent")
+                    noteProblem("real-time", PROBLEM_SILENT_STREAM, realtimeEngineForReport(appContext))
+                    // Takes the live text back out; what the user has edited stays (#421).
+                    val handedOver = withdrawPreview(appContext)
+                    realtimeTranscript.setLength(0)
+                    wavFile?.delete()
+                    _state.value = if (handedOver.isEmpty()) {
+                        UiState.Error(
+                            message = appContext.getString(R.string.dictate__no_speech_detected),
+                            action = ErrorAction.NONE,
+                            neutral = true, // informational, not a failure → white/themed, not red
+                        )
+                    } else {
+                        UiState.Idle
+                    }
+                    return@launch
+                }
                 // A stream cut before its end — still delivering at the cap, or its backlog stuck on the
                 // phone — is missing words, and half a dictation is worse than the wait: the recording is
                 // complete, so transcribe that instead.
-                if (realtimeFailed || !tailComplete || transcript.isEmpty()) {
-                    val reason = when {
-                        realtimeFailed -> "streamFailed"
-                        tail == RealtimeTailWatch.Outcome.STALLED -> "stalled"
-                        !tailComplete -> "tailCap"
-                        else -> "emptyTranscript"
-                    }
+                val reason = ending.fallbackReason
+                if (reason != null) {
                     Log.i(LATENCY_LOG_TAG, "phase=realtimeFallback reason=$reason")
                     noteProblem(
                         "real-time", reason, realtimeEngineForReport(appContext),

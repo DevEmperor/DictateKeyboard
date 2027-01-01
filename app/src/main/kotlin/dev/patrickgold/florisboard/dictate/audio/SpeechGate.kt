@@ -15,6 +15,7 @@ import android.util.Log
 import com.k2fsa.sherpa.onnx.SileroVadModelConfig
 import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
+import dev.patrickgold.florisboard.dictate.provider.SpeechFound
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -79,26 +80,30 @@ object SpeechGate {
      * is no speech at all. Decoding + VAD run on [Dispatchers.Default]; a short clip that begins with
      * speech exits as soon as the first segment closes.
      */
-    suspend fun hasSpeech(context: Context, audioFile: File): Boolean = withContext(Dispatchers.Default) {
+    suspend fun hasSpeech(context: Context, audioFile: File): Boolean =
+        speechFound(context, audioFile) == SpeechFound.ENOUGH
+
+    /** [hasSpeech] for a caller that has to tell a sound too short for a dictation from no sound at all (#542). */
+    suspend fun speechFound(context: Context, audioFile: File): SpeechFound = withContext(Dispatchers.Default) {
         val totalStartedNanos = System.nanoTime()
-        val model = ensureVadModel(context.applicationContext) ?: return@withContext true
+        val model = ensureVadModel(context.applicationContext) ?: return@withContext SpeechFound.ENOUGH
         val decodeStartedNanos = System.nanoTime()
         val audio = runCatching { AudioDecode.decode(audioFile) { ensureActive() } }.getOrNull()
-            ?: return@withContext true
+            ?: return@withContext SpeechFound.ENOUGH
         val decodeMs = elapsedMillis(decodeStartedNanos)
         audio.use {
-            if (audio.size == 0) return@withContext false
+            if (audio.size == 0) return@withContext SpeechFound.NONE
             withVad(model, audio) { vad, createMs ->
                 val runStartedNanos = System.nanoTime()
                 val segments = findSpeech(vad, audio) { countsAsSpeech(it) }
-                val speech = countsAsSpeech(segments)
+                val speech = speechFoundIn(segments)
                 Log.i(
                     LOG_TAG,
                     "speechGate decodeMs=$decodeMs createMs=$createMs " +
                         "runMs=${elapsedMillis(runStartedNanos)} totalMs=${elapsedMillis(totalStartedNanos)} speech=$speech",
                 )
                 speech
-            } ?: true // fail open
+            } ?: SpeechFound.ENOUGH // fail open
         }
     }
 
@@ -178,6 +183,12 @@ object SpeechGate {
      */
     internal fun countsAsSpeech(segments: List<IntRange>): Boolean =
         segments.any { it.last - it.first + 1 >= MIN_SPEECH_SAMPLES }
+
+    internal fun speechFoundIn(segments: List<IntRange>): SpeechFound = when {
+        countsAsSpeech(segments) -> SpeechFound.ENOUGH
+        segments.isNotEmpty() -> SpeechFound.BRIEF
+        else -> SpeechFound.NONE
+    }
 
     /**
      * Runs the local VAD over [audioFile] and returns its speech segments (issue #232), or null if the
