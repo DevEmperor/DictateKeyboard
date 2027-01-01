@@ -62,11 +62,17 @@ object TranscriptionFallback {
      * when the active one could not be reached at all ([DictateApiException.isConnectFailure]): one that was
      * reached has the audio, and sending it elsewhere would pay for the dictation twice and throw away an
      * answer that may still be coming, the "switch after N seconds" that #391 declined.
+     *
+     * That holds for a job the provider has accepted as well ([DictateApiException.jobRunning]), however asking for
+     * its result failed: a refused connection or a server error says nothing about the recording then. Not for a
+     * [part] of a long-form dictation. Nobody can send that again on its own, so without the other provider it is
+     * uploaded to the same one a second time, or missing from the text.
      */
-    fun takesOver(fallbackId: String, error: DictateApiException): Boolean = error.isRefusal ||
+    fun takesOver(fallbackId: String, error: DictateApiException, part: Boolean = false): Boolean =
         if (fallbackId == ProviderRegistry.LOCAL.id) {
-            error.kind == DictateApiException.Kind.NETWORK || error.kind == DictateApiException.Kind.TIMEOUT
+            error.isRefusal || error.kind == DictateApiException.Kind.NETWORK ||
+                error.kind == DictateApiException.Kind.TIMEOUT
         } else {
-            error.isConnectFailure
+            (part || !error.jobRunning) && (error.isRefusal || error.isConnectFailure)
         }
 }

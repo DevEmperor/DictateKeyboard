@@ -43,6 +43,17 @@ open class DictateApiException(
     val isEmptyAnswer: Boolean = false,
 ) : Exception(message, cause) {
 
+    /**
+     * The provider had accepted the recording as a job, and this went wrong while asking for its result. The job
+     * goes on there and is billed, whatever the error looks like: neither a connection that could not be made
+     * ([isConnectFailure]) nor an answer that is none ([isRefusal]) says anything about the recording then.
+     */
+    var jobRunning: Boolean = false
+        private set
+
+    /** This error, as one raised while asking for the result of an accepted job ([jobRunning]). */
+    fun whileJobRuns(): DictateApiException = apply { jobRunning = true }
+
     enum class Kind {
         INVALID_API_KEY,
         QUOTA_EXCEEDED,
