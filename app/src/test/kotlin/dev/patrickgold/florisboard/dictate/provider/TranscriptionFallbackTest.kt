@@ -93,6 +93,24 @@ class TranscriptionFallbackTest {
     }
 
     @Test
+    fun anotherProviderLeavesAnAcceptedJobAloneHoweverAskingForItsResultFailed() {
+        // The recording is there and billed. The engine on the phone costs nothing, so it still takes over.
+        val whileAsking = listOf(
+            DictateApiException.fromIo(ConnectException()).whileJobRuns(),
+            DictateApiException.fromHttp(503, "Service unavailable").whileJobRuns(),
+            DictateApiException.fromHttp(429, "Too many requests").whileJobRuns(),
+        )
+        for (error in whileAsking) {
+            assertFalse(TranscriptionFallback.takesOver("openai", error), "openai, ${error.kind}")
+            assertTrue(TranscriptionFallback.takesOver(local, error), "local, ${error.kind}")
+            // A part of a long-form dictation cannot be sent again on its own, and would be missing.
+            assertTrue(TranscriptionFallback.takesOver("openai", error, part = true), "a part, ${error.kind}")
+        }
+        // A part is no exception to the rest of the rule.
+        assertFalse(TranscriptionFallback.takesOver("openai", readTimeout, part = true))
+    }
+
+    @Test
     fun theOnDeviceEngineTakesOverOnAnyLostConnectionAsBefore() {
         assertTrue(TranscriptionFallback.takesOver(local, refused))
         assertTrue(TranscriptionFallback.takesOver(local, readTimeout))

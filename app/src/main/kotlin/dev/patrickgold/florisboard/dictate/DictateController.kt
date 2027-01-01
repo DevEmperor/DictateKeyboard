@@ -2888,8 +2888,10 @@ object DictateController {
                             // supported providers were added after recording became WAV and have never been
                             // sent anything else, so this costs one wasted request rather than a broken
                             // provider — and only ever runs for one that actually rejected the format.
-                            val wav = packedFrom?.takeIf { e.kind == DictateApiException.Kind.FORMAT_NOT_SUPPORTED }
-                                ?: throw e
+                            // Not for an accepted job: "information" on an error page reads as a refused format.
+                            val wav = packedFrom?.takeIf {
+                                e.kind == DictateApiException.Kind.FORMAT_NOT_SUPPORTED && !e.jobRunning
+                            } ?: throw e
                             client.transcribe(request.copy(audioFile = wav), onRetry = onRetry)
                         }
                     } catch (e: DictateApiException) {
@@ -4333,7 +4335,7 @@ object DictateController {
                     // Another provider takes a segment the active one could not be reached for (#455) or
                     // refused (#524), from the segment as recorded, with its own model and formats.
                     if (fallbackId != null && fallbackId != ProviderRegistry.LOCAL.id &&
-                        TranscriptionFallback.takesOver(fallbackId, e)
+                        TranscriptionFallback.takesOver(fallbackId, e, part = true)
                     ) {
                         val other = prefs.dictate.providerAccounts.get().getOrEmpty(fallbackId)
                         Log.i(

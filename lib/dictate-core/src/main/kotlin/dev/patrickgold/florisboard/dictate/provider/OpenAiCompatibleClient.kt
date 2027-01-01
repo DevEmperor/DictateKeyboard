@@ -279,7 +279,8 @@ class OpenAiCompatibleClient(
     ): TranscriptionResult = try {
         transcribeByApi(request, onRetry)
     } catch (e: DictateApiException) {
-        if (request.vocabulary.isEmpty() || (e.httpStatus != 400 && e.httpStatus != 422)) throw e
+        // An accepted job has passed with its words, and sending it again would pay for it twice.
+        if (e.jobRunning || request.vocabulary.isEmpty() || (e.httpStatus != 400 && e.httpStatus != 422)) throw e
         DictateHttpLog.warn(
             "STT model=${sanitizeForLog(request.model)} refused status=${e.httpStatus} with " +
                 "${request.vocabulary.size} custom words; fallingBack=without them",
@@ -646,10 +647,12 @@ class OpenAiCompatibleClient(
                     .headers(authHeaders())
                     .get()
                     .build()
-                val status = decode(
-                    SonioxTranscriptionDto.serializer(),
-                    executeForBody(statusRequest, maxRetries = 2, onRetry = onRetry, jobRunning = true),
-                )
+                val status = askingForJob {
+                    decode(
+                        SonioxTranscriptionDto.serializer(),
+                        executeForBody(statusRequest, maxRetries = 2, onRetry = onRetry, jobRunning = true),
+                    )
+                }
                 when (status.status) {
                     "completed" -> break
                     "error", "failed" -> {
@@ -668,7 +671,7 @@ class OpenAiCompatibleClient(
                             throw DictateApiException(
                                 DictateApiException.Kind.TIMEOUT,
                                 "Soniox transcription timed out",
-                            )
+                            ).whileJobRuns()
                         }
                         delay(SONIOX_POLL_INTERVAL_MS)
                         waitedMs += SONIOX_POLL_INTERVAL_MS
@@ -682,10 +685,12 @@ class OpenAiCompatibleClient(
                 .headers(authHeaders())
                 .get()
                 .build()
-            val transcript = decode(
-                SonioxTranscriptDto.serializer(),
-                executeForBody(transcriptRequest, onRetry = onRetry, jobRunning = true),
-            )
+            val transcript = askingForJob {
+                decode(
+                    SonioxTranscriptDto.serializer(),
+                    executeForBody(transcriptRequest, onRetry = onRetry, jobRunning = true),
+                )
+            }
             return TranscriptionResult(transcript.text.trim())
         } finally {
             // Best-effort cleanup so we don't pile up against Soniox's stored-object limits.
@@ -821,10 +826,12 @@ class OpenAiCompatibleClient(
                 .header("authorization", authHeader)
                 .get()
                 .build()
-            val dto = decode(
-                AssemblyTranscriptDto.serializer(),
-                executeForBody(pollRequest, maxRetries = 2, onRetry = onRetry, jobRunning = true),
-            )
+            val dto = askingForJob {
+                decode(
+                    AssemblyTranscriptDto.serializer(),
+                    executeForBody(pollRequest, maxRetries = 2, onRetry = onRetry, jobRunning = true),
+                )
+            }
             when (dto.status) {
                 "completed" -> return TranscriptionResult(dto.text.orEmpty().trim())
                 "error" -> throw DictateApiException.fromHttp(
@@ -836,7 +843,7 @@ class OpenAiCompatibleClient(
                         throw DictateApiException(
                             DictateApiException.Kind.TIMEOUT,
                             "AssemblyAI transcription timed out",
-                        )
+                        ).whileJobRuns()
                     }
                     delay(SONIOX_POLL_INTERVAL_MS)
                     waitedMs += SONIOX_POLL_INTERVAL_MS
@@ -1529,6 +1536,13 @@ class OpenAiCompatibleClient(
         }
         config.extraHeaders.forEach { (key, value) -> builder.add(key, value) }
         return builder.build()
+    }
+
+    /** [ask] is about a job the provider has accepted; an error from it says so ([DictateApiException.jobRunning]). */
+    private inline fun <T> askingForJob(ask: () -> T): T = try {
+        ask()
+    } catch (e: DictateApiException) {
+        throw e.whileJobRuns()
     }
 
     internal suspend fun executeForBody(
