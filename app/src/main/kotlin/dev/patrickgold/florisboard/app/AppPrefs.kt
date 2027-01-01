@@ -39,9 +39,9 @@ import dev.patrickgold.florisboard.dictate.DictateReasoningEffort
 import dev.patrickgold.florisboard.dictate.data.mappings.DictateMappings
 import dev.patrickgold.florisboard.dictate.gif.GifContentFilter
 import dev.patrickgold.florisboard.dictate.gif.GifHistory
-import dev.patrickgold.florisboard.dictate.overlay.BubbleAnchor
 import dev.patrickgold.florisboard.dictate.overlay.BubbleAnchors
 import dev.patrickgold.florisboard.dictate.overlay.BubbleApps
+import dev.patrickgold.florisboard.dictate.overlay.BubbleDockPlaces
 import dev.patrickgold.florisboard.dictate.provider.DictateProxyType
 import dev.patrickgold.florisboard.dictate.provider.ProviderAccounts
 import dev.patrickgold.florisboard.dictate.sticker.StickerHistory
@@ -644,11 +644,12 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "dictate__floating_button_dock_to_keyboard",
             default = false,
         )
-        // Where on that edge: one place for all apps, since the keyboard is the same one in all of them.
-        val floatingButtonDockPosition = custom(
-            key = "dictate__floating_button_dock_position",
-            default = BubbleAnchor.DockDefault,
-            serializer = BubbleAnchor.Serializer,
+        // Where on that edge: one place for all apps, since the keyboard is the same one in all of them, but
+        // one for each screen of a foldable, and for each way of holding it.
+        val floatingButtonDockPlaces = custom(
+            key = "dictate__floating_button_dock_places",
+            default = BubbleDockPlaces.Empty,
+            serializer = BubbleDockPlaces.Serializer,
         )
         // Which apps the button may appear over (issue #392). ALL by default, so the setting changes
         // nothing until someone opens it. Note the load order: the accessibility service can connect

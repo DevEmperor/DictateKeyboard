@@ -259,14 +259,20 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      */
     private var dock: KeyboardBounds? = null
 
-    /** Where on the edge of a keyboard the button sits, the counterpart of [anchor] while there is a [dock]. */
-    private var dockAnchor: BubbleAnchor = BubbleAnchor.DockDefault
+    /** Where on the edge of a keyboard the button sits on each screen. */
+    private var dockPlaces = BubbleDockPlaces.Empty
+
+    /** Where it sits on this one, the counterpart of [anchor] while there is a [dock]. */
+    private val dockAnchor: BubbleAnchor get() = dockPlaces.on(displaySize())
 
     /** Carries the button over when the keyboard under it changes size, opens or closes; see [glideTo]. */
     private var glideAnim: ValueAnimator? = null
 
     /** A finger is moving the button. Whatever the keyboard does meanwhile waits for it to let go. */
     private var dragging = false
+
+    /** The screen on which the button was last taken hold of. */
+    private var dragScreen: ScreenSize? = null
 
     /** How far [frame] was off, as measured on the window itself by [checkFrame]. */
     private val frameError = Rect()
@@ -382,9 +388,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
             DictateAccessibilityService.foregroundPackage.collect { pkg -> onForegroundPackageChanged(pkg) }
         }
         scope.launch {
-            prefs.dictate.floatingButtonDockPosition.asFlow().collect { position ->
-                if (position == dockAnchor) return@collect // filed by the button itself, which may still be snapping
-                dockAnchor = position
+            prefs.dictate.floatingButtonDockPlaces.asFlow().collect { places ->
+                if (places == dockPlaces) return@collect // filed by the button itself, which may still be snapping
+                dockPlaces = places
                 if (dock != null && !dragging) applyAnchor()
             }
         }
@@ -1769,6 +1775,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                     moved = false
                     longPressFired = false
                     dragging = true
+                    dragScreen = displaySize()
                     snapAnim?.cancel()
                     glideStopped = glideAnim?.isRunning == true
                     glideAnim?.cancel()
@@ -2004,11 +2011,14 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         return frame
     }
 
-    private fun displayHeight(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-        windowManager.currentWindowMetrics.bounds.height()
+    /** The size of the whole display, whatever bars there are on it. */
+    private fun displaySize(): ScreenSize = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        windowManager.currentWindowMetrics.bounds.let { ScreenSize(it.width(), it.height()) }
     } else {
-        context.resources.displayMetrics.heightPixels
+        context.resources.displayMetrics.let { ScreenSize(it.widthPixels, it.heightPixels) }
     }
+
+    private fun displayHeight(): Int = displaySize().height
 
     @SuppressLint("InternalInsetResource", "DiscouragedApi") // only below Android 11, which has insets for it
     private fun statusBarHeight(): Int {
@@ -2080,7 +2090,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         val left = xFromWall(lp.x, restingWidth())
         val here = BubbleAnchor.capture(left - area.left, lp.y - area.top, area.travelX, area.travelY)
         if (dock != null) {
-            dockAnchor = here
+            // If the screen has turned under the finger, or while the button was sliding to a side, this is a place
+            // on the old keyboard and says nothing about the new one.
+            if (displaySize() == dragScreen) dockPlaces = dockPlaces.with(displaySize(), here)
         } else {
             anchor = here
             anchorIsPlaced = true
@@ -2438,14 +2450,15 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * position for a bubble that has never been on screen would only overwrite the real ones with a
      * default.
      *
-     * A place on the keyboard's edge is filed once for all apps: it is the same keyboard in all of them.
+     * A place on the keyboard's edge is filed once for all apps, since it is the same keyboard in all of them, and
+     * for this screen alone.
      */
     private fun rememberCurrentPosition() {
         if (needsInitialPlacement) return
         captureAnchor()
         if (dock != null) {
-            val position = dockAnchor
-            scope.launch { prefs.dictate.floatingButtonDockPosition.set(position) }
+            val places = dockPlaces
+            scope.launch { prefs.dictate.floatingButtonDockPlaces.set(places) }
             return
         }
         if (!prefs.dictate.floatingButtonRememberPosition.get()) return
