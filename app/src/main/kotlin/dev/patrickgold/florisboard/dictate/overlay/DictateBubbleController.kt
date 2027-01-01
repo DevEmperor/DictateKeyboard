@@ -2627,7 +2627,8 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         foregroundJob?.cancel()
         foregroundJob = scope.launch {
             DictateController.awaitStart()
-            DictateController.state.first { !BubbleVisibility.pinsBubble(it) }
+            // A wait for a connection (#420) can take minutes, and nothing is recorded in it any more.
+            DictateController.state.first { !BubbleVisibility.pinsBubble(it) || it.isWaitingForConnection() }
             service.stopMicForeground()
         }
     }
@@ -2649,6 +2650,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
      * (a busy state returning to idle) flashes a brief success check; a plain cancel just resets the flag.
      * A dictation the keyboard started and the user left for another app is reported too (#437); the rule
      * is [BubbleVisibility.reportsEnd].
+     *
+     * The beginning of a wait for a connection (#420) is said the same way: the button shows a crossed-out cloud, and
+     * the words tell what it stands for.
      */
     private fun reportTerminalState(state: DictateController.UiState, wasShown: Boolean, keyboardShown: Boolean) {
         when (state) {
@@ -2685,9 +2689,17 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 if (weStartedDictation && finishedWork) holdVisual(SUCCESS_HOLD_MS, FlashKind.SUCCESS)
                 weStartedDictation = false
             }
-            else -> Unit // recording / transcribing / rewording still in flight
+            is DictateController.UiState.Transcribing -> {
+                if (weStartedDictation && state.isWaitingForConnection() && !prevState.isWaitingForConnection()) {
+                    Toast.makeText(context, R.string.dictate__status_waiting_for_connection, Toast.LENGTH_SHORT).show()
+                }
+            }
+            else -> Unit // recording / rewording still in flight
         }
     }
+
+    private fun DictateController.UiState?.isWaitingForConnection(): Boolean =
+        this is DictateController.UiState.Transcribing && waitingForConnection
 
     /** Applies a transient flash for [durationMs], suppressing live-state updates, then restores them. */
     private fun holdVisual(durationMs: Long, kind: FlashKind) {

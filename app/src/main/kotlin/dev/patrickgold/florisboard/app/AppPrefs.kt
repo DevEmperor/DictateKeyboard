@@ -414,6 +414,15 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             default = 120,
         )
 
+        /**
+         * How many minutes a dictation waits for a connection when the phone has none, before it fails and is left
+         * to the resend chip (#420). 0 does not wait.
+         */
+        val connectionWaitMinutes = int(
+            key = "dictate__connection_wait_minutes",
+            default = 5,
+        )
+
         // --- DEPRECATED flat credential prefs (migration source only) ----------------------------
         // Kept solely so DictateProviderMigrator can copy them into the keyring once. Do not read these
         // for live calls anymore – use providerAccounts[transcriptionProviderId].

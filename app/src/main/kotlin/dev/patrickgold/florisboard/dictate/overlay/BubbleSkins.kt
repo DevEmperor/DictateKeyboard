@@ -266,6 +266,11 @@ internal class BubbleSkins(
                     showWave(true)
                     pulseRing(R.color.dictate_overlay_recording)
                 }
+                is DictateController.UiState.Transcribing if state.waitingForConnection -> {
+                    setCore(R.color.dictate_overlay_accent)
+                    showGlyph(R.drawable.ic_dictate_overlay_cloud_off)
+                    setSolidRing(R.color.dictate_overlay_accent)
+                }
                 is DictateController.UiState.Transcribing -> {
                     setCore(R.color.dictate_overlay_accent)
                     showGlyph(R.drawable.ic_dictate_overlay_mic)
@@ -559,6 +564,12 @@ internal class BubbleSkins(
                     displayedSecond = 0L
                     setExpanded(true)
                 }
+                is DictateController.UiState.Transcribing if state.waitingForConnection -> {
+                    setColor(R.color.dictate_overlay_accent)
+                    icon.alpha = 1f
+                    icon.setImageResource(R.drawable.ic_dictate_overlay_cloud_off)
+                    setExpanded(false)
+                }
                 is DictateController.UiState.Transcribing -> busySpinner(R.color.dictate_overlay_accent)
                 is DictateController.UiState.Rewording -> busySpinner(R.color.dictate_overlay_rewording)
                 else -> {
@@ -741,6 +752,11 @@ internal class BubbleSkins(
                     smoothed = 0f
                     setGlow(0f) // the ticker drives it from the live amplitude
                 }
+                is DictateController.UiState.Transcribing if state.waitingForConnection -> {
+                    setCore(R.color.dictate_overlay_accent)
+                    setGlyph(R.drawable.ic_dictate_overlay_cloud_off)
+                    setGlow(0f)
+                }
                 is DictateController.UiState.Transcribing -> {
                     setCore(R.color.dictate_overlay_accent)
                     setGlyph(R.drawable.ic_dictate_overlay_mic)
@@ -901,6 +917,11 @@ internal class BubbleSkins(
             when (state) {
                 is DictateController.UiState.Recording ->
                     orb.setMood(DictateAuroraOrbView.Mood.RECORDING, color(R.color.dictate_overlay_recording))
+                is DictateController.UiState.Transcribing if state.waitingForConnection -> {
+                    orb.setMood(DictateAuroraOrbView.Mood.IDLE, accentColor)
+                    icon.alpha = 1f
+                    icon.setImageResource(R.drawable.ic_dictate_overlay_cloud_off)
+                }
                 is DictateController.UiState.Transcribing ->
                     thinking(R.color.dictate_overlay_accent)
                 is DictateController.UiState.Rewording ->
@@ -973,6 +994,11 @@ internal class BubbleSkins(
                     cloud.setLevel(0f) // the shared level ticker takes over immediately after this state update
                     cloud.setMode(AudioReactiveCloudOrbView.Mode.LISTENING)
                     icon.visibility = View.INVISIBLE // the growing, turbulent cloud alone signals recording
+                }
+                is DictateController.UiState.Transcribing if state.waitingForConnection -> {
+                    cloud.setPaused(false)
+                    cloud.setMode(AudioReactiveCloudOrbView.Mode.IDLE)
+                    showGlyph(R.drawable.ic_dictate_overlay_cloud_off, idleInset, CLOUD_GLYPH_COLOR, 0.9f)
                 }
                 is DictateController.UiState.Transcribing,
                 is DictateController.UiState.Rewording -> {
@@ -1082,6 +1108,11 @@ internal class BubbleSkins(
                         speedScale = RECORDING_SPEED_UP,
                     )
                 }
+                is DictateController.UiState.Transcribing if state.waitingForConnection -> {
+                    sphere.setPaused(false)
+                    sphere.setMode(DictateLatticeSphereView.Mode.WEB, accentColor)
+                    showGlyph(R.drawable.ic_dictate_overlay_cloud_off)
+                }
                 is DictateController.UiState.Transcribing -> {
                     sphere.setPaused(false)
                     sphere.setMode(DictateLatticeSphereView.Mode.WAVE, color(R.color.dictate_overlay_accent))
@@ -1165,6 +1196,10 @@ internal class BubbleSkins(
                         DictateVoiceRingView.Mood.LISTENING, color(R.color.dictate_overlay_recording), state.paused,
                     )
                     showGlyph(R.drawable.ic_dictate_overlay_stop)
+                }
+                is DictateController.UiState.Transcribing if state.waitingForConnection -> {
+                    ring.setMood(DictateVoiceRingView.Mood.IDLE, accentColor)
+                    showGlyph(R.drawable.ic_dictate_overlay_cloud_off)
                 }
                 is DictateController.UiState.Transcribing -> {
                     ring.setMood(DictateVoiceRingView.Mood.WORKING, accentColor)

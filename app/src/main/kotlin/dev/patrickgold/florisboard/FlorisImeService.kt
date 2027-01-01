@@ -389,6 +389,8 @@ class FlorisImeService : LifecycleInputMethodService() {
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
         flogInfo { "restarting=$restarting info=${info?.debugSummarize()}" }
         super.onStartInput(info, restarting)
+        // A restart too: a web page or a Compose screen is one view, and going from field to field in it is a restart.
+        dev.patrickgold.florisboard.dictate.DictateController.onKeyboardFieldChanged()
         if (info == null) return
         val editorInfo = FlorisEditorInfo.wrap(info)
         editorInstance.handleStartInput(editorInfo)
@@ -535,6 +537,7 @@ class FlorisImeService : LifecycleInputMethodService() {
     override fun onFinishInput() {
         flogInfo { "(no args)" }
         super.onFinishInput()
+        dev.patrickgold.florisboard.dictate.DictateController.onKeyboardFieldChanged()
         editorInstance.handleFinishInput()
         NlpInlineAutofill.clearInlineSuggestions()
     }

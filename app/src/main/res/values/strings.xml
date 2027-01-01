@@ -333,6 +333,7 @@
     <string name="settings__search__keywords__clear_cache" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting which empties the app\'s temporary files. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">cache storage space temporary files free up delete clean</string>
     <string name="settings__search__keywords__keyboard_size" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the Keyboard size setting (the keyboard\'s height). Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">height tall short bigger smaller larger resize</string>
     <string name="settings__search__keywords__request_timeout" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting for how long a request may take. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">timeout timed out slow waiting connection seconds gave up</string>
+    <string name="settings__search__keywords__connection_wait" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting for how long a dictation waits for an internet connection. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">offline no internet network signal reception dead zone wait send later queue</string>
     <string name="settings__search__keywords__floating_side_buttons" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the setting choosing which small buttons appear beside the floating button: cancel, pause, the microphone switch and undo. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">undo cancel pause resume discard microphone mic headset bluetooth</string>
     <string name="settings__search__keywords__automation" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the page where apps like Key Mapper and Tasker are allowed to start and stop a dictation. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word, and keep the names key mapper, tasker, intent and broadcast.">key mapper tasker macrodroid automate intent broadcast automation shortcut hardware button mouse remote</string>
     <string name="settings__search__keywords__report_problem" comment="NOT SHOWN ANYWHERE — extra search terms that lead to the page about__report__title. Translate as the words people in your language would actually type when looking for it, separated by spaces. Do not translate word for word.">bug error problem report crash not working help support contact feedback email log</string>
@@ -2081,6 +2082,7 @@
     <string name="dictate__rewording_needs_online" comment="Neutral notice on the keyboard when a prompt is tapped and no service for rewording is set up. Shares one line with the button dictate__action_set_up, so keep it short.">Rewording needs an online service</string>
     <string name="dictate__action_set_up" comment="Button next to dictate__rewording_needs_online. Opens the page that sets rewording up. One or two short words.">Set up</string>
     <string name="dictate__error_overlay_insert_clipboard" comment="Floating-button error: the app's text field didn't accept the dictation, so it was put on the clipboard to paste manually">This app wouldn\'t take the text. It\'s on your clipboard — long-press the field and paste.</string>
+    <string name="dictate__notice_waited_clipboard" comment="Notice (not an error) after a dictation that had to wait for a connection, when another text field is open by then, or it is not certain that it is the same one. It is not written into that one. Kept short: as a toast it has two short lines.">Back online: the text is on your clipboard</string>
     <string name="dictate__notice_no_field_clipboard" comment="Notice (not an error) after a dictation that was started by another app while no text field was selected">No text field is selected. The text is on your clipboard.</string>
 
     <!-- Dictate specific provider errors (roadmap 1.12). Kept short to fit the Smartbar; tap shows the full provider detail. -->
@@ -2105,6 +2107,7 @@
 
     <!-- Dictate in-Smartbar recording controls -->
     <string name="dictate__status_retrying" comment="Shown while a failed transcription is being retried. {attempt} is the attempt number.">Retrying… ({attempt})</string>
+    <string name="dictate__status_waiting_for_connection" comment="Shown while a finished recording waits for the phone to be back online, and is then sent by itself. Kept short: the Smartbar has room for two short lines at most.">Waiting for a connection…</string>
     <string name="dictate__action_cancel" comment="Content description for the button that discards the current recording">Cancel recording</string>
     <string name="dictate__action_pause" comment="Content description for the button that pauses the recording">Pause recording</string>
     <string name="dictate__action_next_segment" comment="Content description for the long-form button that finishes the current segment and keeps recording">Next segment</string>
@@ -2329,6 +2332,9 @@
          and the person waiting only has one question. -->
     <string name="dictate__request_timeout_title" comment="Title of the slider setting how long a request to the AI provider may take before it counts as failed">Request timeout</string>
     <string name="dictate__request_timeout_summary" comment="Summary under the request timeout slider; {v} is the chosen number of seconds">{v} s · raise this for a slow server of your own</string>
+    <string name="dictate__connection_wait_title" comment="Title of the slider setting how long a dictation waits for an internet connection when the phone has none">Wait for a connection</string>
+    <string name="dictate__connection_wait_summary" comment="Summary under the 'Wait for a connection' slider; {v} is the chosen number of minutes">{v} min · sent once you are back online</string>
+    <string name="dictate__connection_wait_summary_off" comment="Summary under the 'Wait for a connection' slider when it is set to 0 minutes">Off · fails at once and can be sent again</string>
 
     <string name="dictate__wear_title" comment="Title of the Wear OS companion settings screen">Wear OS</string>
     <string name="dictate__wear_summary" comment="Summary of the Wear OS settings entry on the main Dictate screen">Options for dictating from a paired watch</string>

@@ -1771,6 +1771,12 @@ class DictateAccessibilityService : AccessibilityService() {
         /** Whether the focused field is a password field; false when the service is unavailable. */
         fun focusedFieldIsPassword(): Boolean = instance?.focusedFieldIsPasswordNow() ?: false
 
+        /**
+         * The field a dictation would be written into now, to be compared with a later answer (#420): equal when it
+         * is the same view of the same window. Null without one, or when the app does not say which one it is.
+         */
+        fun currentField(): Any? = instance?.dictationTarget()
+
         /** Whether there is any field a dictation could go into; false when the service is unavailable. */
         fun hasField(): Boolean = instance?.hasFieldNow() ?: false
 

@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.outlined.Info
@@ -402,6 +403,23 @@ fun DictateProvidersScreen() = FlorisScreen {
                 min = 30,
                 max = 600,
                 stepIncrement = 10,
+            )
+            DialogSliderPreference(
+                pref = prefs.dictate.connectionWaitMinutes,
+                icon = Icons.Default.CloudOff,
+                modifier = Modifier.settingsSearchAnchor("dictate__connection_wait_title"),
+                title = stringRes(R.string.dictate__connection_wait_title),
+                summary = {
+                    if (it == 0) {
+                        stringRes(R.string.dictate__connection_wait_summary_off)
+                    } else {
+                        stringRes(R.string.dictate__connection_wait_summary, "v" to it)
+                    }
+                },
+                valueLabel = { stringRes(R.string.unit__minutes__symbol, "v" to it) },
+                min = 0,
+                max = 30,
+                stepIncrement = 1,
             )
         }
 

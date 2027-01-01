@@ -1542,8 +1542,16 @@ class OpenAiCompatibleClient(
     ): String {
         var attempt = 0
         // From the first attempt on, so that the pauses between attempts count as the waiting they are.
-        val firstStartedNanos = System.nanoTime()
+        var firstStartedNanos = System.nanoTime()
+        // How often this request broke after the provider had been reached, and may have taken it.
+        var mayHaveArrived = 0
+        var held = false
         while (true) {
+            // Without a network, a connection left open by the dictation before is dead, and a request sent on it is
+            // missed only when its timeout is over. A new one fails at once, or reaches a server that needs no network.
+            if (config.connectionHold?.isOffline() == true) {
+                withContext(Dispatchers.IO) { client.connectionPool.evictAll() } // closing TLS writes to the socket
+            }
             val startedNanos = System.nanoTime()
             diagnosticLabel?.let {
                 DictateHttpLog.info("$it applicationAttempt=${attempt + 1} started")
@@ -1573,6 +1581,21 @@ class OpenAiCompatibleClient(
                             "kind=${mapped.kind}",
                     )
                 }
+                // Without a network there is nothing to retry against, so the request waits for one (#420). A
+                // request that never got out costs nothing to send later. One that broke on the way may have been
+                // taken and billed already: that is sent again once, and not at all where it never is otherwise.
+                // Whatever the server says to the second one, a third is the user's to send.
+                val lost = mapped.isRetryable && !mapped.isRefusal
+                if ((lost || mayHaveArrived > 0) && !mapped.isConnectFailure && !jobRunning) mayHaveArrived++
+                val sendable = mayHaveArrived == 0 || (mayHaveArrived == 1 && maxRetries > 0)
+                if (lost && sendable && config.connectionHold?.waitOut() == true) {
+                    // A new start: the wait was not the provider's doing and is no part of its budget.
+                    held = true
+                    attempt = 0
+                    firstStartedNanos = System.nanoTime()
+                    continue
+                }
+                if (config.connectionHold?.gaveUp == true || (held && !sendable)) throw mapped
                 // Retries are for errors that come back fast: a refused connection, a reset, a 502, each
                 // costing seconds. A request that has already taken as long as one attempt may take has
                 // used up the wait the user agreed to, and another attempt only repeats it. A stalled
@@ -2486,6 +2509,8 @@ class OpenAiCompatibleClient(
             callTimeoutSeconds: Long? = null,
             /** Another provider takes over if this one cannot be reached — see [ProviderConfig.fallbackWaiting]. */
             fallbackWaiting: Boolean = false,
+            /** Waits for a network when the phone has none — see [ProviderConfig.connectionHold]. */
+            connectionHold: ConnectionHold? = null,
         ): OpenAiCompatibleClient = OpenAiCompatibleClient(
             ProviderConfig(
                 baseUrl = baseUrlOverride ?: preset.baseUrl,
@@ -2500,6 +2525,7 @@ class OpenAiCompatibleClient(
                 clientCertAlias = clientCertAlias,
                 curatedModels = (preset.curatedTranscriptionModels + preset.curatedChatModels).distinct(),
                 fallbackWaiting = fallbackWaiting,
+                connectionHold = connectionHold,
             )
         )
     }
