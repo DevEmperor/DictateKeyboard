@@ -6,7 +6,8 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Whether the connection may cost money, asked before the setup wizard downloads a speech model by
-         itself. Libraries have always brought this one into the merged manifest; the app uses it itself now. -->
+         itself. Libraries have always brought this one into the merged manifest; the app uses it itself now.
+         Also whether there is a connection at all, which a dictation waits for (#420). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <!-- Buying credit packs for Dictate Cloud. The billing library declares this itself, but
          stating it here keeps it visible: without it in the uploaded build, the Play Console

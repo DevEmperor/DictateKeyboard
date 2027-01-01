@@ -75,6 +75,7 @@ import dev.patrickgold.florisboard.dictate.field.continuesSentence
 import dev.patrickgold.florisboard.dictate.field.dropSeamFullStop
 import dev.patrickgold.florisboard.dictate.field.seamCaseOf
 import dev.patrickgold.florisboard.dictate.provider.ChatRequest
+import dev.patrickgold.florisboard.dictate.provider.ConnectionHold
 import dev.patrickgold.florisboard.dictate.provider.DictateApiException
 import dev.patrickgold.florisboard.dictate.provider.LanguageProviders
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
@@ -118,6 +119,7 @@ import dev.patrickgold.florisboard.lib.util.AppVersionUtils
 import org.florisboard.lib.kotlin.curlyFormat
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -220,6 +222,11 @@ object DictateController {
              * (#455), by name; null while the active provider is the one transcribing.
              */
             val via: String? = null,
+            /**
+             * The phone has no network, and the recording goes out by itself when there is one again (#420).
+             * Nothing is under way until then, which every surface has to show, or the wait looks like a slow answer.
+             */
+            val waitingForConnection: Boolean = false,
         ) : UiState {
             val onDevice: Boolean get() = localModel != null
         }
@@ -711,9 +718,12 @@ object DictateController {
      */
     private fun announceTransition(context: Context, prev: UiState, new: UiState) {
         val text = when {
-            // A retry, and the hand-over to the on-device model (#270), are news of their own.
+            // A retry, the hand-over to the on-device model (#270) and a wait for a connection (#420) are news
+            // of their own.
             new is UiState.Transcribing && (prev !is UiState.Transcribing ||
-                prev.attempt != new.attempt || prev.onDevice != new.onDevice) -> when {
+                prev.attempt != new.attempt || prev.onDevice != new.onDevice ||
+                prev.waitingForConnection != new.waitingForConnection) -> when {
+                new.waitingForConnection -> context.getString(R.string.dictate__status_waiting_for_connection)
                 new.attempt > 1 ->
                     context.getString(R.string.dictate__status_retrying).curlyFormat("attempt" to new.attempt)
                 new.onDevice -> context.getString(R.string.dictate__status_transcribing_local)
@@ -2565,6 +2575,8 @@ object DictateController {
         fallbackAccount: ProviderAccount? = null,
         // The provider [fallbackAccount] takes over from, and what it said.
         refusedBy: RefusedProvider? = null,
+        // The wait for a connection that an earlier attempt at this dictation began (#420).
+        heldBefore: HeldDictation? = null,
     ) {
         logLatency(latencyTrace, "transcribeEntered")
         val appContext = context.applicationContext
@@ -2664,6 +2676,8 @@ object DictateController {
             var fallbackModel: String? = null
             // The provider a fallback has stepped in for, and why, for the notice and the error details.
             var steppedInFor: RefusedProvider? = refusedBy
+            // What this dictation does when the phone has no network (#420). Null fails it, as before.
+            var held: HeldDictation? = heldBefore
             // The file actually uploaded. Normally the original recording; the silence trimmer (#232) may
             // swap in a shorter copy, while history/retention/cleanup keep referencing the original audioFile.
             var uploadFile = audioFile
@@ -2689,6 +2703,15 @@ object DictateController {
                         audioFile, RetainReason.FAILED, live, recordedSeconds,
                         historyId = pendingHistoryId ?: replayHistoryId,
                     )
+                }
+                // Waiting for a network (#420) is for a dictation with a field to come back to and nobody to step
+                // in. The phone's own model needs no network, so as a fallback it takes over at once; another
+                // provider is as unreachable as this one. The app behind a system voice input has its own patience,
+                // and what is said into a password field is not kept around for minutes, nor put on the clipboard.
+                if (held == null && prefs.dictate.connectionWaitMinutes.get() > 0 && !sensitiveField &&
+                    fallbackId != ProviderRegistry.LOCAL.id && outputTarget != OutputTarget.RECOGNITION_SERVICE
+                ) {
+                    held = HeldDictation(appContext)
                 }
                 reconcileActiveLanguage() // correct a stale active language before it's read for the request
                 // Local Silero VAD pass before spending an upload. Two purposes, both skipped for picked
@@ -2879,6 +2902,7 @@ object DictateController {
                             clientCertAlias = account.clientCertAlias,
                             timeoutSeconds = prefs.dictate.requestTimeout.get().toLong(),
                             fallbackWaiting = fallbackId != null,
+                            connectionHold = held?.connection,
                         )
                         val onRetry = { attempt: Int -> setTranscribing(attempt, via = via) }
                         try {
@@ -2896,9 +2920,9 @@ object DictateController {
                         // Another provider takes over from one that could not be reached (#455) or that refused
                         // (#524). It gets the recording as it was, not this provider's packed or sped-up copy,
                         // and runs through this same path from the top, so its own model, formats and limits
-                        // apply.
+                        // apply. Not when the phone stayed offline to the end of the wait (#420).
                         if (fallbackId != null && fallbackId != ProviderRegistry.LOCAL.id &&
-                            TranscriptionFallback.takesOver(fallbackId, e)
+                            TranscriptionFallback.takesOver(fallbackId, e) && held?.connection?.gaveUp != true
                         ) {
                             fallbackCopyOf(appContext, audioFile)?.let { copy ->
                                 throw FallbackHandOver(prefs.dictate.providerAccounts.get().getOrEmpty(fallbackId), copy, e)
@@ -2987,6 +3011,7 @@ object DictateController {
                     latencyTrace = latencyTrace,
                     handedOver = handedOver,
                     endNotice = steppedInFor?.let { fallbackNotice(appContext, it) },
+                    held = held,
                 )
                 logLatency(latencyTrace, "finalizeCompleted", finalizeStartedNanos)
                 outcome = "success"
@@ -3020,7 +3045,7 @@ object DictateController {
                     appContext, h.audio, recordedSeconds, gate = false,
                     isReplay = isReplay, source = source, replayHistoryId = replayHistoryId,
                     adoptHistoryId = pendingHistoryId, latencyTrace = latencyTrace, handedOver = handedOver,
-                    fallbackAccount = h.account, refusedBy = RefusedProvider(account, h.error),
+                    fallbackAccount = h.account, refusedBy = RefusedProvider(account, h.error), heldBefore = held,
                 )
             } catch (e: DictateApiException) {
                 outcome = "apiError"
@@ -3136,6 +3161,8 @@ object DictateController {
         // Where a dictation that landed ends instead of Idle: a long-form one with a gap says so. Set in the
         // same breath as the end, never after an Idle, which the floating button reads as a finished success.
         endNotice: UiState.Error? = null,
+        // The wait for a connection this dictation had (#420), which decides whether it may still be written.
+        held: HeldDictation? = null,
     ) {
         swallowedRewording = null // this dictation's own slate (issue #284)
         // The spoken command word (#139): a transcript that opens with the user's trigger is an
@@ -3176,7 +3203,12 @@ object DictateController {
             // that stayed lit through the rewording would be the same state shown two ways. The stage
             // after the stop is what UiState.Rewording is for, and the Smartbar already says it.
             _state.value = UiState.Rewording(appContext.getString(R.string.dictate__status_rewording))
-            val selection = sink(appContext).selectedText().takeIf { it.isNotEmpty() }
+            // After a wait (#420) the selection may be one in another app, which is nobody's to send.
+            val selection = if (held?.fieldChanged() == true) {
+                null
+            } else {
+                sink(appContext).selectedText().takeIf { it.isNotEmpty() }
+            }
             requestReword(spokenCommand ?: text, selection, live = true)
         } else {
             // Normal dictation: auto-formatting + auto-apply prompts, then the prompts the user queued by
@@ -3215,6 +3247,21 @@ object DictateController {
         val outputText = prefs.dictate.customMappings.get().apply(
             if (stopLeftOff) paragraphed.dropLast(1) else paragraphed,
         )
+        // A dictation that waited minutes for a connection (#420) may find another chat open, or another app. It
+        // is written where it was meant to go or not at all: here it is kept, and put where the user can paste it.
+        if (outputText.isNotEmpty() && held?.fieldChanged() == true) {
+            // The record is of all that was said, also when the user took a part of it over from the preview (#421).
+            val said = if (handedOver.isEmpty()) outputText else rawText
+            keepUnwritten(appContext, said, originalForHistory, recordedSeconds, capture, reworded = isLive)
+            // Also when the last dictation was the same: something else may have been copied since.
+            DictateAccessibilityService.lastClipText = null
+            copyToSystemClipboard(appContext, outputText)
+            _state.value = UiState.Error(
+                message = appContext.getString(R.string.dictate__notice_waited_clipboard),
+                neutral = true,
+            )
+            return
+        }
         // The space in front of it, if the field needs one (#443). Kept out of [outputText] on purpose:
         // the history, the re-insert cache and the clipboard copies hold the dictation, not the seam.
         val lead: String
@@ -3306,13 +3353,7 @@ object DictateController {
             // (Gemini's Compose box, WebViews). Don't flash a false green check — surface an error, and
             // put the text somewhere the user can actually reach.
             if (!committed && outputTarget == OutputTarget.OVERLAY && outputText.isNotEmpty()) {
-                rememberLastDictation(appContext, outputText)
-                if (capture?.isReplay != true) {
-                    DictateStats.recordDictation(prefs, outputText, recordedSeconds)
-                    if (recordedSeconds > 0L) creditAudioSeconds(recordedSeconds)
-                }
-                recordHistory(appContext, outputText, originalForHistory, recordedSeconds, capture, reworded = isLive)
-                discardRetainedAudio()
+                keepUnwritten(appContext, outputText, originalForHistory, recordedSeconds, capture, reworded = isLive)
                 // The clipboard is the recovery route, and only here (issue #277). The old message sent
                 // people to "Reinsert", which lives in the Dictate keyboard — unreachable for exactly the
                 // people who hit this, since they are using the floating button with another keyboard.
@@ -3369,6 +3410,24 @@ object DictateController {
         if (outputTarget == OutputTarget.IME && !showMilestoneNudge(appContext)) {
             maybePromptForReview(appContext)
         }
+    }
+
+    /** Books a finished dictation that is not in any field like every other one: it was made, and it is not lost. */
+    private suspend fun keepUnwritten(
+        appContext: Context,
+        text: String,
+        original: String,
+        recordedSeconds: Long,
+        capture: HistoryCapture?,
+        reworded: Boolean,
+    ) {
+        rememberLastDictation(appContext, text)
+        if (capture?.isReplay != true) {
+            DictateStats.recordDictation(prefs, text, recordedSeconds)
+            if (recordedSeconds > 0L) creditAudioSeconds(recordedSeconds)
+        }
+        recordHistory(appContext, text, original, recordedSeconds, capture, reworded = reworded)
+        discardRetainedAudio()
     }
 
     /** Copies [text] to the system clipboard — the floating-button always-copy safety net (issue #214). */
@@ -4832,6 +4891,9 @@ object DictateController {
      */
     fun stashRecordingOnHide(context: Context) {
         if (foreignDictationInFlight()) return
+        // Nothing is recorded while a dictation waits for a connection (#420), and the prompts the user has queued
+        // for it are still to come.
+        if ((_state.value as? UiState.Transcribing)?.waitingForConnection == true) return
         stashRecording(context)
     }
 
@@ -6638,6 +6700,59 @@ object DictateController {
         val audio: File,
         val error: DictateApiException,
     ) : Exception(error.message, error)
+
+    /**
+     * A dictation that waits for a connection if the phone has none (#420), and the field it is for. One per
+     * dictation, whoever transcribes it in the end.
+     */
+    private class HeldDictation(appContext: Context) {
+        // Asked for right away, not when the wait begins: on a connection that drops everything that is seconds later.
+        private val field = scope.async { currentField() }
+        private var waited = false
+
+        val connection = ConnectionHold(
+            limitMillis = prefs.dictate.connectionWaitMinutes.get() * 60_000L,
+            offline = { PhoneConnection.isOffline(appContext) },
+            ready = { !PhoneConnection.isOffline(appContext) && PhoneConnection.isInUse(appContext) },
+            onHold = ::onHold,
+            clock = SystemClock::elapsedRealtime,
+        )
+
+        private suspend fun onHold(waiting: Boolean) {
+            waited = true
+            (_state.value as? UiState.Transcribing)?.let {
+                _state.value = it.copy(attempt = 1, waitingForConnection = waiting)
+            }
+        }
+
+        /**
+         * Whether the field is another one by now, or cannot be told. Only ever true after a wait: an answer that
+         * comes in seconds is written where the cursor is, as it always was.
+         */
+        suspend fun fieldChanged(): Boolean = waited && currentField().let { it == null || it != field.await() }
+    }
+
+    /** Counts the fields the keyboard has been on, which is what tells two of them apart. Main thread only. */
+    private var keyboardField = 0
+
+    /**
+     * The keyboard was put on a field, or taken off one; not when it only closes and opens again. It can be the same
+     * field as before, after the screen was off for one, but nothing the system tells a keyboard would prove it: two
+     * chats of one app look alike.
+     */
+    fun onKeyboardFieldChanged() {
+        keyboardField++
+    }
+
+    /** What the field under the cursor is, to be compared with a later answer; null when there is no telling. */
+    private suspend fun currentField(): Any? = when (outputTarget) {
+        OutputTarget.IME -> keyboardField
+        // Off the main thread like every other accessibility round trip (see [writeToSink]).
+        OutputTarget.OVERLAY -> withContext(Dispatchers.IO) {
+            runCatching { DictateAccessibilityService.currentField() }.getOrNull()
+        }
+        OutputTarget.RECOGNITION_SERVICE -> null
+    }
 
     /** A provider a fallback stepped in for, and the answer it gave (#524). */
     private class RefusedProvider(val account: ProviderAccount, val error: DictateApiException)

@@ -49,6 +49,7 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Backspace
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.ContentPaste
@@ -700,7 +701,11 @@ private fun LegacyRecordRow(
                 .semantics { contentDescription = recordA11yName },
             contentAlignment = Alignment.Center,
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                // Only text that fills the button gets to feel this: the one of a wait for a connection (#420).
+                modifier = Modifier.padding(horizontal = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 when {
                     recording != null -> {
                         var elapsedMs by remember { mutableLongStateOf(recording.accumulatedMs) }
@@ -749,9 +754,24 @@ private fun LegacyRecordRow(
                         Icon(Icons.Default.Stop, contentDescription = null, tint = onAccent, modifier = Modifier.size(20.dp))
                     }
                     busy -> {
-                        CircularProgressIndicator(modifier = Modifier.size(18.dp), color = onAccent, strokeWidth = 2.dp)
+                        val waiting = (dictateState as? DictateController.UiState.Transcribing)?.waitingForConnection == true
+                        if (waiting) {
+                            Icon(Icons.Default.CloudOff, contentDescription = null, tint = onAccent, modifier = Modifier.size(18.dp))
+                        } else {
+                            CircularProgressIndicator(modifier = Modifier.size(18.dp), color = onAccent, strokeWidth = 2.dp)
+                        }
                         Spacer(modifier = Modifier.width(10.dp))
-                        Text(text = stringRes(R.string.dictate__status_transcribing), color = onAccent)
+                        Text(
+                            text = stringRes(
+                                if (waiting) {
+                                    R.string.dictate__status_waiting_for_connection
+                                } else {
+                                    R.string.dictate__status_transcribing
+                                },
+                            ),
+                            color = onAccent,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
                         // Same elapsed readout as the Smartbar (#355) — this layout replaces the keyboard
                         // entirely, so it is the only thing the user has to look at while waiting.
                         (dictateState as? DictateController.UiState.Transcribing)?.let {

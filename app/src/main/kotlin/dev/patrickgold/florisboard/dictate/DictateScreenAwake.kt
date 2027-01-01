@@ -19,7 +19,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
  *
  * The screen must stay on while the user speaks, while the audio is transcribed and while the rewording
  * runs (issue #231). Everything else (idle, an error, a promo, kept audio) has no work in flight and must not
- * keep the device awake.
+ * keep the device awake. Nor does a dictation that waits for a connection (#420): that can take minutes, and it is
+ * sent when the phone is next in use.
  *
  * Each surface applies it to a window of its own, because the flag only works on a window that is on
  * screen: the keyboard to the IME window, the voice-input popup to its activity, the voice input method to
@@ -33,8 +34,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 object DictateScreenAwake {
     fun shouldKeepScreenOn(keepScreenAwake: Boolean, state: DictateController.UiState): Boolean =
         keepScreenAwake && when (state) {
+            is DictateController.UiState.Transcribing -> !state.waitingForConnection
             is DictateController.UiState.Recording,
-            is DictateController.UiState.Transcribing,
             is DictateController.UiState.Rewording,
             -> true
             else -> false

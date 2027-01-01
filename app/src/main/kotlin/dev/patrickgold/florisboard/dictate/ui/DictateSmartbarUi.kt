@@ -730,7 +730,7 @@ private fun LanguageChip() {
 @Composable
 private fun RowScope.TranscribingContent(state: DictateController.UiState.Transcribing) {
     val retrying = state.attempt > 1
-    if (retrying) {
+    if (retrying || state.waitingForConnection) {
         SnyggIcon(imageVector = Icons.Default.CloudOff, modifier = Modifier.size(18.dp))
     } else {
         VoiceAtWork()
@@ -739,10 +739,10 @@ private fun RowScope.TranscribingContent(state: DictateController.UiState.Transc
     // Weighted, so the icons and the clock after it are measured first and keep their place when a long
     // translation takes the second line (see [BarMessage]).
     SnyggText(
-        text = if (retrying) {
-            stringRes(R.string.dictate__status_retrying, "attempt" to state.attempt)
-        } else {
-            stringRes(R.string.dictate__status_transcribing)
+        text = when {
+            state.waitingForConnection -> stringRes(R.string.dictate__status_waiting_for_connection)
+            retrying -> stringRes(R.string.dictate__status_retrying, "attempt" to state.attempt)
+            else -> stringRes(R.string.dictate__status_transcribing)
         },
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,

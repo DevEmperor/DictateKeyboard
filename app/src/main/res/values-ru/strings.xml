@@ -165,6 +165,7 @@
     <string name="settings__search__keywords__momentary_layer">удержать провести символ слой пунктуация временно на мгновение 123 iphone</string>
     <string name="settings__search__keywords__emoji_row">эмодзи ряд строка панель недавние использованные над клавиатурой быстрый смайлик</string>
     <string name="settings__search__keywords__request_timeout">тайм-аут время ожидания медленно ждать соединение секунды</string>
+    <string name="settings__search__keywords__connection_wait">офлайн нет интернета сеть связь сигнал ждать отправить позже очередь</string>
     <string name="settings__search__keywords__floating_side_buttons">отменить отмена пауза приостановить продолжить сбросить микрофон гарнитура наушники bluetooth</string>
     <string name="settings__search__keywords__automation">key mapper tasker macrodroid automate intent broadcast автоматизация ярлык кнопка мышь пульт управление</string>
     <string name="settings__search__keywords__report_problem">ошибка баг проблема сообщить сбой вылет не работает помощь поддержка контакт отзыв почта журнал</string>
@@ -1461,6 +1462,7 @@
     <string name="dictate__rewording_needs_online">Для этого нужен онлайн-сервис</string>
     <string name="dictate__action_set_up">Настроить</string>
     <string name="dictate__error_overlay_insert_clipboard">Это приложение не приняло текст. Он в буфере обмена — нажмите и удерживайте поле, затем вставьте.</string>
+    <string name="dictate__notice_waited_clipboard">Сеть появилась: текст в буфере обмена</string>
     <string name="dictate__notice_no_field_clipboard">Текстовое поле не выбрано. Текст в буфере обмена.</string>
     <string name="dictate__error_invalid_api_key">Проверьте свой ключ API</string>
     <string name="dictate__error_quota_exceeded">Достигнута квота или лимит</string>
@@ -1479,6 +1481,7 @@
     <string name="dictate__status_rewording">Переформулирование…</string>
     <string name="dictate__status_formatting">Форматирование…</string>
     <string name="dictate__status_retrying">Повторная попытка… ({attempt})</string>
+    <string name="dictate__status_waiting_for_connection">Ожидание сети…</string>
     <string name="dictate__action_cancel">Отменить запись</string>
     <string name="dictate__action_pause">Приостановить запись</string>
     <string name="dictate__action_next_segment">Следующий сегмент</string>
@@ -1585,6 +1588,9 @@
     <string name="dictate__providers_network_group">Сеть</string>
     <string name="dictate__request_timeout_title">Тайм-аут запроса</string>
     <string name="dictate__request_timeout_summary">{v} с · увеличьте для медленного своего сервера</string>
+    <string name="dictate__connection_wait_title">Ждать подключения</string>
+    <string name="dictate__connection_wait_summary">{v} мин · отправится, когда появится сеть</string>
+    <string name="dictate__connection_wait_summary_off">Выкл. · сразу ошибка, можно отправить ещё раз</string>
     <string name="dictate__proxy_title">Прокси</string>
     <string name="dictate__proxy_summary_off">Выключено · прямое подключение</string>
     <string name="dictate__proxy_enabled_title">Использовать прокси</string>

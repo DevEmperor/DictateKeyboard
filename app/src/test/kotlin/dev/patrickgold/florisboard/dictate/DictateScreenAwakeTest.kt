@@ -33,6 +33,12 @@ class DictateScreenAwakeTest {
     }
 
     @Test
+    fun `a dictation that waits for a connection lets the screen go dark`() {
+        // It can take minutes, and is sent when the phone is next in use (#420).
+        assertFalse(DictateScreenAwake.shouldKeepScreenOn(true, transcribing.copy(waitingForConnection = true)))
+    }
+
+    @Test
     fun `the setting off never keeps the screen awake`() {
         assertFalse(DictateScreenAwake.shouldKeepScreenOn(false, recording))
         assertFalse(DictateScreenAwake.shouldKeepScreenOn(false, transcribing))

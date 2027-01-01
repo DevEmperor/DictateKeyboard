@@ -92,6 +92,11 @@ data class ProviderConfig(
      * provider was even asked. A connection that broke after it was made keeps its retries.
      */
     val fallbackWaiting: Boolean = false,
+    /**
+     * What to do with a request that finds the phone without a network (#420): wait it out, as long as the
+     * [ConnectionHold] allows, and send it then. Null fails it after the usual retries.
+     */
+    val connectionHold: ConnectionHold? = null,
 ) {
     /** Base URL guaranteed to end with a single trailing slash. */
     val normalizedBaseUrl: String
