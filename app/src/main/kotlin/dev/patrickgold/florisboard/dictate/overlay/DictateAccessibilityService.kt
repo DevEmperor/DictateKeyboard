@@ -151,6 +151,7 @@ class DictateAccessibilityService : AccessibilityService() {
         instance = this
         _running.value = true
         flogDebug { "DictateAccessibilityService connected" }
+        dropLeftoverForeground()
         createNotificationChannel()
         registerScreenReceiver()
         refreshScreenState()
@@ -1485,6 +1486,18 @@ class DictateAccessibilityService : AccessibilityService() {
             }
             isForeground = true
         }
+    }
+
+    /**
+     * Gives up a foreground that is left over from before this process (#550).
+     *
+     * When the process dies in the middle of a dictation, Android starts the service again and keeps to what it
+     * last knew of it: in the foreground, with the notification, which it even puts up again. The dictation is gone,
+     * and a new instance does not know of any of this, so [stopMicForeground] had nothing to stop. "Recording" stood
+     * there for hours over a microphone that was off, and the process counted as working all the while.
+     */
+    private fun dropLeftoverForeground() {
+        if (!isForeground) runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
     }
 
     /** Drops the microphone foreground state once the dictation has finished. */

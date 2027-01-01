@@ -1137,6 +1137,11 @@ object DictateController {
         }
     }
 
+    /** Returns once a start that is under way has become a recording or come to nothing; at once without one. */
+    suspend fun awaitStart() {
+        startJob?.join()
+    }
+
     /** How far the current dictation is, for a command from another app (#540), whoever started it. */
     fun dictationForAutomation(): AutomationRoute.Dictation = when {
         startJob?.isCompleted == false && _state.value !is UiState.Recording -> AutomationRoute.Dictation.STARTING
