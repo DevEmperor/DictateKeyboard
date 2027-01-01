@@ -31,39 +31,25 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.concurrent.Executors
-import java.util.concurrent.ScheduledFuture
-import java.util.concurrent.TimeUnit
 
 /**
- * On-device speech-to-text (issue #104), powered by a bundled Whisper model running through sherpa-onnx.
- * No audio ever leaves the device. This is the offline counterpart to [OpenAiCompatibleClient] and plugs
- * into the same [TranscriptionProvider] seam the dictation flow already uses.
+ * On-device speech-to-text (issue #104), powered by a downloaded model running through sherpa-onnx or, for
+ * Telegram's (#549), [TinyAsr]. No audio ever leaves the device. This is the offline counterpart to
+ * [OpenAiCompatibleClient] and plugs into the same [TranscriptionProvider] seam the dictation flow already uses.
  *
- * A model is a directory under [modelsRoot] holding fixed-name files, so this class stays agnostic of
- * the specific variant:
+ * A model is a directory under [modelsRoot] holding files of fixed names ([LocalModelFiles]), so this class
+ * stays agnostic of the specific variant. Which of them a model needs is its kind's business
+ * ([LocalModelKind.requiredFiles]).
  *
- *   <filesDir>/dictate-models/<modelId>/encoder.onnx
- *                                       /decoder.onnx
- *                                       /tokens.txt
- *
- * Which of them a given model actually needs is the catalog entry's business, not this class's — a
- * transducer adds `joiner.onnx`, and SenseVoice has neither encoder nor decoder but a single
- * `model.onnx`. See [requiredFiles].
- *
- * The native [OfflineRecognizer] is expensive to construct (it loads the model into memory), so it is
- * cached process-wide in [RecognizerCache] and reused across transcriptions; switching models releases
- * the previous one. Decoding is CPU-bound and runs on [Dispatchers.Default].
+ * A loaded model is expensive to construct, so it is cached process-wide ([ModelCache]) and reused across
+ * transcriptions; switching models releases the previous one. Decoding is CPU-bound and runs on
+ * [Dispatchers.Default].
  */
 class LocalTranscriptionProvider(
     private val modelDir: File,
-    private val numThreads: Int = 2,
     /**
      * How long the whole decode may take before it counts as failed, in milliseconds; 0 means no limit
      * (issue #354). Fed from the same "Request timeout" setting the cloud providers use, so the user has
@@ -85,6 +71,11 @@ class LocalTranscriptionProvider(
      * one, which is what the callers with no field in sight (Wear, tests) want anyway.
      */
     private val tighteningSymbols: String = TranscriptJoin.DEFAULT_TIGHTENING_SYMBOLS,
+    /**
+     * The languages the speaker is likely to use, the likeliest first ([SpokenLanguages]), for a recording whose
+     * language is left open. Only TinyASR asks, which has to be told one; empty where nobody knows who is speaking.
+     */
+    private val spokenLanguages: List<String> = emptyList(),
 ) : TranscriptionProvider {
 
     /** When the current decode started, as a [System.nanoTime] stamp. Set once per [transcribe] call. */
@@ -158,17 +149,14 @@ class LocalTranscriptionProvider(
             job = coroutineContext[Job]
             // What "installed" means depends on the model: Whisper wants an encoder/decoder pair, a
             // transducer adds a joiner, SenseVoice has a single model file. The catalog entry says which.
-            val missing = requiredFiles(modelDir.name).filterNot { File(modelDir, it).exists() }
+            val kind = LocalModelCatalog.kindOf(modelDir.name)
+            val missing = kind.requiredFiles.filterNot { File(modelDir, it).exists() }
             if (missing.isNotEmpty()) {
                 throw DictateApiException(
                     DictateApiException.Kind.UNKNOWN,
                     "On-device model '${modelDir.name}' is not installed (missing ${missing.joinToString()})",
                 )
             }
-            // A streaming model (#233) is normally driven live by [LocalRealtimeSession], but it must
-            // also work in plain batch mode — real-time turned off, long-form, the floating button, the
-            // offline fallback. Otherwise picking one would silently break every non-live path.
-            val streaming = LocalModelCatalog.isStreaming(modelDir.name)
 
             val decoded = try {
                 AudioDecode.decode(request.audioFile) { checkDeadline() }
@@ -188,10 +176,25 @@ class LocalTranscriptionProvider(
                 // finds too little speech to cut it properly. See [LocalModelSpec.raisesQuietAudio].
                 val gain = if (raisesQuietAudio) RecognizerInput.gainFor(decoded.peak()) else 1f
                 val input = Input(decoded, gain)
-                val text = if (streaming) {
-                    transcribeStreaming(input)
-                } else {
-                    transcribeOffline(input, recognizerLanguage(request.language))
+                val text = try {
+                    // A streaming model (#233) is normally driven live by [LocalRealtimeSession], but it must
+                    // also work in plain batch mode — real-time turned off, long-form, the floating button, the
+                    // offline fallback. Otherwise picking one would silently break every non-live path.
+                    when (kind) {
+                        LocalModelKind.TINY_ASR -> transcribeTinyAsr(input, request)
+                        LocalModelKind.ONLINE_TRANSDUCER -> transcribeStreaming(input)
+                        else -> transcribeOffline(input, recognizerLanguage(request.language))
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: DictateApiException) {
+                    throw e
+                } catch (t: Throwable) {
+                    throw DictateApiException(
+                        DictateApiException.Kind.UNKNOWN,
+                        "On-device transcription failed",
+                        t,
+                    )
                 }
                 TranscriptionResult(tightened(text))
             }
@@ -211,12 +214,9 @@ class LocalTranscriptionProvider(
         fun all(): FloatArray = slice(0, size)
     }
 
-    private fun transcribeOffline(input: Input, language: String): String = try {
-        val recognizer = RecognizerCache.acquire(modelDir, numThreads, language)
-        // Return the recognizer to the cache when done so a memory-pressure / idle unload can free
-        // it safely (never mid-decode) — see [RecognizerCache].
-        try {
-            val vadFile = File(modelDir, VAD)
+    private fun transcribeOffline(input: Input, language: String): String =
+        RecognizerCache.use(modelDir, language) { recognizer ->
+            val vadFile = File(modelDir, LocalModelFiles.VAD)
             // Past what this model takes in one go, segment at speech pauses (VAD) so the tail
             // isn't dropped. Anything shorter takes the single-pass path — no VAD overhead, and
             // no seam for punctuation to fall through. See [maxSegmentSeconds].
@@ -225,19 +225,38 @@ class LocalTranscriptionProvider(
             } else {
                 decodeOnce(recognizer, input.all())
             }
-        } finally {
-            RecognizerCache.endUse()
         }
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: DictateApiException) {
-        throw e
-    } catch (t: Throwable) {
-        throw DictateApiException(
-            DictateApiException.Kind.UNKNOWN,
-            "On-device transcription failed",
-            t,
-        )
+
+    /**
+     * TinyASR (#549). It finds the speech itself and takes minutes at once, so only a long recording is cut, where it
+     * is quietest. Its pieces bring their own spaces, and a sentence that goes on behind the cut has been ended in
+     * "..." before it.
+     */
+    private suspend fun transcribeTinyAsr(input: Input, request: TranscriptionRequest): String = TinyAsr.onItsThread {
+        val spoken = TinyAsr.SpokenLanguage(modelDir, request.language?.takeIf { it.isNotBlank() }, spokenLanguages)
+        if (spoken.isOpen) spoken.listen(input.slice(0, LISTEN_SAMPLES), finished = true)
+        val lease = TinyAsr.acquire(spoken.pack)
+        try {
+            val out = StringBuilder()
+            var from = 0
+            while (from < input.size) {
+                checkDeadline()
+                val to = QuietCut.end(
+                    input.size, from, singlePassSamples, AudioDecode.TARGET_SAMPLE_RATE, input::slice,
+                )
+                val samples = input.slice(from, to)
+                val piece = lease.model.transcribe(
+                    spoken.current, request.vocabulary,
+                    if (raisesQuietAudio) RecognizerInput.raiseQuiet(samples) else samples,
+                )
+                TranscriptJoin.dropCutEllipsis(out, piece)
+                out.append(piece)
+                from = to
+            }
+            TinyAsrText.withoutTrail(out.toString())
+        } finally {
+            TinyAsr.giveBack(lease)
+        }
     }
 
     /**
@@ -251,14 +270,15 @@ class LocalTranscriptionProvider(
      * transcription as before.
      */
     suspend fun preload(language: String?) = withContext(Dispatchers.Default) {
-        if (requiredFiles(modelDir.name).any { !File(modelDir, it).exists() }) return@withContext
+        if (!isInstalled(modelDir)) return@withContext
         runCatching {
-            if (LocalModelCatalog.isStreaming(modelDir.name)) {
-                OnlineRecognizerCache.acquire(modelDir, numThreads)
-                OnlineRecognizerCache.endUse()
-            } else {
-                RecognizerCache.acquire(modelDir, numThreads, recognizerLanguage(language))
-                RecognizerCache.endUse()
+            when (LocalModelCatalog.kindOf(modelDir.name)) {
+                LocalModelKind.TINY_ASR -> TinyAsr.onItsThread {
+                    TinyAsr.SpokenLanguage(modelDir, language, spokenLanguages).preload()
+                }
+                LocalModelKind.ONLINE_TRANSDUCER ->
+                    OnlineRecognizerCache.giveBack(OnlineRecognizerCache.acquire(modelDir))
+                else -> RecognizerCache.use(modelDir, recognizerLanguage(language)) { }
             }
         }
     }
@@ -291,7 +311,8 @@ class LocalTranscriptionProvider(
      * consumes audio incrementally by construction.
      */
     private fun transcribeStreaming(input: Input): String {
-        val recognizer = OnlineRecognizerCache.acquire(modelDir, numThreads)
+        val lease = OnlineRecognizerCache.acquire(modelDir)
+        val recognizer = lease.model
         try {
             val stream = recognizer.createStream()
             val parts = StringBuilder()
@@ -325,7 +346,7 @@ class LocalTranscriptionProvider(
             }
             return parts.toString()
         } finally {
-            OnlineRecognizerCache.endUse()
+            OnlineRecognizerCache.giveBack(lease)
         }
     }
 
@@ -422,52 +443,25 @@ class LocalTranscriptionProvider(
         /** Feed size for the streaming batch path (~100 ms), matching what the live session sees. */
         private const val STREAM_CHUNK = AudioDecode.TARGET_SAMPLE_RATE / 10
 
-        const val MODELS_SUBDIR = "dictate-models"
-        const val ENCODER = "encoder.onnx"
-        const val DECODER = "decoder.onnx"
-        const val TOKENS = "tokens.txt"
+        /** What a phone's two to four fast cores take on without the keyboard's own work suffering. */
+        internal const val NUM_THREADS = 2
 
-        /**
-         * The single model file of a one-piece recognizer (SenseVoice, issue #262), which has no
-         * encoder/decoder split at all.
-         */
-        const val MODEL = "model.onnx"
+        /** As much of a recording as TinyASR's language detection listens to. */
+        private const val LISTEN_SAMPLES = 30 * AudioDecode.TARGET_SAMPLE_RATE
 
-        /**
-         * Optional joiner for transducer models (e.g. NeMo Parakeet, issue #154). Its presence in a model
-         * directory is what makes [RecognizerCache] build a transducer recognizer instead of a Whisper one.
-         */
-        const val JOINER = "joiner.onnx"
-
-        /** Optional Silero VAD model, downloaded alongside each model; enables long-audio segmenting. */
-        const val VAD = "vad.onnx"
+        private const val MODELS_SUBDIR = "dictate-models"
 
         /** Root directory that holds all installed on-device models. */
         fun modelsRoot(context: Context): File = File(context.filesDir, MODELS_SUBDIR)
 
-        /** Directory for a single model id (its `encoder.onnx`/`decoder.onnx`/`tokens.txt` live here). */
+        /** Directory for a single model id, with its files under the names in [LocalModelFiles]. */
         fun modelDir(context: Context, modelId: String): File = File(modelsRoot(context), modelId)
 
-        /**
-         * The file names [modelId] must have on disk, taken from its own catalog entry rather than
-         * assumed. A hardcoded encoder/decoder/tokens triple was only ever right for Whisper: it let a
-         * transducer missing its joiner pass as installed and then fail natively at load time, and it
-         * cannot describe SenseVoice at all, which has one model file and no decoder (issue #262).
-         *
-         * The VAD is excluded on purpose — it only enables segmenting of long audio, and the code
-         * already checks for it where it is used. An id with no catalog entry (a leftover preference)
-         * falls back to the Whisper shape.
-         */
-        private fun requiredFiles(modelId: String): List<String> =
-            LocalModelCatalog.byId(modelId)?.files
-                ?.map { it.destName }?.filter { it != VAD }?.distinct()
-                ?: listOf(ENCODER, DECODER, TOKENS)
-
         /** True if [modelId] has all required files present on disk. */
-        fun isInstalled(context: Context, modelId: String): Boolean {
-            val dir = modelDir(context, modelId)
-            return requiredFiles(modelId).all { File(dir, it).exists() }
-        }
+        fun isInstalled(context: Context, modelId: String): Boolean = isInstalled(modelDir(context, modelId))
+
+        internal fun isInstalled(modelDir: File): Boolean =
+            LocalModelCatalog.kindOf(modelDir.name).requiredFiles.all { File(modelDir, it).exists() }
 
         /**
          * Frees the cached on-device recognizer from RAM now (models range from ~100 MB up to ~700 MB, so
@@ -475,70 +469,42 @@ class LocalTranscriptionProvider(
          * signals (`onTrimMemory`). Safe anytime: if a transcription is in flight it frees right after it
          * finishes, never mid-decode. The next on-device transcription rebuilds the recognizer (~1 s).
          */
-        fun unloadCachedModel() {
+        fun unloadCachedModel() = ModelCache.later {
             RecognizerCache.unload()
             OnlineRecognizerCache.unload() // the live streaming model (#233) is just as big
+            TinyAsr.unload()
         }
-
-        private val resident = MutableStateFlow<Set<String>>(emptySet())
 
         /**
-         * The models whose recognizer is in RAM and ready to decode, by id: at most one batch model and one
-         * live one. A model is not in here while it is being loaded, only once the load is done, so the
-         * Smartbar's phone icon can tell "loading the model" from "decoding" during *Transcribing…*.
+         * The models that are in RAM and ready to decode, by id: at most one of each engine. A model is not in
+         * here while it is being loaded, only once the load is done, so the Smartbar's phone icon can tell
+         * "loading the model" from "decoding" during *Transcribing…*.
          */
-        val residentModels: StateFlow<Set<String>> = resident.asStateFlow()
-
-        internal fun markResident(modelId: String, loaded: Boolean) {
-            resident.update { if (loaded) it + modelId else it - modelId }
-        }
+        val residentModels: StateFlow<Set<String>> get() = ModelCache.resident
 
         /**
          * How long the recognizer may sit idle before it is unloaded from RAM; 0 disables the idle timer
          * (it is then freed only on memory pressure). Applied after the current/next transcription.
          */
         fun setIdleUnloadMillis(millis: Long) {
-            RecognizerCache.idleUnloadMillis = millis
-            OnlineRecognizerCache.idleUnloadMillis = millis
+            RecognizerCache.setIdleUnloadMillis(millis)
+            OnlineRecognizerCache.setIdleUnloadMillis(millis)
+            TinyAsr.setIdleUnloadMillis(millis)
         }
     }
 }
 
-/**
- * Process-wide cache of the single most-recently-used [OfflineRecognizer]. Building one loads the model
- * into native memory (~1s+ for Whisper tiny), so we keep it alive between transcriptions and only rebuild
- * when the model directory changes. Access is serialized; the app transcribes one clip at a time.
- */
+/** The [OfflineRecognizer] of sherpa-onnx that was last used. */
 private object RecognizerCache {
-    private var key: String? = null
-    private var recognizer: OfflineRecognizer? = null
-    /** The id of the model [recognizer] was built from, as reported in [LocalTranscriptionProvider.residentModels]. */
-    private var modelId: String? = null
+    private val cache = ModelCache<OfflineRecognizer> { it.release() }
 
-    // A borrowed recognizer must never be freed mid-decode: [acquire]/[endUse] track active users, and an
-    // [unload] request while in use is deferred until the last user returns.
-    private var activeUsers = 0
-    private var releasePending = false
-
-    /** Idle-unload timeout (ms); 0 disables the timer (freed only via [unload] on memory pressure). */
-    @Volatile
-    var idleUnloadMillis: Long = 0L
-    private val scheduler = Executors.newSingleThreadScheduledExecutor { r ->
-        Thread(r, "stt-idle-unload").apply { isDaemon = true }
+    fun setIdleUnloadMillis(millis: Long) {
+        cache.idleUnloadMillis = millis
     }
-    private var idleFuture: ScheduledFuture<*>? = null
 
-    @Synchronized
-    fun acquire(modelDir: File, numThreads: Int, language: String): OfflineRecognizer {
-        // In use again → cancel any pending idle unload.
-        idleFuture?.cancel(false)
-        idleFuture = null
+    fun unload() = cache.unload()
 
-        val encoder = File(modelDir, LocalTranscriptionProvider.ENCODER)
-        val decoder = File(modelDir, LocalTranscriptionProvider.DECODER)
-        val tokens = File(modelDir, LocalTranscriptionProvider.TOKENS)
-        val joiner = File(modelDir, LocalTranscriptionProvider.JOINER)
-        val model = File(modelDir, LocalTranscriptionProvider.MODEL)
+    fun <R> use(modelDir: File, language: String, body: (OfflineRecognizer) -> R): R {
         // The model says which recognizer it needs (#255). A joiner used to be the tell, but Canary has
         // Whisper's file shape and neither config; the directory name is the model id.
         val kind = LocalModelCatalog.kindOf(modelDir.name)
@@ -548,75 +514,17 @@ private object RecognizerCache {
         // as-is and ignores the language, and Dolphin's config has no language field at all, so it stays
         // out of the key for those — otherwise switching languages would throw the model away for nothing.
         val languageless = kind == LocalModelKind.NEMO_TRANSDUCER || kind == LocalModelKind.DOLPHIN
-        val cacheKey = modelDir.absolutePath + "|" + (if (languageless) "" else language)
-        val existing = recognizer
-        val rec = if (existing != null && cacheKey == key) {
-            existing
-        } else {
-            freeNow()
-            buildRecognizer(encoder, decoder, tokens, joiner, model, kind, numThreads, language).also {
-                recognizer = it
-                key = cacheKey
-                modelId = modelDir.name
-                LocalTranscriptionProvider.markResident(modelDir.name, loaded = true)
-            }
-        }
-        // A fresh use cancels any pending unload for the now-current model and marks it in use.
-        releasePending = false
-        activeUsers++
-        return rec
+        val key = modelDir.absolutePath + "|" + (if (languageless) "" else language)
+        return cache.use(key, modelDir.name, { buildRecognizer(modelDir, kind, language) }, body)
     }
 
-    /** Returns a recognizer borrowed via [acquire]; frees now if an unload was requested while in use,
-     *  otherwise (re)arms the idle-unload timer. */
-    @Synchronized
-    fun endUse() {
-        if (activeUsers > 0) activeUsers--
-        if (activeUsers == 0) {
-            if (releasePending) freeNow() else armIdle()
-        }
-    }
-
-    /** Requests freeing the model from RAM. Deferred until the last active user returns if one is in flight. */
-    @Synchronized
-    fun unload() {
-        if (activeUsers > 0) {
-            releasePending = true
-            return
-        }
-        freeNow()
-    }
-
-    private fun freeNow() {
-        idleFuture?.cancel(false)
-        idleFuture = null
-        recognizer?.release()
-        recognizer = null
-        key = null
-        modelId?.let { LocalTranscriptionProvider.markResident(it, loaded = false) }
-        modelId = null
-        releasePending = false
-    }
-
-    private fun armIdle() {
-        idleFuture?.cancel(false)
-        idleFuture = null
-        val delay = idleUnloadMillis
-        if (delay > 0 && recognizer != null) {
-            idleFuture = scheduler.schedule({ unload() }, delay, TimeUnit.MILLISECONDS)
-        }
-    }
-
-    private fun buildRecognizer(
-        encoder: File,
-        decoder: File,
-        tokens: File,
-        joiner: File,
-        model: File,
-        kind: LocalModelKind,
-        numThreads: Int,
-        language: String,
-    ): OfflineRecognizer {
+    private fun buildRecognizer(modelDir: File, kind: LocalModelKind, language: String): OfflineRecognizer {
+        val encoder = File(modelDir, LocalModelFiles.ENCODER)
+        val decoder = File(modelDir, LocalModelFiles.DECODER)
+        val tokens = File(modelDir, LocalModelFiles.TOKENS)
+        val joiner = File(modelDir, LocalModelFiles.JOINER)
+        val model = File(modelDir, LocalModelFiles.MODEL)
+        val numThreads = LocalTranscriptionProvider.NUM_THREADS
         val modelConfig = when (kind) {
             // NeMo Parakeet TDT (issue #154) and GigaAM (#255): encoder/decoder/joiner transducer.
             LocalModelKind.NEMO_TRANSDUCER -> OfflineModelConfig(
@@ -659,7 +567,7 @@ private object RecognizerCache {
                 cohereTranscribe = OfflineCohereTranscribeModelConfig(
                     encoder = encoder.absolutePath,
                     decoder = decoder.absolutePath,
-                    language = cohereLanguage(language),
+                    language = cohereLanguage(modelDir.name, language),
                     useItn = true,
                     usePunct = true,
                 ),
@@ -701,6 +609,7 @@ private object RecognizerCache {
                 numThreads = numThreads,
                 modelType = "whisper",
             )
+            LocalModelKind.ONLINE_TRANSDUCER, LocalModelKind.TINY_ASR -> error("$kind is not read by this recognizer")
         }
         val config = OfflineRecognizerConfig(
             featConfig = FeatureConfig(sampleRate = AudioDecode.TARGET_SAMPLE_RATE, featureDim = 80),
@@ -725,8 +634,8 @@ private object RecognizerCache {
      * lists, otherwise English. The list is the entry's own rather than a copy, so the four the model knows
      * but this runtime garbles (Chinese, Arabic, Greek, Polish, see the entry) are never asked for either.
      */
-    private fun cohereLanguage(language: String): String =
-        language.lowercase().takeIf { it in LocalModelCatalog.COHERE_TRANSCRIBE_2_NANO.languages } ?: "en"
+    private fun cohereLanguage(modelId: String, language: String): String =
+        language.lowercase().takeIf { it in LocalModelCatalog.byId(modelId)?.languages.orEmpty() } ?: "en"
 
     /**
      * The language tag to hand SenseVoice. It speaks five and, unlike Canary, has a real "auto" mode, so

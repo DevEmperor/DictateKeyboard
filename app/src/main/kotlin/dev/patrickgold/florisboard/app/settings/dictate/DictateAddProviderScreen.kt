@@ -162,7 +162,7 @@ fun DictateAddProviderScreen() = FlorisScreen {
                 preset = preset,
                 account = accounts.getOrEmpty(id),
                 onDismiss = { editingId = null },
-                onSave = { updated, _ ->
+                onSave = { updated ->
                     val next = accounts.put(updated)
                     scope.launch { prefs.dictate.providerAccounts.set(next) }
                     editingId = null

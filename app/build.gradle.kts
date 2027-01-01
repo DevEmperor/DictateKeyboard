@@ -92,6 +92,9 @@ configure<ApplicationExtension> {
         sourceSets {
             maybeCreate("main").apply {
                 assets.directories += "src/main/assets"
+                // The catalog of the on-device models (#549), which the app otherwise fetches from the
+                // repository: this is the copy it starts with.
+                resources.directories += "$rootDir/models"
             }
         }
     }
@@ -353,6 +356,23 @@ val verifyBergamotLib by tasks.registering {
     }
 }
 tasks.named("preBuild").configure { dependsOn(verifyBergamotLib) }
+
+// TinyASR (issue #549): libdictate_tinyasr.so is built from Telegram's sources by tools/tinyasr/build-android.sh
+// and not committed. For every architecture of the app, since most of the models in the catalog run on it.
+val verifyTinyAsrLib by tasks.registering {
+    val libraries = listOf("arm64-v8a", "armeabi-v7a", "x86_64").associateWith { abi ->
+        layout.projectDirectory.file("src/main/jniLibs/$abi/libdictate_tinyasr.so").asFile
+    }
+    doLast {
+        val missing = libraries.filterValues { !it.exists() }.keys
+        if (missing.isNotEmpty()) {
+            throw GradleException(
+                "Missing libdictate_tinyasr.so for ${missing.joinToString()}.\n\nRun:  tools/tinyasr/build-android.sh",
+            )
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn(verifyTinyAsrLib) }
 
 fun getGitCommitHash(short: Boolean = false): Provider<String> {
     if (!File(".git").exists()) {

@@ -66,6 +66,8 @@ import dev.patrickgold.florisboard.app.settings.dictate.DictateLanguagesScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateMappingsScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateCloudScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateAddProviderScreen
+import dev.patrickgold.florisboard.app.settings.dictate.DictateLocalModelScreen
+import dev.patrickgold.florisboard.app.settings.dictate.DictateLocalModelsScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateProvidersScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateProxyScreen
 import dev.patrickgold.florisboard.app.settings.dictate.DictateWearScreen
@@ -156,6 +158,15 @@ object Routes {
         @Serializable
         @Deeplink("settings/dictate/providers/add")
         object DictateProvidersAdd
+
+        /** [language] is the one to open on, [forSetup] whether the setup wizard is asking for a model. */
+        @Serializable
+        @Deeplink("settings/dictate/providers/on-device")
+        data class DictateLocalModels(val language: String = "", val forSetup: Boolean = false)
+
+        @Serializable
+        @Deeplink("settings/dictate/providers/on-device/model")
+        data class DictateLocalModel(val id: String = "", val language: String = "", val forSetup: Boolean = false)
 
         @Serializable
         @Deeplink("settings/dictate/mappings")
@@ -430,6 +441,14 @@ object Routes {
             composableWithDeepLink(Settings.DictateLanguages::class) { DictateLanguagesScreen() }
             composableWithDeepLink(Settings.DictateProviders::class) { DictateProvidersScreen() }
             composableWithDeepLink(Settings.DictateProvidersAdd::class) { DictateAddProviderScreen() }
+            composableWithDeepLink(Settings.DictateLocalModels::class) { navBackStack ->
+                val payload = navBackStack.toRoute<Settings.DictateLocalModels>()
+                DictateLocalModelsScreen(payload.language, payload.forSetup)
+            }
+            composableWithDeepLink(Settings.DictateLocalModel::class) { navBackStack ->
+                val payload = navBackStack.toRoute<Settings.DictateLocalModel>()
+                DictateLocalModelScreen(payload.id, payload.language, payload.forSetup)
+            }
             composableWithDeepLink(Settings.DictateMappings::class) { DictateMappingsScreen() }
             composableWithDeepLink(Settings.DictateCloud::class) { DictateCloudScreen() }
             composableWithDeepLink(Settings.DictateProxy::class) { DictateProxyScreen() }

@@ -100,6 +100,11 @@ One-shot models — these transcribe after you stop speaking:
 
 Streaming models — these transcribe live, while you are still speaking:
 
+  - TinyASR (37 language packs) — © Telegram, Apache-2.0.
+    https://huggingface.co/TelegramMessenger/TinyASR
+    Downloaded unmodified from there, with tinylid, which tells the spoken language apart and is made
+    from the encoder of OpenAI's Whisper tiny (MIT License). Trained primarily on YODAS v3 (ESPnet,
+    CC BY 3.0), https://huggingface.co/datasets/espnet/yodas3
   - Kroko ASR community models (German, English, Spanish, French, Italian, Dutch, Portuguese,
     Swedish, Turkish, Hebrew) — © Banafo, licensed CC BY-SA.
     https://huggingface.co/Banafo/Kroko-ASR
@@ -122,8 +127,13 @@ on-device inference runtime come from the sherpa-onnx / k2-fsa project, Apache-2
 https://github.com/k2-fsa/sherpa-onnx
 Inference runs through ONNX Runtime, © Microsoft, MIT License. https://onnxruntime.ai
 
-All of the above permit redistribution; the files are mirrored on the project's own GitHub release
-for a stable, project-controlled source.
+TinyASR runs on its own engine, © Telegram, Apache-2.0, built unmodified from
+https://github.com/dkaraush/tinyasr into libdictate_tinyasr.so (bundled; tools/tinyasr in the Dictate
+repository).
+
+The app downloads each file from where its makers or converters publish it. What is published nowhere
+in the form this app needs, and a spare copy of most of the rest, lies on the project's own GitHub
+release; all of the above permit that.
 
 6. Emoji names and keywords (emoji search, emoji suggestions)
 -------------------------------------------------------------

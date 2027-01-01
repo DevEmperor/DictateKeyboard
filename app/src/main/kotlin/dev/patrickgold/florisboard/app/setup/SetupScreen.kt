@@ -88,14 +88,17 @@ import dev.patrickgold.florisboard.app.FlorisAppActivity
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
+import dev.patrickgold.florisboard.app.settings.dictate.LocalModelHandoff
 import dev.patrickgold.florisboard.app.settings.dictate.ProviderSetupHandoff
 import dev.patrickgold.florisboard.app.settings.dictate.modelLanguagesAndSize
 import dev.patrickgold.florisboard.app.settings.dictate.providerDisplayName
 import dev.patrickgold.florisboard.dictate.DictateLanguages
+import dev.patrickgold.florisboard.dictate.SpokenLanguages
 import dev.patrickgold.florisboard.dictate.cloud.DictateCloud
 import dev.patrickgold.florisboard.dictate.provider.LocalModelActivation
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.LocalModelDownloads
+import dev.patrickgold.florisboard.dictate.provider.LocalModelLanguages
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.LocalModelSpec
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
@@ -180,33 +183,13 @@ private fun SetupWizard(modifier: Modifier) {
     val wantedModel = LocalModelCatalog.byId(wantedModelId) ?: offer.picks.first()
     var downloadStopped by rememberSaveable { mutableStateOf(false) }
     // The one that reads a recording on this phone, whether or not the phone is what transcribes at the moment.
-    val phoneModelId = remember(accounts, installedTick) {
-        LocalModelManager.inUse(context, accounts.getOrEmpty(ProviderRegistry.LOCAL.id))
-    }
-
-    /**
-     * Puts the language the model was picked for among those the user dictates in. A model that has to be told
-     * its language gets it as the active one as well: on "detect automatically" it would take everything for
-     * English. Any other one goes back to detecting when the active language is not the one that was just picked,
-     * or the choice before this one would still be what an online service is told.
-     */
-    fun speakTo(spec: LocalModelSpec) {
-        scope.launch {
-            val spoken = DictateLanguages.parseSelection(prefs.dictate.inputLanguages.get()).map { it.code } + language
-            prefs.dictate.inputLanguages.set(
-                DictateLanguages.serializeSelection(DictateLanguages.all.filter { it.code in spoken }),
-            )
-            if (!spec.detectsLanguage) {
-                prefs.dictate.activeInputLanguage.set(language)
-            } else if (prefs.dictate.activeInputLanguage.get() != language) {
-                prefs.dictate.activeInputLanguage.set(DictateLanguages.DETECT)
-            }
-        }
+    val phoneModelId = remember(accounts, installedTick, language) {
+        LocalModelManager.inUse(context, accounts.getOrEmpty(ProviderRegistry.LOCAL.id), language)
     }
 
     fun useModel(spec: LocalModelSpec) {
-        speakTo(spec)
         scope.launch {
+            SpokenLanguages.speakTo(prefs, language, spec)
             prefs.dictate.providerAccounts.set(
                 LocalModelActivation.select(prefs.dictate.providerAccounts.get(), spec),
             )
@@ -215,7 +198,7 @@ private fun SetupWizard(modifier: Modifier) {
     }
 
     fun download(spec: LocalModelSpec) {
-        speakTo(spec)
+        scope.launch { SpokenLanguages.speakTo(prefs, language, spec) }
         // One at a time: whoever picks another model does not want to pay for the first one as well.
         running?.takeIf { it.modelId != spec.id }?.let { LocalModelDownloads.cancel(it.modelId) }
         // Also from the page with the models, which a setup taken up again gets to without the choice before it.
@@ -430,6 +413,19 @@ private fun SetupWizard(modifier: Modifier) {
         navController.navigate(Routes.Settings.DictateProviders)
     }
 
+    fun openAllModels() = navController.navigate(Routes.Settings.DictateLocalModels(language, forSetup = true))
+
+    // Back from there with one of them, it is as if that one had been on offer here.
+    LaunchedEffect(Unit) {
+        val pick = LocalModelHandoff.take() ?: return@LaunchedEffect
+        val spec = LocalModelCatalog.byId(pick.modelId) ?: return@LaunchedEffect
+        pick.language?.takeIf { LocalModelLanguages.base(it) != LocalModelLanguages.base(language) }
+            ?.let { SpokenLanguages.codeOf(context, prefs, it) }
+            ?.let { language = it }
+        page = null
+        download(spec)
+    }
+
     fun pickKeyboard() {
         withoutKeyboard = false
         InputMethodUtils.showImePicker(context)
@@ -470,6 +466,7 @@ private fun SetupWizard(modifier: Modifier) {
         },
         onOpenCloud = ::openCloud,
         onOpenEditor = ::openEditor,
+        onOpenAllModels = ::openAllModels,
         onDownloadModel = { spec ->
             page = null
             download(spec)

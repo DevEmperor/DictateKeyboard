@@ -20,6 +20,7 @@ import com.k2fsa.sherpa.onnx.OfflineWhisperModelConfig
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.patrickgold.florisboard.dictate.audio.AudioDecode
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
+import dev.patrickgold.florisboard.dictate.provider.LocalModelFiles
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.LocalTranscriptionProvider
 import dev.patrickgold.florisboard.dictate.provider.TranscriptionRequest
@@ -103,9 +104,9 @@ class SherpaOnnxSpikeTest {
         val modelId = "whisper-tiny"
         val modelDir = LocalTranscriptionProvider.modelDir(context, modelId).apply { mkdirs() }
         // Install under the provider's fixed file names.
-        encoder.copyTo(File(modelDir, LocalTranscriptionProvider.ENCODER), overwrite = true)
-        decoder.copyTo(File(modelDir, LocalTranscriptionProvider.DECODER), overwrite = true)
-        tokens.copyTo(File(modelDir, LocalTranscriptionProvider.TOKENS), overwrite = true)
+        encoder.copyTo(File(modelDir, LocalModelFiles.ENCODER), overwrite = true)
+        decoder.copyTo(File(modelDir, LocalModelFiles.DECODER), overwrite = true)
+        tokens.copyTo(File(modelDir, LocalModelFiles.TOKENS), overwrite = true)
         assert(LocalTranscriptionProvider.isInstalled(context, modelId)) { "model install failed" }
 
         // Copy the m4a into the app sandbox to mimic a real recording file.
@@ -140,7 +141,7 @@ class SherpaOnnxSpikeTest {
         assumeTrue("test0.m4a not pushed to $dir — skipping", m4a.exists())
 
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val spec = LocalModelCatalog.WHISPER_TINY
+        val spec = LocalModelCatalog.byId("whisper-tiny")!!
         LocalModelManager.delete(context, spec.id) // clean slate
 
         val start = System.currentTimeMillis()
@@ -181,10 +182,10 @@ class SherpaOnnxSpikeTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val modelId = "whisper-tiny"
         val modelDir = LocalTranscriptionProvider.modelDir(context, modelId).apply { mkdirs() }
-        encoder.copyTo(File(modelDir, LocalTranscriptionProvider.ENCODER), overwrite = true)
-        decoder.copyTo(File(modelDir, LocalTranscriptionProvider.DECODER), overwrite = true)
-        tokens.copyTo(File(modelDir, LocalTranscriptionProvider.TOKENS), overwrite = true)
-        vad.copyTo(File(modelDir, LocalTranscriptionProvider.VAD), overwrite = true)
+        encoder.copyTo(File(modelDir, LocalModelFiles.ENCODER), overwrite = true)
+        decoder.copyTo(File(modelDir, LocalModelFiles.DECODER), overwrite = true)
+        tokens.copyTo(File(modelDir, LocalModelFiles.TOKENS), overwrite = true)
+        vad.copyTo(File(modelDir, LocalModelFiles.VAD), overwrite = true)
 
         val audio = File(context.cacheDir, "vad-test.m4a").also { m4a.copyTo(it, overwrite = true) }
         val start = System.currentTimeMillis()

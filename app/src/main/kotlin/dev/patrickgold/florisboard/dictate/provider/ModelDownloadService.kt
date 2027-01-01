@@ -105,7 +105,7 @@ class ModelDownloadService : Service() {
 
         val contentIntent = PendingIntent.getActivity(
             this, 0,
-            Intent(Intent.ACTION_VIEW, Uri.parse("ui://florisboard/settings/dictate/providers"), this, FlorisAppActivity::class.java)
+            Intent(Intent.ACTION_VIEW, Uri.parse("ui://florisboard/settings/dictate/providers/on-device"), this, FlorisAppActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )

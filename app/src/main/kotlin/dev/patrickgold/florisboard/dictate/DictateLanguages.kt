@@ -92,10 +92,15 @@ object DictateLanguages {
         DictateLanguage("it", "Italian"),
         DictateLanguage("ja", "Japanese"),
         DictateLanguage("jw", "Javanese"),
+        DictateLanguage("kab", "Kabyle"),
         DictateLanguage("kn", "Kannada"),
+        DictateLanguage("ks", "Kashmiri"),
         DictateLanguage("kk", "Kazakh"),
         DictateLanguage("km", "Khmer"),
         DictateLanguage("ko", "Korean"),
+        DictateLanguage("ku", "Kurdish (Kurmanji)"),
+        DictateLanguage("ckb", "Kurdish (Sorani)"),
+        DictateLanguage("ky", "Kyrgyz"),
         DictateLanguage("lo", "Lao"),
         DictateLanguage("la", "Latin"),
         DictateLanguage("lv", "Latvian"),
@@ -116,6 +121,7 @@ object DictateLanguages {
         DictateLanguage("no", "Norwegian"),
         DictateLanguage("nn", "Nynorsk"),
         DictateLanguage("oc", "Occitan"),
+        DictateLanguage("or", "Odia"),
         DictateLanguage("ps", "Pashto"),
         DictateLanguage("fa", "Persian"),
         DictateLanguage("pl", "Polish"),
@@ -146,6 +152,7 @@ object DictateLanguages {
         DictateLanguage("tk", "Turkmen"),
         DictateLanguage("uk", "Ukrainian"),
         DictateLanguage("ur", "Urdu"),
+        DictateLanguage("ug", "Uyghur"),
         DictateLanguage("uz", "Uzbek"),
         DictateLanguage("vi", "Vietnamese"),
         DictateLanguage("cy", "Welsh"),
@@ -168,12 +175,14 @@ object DictateLanguages {
      * bar cycles through, so it does not change with the language the phone happens to be set to.
      */
     fun sortedForDisplay(languages: List<DictateLanguage>, locale: Locale = Locale.getDefault()): List<DictateLanguage> {
-        val collator = Collator.getInstance(locale)
         val (detect, rest) = languages.partition { it.code == DETECT }
-        return detect + rest
-            .map { it to it.displayName(locale) }
-            .sortedWith { a, b -> collator.compare(a.second, b.second) }
-            .map { it.first }
+        return detect + sortedByName(rest.map { it to it.displayName(locale) }, locale).map { it.first }
+    }
+
+    /** Anything with a name, in the order of the alphabet of [locale]. */
+    fun <T> sortedByName(named: List<Pair<T, String>>, locale: Locale = Locale.getDefault()): List<Pair<T, String>> {
+        val collator = Collator.getInstance(locale)
+        return named.sortedWith { a, b -> collator.compare(a.second, b.second) }
     }
 
     /**

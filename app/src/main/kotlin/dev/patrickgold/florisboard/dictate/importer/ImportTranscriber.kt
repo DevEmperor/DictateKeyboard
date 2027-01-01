@@ -136,7 +136,7 @@ object ImportTranscriber {
         val account = accountFor(appContext, prefs, language)
         val preset = presetFor(account)
         val onDevice = preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE
-        val model = modelFor(appContext, account)
+        val model = modelFor(appContext, account, language)
 
         // Only announced when it is really about to happen: a short voice note has nothing to unpack,
         // and naming a step that takes no time is how "Preparing…" got its reputation.
@@ -421,10 +421,12 @@ object ImportTranscriber {
     fun accountFor(context: Context, prefs: FlorisPreferenceModel, language: String): ProviderAccount =
         ActiveTranscription.account(context, prefs, language)
 
-    /** The model it transcribes with, which on the phone itself depends on what is on disk. */
-    fun modelFor(context: Context, account: ProviderAccount): String {
+    /** The model it transcribes with, which on the phone itself depends on the language and on what is on disk. */
+    fun modelFor(context: Context, account: ProviderAccount, language: String): String {
         val preset = presetFor(account)
-        if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) return LocalModelManager.inUse(context, account)
+        if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
+            return LocalModelManager.inUse(context, account, language)
+        }
         return account.transcriptionModel.ifBlank { preset.defaultTranscriptionModel ?: "" }
     }
 

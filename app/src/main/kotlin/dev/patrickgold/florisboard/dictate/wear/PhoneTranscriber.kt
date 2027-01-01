@@ -14,6 +14,7 @@ import android.content.Context
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.dictate.ActiveTranscription
 import dev.patrickgold.florisboard.dictate.DictateLanguages
+import dev.patrickgold.florisboard.dictate.SpokenLanguages
 import dev.patrickgold.florisboard.dictate.customWordList
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptsDatabaseHelper
@@ -55,7 +56,7 @@ object PhoneTranscriber {
         val account = ActiveTranscription.account(context, prefs)
         val preset = presetFor(account)
         val model = if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
-            LocalModelManager.inUse(context, account)
+            LocalModelManager.inUse(context, account, prefs.dictate.activeInputLanguage.get())
         } else {
             account.transcriptionModel.ifBlank { preset.defaultTranscriptionModel ?: "" }
         }
@@ -81,6 +82,7 @@ object PhoneTranscriber {
                 // Same budget as the cloud branch below (#354) — a watch waiting on a phone that never
                 // answers is the worst place for an unbounded decode.
                 timeoutMillis = prefs.dictate.requestTimeout.get() * 1000L,
+                spokenLanguages = SpokenLanguages.of(context, prefs),
             ).transcribe(request).text.trim()
         } else {
             val client = OpenAiCompatibleClient.from(

@@ -29,6 +29,7 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.PreferenceRecovery
 import dev.patrickgold.florisboard.dictate.data.prefs.DictateLegacyMigrator
+import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
 import dev.patrickgold.florisboard.dictate.wear.DictateWearPublisher
 import dev.patrickgold.florisboard.ime.clipboard.ClipboardManager
 import dev.patrickgold.florisboard.ime.core.SubtypeManager
@@ -139,6 +140,9 @@ class FlorisApplication : Application() {
 
     fun init() {
         cacheDir?.deleteContentsRecursively()
+        LocalModelCatalog.keepIn(filesDir)
+        // Read ahead of the first dictation, which asks it for the model (#549).
+        scope.launch(Dispatchers.IO) { LocalModelCatalog.all }
         scope.launch {
             // A settings file that cannot be read is kept rather than written over (#383): the migrators
             // below write at once, and a write replaces the whole file.

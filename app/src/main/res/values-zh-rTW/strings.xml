@@ -2386,15 +2386,45 @@
     <string name="dictate__model_picker_use_custom" comment="Option to use the typed text as a model id. {model} is the typed text.">使用「{model}」</string>
 
     <!-- Dictate on-device (offline) models -->
-    <string name="dictate__local_models_header" comment="Intro text above the on-device model list in the provider editor">直接在你的裝置上執行 —— 不會傳送任何音訊。下載模型即可開始使用。</string>
-    <string name="dictate__local_models_live_header" comment="Group heading above the on-device models that transcribe while you speak (issue #233)">即時（串流）</string>
-    <string name="dictate__local_models_live_summary" comment="Explainer under the live model group heading: these models need the real-time switch under Recording (issue #233)">這類模型會在你說話時同步輸出文字。請在「錄音」下方開啟「即時轉錄」才能使用。</string>
+    <string name="dictate__local_models_title" comment="Title of the page that lists the speech models that run on the phone itself">裝置上的模型</string>
+    <string name="dictate__local_models_installed_group" comment="Group heading above the models that are downloaded; the space they take follows, e.g. On this phone · 482 MB">在這支手機上</string>
+    <string name="dictate__local_models_search" comment="Placeholder of the search field above the list of speech models">搜尋模型和語言</string>
+    <string name="dictate__local_models_all_languages" comment="Filter chip: models for any language">所有語言</string>
+    <string name="dictate__local_models_recommended" comment="Group heading. {language} is the name of a language, e.g. German">推薦用於{language}</string>
+    <string name="dictate__local_models_others" comment="Group heading below the recommended models. {language} is the name of a language, e.g. German">更多{language}模型</string>
+    <string name="dictate__local_models_all" comment="Group heading above the list of every speech model there is">所有模型</string>
+    <string name="dictate__local_models_none" comment="Shown when the search or the filters leave no speech model">沒有符合的模型</string>
+    <string name="dictate__local_models_options_group" comment="Group heading above the settings at the end of the page with the speech models">選項</string>
+    <string name="dictate__local_models_other_provider" comment="Note above the downloaded models while an online service transcribes. {provider} is its name, e.g. Groq">目前由 {provider} 轉錄，而不是這支手機。</string>
+    <string name="dictate__local_models_dictate_here" comment="Button that makes the phone transcribe instead of an online service">在這支手機上轉錄</string>
+    <string name="dictate__local_models_filter_small" comment="Filter chip for small models. {size} is a file size, e.g. 100 MB">不超過 {size}</string>
+    <string name="dictate__local_model_live" comment="Short name for text that appears while you are still speaking. Filter chip, and a property of a speech model; also used in: Active for live text">即時文字</string>
+    <string name="dictate__local_model_live_summary" comment="Explains the property Live text of a speech model">開啟即時轉錄後，邊說邊寫</string>
+    <string name="dictate__local_models_other_test" comment="Footnote below the list, for percentages with a * behind them">以其他錄音測得，只能粗略比較</string>
+    <string name="dictate__local_model_punctuation" comment="A property of a speech model">標點符號</string>
+    <string name="dictate__local_model_punctuation_yes" comment="Explains the property Punctuation of a speech model">會寫標點符號和大寫字母</string>
+    <string name="dictate__local_model_punctuation_no" comment="Explains the property Punctuation of a speech model that has none">不寫標點符號，也不寫大寫字母</string>
+    <string name="dictate__local_model_told_language" comment="Property of a speech model that cannot recognise the language by itself">需要指定語言</string>
+    <string name="dictate__local_model_told_language_summary" comment="What to do with a speech model that cannot recognise the language by itself. Two short lines at most">語音輸入時請選擇語言，否則模型會當成英文</string>
+    <string name="dictate__local_model_replaced" comment="Title of a row on the page of an older speech model; the name of the newer one stands below it">已由更好的模型取代</string>
+    <string name="dictate__local_model_errors" comment="Tiny caption under a percentage such as 5 %: this many words come out wrong. Ten letters at most">錯誤</string>
+    <string name="dictate__local_model_error_words" comment="How good a speech model is in a language. {n} is a number from 1 to 100">每 100 個詞約錯 {n} 個</string>
+    <string name="dictate__local_model_error_characters" comment="Like dictate__local_model_error_words, for languages written without spaces, such as Chinese. {n} is a number from 1 to 100">每 100 個字約錯 {n} 個</string>
+    <string name="dictate__local_model_error_unknown" comment="Shown where nobody has published how good a speech model is in a language">錯誤率不明</string>
+    <string name="dictate__local_model_error_rates" comment="Group heading above the list of languages with the share of words a speech model gets wrong">錯誤率</string>
+    <string name="dictate__local_model_measured" comment="Where the error rates come from. {test} is the name of a collection of recordings, e.g. FLEURS; who measured it stands below">以 {test} 測得</string>
+    <string name="dictate__local_model_source" comment="{host} is the address of a website, e.g. huggingface.co">從 {host} 下載</string>
+    <string name="dictate__local_model_status_active_for" comment="Status of a speech model that is only used for something. {what} is a list of languages (Active for Polish, German) or the words of dictate__local_model_live (Active for Live text)">使用中：{what}</string>
+    <string name="dictate__local_model_update_available" comment="Status of a downloaded speech model that exists in a newer version">有更新</string>
+    <string name="dictate__local_model_action_update" comment="Button that downloads the newer version of a speech model">更新</string>
+    <string name="dictate__local_model_action_use" comment="Short button that makes a downloaded speech model the one that is used">使用</string>
+    <string name="dictate__local_model_language_added" comment="Short message after downloading a model for a language that was not among those of dictate__languages_title. {language} is its name">{language}已加入你的轉錄語言</string>
+    <string name="dictate__local_unload_title" comment="Title of the setting that frees the memory of the on-device model after a while">卸載閒置模型</string>
     <string name="dictate__local_longpress_send_title" comment="Search-index label for the on-device long-press-send checkbox (issue #228)">長按傳送鍵改用本機模型</string>
-    <string name="dictate__local_longpress_send_summary" comment="Checkbox explainer in the on-device model dialog: holding send (while recording) or stop (while a cloud request runs) transcribes with the local model (issues #228/#270)">在錄音中長按傳送鍵 —— 或在上傳雲端請求時長按停止鍵 —— 即可改用這個模型，而不經過雲端。</string>
+    <string name="dictate__local_longpress_send_summary" comment="Below the switch, two short lines at most: holding send (while recording) or stop (while a cloud request runs) transcribes with the local model (issues #228/#270)">長按傳送鍵（上傳時長按停止鍵），改在這支手機上轉錄</string>
     <string name="dictate__local_unload_after" comment="Slider label: free the on-device model from RAM after {n} minutes idle">閒置 {n} 分鐘後卸載模型</string>
     <string name="dictate__local_unload_pressure" comment="Slider label at 0: free the on-device model only when the system is low on memory">僅在記憶體吃緊時卸載閒置模型</string>
     <string name="dictate__local_model_status_active" comment="Badge on the on-device model that is currently selected for use">使用中</string>
-    <string name="dictate__local_model_status_installed" comment="Status for an on-device model that is downloaded but not selected">已安裝 · 點一下使用</string>
     <string name="dictate__local_model_action_install" comment="Button that downloads an on-device model">下載</string>
     <string name="dictate__local_model_action_delete" comment="Button that removes a downloaded on-device model">刪除</string>
     <string name="dictate__local_model_action_cancel" comment="Button that cancels an in-progress model download">取消</string>
@@ -2411,8 +2441,6 @@
         <item quantity="one">{count} 種語言</item>
         <item quantity="other">{count} 種語言</item>
     </plurals>
-    <string name="dictate__local_model_family_installed" comment="Shown under a model family (Whisper, Kroko) in the on-device picker when some of its variants are downloaded. Both {count} and {total} are numbers.">已安裝 {count} / {total} 個</string>
-    <string name="dictate__local_model_family_open" comment="Spoken action label for the row that opens a model family (Whisper, Kroko) and shows the variants inside it">顯示變體</string>
     <string name="dictate__fallback_title" comment="Label of the drop-down under the provider list in the Transcription dialog (AI providers): the provider that takes over a dictation when the transcription provider cannot do it — the on-device engine or another set-up provider. Also the screen-reader name of the detour icon shown next to a fallback provider's name while it transcribes. Keep it short.">備援</string>
     <string name="dictate__fallback_off" comment="The Fallback setting's value when no provider takes over">關閉</string>
     <string name="dictate__fallback_hint" comment="One line under the Fallback drop-down, saying when the chosen provider takes over. 'Refuses' as in: it answers with an error, for example a used-up limit or a rejected key; a provider that is merely slow keeps the dictation.">當主要轉錄服務商無法連線或拒絕請求時自動接手語音輸入。</string>

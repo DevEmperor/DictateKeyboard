@@ -77,7 +77,6 @@ import dev.patrickgold.florisboard.dictate.field.seamCaseOf
 import dev.patrickgold.florisboard.dictate.provider.ChatRequest
 import dev.patrickgold.florisboard.dictate.provider.DictateApiException
 import dev.patrickgold.florisboard.dictate.provider.LanguageProviders
-import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.LocalRealtimeSession
 import dev.patrickgold.florisboard.dictate.provider.LocalTranscriptionProvider
@@ -2576,7 +2575,7 @@ object DictateController {
         val apiKey = account.apiKey
         val preset = presetFor(account)
         val model = transcriptionModelFor(
-            appContext, account, preset, ProviderRegistry.OPENAI.defaultTranscriptionModel.orEmpty(),
+            appContext, account, preset, ProviderRegistry.OPENAI.defaultTranscriptionModel.orEmpty(), languageCode,
         )
         // History metadata (issue #140), resolved once so the success (capture) and EVERY failure path —
         // including the early returns below (no key / model not downloaded) — log the same info.
@@ -2857,16 +2856,8 @@ object DictateController {
                 )
                 val providerStartedNanos = SystemClock.elapsedRealtimeNanos()
                 val result = if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
-                    // On-device (issue #104): no HTTP client, no key; transcribe locally via sherpa-onnx.
-                    // Tell the recognizer cache how long it may stay resident once idle (RAM unload).
-                    LocalTranscriptionProvider.setIdleUnloadMillis(
-                        prefs.dictate.localModelUnloadMinutes.get() * 60_000L,
-                    )
-                    LocalTranscriptionProvider(
-                        LocalTranscriptionProvider.modelDir(appContext, model),
-                        timeoutMillis = localTimeoutMillis(),
-                        tighteningSymbols = appContext.transcriptTighteningSymbols(),
-                    ).transcribe(request)
+                    // On-device (issue #104): no HTTP client, no key.
+                    onDevice(appContext, model).transcribe(request)
                 } else {
                     try {
                         val client = OpenAiCompatibleClient.from(
@@ -2907,11 +2898,8 @@ object DictateController {
                         // Offline fallback (#104): the cloud call failed because we're offline (after its
                         // retries), or was refused — transcribe on-device with the downloaded model instead
                         // of erroring.
-                        val fallback = (if (fallbackId == ProviderRegistry.LOCAL.id) localFallbackProvider(appContext, e) else null)
+                        val fallback = (if (fallbackId == ProviderRegistry.LOCAL.id) localFallbackProvider(appContext, e, languageCode) else null)
                             ?: throw e
-                        LocalTranscriptionProvider.setIdleUnloadMillis(
-                            prefs.dictate.localModelUnloadMinutes.get() * 60_000L,
-                        )
                         // Sped-up audio (#272) is for the provider that charges by the second, not for the
                         // engine on this phone: the fallback gets the recording as it was.
                         setTranscribing(localModel = fallback.model)
@@ -3436,15 +3424,8 @@ object DictateController {
         if (!prefs.dictate.realtimeTranscription.get()) return null
         val account = transcriptionAccount(context)
         if (presetFor(account).transcriptionApi != TranscriptionApi.LOCAL_ONDEVICE) return null
-        // The live model has its own slot on the local account (#233) — `realtimeModel`, which for this
-        // provider means the streaming model rather than a remote model id. The one-shot slot is also
-        // accepted as a source: before the two slots existed a streaming model could only be picked
-        // there, and such a setup should keep working instead of silently dropping back to batch.
-        val modelId = account.realtimeModel.takeIf { LocalModelCatalog.isStreaming(it) }
-            ?: account.transcriptionModel.takeIf { LocalModelCatalog.isStreaming(it) }
-            ?: return null
-        if (!LocalModelManager.isInstalled(context, modelId)) return null
-        return LocalTranscriptionProvider.modelDir(context, modelId)
+        return LocalModelManager.liveInUse(context, account, prefs.dictate.activeInputLanguage.get())
+            ?.let { LocalTranscriptionProvider.modelDir(context, it) }
     }
 
     /**
@@ -3608,8 +3589,12 @@ object DictateController {
                 LocalTranscriptionProvider.setIdleUnloadMillis(
                     prefs.dictate.localModelUnloadMinutes.get() * 60_000L,
                 )
-                // The model is language-specific, so the input-language pref is irrelevant here.
-                LocalRealtimeSession(localModelDir, callbacks)
+                LocalRealtimeSession.start(
+                    localModelDir, language,
+                    spokenLanguages = SpokenLanguages.of(appContext, prefs),
+                    customWords = customWordList(prefs),
+                    callbacks = callbacks,
+                )
             } else {
                 // Where the socket goes when it is not the vendor's default address: a custom endpoint's
                 // own base URL (#249), or the streaming host of the account's data-residency region
@@ -4260,7 +4245,7 @@ object DictateController {
         val apiKey = account.apiKey
         val preset = presetFor(account)
         val model = transcriptionModelFor(
-            appContext, account, preset, ProviderRegistry.OPENAI.defaultTranscriptionModel.orEmpty(),
+            appContext, account, preset, ProviderRegistry.OPENAI.defaultTranscriptionModel.orEmpty(), languageCode,
         )
         val fallbackId = if (fallbackAccount != null || preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
             null
@@ -4301,13 +4286,7 @@ object DictateController {
         return try {
             val result = if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
                 if (!LocalModelManager.isInstalled(appContext, model)) return null
-                withContext(Dispatchers.IO) {
-                    LocalTranscriptionProvider(
-                        LocalTranscriptionProvider.modelDir(appContext, model),
-                        timeoutMillis = localTimeoutMillis(),
-                        tighteningSymbols = appContext.transcriptTighteningSymbols(),
-                    ).transcribe(request)
-                }
+                withContext(Dispatchers.IO) { onDevice(appContext, model).transcribe(request) }
             } else {
                 if (apiKey.isBlank() && requiresKey(account)) return null
                 try {
@@ -4348,7 +4327,7 @@ object DictateController {
                         return transcribeSegmentRaw(appContext, wav, continuity, languageCode, fallbackAccount = other)
                             ?.let { SegmentText(it.text, historyEngineOf(appContext, other)) }
                     }
-                    val fallback = (if (fallbackId == ProviderRegistry.LOCAL.id) localFallbackProvider(appContext, e) else null)
+                    val fallback = (if (fallbackId == ProviderRegistry.LOCAL.id) localFallbackProvider(appContext, e, languageCode) else null)
                         ?: throw e
                     Log.i(LATENCY_LOG_TAG, "phase=fallback segment to=local kind=${e.kind} http=${e.httpStatus}")
                     noteProblem(
@@ -5926,10 +5905,10 @@ object DictateController {
         val model = transcriptionModelFor(appContext, account, preset)
         if (!LocalModelManager.isInstalled(appContext, model)) return
         val language = prefs.dictate.activeInputLanguage.get().takeIf { it != DictateLanguages.DETECT }
-        LocalTranscriptionProvider.setIdleUnloadMillis(prefs.dictate.localModelUnloadMinutes.get() * 60_000L)
+        val engine = onDevice(appContext, model)
         scope.launch {
             val startedAt = SystemClock.elapsedRealtime()
-            LocalTranscriptionProvider(LocalTranscriptionProvider.modelDir(appContext, model)).preload(language)
+            engine.preload(language)
             Log.i(LATENCY_LOG_TAG, "phase=localPreload model=$model ms=${SystemClock.elapsedRealtime() - startedAt}")
         }
     }
@@ -6143,7 +6122,7 @@ object DictateController {
         prefs.dictate.providerAccounts.get().getOrEmpty(ProviderRegistry.LOCAL.id)
 
     /**
-     * The transcription model to run for [account], which on the phone itself is one of two picks:
+     * The transcription model to run for [account], which on the phone itself depends on the [language]:
      * [LocalModelManager.inUse].
      */
     private fun transcriptionModelFor(
@@ -6151,10 +6130,23 @@ object DictateController {
         account: ProviderAccount,
         preset: ProviderPreset,
         fallback: String = "",
+        language: String = prefs.dictate.activeInputLanguage.get(),
     ): String = if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
-        LocalModelManager.inUse(context, account)
+        LocalModelManager.inUse(context, account, language)
     } else {
         account.transcriptionModel.takeIf { it.isNotBlank() } ?: preset.defaultTranscriptionModel ?: fallback
+    }
+
+    /** The engine of this phone with [model], set up as every dictation here needs it. */
+    private fun onDevice(context: Context, model: String): LocalTranscriptionProvider {
+        // Tell the recognizer cache how long it may stay resident once idle (RAM unload).
+        LocalTranscriptionProvider.setIdleUnloadMillis(prefs.dictate.localModelUnloadMinutes.get() * 60_000L)
+        return LocalTranscriptionProvider(
+            LocalTranscriptionProvider.modelDir(context, model),
+            timeoutMillis = localTimeoutMillis(),
+            tighteningSymbols = context.transcriptTighteningSymbols(),
+            spokenLanguages = SpokenLanguages.of(context, prefs),
+        )
     }
 
     /** The active rewording provider's stored credentials (keyring). */
@@ -6693,18 +6685,14 @@ object DictateController {
     private fun localFallbackProvider(
         context: Context,
         error: DictateApiException,
+        language: String,
     ): LocalFallback? {
         if (!TranscriptionFallback.takesOver(ProviderRegistry.LOCAL.id, error)) return null
         val localAccount = prefs.dictate.providerAccounts.get().getOrEmpty(ProviderRegistry.LOCAL.id)
-        val localModel = transcriptionModelFor(context, localAccount, ProviderRegistry.LOCAL)
+        val localModel = transcriptionModelFor(context, localAccount, ProviderRegistry.LOCAL, language = language)
             .takeIf { it.isNotBlank() } ?: return null
         if (!LocalModelManager.isInstalled(context, localModel)) return null
-        val provider = LocalTranscriptionProvider(
-            LocalTranscriptionProvider.modelDir(context, localModel),
-            timeoutMillis = localTimeoutMillis(),
-            tighteningSymbols = context.transcriptTighteningSymbols(),
-        )
-        return LocalFallback(provider, localModel)
+        return LocalFallback(onDevice(context, localModel), localModel)
     }
 
     /** The engine [localFallbackProvider] hands a failed request to, and the model it runs (#457). */

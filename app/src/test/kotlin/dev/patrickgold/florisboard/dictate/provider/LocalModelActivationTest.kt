@@ -117,17 +117,84 @@ class LocalModelActivationTest {
         val account = assertNotNull(afterDownload(live, before, local, installed(batch), chosen = true))
             .accounts.getOrEmpty(local)
         assertEquals(live, account.realtimeModel)
-        assertEquals(live, LocalModelActivation.modelInUse(account, installed(batch, live)))
+        assertEquals(live, LocalModelActivation.modelInUse(account, null, specs(batch, live)))
     }
+
+    private fun specs(vararg modelIds: String) = modelIds.map { assertNotNull(LocalModelCatalog.byId(it), it) }
 
     @Test
     fun `the model in use is the one-shot one, or the live one where that is all there is`() {
         val account = ProviderAccount(providerId = local, transcriptionModel = batch, realtimeModel = live)
-        assertEquals(batch, LocalModelActivation.modelInUse(account, installed(batch, live)))
-        assertEquals(live, LocalModelActivation.modelInUse(account, installed(live)))
-        assertEquals(batch, LocalModelActivation.modelInUse(account, installed()))
+        fun inUse(vararg installed: String) = LocalModelActivation.modelInUse(account, null, specs(*installed))
+        assertEquals(batch, inUse(batch, live))
+        assertEquals(live, inUse(live))
+        assertEquals(batch, inUse())
+        assertEquals(otherBatch, inUse(otherBatch))
         val default = ProviderRegistry.LOCAL.defaultTranscriptionModel
-        assertEquals(default, LocalModelActivation.modelInUse(ProviderAccount(providerId = local), installed()))
+        assertEquals(default, LocalModelActivation.modelInUse(ProviderAccount(providerId = local), null, emptyList()))
+    }
+
+    private val german = "fastconformer-de"
+    private val polish = "tinyasr-pl-cs-sk"
+    private val european = "parakeet-ultra"
+    private val germanPick = ProviderAccount(providerId = local, transcriptionModel = german)
+
+    @Test
+    fun `a language the picked model does not speak goes to one that does`() {
+        val installed = specs(german, polish)
+        assertEquals(german, LocalModelActivation.modelInUse(germanPick, "de", installed))
+        assertEquals(polish, LocalModelActivation.modelInUse(germanPick, "pl", installed))
+        assertEquals(german, LocalModelActivation.modelInUse(germanPick, "ja", installed))
+        assertEquals(european, LocalModelActivation.modelInUse(germanPick, "fr", installed + specs(european)))
+    }
+
+    @Test
+    fun `live text only comes from a model that speaks the language`() {
+        val installed = specs(german, polish)
+        assertEquals(polish, LocalModelActivation.liveModelInUse(germanPick, "pl", installed))
+        assertNull(LocalModelActivation.liveModelInUse(germanPick, "de", installed))
+        assertNull(LocalModelActivation.liveModelInUse(germanPick, null, specs(german)))
+        val both = germanPick.copy(realtimeModel = "tinyasr-fr-de")
+        assertEquals("tinyasr-fr-de", LocalModelActivation.liveModelInUse(both, null, specs(german, polish, "tinyasr-fr-de")))
+    }
+
+    @Test
+    fun `every installed model is shown with what it does`() {
+        val installed = specs(german, polish, european)
+        fun role(id: String, realtime: Boolean = false) =
+            LocalModelActivation.roleOf(specs(id).single(), germanPick, listOf("de", "pl"), realtime, installed)
+        assertEquals(LocalModelActivation.Role(picked = true, languages = listOf("de")), role(german))
+        // Ultra writes Polish with fewer mistakes than TinyASR
+        assertEquals(LocalModelActivation.Role(languages = listOf("pl")), role(european))
+        assertEquals(LocalModelActivation.Role(), role(polish))
+        assertEquals(LocalModelActivation.Role(live = true), role(polish, realtime = true))
+    }
+
+    @Test
+    fun `a download does not take a language away from somebody who lets it be detected`() {
+        val installed = specs(european)
+        val pick = ProviderAccount(providerId = local, transcriptionModel = european)
+        fun may(id: String, detecting: Boolean, account: ProviderAccount = pick, on: List<LocalModelSpec> = installed) =
+            LocalModelActivation.mayReplacePick(specs(id).single(), account, listOf("de", "pl"), detecting, on)
+        assertFalse(may(polish, detecting = true))
+        assertTrue(may(polish, detecting = false))
+        assertTrue(may("fluid-speech-pro", detecting = true))
+        assertTrue(may(polish, detecting = true, on = emptyList()))
+        // TinyASR's packs find the right one among them
+        val tiny = ProviderAccount(providerId = local, transcriptionModel = "tinyasr-fr-de")
+        assertTrue(may(polish, detecting = true, account = tiny, on = specs("tinyasr-fr-de")))
+    }
+
+    @Test
+    fun `a deleted model hands its place to one that is left`() {
+        val before = accountsOf(ProviderAccount(providerId = local, transcriptionModel = polish, realtimeModel = polish))
+        fun after(vararg installed: String) =
+            LocalModelActivation.afterDelete(before, polish, specs(*installed)).getOrEmpty(local)
+        assertEquals(german, after(polish, german).transcriptionModel)
+        assertEquals("", after(polish, german).realtimeModel)
+        assertEquals("tinyasr-fr-de", after(german, "tinyasr-fr-de").realtimeModel)
+        assertEquals("", after(polish).transcriptionModel)
+        assertEquals(before, LocalModelActivation.afterDelete(before, european, specs(polish)))
     }
 
     @Test

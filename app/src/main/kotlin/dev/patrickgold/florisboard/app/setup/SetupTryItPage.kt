@@ -138,7 +138,7 @@ internal fun FlorisStepLayoutScope.TryItPage(
                     ModelHeading(model)
                     obstacle?.let {
                         Text(
-                            text = obstacleText(it, model),
+                            text = obstacleText(it, model.totalBytes),
                             style = MaterialTheme.typography.bodyMedium,
                             color = if (it == SetupFlow.Obstacle.COSTS_DATA) {
                                 MaterialTheme.colorScheme.onSurfaceVariant
@@ -418,9 +418,9 @@ internal fun ModelDownloadCard(download: LocalModelDownloads.State, onCancel: ()
 }
 
 @Composable
-private fun obstacleText(obstacle: SetupFlow.Obstacle, model: LocalModelSpec): String = when (obstacle) {
+internal fun obstacleText(obstacle: SetupFlow.Obstacle, modelBytes: Long): String = when (obstacle) {
     SetupFlow.Obstacle.NO_SPACE ->
-        stringRes(R.string.setup__try__no_space, "size" to modelSizeLabel(model.totalBytes))
+        stringRes(R.string.setup__try__no_space, "size" to modelSizeLabel(modelBytes))
     SetupFlow.Obstacle.OFFLINE -> stringRes(R.string.setup__try__offline)
     SetupFlow.Obstacle.COSTS_DATA -> stringRes(R.string.setup__try__costs_data)
     SetupFlow.Obstacle.FAILED -> stringRes(R.string.dictate__local_model_download_failed)
@@ -445,12 +445,20 @@ private fun rememberDownloadConditions(): State<DownloadConditions> {
     }
 }
 
-/** What would stand in the way of downloading [model] at this moment, null for nothing. */
-internal fun downloadObstacle(context: Context, model: LocalModelSpec): SetupFlow.Obstacle? = SetupFlow.obstacle(
-    failed = false,
+/**
+ * What would stand in the way of downloading [model] at this moment, null for nothing; [failed] when it was tried
+ * and did not work, [bytes] when it is only an update.
+ */
+internal fun downloadObstacle(
+    context: Context,
+    model: LocalModelSpec,
+    failed: Boolean = false,
+    bytes: Long = model.totalBytes,
+): SetupFlow.Obstacle? = SetupFlow.obstacle(
+    failed = failed,
     network = currentNetwork(context),
     freeBytes = context.filesDir.usableSpace,
-    modelBytes = model.totalBytes,
+    modelBytes = bytes,
 )
 
 private fun currentNetwork(context: Context): SetupFlow.Network {

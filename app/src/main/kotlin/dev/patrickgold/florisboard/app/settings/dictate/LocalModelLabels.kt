@@ -10,12 +10,19 @@
 
 package dev.patrickgold.florisboard.app.settings.dictate
 
+import android.text.BidiFormatter
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.dictate.DictateLanguages
+import dev.patrickgold.florisboard.dictate.provider.LocalModelChoice
+import dev.patrickgold.florisboard.dictate.provider.LocalModelLanguages
 import dev.patrickgold.florisboard.dictate.provider.LocalModelSpec
-import kotlin.math.roundToInt
 import org.florisboard.lib.compose.pluralsRes
+import org.florisboard.lib.compose.stringRes
+import java.text.NumberFormat
+import kotlin.math.roundToInt
 
 /**
  * The line under a model's name, assembled from what the catalog knows instead of written out once per
@@ -38,37 +45,70 @@ private const val NAMED_LANGUAGE_LIMIT = 5
 
 /** "German", "English, German, French, Spanish", "99 languages". */
 @Composable
-fun languagesLabel(codes: List<String>): String =
-    if (codes.size <= NAMED_LANGUAGE_LIMIT) {
-        codes.joinToString(", ") { DictateLanguages.displayNameOf(it) }
+fun modelLanguagesLabel(spec: LocalModelSpec): String =
+    if (spec.languages.size <= NAMED_LANGUAGE_LIMIT) {
+        spec.languages.joinToString(", ") { DictateLanguages.displayNameOf(it) }
     } else {
-        pluralsRes(R.plurals.dictate__local_model_languages, codes.size, "count" to codes.size)
+        pluralsRes(R.plurals.dictate__local_model_languages, spec.languages.size, "count" to spec.languages.size)
     }
-
-/** [languagesLabel] for one model. */
-@Composable
-fun modelLanguagesLabel(spec: LocalModelSpec): String = languagesLabel(spec.languages)
-
-/**
- * The size of a family's variants as a range — "99–358 MB". Collapses to a single figure when every
- * member is the same size, which no family is today but a two-member one easily could be.
- */
-fun sizeRangeLabel(specs: List<LocalModelSpec>): String {
-    val min = specs.minOf { it.totalBytes }
-    val max = specs.maxOf { it.totalBytes }
-    if (min == max) return modelSizeLabel(min)
-    // An en dash, and no space around it: this is a range, not a subtraction.
-    return "${(min / 1_000_000.0).roundToInt()}–${modelSizeLabel(max)}"
-}
 
 /**
  * "137 MB" — whole megabytes of a million bytes each, the way a mobile plan is written, matching
  * `LanguageDataDownload.formatMegabytes` and its reasoning. Whole rather than one decimal because these
- * run from 71 to 670 MB and the tenth of a megabyte is noise at that scale.
+ * run from 20 to 780 MB and the tenth of a megabyte is noise at that scale.
+ *
+ * Wrapped for Arabic, where it is the one Latin part of its line: without that it read "MB 137", and a number
+ * behind it ("137 MB · 25 languages") moved in between.
  */
-fun modelSizeLabel(bytes: Long): String = "${(bytes / 1_000_000.0).roundToInt()} MB"
+fun modelSizeLabel(bytes: Long): String =
+    BidiFormatter.getInstance().unicodeWrap("${(bytes / 1_000_000.0).roundToInt()} MB")
+
+/** What a model weighs, knows and can do: "38 MB · French, German · Live text". A dot never begins a line. */
+@Composable
+internal fun modelFacts(spec: LocalModelSpec): String = listOfNotNull(
+    modelSizeLabel(spec.totalBytes),
+    modelLanguagesLabel(spec),
+    stringRes(R.string.dictate__local_model_live).replace(' ', NO_BREAK).takeIf { spec.isStreaming },
+).joinToString("$NO_BREAK· ")
+
+private const val NO_BREAK = '\u00A0'
 
 /** What a model costs to install, as the picker shows it before it is installed. */
 @Composable
 fun modelLanguagesAndSize(spec: LocalModelSpec): String =
-    "${modelLanguagesLabel(spec)} · ${modelSizeLabel(spec.totalBytes)}"
+    "${modelLanguagesLabel(spec)}$NO_BREAK· ${modelSizeLabel(spec.totalBytes)}"
+
+/** "5 %", written the way the reader's language does; with [digits] decimals. */
+fun percentLabel(percent: Double, digits: Int = 0): String = NumberFormat.getPercentInstance().apply {
+    minimumFractionDigits = digits
+    maximumFractionDigits = digits
+}.format(percent / 100)
+
+/** "About 5 of 100 words wrong": an error rate for somebody who has never heard of one. */
+@Composable
+fun errorRateSentence(percent: Double?, language: String): String {
+    if (percent == null) return stringRes(R.string.dictate__local_model_error_unknown)
+    val inCharacters = LocalModelLanguages.base(language) in LocalModelLanguages.COUNTED_IN_CHARACTERS
+    return stringRes(
+        if (inCharacters) R.string.dictate__local_model_error_characters else R.string.dictate__local_model_error_words,
+        "n" to percent.roundToInt().coerceAtLeast(1),
+    )
+}
+
+/** From here on a text takes some correcting. */
+private const val FAIR_PERCENT = 10
+
+/**
+ * The colour an error rate is written in: the accent for a good one, and red for one that takes a lot of correcting.
+ * It goes by the figure as it is shown, or one "10 %" would look better than the other.
+ */
+@Composable
+fun errorRateColor(percent: Double?): Color {
+    val scheme = MaterialTheme.colorScheme
+    return when {
+        percent == null -> scheme.onSurfaceVariant
+        percent.roundToInt() < FAIR_PERCENT -> scheme.primary
+        percent.roundToInt() < LocalModelChoice.WEAK_PERCENT -> scheme.onSurface
+        else -> scheme.error
+    }
+}

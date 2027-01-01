@@ -68,6 +68,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState as collectFlowAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -113,7 +114,9 @@ import dev.patrickgold.florisboard.dictate.provider.DictateApiException
 import dev.patrickgold.florisboard.dictate.provider.LocalModelActivation
 import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
 import dev.patrickgold.florisboard.dictate.ModelRetirementText
+import dev.patrickgold.florisboard.dictate.SpokenLanguages
 import dev.patrickgold.florisboard.dictate.provider.ModelCatalog
+import dev.patrickgold.florisboard.dictate.provider.LocalModelDownloads
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.OpenAiCompatibleClient
 import dev.patrickgold.florisboard.dictate.provider.ProviderAccount
@@ -138,7 +141,6 @@ import dev.patrickgold.jetpref.datastore.ui.Preference
 import dev.patrickgold.jetpref.datastore.ui.PreferenceGroup
 import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialog
-import dev.patrickgold.jetpref.material.ui.JetPrefAlertDialogDefaults
 import kotlinx.coroutines.launch
 import org.florisboard.lib.android.stringRes
 import org.florisboard.lib.compose.florisDialogScroll
@@ -218,12 +220,6 @@ fun DictateProvidersScreen() = FlorisScreen {
         // server while being asked how the app should transcribe means to use it, so saving it makes it
         // active instead of leaving them to go and select it by hand.
         var activateOnSave by remember { mutableStateOf(false) }
-        // Set when the wizard sent the user here to pick an on-device model from the full list, where
-        // choosing one also switches the engine (issue #343). During setup that is the whole question being
-        // asked. Later it would move a working configuration underneath someone who only came to download
-        // a second model — quietly, on a screen they may not look at again — so then it only happens while
-        // nothing else can transcribe (see [LocalModelActivation]).
-        var localFromSetup by remember { mutableStateOf(false) }
         // Set when the page that sets up rewording on its own sent the user here, see [ProviderSetupHandoff].
         var forRewording by remember { mutableStateOf(false) }
 
@@ -240,10 +236,7 @@ fun DictateProvidersScreen() = FlorisScreen {
                     activateOnSave = true
                     editingId = ProviderAccount.newCustomId()
                 }
-                else -> {
-                    editingId = target
-                    localFromSetup = target == ProviderRegistry.LOCAL.id
-                }
+                else -> editingId = target
             }
             forRewording = ProviderSetupHandoff.forRewording
             ProviderSetupHandoff.openEditorFor = null
@@ -339,6 +332,18 @@ fun DictateProvidersScreen() = FlorisScreen {
                     )
                     return@forEach
                 }
+                // Nor is there a key to the models on this phone, which fill a page of their own.
+                if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
+                    Preference(
+                        icon = providerIcon(preset.id),
+                        modifier = Modifier.settingsSearchAnchor("dictate__local_models_title"),
+                        title = preset.displayName,
+                        summary = onDeviceSummary(accounts.getOrEmpty(preset.id)),
+                        trailing = roles(preset.id),
+                        onClick = { navController.navigate(Routes.Settings.DictateLocalModels()) },
+                    )
+                    return@forEach
+                }
                 val account = accounts[preset.id]
                 Preference(
                     icon = providerIcon(preset.id),
@@ -413,10 +418,9 @@ fun DictateProvidersScreen() = FlorisScreen {
                 onDismiss = {
                     editingId = null
                     activateOnSave = false
-                    localFromSetup = false
                     if (forRewording) navController.popBackStack()
                 },
-                onSave = { updated, makeActive ->
+                onSave = { updated ->
                     val keyring = accounts.put(updated)
                     // In the order written: leaving the screen ends its coroutines, so that comes last.
                     if (forRewording) {
@@ -439,35 +443,15 @@ fun DictateProvidersScreen() = FlorisScreen {
                             prefs.dictate.transcriptionProviderId.set(id)
                             prefs.dictate.rewordingProviderId.set(id)
                         }
-                    } else if (makeActive && (
-                            localFromSetup ||
-                                !LocalModelActivation.canTranscribe(accounts, activeTranscriptionId, isInstalled)
-                            )
-                    ) {
-                        // Coming out of the setup wizard, picking an on-device model *is* answering "how
-                        // should this app transcribe" — the wizard's own two recommendations already work
-                        // that way, and the full list, one tap further on, used to leave the user with a
-                        // downloaded model and a "no API key" error (issue #343).
-                        //
-                        // So does picking one while nothing else can transcribe, whichever way the user got
-                        // here: skipping the wizard led to the very same error.
-                        //
-                        // Only then. Anywhere else this would switch a working configuration under
-                        // someone who came to try a second model, on a screen they might not look at
-                        // again. Rewording is left alone in any case: the on-device engine has no chat
-                        // side to offer.
-                        scope.launch { prefs.dictate.transcriptionProviderId.set(id) }
                     }
                     editingId = null
                     activateOnSave = false
-                    localFromSetup = false
                 },
                 onDelete = if (preset == null) {
                     {
                         writeKeyring(accounts.remove(id))
                         editingId = null
                         activateOnSave = false
-                        localFromSetup = false
                     }
                 } else {
                     null
@@ -838,6 +822,36 @@ internal fun providerCapabilities(preset: ProviderPreset): String = buildList {
 }.joinToString(", ")
 
 /**
+ * The models on this phone that do something: the one that reads a recording, the one that writes live text (#233)
+ * and those that take over for another language. An update that waits is said first, or nobody would know of it.
+ */
+@Composable
+private fun onDeviceSummary(account: ProviderAccount): String {
+    val context = LocalContext.current
+    val prefs by FlorisPreferenceStore
+    // Opening this screen counts as looking after the models, at most once an hour; without one on the phone there
+    // is nothing to look after.
+    LaunchedEffect(Unit) { if (LocalModelManager.installedIds(context).isNotEmpty()) LocalModelCatalog.refresh() }
+    val catalog by LocalModelCatalog.current.collectFlowAsState()
+    val landed by LocalModelDownloads.installedTick.collectFlowAsState()
+    val installed = remember(catalog, landed) { LocalModelManager.installed(context) }
+    if (installed.isEmpty()) return stringRes(R.string.dictate__local_model_none_selected)
+
+    val selection by prefs.dictate.inputLanguages.collectAsState()
+    val realtime by prefs.dictate.realtimeTranscription.collectAsState()
+    val outdated = remember(installed, landed) { installed.any { LocalModelManager.updateBytes(context, it) > 0 } }
+    val spoken = SpokenLanguages.merge(selection, emptyList())
+    val names = installed
+        .map { it to LocalModelActivation.roleOf(it, account, spoken, realtime, installed) }
+        .filter { (_, role) -> role.picked || role.live || role.languages.isNotEmpty() }
+        .sortedByDescending { (_, role) -> role.picked }
+        .map { (spec, _) -> spec.displayName }
+    // alone, as next to a name it would read as that model's
+    if (outdated) return stringRes(R.string.dictate__local_model_update_available)
+    return names.joinToString(" · ")
+}
+
+/**
  * One-line status for a built-in provider row on the providers screen.
  *
  * Every row there is a provider the user has — or the active one, or one of the two pinned — so "key set"
@@ -851,25 +865,6 @@ private fun providerSummary(
     account: ProviderAccount?,
     noKey: String,
 ): String {
-    if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
-        // On-device provider: surface the active downloaded models instead of an API-key state. There can
-        // be two — a one-shot and a live/streaming one (#233) — and both are worth showing, otherwise the
-        // row claims only half of what is set up.
-        val context = LocalContext.current
-        fun installedName(id: String?): String? = id?.takeIf { it.isNotBlank() }
-            ?.let { LocalModelCatalog.byId(it) }
-            ?.takeIf { LocalModelManager.isInstalled(context, it.id) }
-            ?.displayName
-        val names = listOfNotNull(
-            installedName(account?.transcriptionModel),
-            installedName(account?.realtimeModel),
-        ).distinct() // a pre-split setup can have the same streaming model in both slots
-        return if (names.isEmpty()) {
-            stringRes(R.string.dictate__local_model_none_selected)
-        } else {
-            names.joinToString(" · ")
-        }
-    }
     val stored = account ?: ProviderAccount(providerId = preset.id)
     if (stored.requiresCredential && !stored.hasKey) return noKey
     // Resolved the way a dictation resolves them: an empty field is the preset default showing through,
@@ -909,11 +904,7 @@ internal fun ProviderEditorDialog(
     preset: ProviderPreset?,
     account: ProviderAccount,
     onDismiss: () -> Unit,
-    /**
-     * [makeActive] means the user chose an on-device model in this dialog (issue #343), which is a
-     * decision about who transcribes and not only about which model — the caller acts on it.
-     */
-    onSave: (account: ProviderAccount, makeActive: Boolean) -> Unit,
+    onSave: (account: ProviderAccount) -> Unit,
     onDelete: (() -> Unit)?,
 ) {
     val prefs by FlorisPreferenceStore
@@ -929,10 +920,6 @@ internal fun ProviderEditorDialog(
 
     var displayName by remember { mutableStateOf(account.displayName) }
     var apiKey by remember { mutableStateOf(account.apiKey) }
-    // Whether an on-device model was actually chosen in here, as opposed to merely looked at or deleted
-    // (issue #343). Reported on confirm, because that is when the choice of model is stored too — the
-    // two are one decision and must not be able to land separately.
-    var chosenOnDevice by remember { mutableStateOf(false) }
     var baseUrl by remember {
         mutableStateOf(
             account.customBaseUrl.ifBlank { if (preset?.allowsCustomBaseUrl == true) preset.baseUrl else "" },
@@ -951,31 +938,13 @@ internal fun ProviderEditorDialog(
     // what gets stored, including a deliberate pick of the model that is currently the default, which is
     // then pinned and no longer moves with an app update. That is the trade this way round, and it is the
     // one #313 asked for: what you choose is what is used.
-    //
-    // On-device: a streaming model stored in the one-shot slot predates the two-slot split (#233) — move
-    // it across on open so the dialog shows it under "Live" where it belongs, instead of as the one-shot
-    // pick it was never meant to be.
-    val isLocalProvider = preset?.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE
-    val legacyStreamingPick = isLocalProvider && LocalModelCatalog.isStreaming(account.transcriptionModel)
-    var transcriptionModel by remember {
-        mutableStateOf(
-            when {
-                legacyStreamingPick -> ""
-                // The one field that is a list rather than a text box, so it has no placeholder to grey
-                // out: blank there would read as "no model selected" instead of "the default applies".
-                isLocalProvider -> account.transcriptionModel.ifBlank { preset?.defaultTranscriptionModel.orEmpty() }
-                else -> account.transcriptionModel
-            },
-        )
-    }
+    var transcriptionModel by remember { mutableStateOf(account.transcriptionModel) }
     var chatModel by remember { mutableStateOf(account.chatModel) }
     // The rewording model's reasoning effort, in its own words (provider catalog, 2026-11-04).
     var chatReasoning by remember { mutableStateOf(account.chatReasoning) }
     // And the transcription model's, where that is a chat model that thinks first (#477).
     var transcriptionReasoning by remember { mutableStateOf(account.transcriptionReasoning) }
-    var realtimeModel by remember {
-        mutableStateOf(if (legacyStreamingPick) account.transcriptionModel else account.realtimeModel)
-    }
+    var realtimeModel by remember { mutableStateOf(account.realtimeModel) }
     var showRealtimePicker by remember { mutableStateOf(false) }
     // Live catalog cache, updated when the picker fetches; persisted together with the rest on confirm.
     var cachedModels by remember { mutableStateOf(account.cachedModels) }
@@ -1047,19 +1016,7 @@ internal fun ProviderEditorDialog(
 
     JetPrefAlertDialog(
         title = preset?.displayName ?: stringRes(R.string.dictate__providers_custom_title),
-        // The whole body scrolls as one — the on-device model list makes this dialog the tallest in the
-        // app, and pinning the intro/checkbox/slider while only the list moved read as two panes.
         scrollModifier = florisDialogScroll(),
-        // The on-device list is the one body in this dialog made of *rows* rather than full-width
-        // fields — a radio, two lines of text and an action button inside roughly 280 dp — so it gets
-        // four dp back at each side. A small nudge on purpose: the rows won their room from the radio
-        // slot, and taking much more from here would push them out of line with every other dialog.
-        // Vertical stays untouched; the default is 0 either way.
-        contentPadding = if (preset?.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
-            PaddingValues(horizontal = 20.dp)
-        } else {
-            JetPrefAlertDialogDefaults.ContentPadding
-        },
         // The way to the provider's key page, next to the provider's name (#410). The key field below is
         // where someone with no key gets stuck, and until now the only place in the app that said where a
         // key comes from was the setup wizard — so anyone who changed provider later, added a second one
@@ -1114,25 +1071,11 @@ internal fun ProviderEditorDialog(
                         account.cachedModelsAt
                     },
                 ),
-                chosenOnDevice,
             )
         },
         onDismiss = onDismiss,
         onNeutral = { onDelete?.invoke() },
     ) {
-        if (preset?.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
-            // On-device provider: no key/remote model — manage downloadable models instead (#104).
-            // Two independent picks (#233): the one-shot model lives in `transcriptionModel`, the live
-            // streaming one in `realtimeModel` — which is otherwise unused for this provider and means
-            // exactly that. Both stay selected at once, so choosing a live model never drops the one-shot.
-            LocalModelSection(
-                activeModelId = transcriptionModel,
-                activeStreamingModelId = realtimeModel,
-                onActiveModelChange = { transcriptionModel = it },
-                onActiveStreamingModelChange = { realtimeModel = it },
-                onModelChosen = { chosenOnDevice = true },
-            )
-        } else {
         Column {
             // Ollama is chat-only, and correctly so — it serves no /v1/audio/transcriptions. But someone
             // who already has a local host answering for rewording reasonably expects dictation to follow,
@@ -1398,7 +1341,6 @@ internal fun ProviderEditorDialog(
             // Mutual TLS (#498), for an endpoint behind Cloudflare Access or similar. Android's own dialog picks
             // the certificate and grants access to it; only its alias is kept here.
             ClientCertificateRow(alias = clientCertAlias, onAliasChange = { clientCertAlias = it })
-        }
         }
     }
 

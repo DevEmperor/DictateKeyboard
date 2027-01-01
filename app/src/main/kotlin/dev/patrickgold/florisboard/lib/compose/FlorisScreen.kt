@@ -69,6 +69,9 @@ interface FlorisScreenScope {
 
     var iconSpaceReserved: Boolean
 
+    /** Off for a page that begins with tabs: they stay where they are and would stand out from a tinted bar. */
+    var appBarChangesColor: Boolean
+
     fun actions(actions: FlorisScreenActions)
 
     fun bottomBar(bottomBar: FlorisScreenBottomBar)
@@ -87,6 +90,7 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
     override var previewFieldVisible: Boolean by mutableStateOf(false)
     override var scrollable: Boolean by mutableStateOf(true)
     override var iconSpaceReserved: Boolean by mutableStateOf(true)
+    override var appBarChangesColor: Boolean by mutableStateOf(true)
 
     private var actions: FlorisScreenActions = @Composable { }
     private var bottomBar: FlorisScreenBottomBar = @Composable { }
@@ -134,7 +138,7 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
             previewFieldController?.isVisible = previewFieldVisible
         }
 
-        val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+        val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(canScroll = { appBarChangesColor })
 
         Scaffold(
             modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),

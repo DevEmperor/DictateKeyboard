@@ -1,0 +1,1228 @@
+{
+  "format": 1,
+  "revision": 1,
+  "updated": "2027-01-01",
+  "tests": {
+    "fleurs-openai": { "name": "FLEURS", "by": "OpenAI", "url": "https://arxiv.org/abs/2212.04356" },
+    "fleurs-telegram": { "name": "FLEURS", "by": "Telegram", "url": "https://dkaraush.github.io/tinyasr/benchmark.html" },
+    "fleurs-moondream": { "name": "FLEURS", "by": "moondream", "url": "https://huggingface.co/moondream/parakeet-ultra" },
+    "fleurs-fluidvoice": { "name": "FLEURS", "by": "FluidVoice", "url": "https://huggingface.co/FluidVoice-Labs/fluid-speech-pro" },
+    "fleurs-cohere": { "name": "FLEURS", "by": "Cohere", "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" },
+    "fleurs-nvidia": { "name": "FLEURS", "by": "NVIDIA", "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" },
+    "fleurs-dictate": { "name": "FLEURS", "by": "Dictate" },
+    "cv-telegram": { "name": "Common Voice", "by": "Telegram", "url": "https://dkaraush.github.io/tinyasr/benchmark.html" },
+    "cv-nvidia": { "name": "Common Voice", "by": "NVIDIA" },
+    "cv-primeline": { "name": "Common Voice", "by": "primeline", "url": "https://huggingface.co/primeline/parakeet-primeline" },
+    "leaderboard-nvidia": { "name": "Open ASR Leaderboard", "by": "NVIDIA", "url": "https://huggingface.co/nvidia/parakeet-tdt_ctc-110m" },
+    "leaderboard-fluidvoice": { "name": "Open ASR Leaderboard", "by": "FluidVoice", "url": "https://huggingface.co/FluidVoice-Labs/fluid-speech-pro" }
+  },
+  "shared": {
+    "vad": { "as": "vad.onnx", "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/silero_vad.onnx", "size": 643854, "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6" },
+    "tinyasr-vad": { "as": "tiny-vad.onnx", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/silero_vad.onnx.gz", "size": 1936861, "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13", "gzip": true },
+    "tinyasr-lid": { "as": "tinylid.bin", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/tinylid.bin.gz", "size": 3877996, "sha256": "40237963d6012b31ac8a62a3efe887f0a1a1a07ed6dd99bf0b3e48b739029876", "gzip": true }
+  },
+  "setup": {
+    "en": ["parakeet-tdt-110m-en", "fluid-speech-pro"]
+  },
+  "models": [
+    {
+      "id": "tinyasr-en-ru-uk",
+      "name": "TinyASR EN/RU/UK",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["en", "ru", "uk"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "en": 7.8, "ru": 5.1, "uk": 6.5 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/en-ru-uk.tzf.gz", "size": 33400935, "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-es-it-pt",
+      "name": "TinyASR ES/IT/PT",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["es", "it", "pt"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "es": 5.7, "it": 4.9, "pt": 6.5 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/en-es-it-pt.tzf.gz", "size": 32201841, "sha256": "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-fr-de",
+      "name": "TinyASR FR/DE",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["fr", "de"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "de": 7.7, "fr": 8.8 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/fr-de.tzf.gz", "size": 32274593, "sha256": "bad824503ae2250abab9004e36e863746e540209e01200a2294314e185a6b226", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-pl-cs-sk",
+      "name": "TinyASR PL/CS/SK",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["pl", "cs", "sk"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "cs": 7.5, "pl": 7.0, "sk": 5.6 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/pl-cs-sk.tzf.gz", "size": 31813763, "sha256": "66ecf9a7b787e9dc77e8b1eb56357e38f309101ea8c531825b34961f8da891fd", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-nl-sv-no-nn-da-is-af",
+      "name": "TinyASR NL/SV/NO/NN/DA/IS/AF",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["nl", "sv", "no", "nn", "da", "is", "af"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "af": 18.8, "da": 16.8, "is": 10.8, "nl": 11.3, "no": 9.5, "sv": 14.5 },
+        "cv-telegram": { "nn": 27.2 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/nl-sv-no-da-is-af.tzf.gz", "size": 38278216, "sha256": "f3953e13b986071c11fc333ae6d9ca973fc0a67e9364fb5203e4ac7082e8d234", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-ro-sq",
+      "name": "TinyASR RO/SQ",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["ro", "sq"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "ro": 10.9 },
+        "cv-telegram": { "sq": 12.8 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/ro-sq.tzf.gz", "size": 36809390, "sha256": "3ded1e7a2330cf38ebabbf1521d90f91ab6f3c32fbf01be009910fc190546d91", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-hu-fi-et",
+      "name": "TinyASR HU/FI/ET",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["hu", "fi", "et"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "et": 9.7, "fi": 9.1, "hu": 13.6 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/hu-fi-et.tzf.gz", "size": 37774766, "sha256": "1a9748a89206e1dd0d34111d36e9c26e6ce81118da9258287601adcaaebca353", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-el",
+      "name": "TinyASR EL",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["el"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "el": 10.6 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/el.tzf.gz", "size": 35845004, "sha256": "d3f8672c1908d2bcc34c92ee33b32ea89deea0c0e94559b923d5b4a7f3cc2361", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-bg-sr-hr-bs-sl-mk",
+      "name": "TinyASR BG/SR/HR/BS/SL/MK",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["bg", "sr", "hr", "bs", "sl", "mk"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "bg": 9.2, "bs": 8.2, "hr": 8.7, "mk": 6.0, "sl": 10.3, "sr": 6.4 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/bg-sr-hr-bs-sl-mk.tzf.gz", "size": 36792910, "sha256": "5a0818f88129b4ca15a6e5684901329a056661d9b8b8025d69ac8bb242d9d189", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-be",
+      "name": "TinyASR BE",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["be"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "be": 10.6 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/be.tzf.gz", "size": 36771925, "sha256": "550c75a2e67f7d9a8f9a294a30d174ea3d4e6823035ce7905581f034c406f744", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-lt-lv",
+      "name": "TinyASR LT/LV",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["lt", "lv"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "lt": 12.1, "lv": 6.8 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/lt-lv.tzf.gz", "size": 36807639, "sha256": "908d833e27a77289c20ff114b9567e45836d33eb7b79af037df649906b7d6991", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-hi-mr-ur",
+      "name": "TinyASR HI/MR/UR",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["hi", "mr", "ur"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "hi": 10.4, "mr": 18.2, "ur": 13.1 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/hi-mr-ur.tzf.gz", "size": 31845582, "sha256": "e3e961db0dfb0fc7508b70015280a1e7aae97d5a458840ca08b7d475e59a94ed", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-bn",
+      "name": "TinyASR BN",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["bn"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "bn": 14.4 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/bn.tzf.gz", "size": 35834382, "sha256": "acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-gu-pa-si-or-as",
+      "name": "TinyASR GU/PA/SI/OR/AS",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["gu", "pa", "si", "or", "as"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "as": 19.5, "gu": 17.6, "or": 19.7, "pa": 16.6 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/gu-bn-pa-si-or-as.tzf.gz", "size": 38290793, "sha256": "5199fb8981ed019731d7baa1b078043607814b9c10ee76f0ef741a4583d9c83d", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-ta-te-kn-ml",
+      "name": "TinyASR TA/TE/KN/ML",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["ta", "te", "kn", "ml"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "kn": 19.0, "ml": 18.7, "ta": 25.0, "te": 21.2 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/ta-te-kn-ml.tzf.gz", "size": 38749394, "sha256": "650a602c38c3472f0edc7aed79419fa059dc1b8887dc2e49e2333503add04853", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-zh",
+      "name": "TinyASR ZH",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["zh"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "zh": 10.0 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/zh.tzf.gz", "size": 37248428, "sha256": "533cd1ccf30fc6f4e0308dfa81f80f0323bacc51a927c1850a24e7a8e176bb59", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-ja",
+      "name": "TinyASR JA",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["ja"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "ja": 7.7 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/ja.tzf.gz", "size": 38764152, "sha256": "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-yue",
+      "name": "TinyASR YUE",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["yue"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "yue": 11.1 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/yue.tzf.gz", "size": 39728127, "sha256": "8e7cce5aed5c546930259bb7f0eb5073b72194c2a403775b5b30e00c32fec29e", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-ko",
+      "name": "TinyASR KO",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["ko"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "ko": 5.5 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/ko.tzf.gz", "size": 37771646, "sha256": "90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-ar",
+      "name": "TinyASR AR",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["ar"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "ar": 5.0 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/ar.tzf.gz", "size": 31288180, "sha256": "ab77dcb6a17fd2b4b0d0ecf1534f6b1147ab28dbabcd6e5a4c4340bdd5eeb4e3", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-fa",
+      "name": "TinyASR FA",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["fa"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "fa": 5.5 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/fa.tzf.gz", "size": 35815690, "sha256": "88dce8f9af55e337f325834222808017fe5764a35e5a8ac52375b4779808e71f", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-am",
+      "name": "TinyASR AM",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["am"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "am": 17.8 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/am.tzf.gz", "size": 36730123, "sha256": "51a75b6df8bdc1b1d220015c5a9849499dfe63b8e1c59b7e9d4fa5777f6bb827", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-ku-ckb",
+      "name": "TinyASR KU/CKB",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["ku", "ckb"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "ckb": 27.8, "ku": 34.8 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/ku.tzf.gz", "size": 36787158, "sha256": "142e1985f19571e75761fecd7d40d27d67f6c21090e4245cdebbb28205b08ae8", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-he",
+      "name": "TinyASR HE",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["he"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "he": 20.3 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/he.tzf.gz", "size": 37799563, "sha256": "dcda824d137c690816796803af6dfccaab82beb3a1d9387e446803b12aa2d365", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-id-ms",
+      "name": "TinyASR ID/MS",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["id", "ms"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "id": 5.9, "ms": 8.5 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/id-ms.tzf.gz", "size": 31307736, "sha256": "5f4dc3a9a59b4ffbac3dfcef3cbd487c1859cb3967f38c1400e7a85230ae7eac", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-vi",
+      "name": "TinyASR VI",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["vi"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "vi": 6.8 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/vi.tzf.gz", "size": 36794068, "sha256": "57435cb0ccc03aabd571b15fe550dcb5474f7abc75d4e7f541aaa7d5cf6d25fe", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-th-lo",
+      "name": "TinyASR TH/LO",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["th", "lo"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "lo": 15.0, "th": 8.7 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/th-lo.tzf.gz", "size": 36804870, "sha256": "0293cfe94a3a344c308365e348570427d6436f7bcc737da961d69eedc4c2b7d8", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-my",
+      "name": "TinyASR MY",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["my"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "my": 6.8 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/my.tzf.gz", "size": 35838550, "sha256": "d0deec7b8c745e5f66424c3b98e745d300b0c5f881372a040216dfcbdffda7ce", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-km",
+      "name": "TinyASR KM",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["km"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "km": 8.6 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/en-km.tzf.gz", "size": 30127841, "sha256": "3c967ecf85208ef859f8610084df306b844f01a82f072aeda1413f960774d590", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-tr-az",
+      "name": "TinyASR TR/AZ",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["tr", "az"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "az": 10.6, "tr": 7.5 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/tr-az.tzf.gz", "size": 31313496, "sha256": "8c24de3262e4615cb0734a32be7ebf9e48eaddf60d9a9bfd4f95d16bb0691a78", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-uz",
+      "name": "TinyASR UZ",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["uz"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "uz": 10.1 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/uz.tzf.gz", "size": 34192838, "sha256": "28593eb4d94907077162a508c3953913e25ee1ae7e1c49888812e86e4a955546", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-kk-ky",
+      "name": "TinyASR KK/KY",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["kk", "ky"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "kk": 7.9, "ky": 10.4 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/kk-ky.tzf.gz", "size": 37766858, "sha256": "9af0bc3bb49824d7c5e02a9f81118b19d5d8984af75479a8ab18e8e0ccc7bd12", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-tg",
+      "name": "TinyASR TG",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["tg"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "tg": 11.8 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/tg.tzf.gz", "size": 36742394, "sha256": "362f72d70df36b7c7dfeb78b440165d2c3035468dcb39eed0997aa371ebe2f69", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-tk",
+      "name": "TinyASR TK",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["tk"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "cv-telegram": { "tk": 14.9 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/tk.tzf.gz", "size": 36778359, "sha256": "17c8a03f92f6a80f3d20536fea81b685b8fe801f7b2226c767cf0f27fb27c967", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-mn",
+      "name": "TinyASR MN",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["mn"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "mn": 11.9 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/mn.tzf.gz", "size": 36715471, "sha256": "4ad0c074a4996f2e7de27a96504b5967fb53dc218b1c701c7c7b34d87f50f295", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-tt-ba",
+      "name": "TinyASR TT/BA",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["tt", "ba"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "cv-telegram": { "ba": 6.3, "tt": 6.5 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/tt-ba.tzf.gz", "size": 37754681, "sha256": "3417ec872ce7cd9fff0935534a01d788d05b66d5c3e1b6c84f2b46d020442052", "gzip": true }
+      ]
+    },
+    {
+      "id": "tinyasr-ka-hy",
+      "name": "TinyASR KA/HY",
+      "engine": "tinyasr",
+      "family": "TinyASR",
+      "languages": ["ka", "hy"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "Telegram", "license": "Apache-2.0", "url": "https://huggingface.co/TelegramMessenger/TinyASR" },
+      "errors": {
+        "fleurs-telegram": { "hy": 13.5, "ka": 13.2 }
+      },
+      "uses": ["tinyasr-vad", "tinyasr-lid"],
+      "files": [
+        { "as": "model.tzf", "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/ka-hy.tzf.gz", "size": 36813389, "sha256": "28977ea8f4dae34968e1bc8f717dc8c34773fdbad97e5991c4fa369e22e5d73b", "gzip": true }
+      ]
+    },
+    {
+      "id": "parakeet-tdt-110m-en",
+      "name": "Parakeet TDT 110M",
+      "engine": "nemo-transducer",
+      "languages": ["en"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "credit": { "author": "NVIDIA", "license": "CC-BY-4.0", "url": "https://huggingface.co/nvidia/parakeet-tdt_ctc-110m" },
+      "errors": {
+        "leaderboard-nvidia": { "en": 7.5 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-tdt-110m-en-encoder.int8.onnx", "size": 131113202, "sha256": "0f35509ddeb9b39002fb077d979a9fe74f06eb0bc4dd5c34f512f82e5111d657" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-tdt-110m-en-decoder.int8.onnx", "size": 3955863, "sha256": "f7c331c5504c2e593c76ed22b728e3f554af6c4a383dde862e719ced08b1da19" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-tdt-110m-en-joiner.int8.onnx", "size": 1411403, "sha256": "bf7dff69e9f2cdbe9943d70da358f38b361c115ba0105bae7e908e0d6ec782f6" },
+        { "as": "tokens.txt", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-tdt-110m-en-tokens.txt", "size": 9953, "sha256": "450e56bd2f036fe5b6aa821865838cc5aa9d8b0106134ce9a9ba0664abe6cd10" }
+      ]
+    },
+    {
+      "id": "fastconformer-de",
+      "name": "FastConformer German",
+      "engine": "nemo-transducer",
+      "languages": ["de"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "credit": { "author": "NVIDIA", "license": "CC-BY-4.0", "url": "https://huggingface.co/nvidia/stt_de_fastconformer_hybrid_large_pc" },
+      "errors": {
+        "cv-nvidia": { "de": 5.1 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8/resolve/df32693bc4328136c455af24035a5ee1ec708df0/encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/fastconformer-de-encoder.int8.onnx", "size": 131114014, "sha256": "10fbb959c36c461afb02ea87c109119eb001f30e91a130663bd6d5bbcba74ba9" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8/resolve/df32693bc4328136c455af24035a5ee1ec708df0/decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/fastconformer-de-decoder.int8.onnx", "size": 3955863, "sha256": "4633a4b0a3f21f7ace4df02e772f5b5e63d45f84a71ee1e2660998fc4beb46ad" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/fastconformer-de-joiner.int8.onnx", "size": 1408183, "sha256": "bac3af36a9bd66bfcad2ae6a35f17c7853e034e497134a8b0cbe48a8e954bd9f" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8/resolve/df32693bc4328136c455af24035a5ee1ec708df0/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/fastconformer-de-tokens.txt", "size": 10686, "sha256": "abb1136142604d6d1766ad5060bd4f4b1048d7a096cd094b2d40eec3e666be9f" }
+      ]
+    },
+    {
+      "id": "fluid-speech-pro",
+      "name": "Fluid Speech Pro",
+      "engine": "nemo-transducer",
+      "languages": ["bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "hr", "hu", "it", "lt", "lv", "mt", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "uk"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "FluidVoice", "license": "CC-BY-4.0", "url": "https://huggingface.co/FluidVoice-Labs/fluid-speech-pro" },
+      "errors": {
+        "fleurs-fluidvoice": { "bg": 10.2, "cs": 8.8, "da": 14.6, "de": 3.5, "el": 17.1, "es": 2.7, "et": 9.5, "fi": 8.8, "fr": 4.7, "hr": 9.7, "hu": 10.7, "it": 1.9, "lt": 16.2, "lv": 16.4, "mt": 15.1, "nl": 5.5, "pl": 5.7, "pt": 3.6, "ro": 9.3, "ru": 4.3, "sk": 7.2, "sl": 18.0, "sv": 11.1, "uk": 4.8 },
+        "leaderboard-fluidvoice": { "en": 6.1 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/fluid-speech-pro-encoder.int8.onnx", "size": 674000326, "sha256": "fe24c491cea76d0ebc51895677366bf302a5175c4210c397788da91790681878" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/fluid-speech-pro-decoder.int8.onnx", "size": 47234001, "sha256": "d13b4731d9c85f95cdd7a19bf1ccd1c9ed287a9f5830cdb365cd1db8ca699687" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/fluid-speech-pro-joiner.int8.onnx", "size": 6549306, "sha256": "021aabcc9c2ab64cbe7ad8611640d84ccd4b69a89f70f06a047a92c8e675acf3" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/1b9656b62082e659d631466eedad15e7fa75b2e0/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/fluid-speech-pro-tokens.txt", "size": 93939, "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d" }
+      ]
+    },
+    {
+      "id": "parakeet-ultra",
+      "name": "Parakeet Ultra",
+      "engine": "nemo-transducer",
+      "languages": ["bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "hr", "hu", "it", "lt", "lv", "mt", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "uk"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "credit": { "author": "moondream", "license": "CC-BY-4.0", "url": "https://huggingface.co/moondream/parakeet-ultra" },
+      "errors": {
+        "fleurs-moondream": { "bg": 10.1, "cs": 10.0, "da": 14.3, "de": 3.6, "el": 32.2, "en": 3.5, "es": 2.7, "et": 9.7, "fi": 9.2, "fr": 4.3, "hr": 9.7, "hu": 10.8, "it": 2.0, "lt": 16.4, "lv": 15.9, "mt": 14.9, "nl": 5.5, "pl": 5.5, "pt": 4.0, "ro": 9.2, "ru": 5.2, "sk": 7.0, "sl": 16.6, "sv": 11.6, "uk": 4.8 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-ultra-encoder.int8.onnx", "size": 652184240, "sha256": "9f7435fa791c00b7b596cfd98878dbc0006e1059e7fc1b1884331d6828611ef6" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-ultra-decoder.int8.onnx", "size": 11845274, "sha256": "1fab98fe6c12aded87d2da66272cc9e148d0a0044ce3850a12fe56302ec4a922" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-ultra-joiner.int8.onnx", "size": 6355277, "sha256": "8ba94c6919c17a6bd27368fb89533628a72ffc81d4acedebf3cdcb2cae331dbb" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/1b9656b62082e659d631466eedad15e7fa75b2e0/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-ultra-tokens.txt", "size": 93939, "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d" }
+      ]
+    },
+    {
+      "id": "cohere-transcribe-2-nano",
+      "name": "Cohere Transcribe 2 Nano",
+      "engine": "cohere",
+      "languages": ["en", "de", "fr", "es", "it", "pt", "nl", "ja", "ko", "vi"],
+      "punctuation": true,
+      "maxSeconds": 30,
+      "raiseQuiet": true,
+      "trailingSilence": 0.5,
+      "credit": { "author": "Cohere Labs", "license": "Apache-2.0", "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" },
+      "errors": {
+        "fleurs-cohere": { "de": 3.7, "en": 4.0, "es": 2.7, "fr": 4.3, "it": 1.7, "ja": 4.2, "ko": 2.7, "nl": 4.8, "pt": 3.5, "vi": 5.5 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/cohere-transcribe-2-nano-encoder.int4.onnx", "size": 375455050, "sha256": "6a59a6ba741b73bc1b3060e9a137badc2a5098cdb3bcf359104a6a2f57b24948" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/cohere-transcribe-2-nano-decoder.int4.onnx", "size": 140889175, "sha256": "3a5745d0e614ceab601573267a718266935345d1b1ff0a808e832465497e0a5e" },
+        { "as": "tokens.txt", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/cohere-transcribe-2-nano-tokens.txt", "size": 207432, "sha256": "21ab6cd6f8e45f78021764f2e904e66434ff3a82508463a7f0a218eada320899" }
+      ]
+    },
+    {
+      "id": "gigaam-v4-ru-en",
+      "name": "GigaAM v4",
+      "engine": "nemo-transducer",
+      "languages": ["ru", "en"],
+      "punctuation": true,
+      "maxSeconds": 23,
+      "credit": { "author": "Salute Devices / GigaChat Team", "license": "MIT", "url": "https://github.com/salute-developers/GigaAM" },
+      "errors": {
+        "fleurs-dictate": { "en": 6.1, "ru": 4.1 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28/resolve/963201ca6ea635f0c37efa8b1d1ab62f9b47cdb1/encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v4-ru-en-encoder.int8.onnx", "size": 240077125, "sha256": "fb46dc31e87e4984dae9a2505dceb2cb9bf7b45dc12992dd09425dc0a773ce9d" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28/resolve/963201ca6ea635f0c37efa8b1d1ab62f9b47cdb1/decoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v4-ru-en-decoder.onnx", "size": 4600143, "sha256": "af4b2b18119edd8886f7f1707e425fdf6d33b04fecee10694946c097b75073d2" },
+        { "as": "joiner.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28/resolve/963201ca6ea635f0c37efa8b1d1ab62f9b47cdb1/joiner.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v4-ru-en-joiner.onnx", "size": 2712927, "sha256": "5dd00da87105cefba92ee239a04d6e1fdb8b22c3e8240223aa435da732828aee" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28/resolve/963201ca6ea635f0c37efa8b1d1ab62f9b47cdb1/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v4-ru-en-tokens.txt", "size": 9982, "sha256": "4af4f59269ff664ea6a55838b12fa0cb5e07bd5e019202b4d38b3fbc9275e923" }
+      ]
+    },
+    {
+      "id": "sense-voice-small",
+      "name": "SenseVoice Small",
+      "engine": "sense-voice",
+      "languages": ["zh", "yue", "en", "ja", "ko"],
+      "punctuation": true,
+      "maxSeconds": 60,
+      "credit": { "author": "Alibaba Group", "license": "FunASR Model Open Source License Agreement v1.1", "url": "https://github.com/FunAudioLLM/SenseVoice" },
+      "errors": {
+        "fleurs-telegram": { "en": 7.7, "ja": 7.4, "ko": 8.4, "yue": 9.4, "zh": 8.3 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "model.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/2365baeacb507f821a0c8120fcee3d484dba7a07/model.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/sense-voice-small-model.int8.onnx", "size": 239233841, "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/2365baeacb507f821a0c8120fcee3d484dba7a07/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/sense-voice-small-tokens.txt", "size": 315894, "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc" }
+      ]
+    },
+    {
+      "id": "canary-180m-flash",
+      "name": "Canary 180M Flash",
+      "engine": "canary",
+      "languages": ["en", "de", "fr", "es"],
+      "punctuation": true,
+      "maxSeconds": 35,
+      "credit": { "author": "NVIDIA", "license": "CC-BY-4.0", "url": "https://huggingface.co/nvidia/canary-180m-flash" },
+      "errors": {
+        "cv-nvidia": { "de": 5.9, "en": 9.5, "es": 4.9, "fr": 8.2 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-canary-180m-flash-en-es-de-fr-int8/resolve/9077164e0d3dd1d5353743e89ceaa1d3a770838c/encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/canary-encoder.int8.onnx", "size": 132678643, "sha256": "7a75b4e2a5857a6dcc0819503bbe3fad66943db4a3ccf21d3f27c633667d303f" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-canary-180m-flash-en-es-de-fr-int8/resolve/9077164e0d3dd1d5353743e89ceaa1d3a770838c/decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/canary-decoder.int8.onnx", "size": 74437848, "sha256": "e41a2ab9c0c2fe81a1e8ade5a45fb02a74bc4db7d1f91b89a54a25e2cf79cba2" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-canary-180m-flash-en-es-de-fr-int8/resolve/9077164e0d3dd1d5353743e89ceaa1d3a770838c/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/canary-tokens.txt", "size": 53555, "sha256": "2dae6fc7815f9640645e0c765522b278ee0cef49b482d91f6913e334628d3e77" }
+      ]
+    },
+    {
+      "id": "parakeet-primeline-de",
+      "name": "Parakeet German (primeline)",
+      "engine": "nemo-transducer",
+      "languages": ["de"],
+      "punctuation": true,
+      "raiseQuiet": true,
+      "credit": { "author": "primeline", "license": "CC-BY-4.0", "url": "https://huggingface.co/primeline/parakeet-primeline" },
+      "errors": {
+        "cv-primeline": { "de": 3.0 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-primeline-de-encoder.int8.onnx", "size": 652282409, "sha256": "4ce2447d5d996f1ea369c68cd8c1a8372c5e2b4c5784c9dc9c706b5e42ddc85e" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-primeline-de-decoder.int8.onnx", "size": 11845274, "sha256": "ebcae1f7cf869507c1c77932e607df5f8d650b67897b41fbdcb3aea09fc39c4d" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-primeline-de-joiner.int8.onnx", "size": 6355277, "sha256": "8220c0d117d81bdd0d8c770881932ac340f1ce4b36932941d561d11ad1aaffce" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/1b9656b62082e659d631466eedad15e7fa75b2e0/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-primeline-de-tokens.txt", "size": 93939, "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d" }
+      ]
+    },
+    {
+      "id": "kroko-en",
+      "name": "Kroko English",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["en"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {},
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/572aaf4e2e0c603c3fc2a574d096e755a178faa1/encoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-en-encoder.onnx", "size": 70092599, "sha256": "d4881c57449d581e0770fd53fa66c2fdc6cd167d92ece7c715e603defc96d9d4" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/572aaf4e2e0c603c3fc2a574d096e755a178faa1/decoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-en-decoder.onnx", "size": 617488, "sha256": "455ba38466fce8d5a57e7db68a323b684079ca4d9e1dd93a740d9b2429aae3b1" },
+        { "as": "joiner.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/572aaf4e2e0c603c3fc2a574d096e755a178faa1/joiner.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-en-joiner.onnx", "size": 336817, "sha256": "d406f616736350e2a7df3e39398b78eb2fc1a2ca6973a19d3853fa3227e25b52" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/572aaf4e2e0c603c3fc2a574d096e755a178faa1/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-en-tokens.txt", "size": 6310, "sha256": "396dbeb5f4858875690716084f54e90d339679d0ba3e6b5b584f3d7589254d2d" }
+      ]
+    },
+    {
+      "id": "kroko-de",
+      "name": "Kroko German",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["de"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {},
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/887db3d083240198c2d2b99fb66cfcfe6948ced8/encoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-de-encoder.onnx", "size": 70091557, "sha256": "6e83993d6967ec7a3498b055b7e85ace85b5d64d1b1e8773cb29a43a11f5edb5" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/887db3d083240198c2d2b99fb66cfcfe6948ced8/decoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-de-decoder.onnx", "size": 617489, "sha256": "94a29592b403c53fa2231b478637da1ab4abcef7f5e46e432098416a4a3ed562" },
+        { "as": "joiner.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/887db3d083240198c2d2b99fb66cfcfe6948ced8/joiner.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-de-joiner.onnx", "size": 336817, "sha256": "28356bff070aea51ab1d725a3278e81d19f9300f860d3248a7014292264df15a" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/887db3d083240198c2d2b99fb66cfcfe6948ced8/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-de-tokens.txt", "size": 5606, "sha256": "86e8370994ff2c01149ba8c4f8709aa93cdc18914b27a717e291e96faf39a6eb" }
+      ]
+    },
+    {
+      "id": "kroko-es",
+      "name": "Kroko Spanish",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["es"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {
+        "fleurs-dictate": { "es": 5.8 }
+      },
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/20cf7a4921613397841d31168796cade5b866585/encoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-es-encoder.onnx", "size": 154878102, "sha256": "2d9f5ef87d1a5257f8a6687e21501c56f3aa2fcbfcfab9364dcc4ce4e06ae81b" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/20cf7a4921613397841d31168796cade5b866585/decoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-es-decoder.onnx", "size": 617488, "sha256": "d4ce176b94b25f7acc88717bc3f704fcf5d6e131aaac2e0cabab3885541181ee" },
+        { "as": "joiner.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/20cf7a4921613397841d31168796cade5b866585/joiner.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-es-joiner.onnx", "size": 336817, "sha256": "dae35df88d676e320fcdb99217328e66dcf722bf11b0f2459e14ddb5b982ded5" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/20cf7a4921613397841d31168796cade5b866585/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-es-tokens.txt", "size": 6385, "sha256": "1be5e0a58e05d06d327df4c6b7b5e4f8aba01da6981eb016fcaceafc6a56680f" }
+      ]
+    },
+    {
+      "id": "kroko-fr",
+      "name": "Kroko French",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["fr"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {
+        "fleurs-dictate": { "fr": 10.8 }
+      },
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-fr-kroko-2025-08-06/resolve/08b84b7b7cf519be9817e9c16919d96a7a8bad91/encoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-fr-encoder.onnx", "size": 70092599, "sha256": "e02facae1daf6f1f13da67ea3ace7c722516d0868d1768d78c0580bc22cc0c5b" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-fr-kroko-2025-08-06/resolve/08b84b7b7cf519be9817e9c16919d96a7a8bad91/decoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-fr-decoder.onnx", "size": 617488, "sha256": "6aed547570e3ab5afc05429a017cedd3a056c16df3baa5703f02461cefa25bac" },
+        { "as": "joiner.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-fr-kroko-2025-08-06/resolve/08b84b7b7cf519be9817e9c16919d96a7a8bad91/joiner.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-fr-joiner.onnx", "size": 336817, "sha256": "a51eec759bcdcaae2614686fa2a8b57417b2d420dd55a5a5558b388d35a9b2b6" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-fr-kroko-2025-08-06/resolve/08b84b7b7cf519be9817e9c16919d96a7a8bad91/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-fr-tokens.txt", "size": 5415, "sha256": "fedfb9c844bfb2bf14171f8184863e3d617b815a8667bdd9fc9a3149fde73298" }
+      ]
+    },
+    {
+      "id": "kroko-it",
+      "name": "Kroko Italian",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["it"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {
+        "fleurs-dictate": { "it": 5.3 }
+      },
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-it-encoder.onnx", "size": 154878660, "sha256": "81c436e4f1cc381276859c858e3e881e382d0e0ca77a21bea1fde74c1275f6b2" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-it-decoder.onnx", "size": 617488, "sha256": "f9c8093a12cb93b14e82f9205f1c4f57cb19143e0cca0079c6770c717611961c" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-it-joiner.onnx", "size": 336817, "sha256": "3056ae55986ba4fb6203599baaeebb5f7eeb776798c3146df3bf76a198d172a9" },
+        { "as": "tokens.txt", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-it-tokens.txt", "size": 6107, "sha256": "6c1ce19563e9fa59cc05ad921ccc31106497c1e2895346e2aa3fa936a103ed39" }
+      ]
+    },
+    {
+      "id": "kroko-nl",
+      "name": "Kroko Dutch",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["nl"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {
+        "fleurs-dictate": { "nl": 12.0 }
+      },
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-nl-encoder.onnx", "size": 154878660, "sha256": "200616faee86985fee53f16073f8aa2b745988ef7a1dc7825271c464193d0266" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-nl-decoder.onnx", "size": 617488, "sha256": "e5f8003008d4f00b52f0f16fb76544218957115e2b12a6397a89ec6bfe0e21f9" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-nl-joiner.onnx", "size": 336817, "sha256": "4813be19995e1188b4b144e69ecb23d2e26e47f7d21b263443e647d8d7edc156" },
+        { "as": "tokens.txt", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-nl-tokens.txt", "size": 6241, "sha256": "157f0d8363aa1d179eebbe5948db07d19f56711328ba0561376e87d5cb68ee9e" }
+      ]
+    },
+    {
+      "id": "kroko-pt",
+      "name": "Kroko Portuguese",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["pt"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {
+        "fleurs-dictate": { "pt": 7.8 }
+      },
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-pt-encoder.onnx", "size": 154878660, "sha256": "336b9a62fd37d8b94855fcbe0414000aa5f1bd75d4cb907e112bd6b7ef97c52e" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-pt-decoder.onnx", "size": 617488, "sha256": "2380832dbb1867779a550aea3948776d6a53ffa1cccd075bb7592ebaf21b7638" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-pt-joiner.onnx", "size": 336817, "sha256": "de7afbc23e7e55af7fed85780690b8f883c62b881fe14d546d9677151581962f" },
+        { "as": "tokens.txt", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-pt-tokens.txt", "size": 6235, "sha256": "e9b9b588c138558388c9a53385007082f58130a0ceddce8df6a4aed032162b3f" }
+      ]
+    },
+    {
+      "id": "kroko-sv",
+      "name": "Kroko Swedish",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["sv"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {
+        "fleurs-dictate": { "sv": 12.1 }
+      },
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-sv-encoder.onnx", "size": 154877618, "sha256": "60c367201c16f6a8f3fbd7edcf86c2bf59e71455a841fdaacbaf5ea6767273b0" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-sv-decoder.onnx", "size": 617488, "sha256": "3424e0908f578d0fd6a1911e73e0d6fc4ef430b8892389d1c49768b5ee75ead1" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-sv-joiner.onnx", "size": 336817, "sha256": "194e38c970ca06743439b101b7dcb4b45b4e215d7b6dbc9419f4a1c557286413" },
+        { "as": "tokens.txt", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-sv-tokens.txt", "size": 5706, "sha256": "d6b161d3547eaae1927ddba4af83c117f27ae3efff685850c0c50b538b5a5781" }
+      ]
+    },
+    {
+      "id": "kroko-tr",
+      "name": "Kroko Turkish",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["tr"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {
+        "fleurs-dictate": { "tr": 13.7 }
+      },
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-tr-encoder.onnx", "size": 154878660, "sha256": "d36d8abbcbd9d87c5446f296b59a9fce26ccd87c7edb278f61631ef3d02803a2" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-tr-decoder.onnx", "size": 617489, "sha256": "08f317129a6ffed14f8755e61d50b1df6ac1cc5af3bdd832b7ea93961199217e" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-tr-joiner.onnx", "size": 336817, "sha256": "aa49f0e96e4ef5ea408cb09f4b2ef5785995513b21fd8f04675d2f5f0ffcd1f3" },
+        { "as": "tokens.txt", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-tr-tokens.txt", "size": 5423, "sha256": "c7e93bbc0f57852154df4e52005ae163d653f3daf0d1dbeb4f75a3ffa4b25c57" }
+      ]
+    },
+    {
+      "id": "kroko-he",
+      "name": "Kroko Hebrew",
+      "engine": "online-transducer",
+      "family": "Kroko",
+      "languages": ["he"],
+      "punctuation": true,
+      "credit": { "author": "Banafo", "license": "CC-BY-SA", "url": "https://huggingface.co/Banafo/Kroko-ASR" },
+      "errors": {},
+      "files": [
+        { "as": "encoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-he-encoder.onnx", "size": 154878660, "sha256": "6b4a447c2bbb829ec6b58677befd136220d7b1e090fbb66247d150c5066143d7" },
+        { "as": "decoder.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-he-decoder.onnx", "size": 617488, "sha256": "8cb83589aa39bb898a2a52dc2fe87155deb9abf9a0e5d86f8c6acece1164330e" },
+        { "as": "joiner.onnx", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-he-joiner.onnx", "size": 336817, "sha256": "77d8566a35eae6f9d45dce1095d2c60b381515470b0755159b23fe6f636fbd32" },
+        { "as": "tokens.txt", "url": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/kroko-he-tokens.txt", "size": 6331, "sha256": "be979c5715abf12e88a88318e60b33e744fffd83f47b562e5d9964539d46ada1" }
+      ]
+    },
+    {
+      "id": "dolphin-base",
+      "name": "Dolphin Base",
+      "engine": "dolphin",
+      "languages": ["ar", "az", "ba", "bn", "fa", "fil", "gu", "hi", "id", "ja", "jv", "kab", "kk", "km", "ko", "ks", "ky", "lo", "mn", "mr", "ms", "my", "ne", "or", "pa", "ps", "ru", "si", "su", "ta", "te", "tg", "th", "ug", "ur", "uz", "vi", "yue", "zh"],
+      "punctuation": true,
+      "credit": { "author": "DataoceanAI and Tsinghua University", "license": "Apache-2.0", "url": "https://github.com/DataoceanAI/Dolphin" },
+      "errors": {
+        "fleurs-dictate": { "ar": 47.6, "hi": 33.3, "id": 28.0, "vi": 24.9 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "model.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-dolphin-base-ctc-multi-lang-int8-2025-04-02/resolve/1f3a53d0ecf658f8b0974e2cfde368eee40732fa/model.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/dolphin-base-model.int8.onnx", "size": 103729802, "sha256": "a3aa46c97f3f60f135ff949793cb05fabe7a0b3c484dc2e3cc699d354ee11b76" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-dolphin-base-ctc-multi-lang-int8-2025-04-02/resolve/1f3a53d0ecf658f8b0974e2cfde368eee40732fa/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/dolphin-base-tokens.txt", "size": 504662, "sha256": "c3788261a51df1899ea4b210b552cd42139204de72c0ad60f6cebb199078872e" }
+      ]
+    },
+    {
+      "id": "whisper-small",
+      "name": "Whisper Small",
+      "engine": "whisper",
+      "family": "Whisper",
+      "languages": ["af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bo", "br", "bs", "ca", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fo", "fr", "gl", "gu", "ha", "haw", "he", "hi", "hr", "ht", "hu", "hy", "id", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "la", "lb", "ln", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "nl", "nn", "no", "oc", "pa", "pl", "ps", "pt", "ro", "ru", "sa", "sd", "si", "sk", "sl", "sn", "so", "sq", "sr", "su", "sv", "sw", "ta", "te", "tg", "th", "tk", "tr", "tt", "uk", "ur", "uz", "vi", "yi", "yo", "zh"],
+      "punctuation": true,
+      "credit": { "author": "OpenAI", "license": "MIT", "url": "https://github.com/openai/whisper" },
+      "errors": {
+        "fleurs-openai": { "af": 61.1, "am": 120.2, "ar": 30.6, "as": 108.0, "az": 49.1, "be": 75.1, "bg": 37.3, "bn": 104.4, "bs": 39.4, "ca": 16.2, "cs": 37.6, "cy": 59.3, "da": 32.8, "de": 10.2, "el": 30.8, "en": 6.1, "es": 5.6, "et": 51.3, "fa": 55.8, "fi": 24.0, "fil": 27.7, "fr": 15.0, "gl": 30.2, "gu": 106.4, "ha": 90.1, "he": 44.4, "hi": 38.4, "hr": 33.4, "hu": 38.9, "hy": 86.6, "id": 16.3, "is": 72.6, "it": 9.8, "ja": 12.0, "jv": 88.6, "ka": 118.3, "kk": 70.3, "km": 104.4, "kn": 100.4, "ko": 19.6, "lb": 100.1, "ln": 91.3, "lo": 102.2, "lt": 65.6, "lv": 53.2, "mi": 59.5, "mk": 36.9, "ml": 100.9, "mn": 144.2, "mr": 60.2, "ms": 18.9, "mt": 92.2, "my": 110.1, "ne": 69.5, "nl": 16.4, "no": 24.2, "oc": 87.3, "pa": 103.6, "pl": 14.7, "ps": 92.9, "pt": 7.3, "ro": 29.8, "ru": 11.4, "sd": 131.7, "sk": 33.3, "sl": 49.3, "sn": 140.0, "so": 105.3, "sr": 42.2, "sv": 20.8, "sw": 73.7, "ta": 35.2, "te": 98.2, "tg": 84.3, "th": 21.9, "tr": 15.9, "uk": 19.3, "ur": 37.3, "uz": 107.7, "vi": 21.2, "yo": 116.4, "zh": 20.8 },
+        "cv-telegram": { "ba": 139.1, "sq": 90.5, "tk": 166.6, "tt": 101.5 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/small-encoder.int8.onnx", "size": 112442483, "sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/small-decoder.int8.onnx", "size": 262226114, "sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/65176e2deb88badc814a94058666cadccc29b61c/tiny-tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/small-tokens.txt", "size": 816730, "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126" }
+      ]
+    },
+    {
+      "id": "whisper-base",
+      "name": "Whisper Base",
+      "engine": "whisper",
+      "family": "Whisper",
+      "languages": ["af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bo", "br", "bs", "ca", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fo", "fr", "gl", "gu", "ha", "haw", "he", "hi", "hr", "ht", "hu", "hy", "id", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "la", "lb", "ln", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "nl", "nn", "no", "oc", "pa", "pl", "ps", "pt", "ro", "ru", "sa", "sd", "si", "sk", "sl", "sn", "so", "sq", "sr", "su", "sv", "sw", "ta", "te", "tg", "th", "tk", "tr", "tt", "uk", "ur", "uz", "vi", "yi", "yo", "zh"],
+      "punctuation": true,
+      "credit": { "author": "OpenAI", "license": "MIT", "url": "https://github.com/openai/whisper" },
+      "errors": {
+        "fleurs-openai": { "af": 81.5, "am": 196.8, "ar": 48.8, "as": 102.0, "az": 76.4, "be": 91.3, "bg": 65.1, "bn": 100.6, "bs": 66.7, "ca": 29.0, "cs": 66.0, "cy": 85.3, "da": 57.6, "de": 17.9, "el": 53.5, "en": 8.9, "es": 9.9, "et": 77.9, "fa": 86.1, "fi": 43.1, "fil": 45.8, "fr": 28.5, "gl": 47.4, "gu": 101.4, "ha": 98.6, "he": 61.7, "hi": 101.1, "hr": 59.1, "hu": 65.0, "hy": 126.3, "id": 33.1, "is": 95.5, "it": 17.9, "ja": 22.8, "jv": 89.5, "ka": 114.7, "kk": 109.2, "km": 101.6, "kn": 107.2, "ko": 27.8, "lb": 100.7, "ln": 96.7, "lo": 105.1, "lt": 87.3, "lv": 79.8, "mi": 77.5, "mk": 59.9, "ml": 107.4, "mn": 125.7, "mr": 100.3, "ms": 35.1, "mt": 97.6, "my": 122.6, "ne": 102.4, "nl": 33.0, "no": 44.0, "oc": 82.9, "pa": 101.5, "pl": 30.8, "ps": 99.0, "pt": 13.0, "ro": 56.0, "ru": 20.5, "sd": 103.9, "sk": 60.6, "sl": 74.6, "sn": 126.0, "so": 109.6, "sr": 64.3, "sv": 37.4, "sw": 92.5, "ta": 58.7, "te": 105.2, "tg": 109.3, "th": 38.2, "tr": 27.5, "uk": 37.7, "ur": 52.0, "uz": 114.0, "vi": 40.5, "yo": 101.8, "zh": 34.1 },
+        "cv-telegram": { "ba": 184.9, "sq": 120.1, "tk": 154.5, "tt": 131.2 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/base-encoder.int8.onnx", "size": 29120534, "sha256": "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/base-decoder.int8.onnx", "size": 130672026, "sha256": "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/65176e2deb88badc814a94058666cadccc29b61c/tiny-tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/base-tokens.txt", "size": 816730, "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126" }
+      ]
+    },
+    {
+      "id": "whisper-tiny",
+      "name": "Whisper Tiny",
+      "engine": "whisper",
+      "family": "Whisper",
+      "languages": ["af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bo", "br", "bs", "ca", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fo", "fr", "gl", "gu", "ha", "haw", "he", "hi", "hr", "ht", "hu", "hy", "id", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "la", "lb", "ln", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "nl", "nn", "no", "oc", "pa", "pl", "ps", "pt", "ro", "ru", "sa", "sd", "si", "sk", "sl", "sn", "so", "sq", "sr", "su", "sv", "sw", "ta", "te", "tg", "th", "tk", "tr", "tt", "uk", "ur", "uz", "vi", "yi", "yo", "zh"],
+      "punctuation": true,
+      "credit": { "author": "OpenAI", "license": "MIT", "url": "https://github.com/openai/whisper" },
+      "errors": {
+        "fleurs-openai": { "af": 91.2, "am": 122.9, "ar": 63.4, "as": 102.0, "az": 93.1, "be": 94.0, "bg": 81.0, "bn": 101.6, "bs": 82.1, "ca": 42.8, "cs": 82.8, "cy": 101.3, "da": 82.0, "de": 27.8, "el": 67.4, "en": 12.4, "es": 15.9, "et": 94.8, "fa": 101.8, "fi": 59.5, "fil": 65.6, "fr": 41.4, "gl": 54.8, "gu": 101.2, "ha": 100.2, "he": 71.6, "hi": 102.3, "hr": 79.0, "hu": 83.8, "hy": 118.6, "id": 51.7, "is": 113.3, "it": 29.8, "ja": 37.0, "jv": 107.3, "ka": 123.0, "kk": 165.2, "km": 100.6, "kn": 100.7, "ko": 36.1, "lb": 99.1, "ln": 105.4, "lo": 115.1, "lt": 98.5, "lv": 91.6, "mi": 94.5, "mk": 73.3, "ml": 101.5, "mn": 113.7, "mr": 100.3, "ms": 51.2, "mt": 100.8, "my": 124.8, "ne": 101.8, "nl": 49.0, "no": 62.0, "oc": 95.9, "pa": 102.6, "pl": 45.6, "ps": 105.6, "pt": 20.1, "ro": 74.7, "ru": 31.1, "sd": 105.8, "sk": 77.2, "sl": 87.2, "sn": 128.1, "so": 105.6, "sr": 83.7, "sv": 52.7, "sw": 100.9, "ta": 99.9, "te": 105.1, "tg": 101.7, "th": 58.8, "tr": 42.5, "uk": 51.2, "ur": 65.2, "uz": 105.2, "vi": 60.0, "yo": 106.4, "zh": 40.5 },
+        "cv-telegram": { "ba": 179.6, "sq": 122.4, "tk": 173.9, "tt": 139.6 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/65176e2deb88badc814a94058666cadccc29b61c/tiny-encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/tiny-encoder.int8.onnx", "size": 12937772, "sha256": "d24fb083ae3b1041fc24e97971d60e280c9342201fbb67b0ab428a8b4a51a434" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/65176e2deb88badc814a94058666cadccc29b61c/tiny-decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/tiny-decoder.int8.onnx", "size": 89855401, "sha256": "d2fece8dd42771f1df975c6c0445770d0c292bf7547c2cae04a6c0cc57540925" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/65176e2deb88badc814a94058666cadccc29b61c/tiny-tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/tiny-tokens.txt", "size": 816730, "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126" }
+      ]
+    },
+    {
+      "id": "whisper-small.en",
+      "name": "Whisper Small (English)",
+      "engine": "whisper",
+      "family": "Whisper",
+      "languages": ["en"],
+      "punctuation": true,
+      "credit": { "author": "OpenAI", "license": "MIT", "url": "https://github.com/openai/whisper" },
+      "errors": {
+        "fleurs-openai": { "en": 5.3 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small.en/resolve/d9533f69affd85061aee349af7fea5cb2996dbbe/small.en-encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/small.en-encoder.int8.onnx", "size": 112442483, "sha256": "8bdac288f369aa94ee2194059238c465ed82ea9d47ee8fa4a8c0a891873e462f" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small.en/resolve/d9533f69affd85061aee349af7fea5cb2996dbbe/small.en-decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/small.en-decoder.int8.onnx", "size": 262223042, "sha256": "710ccf890e10f3faa15f51ec346081a2723c9f3adb6e4da81c6573a5a6f877fb" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/d026532c022fa99fd789d6b32446a1df7b6bfc43/tiny.en-tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/small.en-tokens.txt", "size": 835554, "sha256": "306cd27f03c1a714eca7108e03d66b7dc042abe8c258b44c199a7ed9838dd930" }
+      ]
+    },
+    {
+      "id": "whisper-base.en",
+      "name": "Whisper Base (English)",
+      "engine": "whisper",
+      "family": "Whisper",
+      "languages": ["en"],
+      "punctuation": true,
+      "credit": { "author": "OpenAI", "license": "MIT", "url": "https://github.com/openai/whisper" },
+      "errors": {
+        "fleurs-openai": { "en": 7.1 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base.en/resolve/59eea950fc76df2453efb57e6c0fd334548e8ffe/base.en-encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/base.en-encoder.int8.onnx", "size": 29120534, "sha256": "ef6b936f4c9b1d90a3b68634b60c4ed8576b26172b33c2535ec0e933c9edb823" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base.en/resolve/59eea950fc76df2453efb57e6c0fd334548e8ffe/base.en-decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/base.en-decoder.int8.onnx", "size": 130669978, "sha256": "f7162ad6db2dbef16cfaeaa7f945b9d7dd9c1b8d472f6aca82f2273d185e4d41" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/d026532c022fa99fd789d6b32446a1df7b6bfc43/tiny.en-tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/base.en-tokens.txt", "size": 835554, "sha256": "306cd27f03c1a714eca7108e03d66b7dc042abe8c258b44c199a7ed9838dd930" }
+      ]
+    },
+    {
+      "id": "whisper-tiny.en",
+      "name": "Whisper Tiny (English)",
+      "engine": "whisper",
+      "family": "Whisper",
+      "languages": ["en"],
+      "punctuation": true,
+      "credit": { "author": "OpenAI", "license": "MIT", "url": "https://github.com/openai/whisper" },
+      "errors": {
+        "fleurs-openai": { "en": 10.0 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/d026532c022fa99fd789d6b32446a1df7b6bfc43/tiny.en-encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/tiny.en-encoder.int8.onnx", "size": 12937772, "sha256": "0ce578b827c94a961aacb8fa14b02f096504b337e5c94be37c36238cbe3e8bc6" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/d026532c022fa99fd789d6b32446a1df7b6bfc43/tiny.en-decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/tiny.en-decoder.int8.onnx", "size": 89853865, "sha256": "06c0e6ff6348d427e51839219d1c886c18cfdf411e629e33f5e1679bff9c1527" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/d026532c022fa99fd789d6b32446a1df7b6bfc43/tiny.en-tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/tiny.en-tokens.txt", "size": 835554, "sha256": "306cd27f03c1a714eca7108e03d66b7dc042abe8c258b44c199a7ed9838dd930" }
+      ]
+    },
+    {
+      "id": "parakeet-tdt-0.6b-v3",
+      "name": "Parakeet TDT 0.6B v3",
+      "engine": "nemo-transducer",
+      "languages": ["bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "hr", "hu", "it", "lt", "lv", "mt", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "uk"],
+      "punctuation": true,
+      "maxSeconds": 120,
+      "raiseQuiet": true,
+      "replacedBy": "parakeet-ultra",
+      "credit": { "author": "NVIDIA", "license": "CC-BY-4.0", "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" },
+      "errors": {
+        "fleurs-nvidia": { "bg": 12.6, "cs": 11.0, "da": 18.4, "de": 5.0, "el": 20.7, "en": 4.8, "es": 3.5, "et": 17.7, "fi": 13.2, "fr": 5.2, "hr": 12.5, "hu": 15.7, "it": 3.0, "lt": 20.4, "lv": 22.8, "mt": 20.5, "nl": 7.5, "pl": 7.3, "pt": 4.8, "ro": 12.4, "ru": 5.5, "sk": 8.8, "sl": 24.0, "sv": 15.1, "uk": 6.8 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/2bda32ec70b097a55adaa07d9a7173915b43cc78/encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-tdt-0.6b-v3-encoder.int8.onnx", "size": 652184281, "sha256": "acfc2b4456377e15d04f0243af540b7fe7c992f8d898d751cf134c3a55fd2247" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/2bda32ec70b097a55adaa07d9a7173915b43cc78/decoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-tdt-0.6b-v3-decoder.int8.onnx", "size": 11845275, "sha256": "179e50c43d1a9de79c8a24149a2f9bac6eb5981823f2a2ed88d655b24248db4e" },
+        { "as": "joiner.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/2bda32ec70b097a55adaa07d9a7173915b43cc78/joiner.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-tdt-0.6b-v3-joiner.int8.onnx", "size": 6355277, "sha256": "3164c13fc2821009440d20fcb5fdc78bff28b4db2f8d0f0b329101719c0948b3" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/1b9656b62082e659d631466eedad15e7fa75b2e0/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/parakeet-tdt-0.6b-v3-tokens.txt", "size": 93939, "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d" }
+      ]
+    },
+    {
+      "id": "gigaam-v3-ru",
+      "name": "GigaAM v3 Russian",
+      "engine": "nemo-transducer",
+      "languages": ["ru"],
+      "punctuation": true,
+      "maxSeconds": 23,
+      "replacedBy": "gigaam-v4-ru-en",
+      "credit": { "author": "Salute Devices / GigaChat Team", "license": "MIT", "url": "https://github.com/salute-developers/GigaAM" },
+      "errors": {
+        "fleurs-dictate": { "ru": 5.4 }
+      },
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16/resolve/a6039be7cee829a9044a69ac0ebaf1c191217c97/encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v3-ru-encoder.int8.onnx", "size": 224570820, "sha256": "369f35a71bf288d3b8e0391fabd8dba5f2314088d440bca474056b7b4b6e66bf" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16/resolve/a6039be7cee829a9044a69ac0ebaf1c191217c97/decoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v3-ru-decoder.onnx", "size": 4600132, "sha256": "38fc7475443ea2a26f63211ca350f73ac50fff824ab7a3876ee2bd610c53bbc4" },
+        { "as": "joiner.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16/resolve/a6039be7cee829a9044a69ac0ebaf1c191217c97/joiner.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v3-ru-joiner.onnx", "size": 2712896, "sha256": "602ff7017a93311aad34df1437c8d7f49911353c13d6eae7a6ee7b041339465c" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16/resolve/a6039be7cee829a9044a69ac0ebaf1c191217c97/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v3-ru-tokens.txt", "size": 13354, "sha256": "39abae20e692998290c574e606f11a9edef2902a1995463fcff63d1490cf22b7" }
+      ]
+    },
+    {
+      "id": "gigaam-v2-ru",
+      "name": "GigaAM v2 Russian",
+      "engine": "nemo-transducer",
+      "languages": ["ru"],
+      "maxSeconds": 23,
+      "replacedBy": "gigaam-v4-ru-en",
+      "credit": { "author": "Salute Devices / GigaChat Team", "license": "MIT", "url": "https://github.com/salute-developers/GigaAM" },
+      "errors": {},
+      "uses": ["vad"],
+      "files": [
+        { "as": "encoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v2-russian-2025-04-19/resolve/d7002de64f758983ac1146695e5de5a381c36785/encoder.int8.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v2-ru-encoder.int8.onnx", "size": 236314144, "sha256": "b51efc61e3c0037ad1cb804079975468de3d175324fe8323aef5be4f5c6a38a1" },
+        { "as": "decoder.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v2-russian-2025-04-19/resolve/d7002de64f758983ac1146695e5de5a381c36785/decoder.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v2-ru-decoder.onnx", "size": 3331651, "sha256": "208e24cc150fb0ebca3fab169502796daa12e0255dcf7b4acf65015c436e9f76" },
+        { "as": "joiner.onnx", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v2-russian-2025-04-19/resolve/d7002de64f758983ac1146695e5de5a381c36785/joiner.onnx", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v2-ru-joiner.onnx", "size": 1440448, "sha256": "4b02eced18e033fc5173e6c47b6ab166b5efea8d35c3f33a6755ff0d622fb5b0" },
+        { "as": "tokens.txt", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v2-russian-2025-04-19/resolve/d7002de64f758983ac1146695e5de5a381c36785/tokens.txt", "mirror": "https://github.com/DevEmperor/DictateKeyboard/releases/download/whisper-models-v1/gigaam-v2-ru-tokens.txt", "size": 196, "sha256": "17cc514451bcceac9c280068c71502f8448f99e9fb1456b8d0761651fd0392f2" }
+      ]
+    }
+  ]
+}

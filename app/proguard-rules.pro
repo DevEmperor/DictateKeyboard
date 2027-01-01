@@ -52,6 +52,9 @@
 # name (Java_dev_patrickgold_…_BergamotNative_*), so the class and its native methods keep their names.
 -keep class dev.patrickgold.florisboard.dictate.translate.BergamotNative { *; }
 
+# TinyASR on-device STT (issue #549): the same for libdictate_tinyasr.so.
+-keep class dev.patrickgold.florisboard.dictate.provider.TinyAsrNative { *; }
+
 # ONNX Runtime Java API for Smart Turn v3 (issue #191): the native JNI bridge (libonnxruntime4j_jni.so)
 # looks up these classes, constructors and fields BY NAME via FindClass/GetMethodID/NewObject. If R8
 # renames or removes them the lookup returns a null methodID and the run() call aborts the process with

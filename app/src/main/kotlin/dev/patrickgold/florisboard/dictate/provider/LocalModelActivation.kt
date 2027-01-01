@@ -50,17 +50,83 @@ object LocalModelActivation {
     }
 
     /**
-     * The model that reads a finished recording on the phone, [account] being the on-device one.
+     * The model that reads a finished recording in [language] on the phone, [account] being the on-device one and a
+     * null language one that is left to the model.
      *
      * It holds two picks (#233), and someone who only has the live model still records in one go: with real-time
      * off, from the floating button, from a shared file, from the watch. All of those then use the live one, rather
-     * than reporting that no model is there. The one-shot pick is the answer when neither is on disk, being the
+     * than reporting that no model is there. The one-shot pick is the answer when nothing is on disk, being the
      * one an error message should name.
+     *
+     * A pick that does not speak the language gives way to one of [installed] that does ([LocalModelChoice]).
      */
-    fun modelInUse(account: ProviderAccount, isModelInstalled: (String) -> Boolean): String {
+    fun modelInUse(account: ProviderAccount, language: String?, installed: List<LocalModelSpec>): String {
         val oneShot = account.transcriptionModel.ifBlank { ProviderRegistry.LOCAL.defaultTranscriptionModel.orEmpty() }
-        if (oneShot.isNotBlank() && isModelInstalled(oneShot)) return oneShot
-        return account.realtimeModel.takeIf { it.isNotBlank() && isModelInstalled(it) } ?: oneShot
+        val picked = installed.firstOrNull { it.id == oneShot }
+            ?: installed.firstOrNull { it.id == account.realtimeModel }
+            ?: installed.firstOrNull()
+            ?: return oneShot
+        return LocalModelChoice.forLanguage(picked, installed, language)?.id ?: oneShot
+    }
+
+    /**
+     * The model that writes along while somebody speaks [language], by [modelInUse]'s rule among the models that can,
+     * or null where none of them speaks it: then the one-shot model writes it in one go, which beats writing it
+     * wrong. The one-shot pick counts, too: a live model could once only be picked there.
+     */
+    fun liveModelInUse(account: ProviderAccount, language: String?, installed: List<LocalModelSpec>): String? {
+        val live = installed.filter { it.isStreaming }
+        val picked = live.firstOrNull { it.id == account.realtimeModel }
+            ?: live.firstOrNull { it.id == account.transcriptionModel }
+            ?: live.firstOrNull()
+        return LocalModelChoice.forLanguage(picked, live, language)?.takeIf { language == null || it.speaks(language) }?.id
+    }
+
+    /**
+     * What an installed model does at the moment: it is the one [picked], or takes over from it for [languages], or
+     * only writes the [live] text. None of it for a model that just lies there.
+     */
+    data class Role(val picked: Boolean = false, val languages: List<String> = emptyList(), val live: Boolean = false)
+
+    /** The [Role] of [spec] for somebody who dictates in [spoken], with real-time transcription on if [realtime]. */
+    fun roleOf(
+        spec: LocalModelSpec,
+        account: ProviderAccount,
+        spoken: List<String>,
+        realtime: Boolean,
+        installed: List<LocalModelSpec>,
+    ) = Role(
+        picked = modelInUse(account, null, installed) == spec.id,
+        languages = spoken.filter { modelInUse(account, it, installed) == spec.id },
+        live = realtime && (spoken + null).any { liveModelInUse(account, it, installed) == spec.id },
+    )
+
+    /**
+     * Whether [spec] may become the pick without being asked to, having just been downloaded. Not where that takes
+     * a language away: on "detect automatically" the pick hears everything, and a Polish model in the place of one
+     * for Polish and German would leave the German out. TinyASR's packs find the right one among them by themselves.
+     */
+    fun mayReplacePick(
+        spec: LocalModelSpec,
+        account: ProviderAccount,
+        spoken: List<String>,
+        detecting: Boolean,
+        installed: List<LocalModelSpec>,
+    ): Boolean {
+        val picked = installed.firstOrNull { it.id == modelInUse(account, null, installed) }
+        if (!detecting || picked == null) return true
+        if (picked.kind == LocalModelKind.TINY_ASR && spec.kind == LocalModelKind.TINY_ASR) return true
+        return spoken.all { !picked.speaks(it) || spec.speaks(it) }
+    }
+
+    /** The keyring once [modelId] is gone: what it was picked for goes to one of those still [installed]. */
+    fun afterDelete(accounts: ProviderAccounts, modelId: String, installed: List<LocalModelSpec>): ProviderAccounts {
+        val left = installed.filter { it.id != modelId }
+        fun ProviderAccount.without(): ProviderAccount = copy(
+            transcriptionModel = if (transcriptionModel == modelId) left.firstOrNull()?.id.orEmpty() else transcriptionModel,
+            realtimeModel = if (realtimeModel == modelId) left.firstOrNull { it.isStreaming }?.id.orEmpty() else realtimeModel,
+        )
+        return accounts.edit(ProviderRegistry.LOCAL.id) { it.without() }
     }
 
     /**

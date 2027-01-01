@@ -2396,15 +2396,45 @@
     <string name="dictate__model_picker_use_custom" comment="Option to use the typed text as a model id. {model} is the typed text.">Use “{model}”</string>
 
     <!-- Dictate on-device (offline) models -->
-    <string name="dictate__local_models_header" comment="Intro text above the on-device model list in the provider editor">Runs on your device — no audio is sent. Download a model to start.</string>
-    <string name="dictate__local_models_live_header" comment="Group heading above the on-device models that transcribe while you speak (issue #233)">Live (streaming)</string>
-    <string name="dictate__local_models_live_summary" comment="Explainer under the live model group heading: these models need the real-time switch under Recording (issue #233)">These type while you speak. Turn on “Real-time transcription” under Recording to use them.</string>
-    <string name="dictate__local_longpress_send_title" comment="Search-index label for the on-device long-press-send checkbox (issue #228)">Long-press send for local model</string>
-    <string name="dictate__local_longpress_send_summary" comment="Checkbox explainer in the on-device model dialog: holding send (while recording) or stop (while a cloud request runs) transcribes with the local model (issues #228/#270)">Hold send while recording — or stop while it uploads — to use this model instead of the cloud.</string>
+    <string name="dictate__local_models_title" comment="Title of the page that lists the speech models that run on the phone itself">On-device models</string>
+    <string name="dictate__local_models_installed_group" comment="Group heading above the models that are downloaded; the space they take follows, e.g. On this phone · 482 MB">On this phone</string>
+    <string name="dictate__local_models_search" comment="Placeholder of the search field above the list of speech models">Search models and languages</string>
+    <string name="dictate__local_models_all_languages" comment="Filter chip: models for any language">All languages</string>
+    <string name="dictate__local_models_recommended" comment="Group heading. {language} is the name of a language, e.g. German">Recommended for {language}</string>
+    <string name="dictate__local_models_others" comment="Group heading below the recommended models. {language} is the name of a language, e.g. German">More models for {language}</string>
+    <string name="dictate__local_models_all" comment="Group heading above the list of every speech model there is">All models</string>
+    <string name="dictate__local_models_none" comment="Shown when the search or the filters leave no speech model">No matching model</string>
+    <string name="dictate__local_models_options_group" comment="Group heading above the settings at the end of the page with the speech models">Options</string>
+    <string name="dictate__local_models_other_provider" comment="Note above the downloaded models while an online service transcribes. {provider} is its name, e.g. Groq">At the moment {provider} transcribes, not this phone.</string>
+    <string name="dictate__local_models_dictate_here" comment="Button that makes the phone transcribe instead of an online service">Transcribe on this phone</string>
+    <string name="dictate__local_models_filter_small" comment="Filter chip for small models. {size} is a file size, e.g. 100 MB">Up to {size}</string>
+    <string name="dictate__local_model_live" comment="Short name for text that appears while you are still speaking. Filter chip, and a property of a speech model; also used in: Active for live text">Live text</string>
+    <string name="dictate__local_model_live_summary" comment="Explains the property Live text of a speech model">Writes while you speak, when real-time transcription is on</string>
+    <string name="dictate__local_models_other_test" comment="Footnote below the list, for percentages with a * behind them">Measured with other recordings, so only roughly comparable</string>
+    <string name="dictate__local_model_punctuation" comment="A property of a speech model">Punctuation</string>
+    <string name="dictate__local_model_punctuation_yes" comment="Explains the property Punctuation of a speech model">Writes punctuation and capital letters</string>
+    <string name="dictate__local_model_punctuation_no" comment="Explains the property Punctuation of a speech model that has none">Writes neither punctuation nor capital letters</string>
+    <string name="dictate__local_model_told_language" comment="Property of a speech model that cannot recognise the language by itself">Has to be told the language</string>
+    <string name="dictate__local_model_told_language_summary" comment="What to do with a speech model that cannot recognise the language by itself. Two short lines at most">Pick it when dictating, otherwise the model expects English</string>
+    <string name="dictate__local_model_replaced" comment="Title of a row on the page of an older speech model; the name of the newer one stands below it">Replaced by a better model</string>
+    <string name="dictate__local_model_errors" comment="Tiny caption under a percentage such as 5 %: this many words come out wrong. Ten letters at most">errors</string>
+    <string name="dictate__local_model_error_words" comment="How good a speech model is in a language. {n} is a number from 1 to 100">About {n} of 100 words wrong</string>
+    <string name="dictate__local_model_error_characters" comment="Like dictate__local_model_error_words, for languages written without spaces, such as Chinese. {n} is a number from 1 to 100">About {n} of 100 characters wrong</string>
+    <string name="dictate__local_model_error_unknown" comment="Shown where nobody has published how good a speech model is in a language">Error rate not known</string>
+    <string name="dictate__local_model_error_rates" comment="Group heading above the list of languages with the share of words a speech model gets wrong">Error rate</string>
+    <string name="dictate__local_model_measured" comment="Where the error rates come from. {test} is the name of a collection of recordings, e.g. FLEURS; who measured it stands below">Measured with {test}</string>
+    <string name="dictate__local_model_source" comment="{host} is the address of a website, e.g. huggingface.co">Downloaded from {host}</string>
+    <string name="dictate__local_model_status_active_for" comment="Status of a speech model that is only used for something. {what} is a list of languages (Active for Polish, German) or the words of dictate__local_model_live (Active for Live text)">Active for {what}</string>
+    <string name="dictate__local_model_update_available" comment="Status of a downloaded speech model that exists in a newer version">Update available</string>
+    <string name="dictate__local_model_action_update" comment="Button that downloads the newer version of a speech model">Update</string>
+    <string name="dictate__local_model_action_use" comment="Short button that makes a downloaded speech model the one that is used">Use</string>
+    <string name="dictate__local_model_language_added" comment="Short message after downloading a model for a language that was not among those of dictate__languages_title. {language} is its name">{language} is now one of your transcription languages</string>
+    <string name="dictate__local_unload_title" comment="Title of the setting that frees the memory of the on-device model after a while">Unload idle model</string>
+    <string name="dictate__local_longpress_send_title" comment="Title of the switch for the on-device long-press-send shortcut (issue #228)">Long-press send for local model</string>
+    <string name="dictate__local_longpress_send_summary" comment="Below the switch, two short lines at most: holding send (while recording) or stop (while a cloud request runs) transcribes with the local model (issues #228/#270)">Hold send, or stop during an upload, to transcribe on this phone instead</string>
     <string name="dictate__local_unload_after" comment="Slider label: free the on-device model from RAM after {n} minutes idle">Unload idle model after {n} min</string>
     <string name="dictate__local_unload_pressure" comment="Slider label at 0: free the on-device model only when the system is low on memory">Unload idle model only under memory pressure</string>
     <string name="dictate__local_model_status_active" comment="Badge on the on-device model that is currently selected for use">Active</string>
-    <string name="dictate__local_model_status_installed" comment="Status for an on-device model that is downloaded but not selected">Installed · tap to use</string>
     <string name="dictate__local_model_action_install" comment="Button that downloads an on-device model">Download</string>
     <string name="dictate__local_model_action_delete" comment="Button that removes a downloaded on-device model">Delete</string>
     <string name="dictate__local_model_action_cancel" comment="Button that cancels an in-progress model download">Cancel</string>
@@ -2421,8 +2451,6 @@
         <item quantity="one">{count} language</item>
         <item quantity="other">{count} languages</item>
     </plurals>
-    <string name="dictate__local_model_family_installed" comment="Shown under a model family (Whisper, Kroko) in the on-device picker when some of its variants are downloaded. Both {count} and {total} are numbers.">{count} of {total} installed</string>
-    <string name="dictate__local_model_family_open" comment="Spoken action label for the row that opens a model family (Whisper, Kroko) and shows the variants inside it">Show variants</string>
     <string name="dictate__fallback_title" comment="Label of the drop-down under the provider list in the Transcription dialog (AI providers): the provider that takes over a dictation when the transcription provider cannot do it — the on-device engine or another set-up provider. Also the screen-reader name of the detour icon shown next to a fallback provider's name while it transcribes. Keep it short.">Fallback</string>
     <string name="dictate__fallback_off" comment="The Fallback setting's value when no provider takes over">Off</string>
     <string name="dictate__fallback_hint" comment="One line under the Fallback drop-down, saying when the chosen provider takes over. 'Refuses' as in: it answers with an error, for example a used-up limit or a rejected key; a provider that is merely slow keeps the dictation.">Takes over a dictation when the transcription provider can’t be reached or refuses it.</string>

@@ -275,7 +275,7 @@ fun TranscribeShareScreen(uris: List<Uri>, onClose: () -> Unit) {
                             text = result,
                             providerId = account.providerId,
                             providerName = account.displayName.ifBlank { preset.displayName },
-                            model = ImportTranscriber.modelFor(context, account),
+                            model = ImportTranscriber.modelFor(context, account, lang),
                             language = lang.takeIf { it != DictateLanguages.DETECT } ?: "",
                             durationSecs = info?.durationSecs ?: 0L,
                             source = DictateHistorySource.IMPORT,
@@ -293,7 +293,7 @@ fun TranscribeShareScreen(uris: List<Uri>, onClose: () -> Unit) {
                 ProblemLog.add(
                     "transcription, shared file", e,
                     ImportTranscriber.accountFor(context, prefs, lang)
-                        .let { engineForReport(it, ImportTranscriber.modelFor(context, it)) },
+                        .let { engineForReport(it, ImportTranscriber.modelFor(context, it, lang)) },
                 )
                 error = e.message ?: context.getString(R.string.dictate__file_read_error)
             } finally {
