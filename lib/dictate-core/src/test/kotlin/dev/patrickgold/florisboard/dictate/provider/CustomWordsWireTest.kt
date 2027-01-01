@@ -134,6 +134,8 @@ class CustomWordsWireTest : FunSpec({
             body shouldContain "name=\"keyterms\"\r\n\r\nNiamh\r\n"
             body shouldNotContain "{braces}"
             body shouldNotContain "name=\"prompt\""
+            // Scribe writes fillers and labels like "[Musik]" into the text unless a request says not to (#505).
+            body shouldContain "name=\"no_verbatim\"\r\n\r\ntrue\r\n"
         }
     }
 
@@ -249,6 +251,10 @@ class CustomWordsWireTest : FunSpec({
         URLDecoder.decode(aai.url(), "UTF-8") shouldContain """&keyterms_prompt=["Siobhan","Niamh","Anna-Lena Müller"]"""
 
         AssemblyAiRealtimeSession(OkHttpClient(), "k", "universal-3-6-pro", null, NoCallbacks).url() shouldNotContain "keyterms"
+
+        val eleven = ElevenLabsRealtimeSession(OkHttpClient(), "k", "scribe_v2_realtime", "de", NoCallbacks, vocabulary = words)
+        URLDecoder.decode(eleven.url(), "UTF-8") shouldContain
+            "&no_verbatim=true&language_code=de&keyterms=Siobhan&keyterms=Niamh&keyterms=Anna-Lena Müller"
     }
 
     test("Deepgram's socket takes keyterm on Nova-3 and Flux, keywords on Nova-2") {

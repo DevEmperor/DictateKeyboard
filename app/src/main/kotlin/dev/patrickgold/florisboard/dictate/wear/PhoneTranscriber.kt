@@ -30,6 +30,7 @@ import dev.patrickgold.florisboard.dictate.provider.chatModelFor
 import dev.patrickgold.florisboard.dictate.provider.rewordingBlocker
 import dev.patrickgold.florisboard.dictate.provider.rewordingKeyFor
 import dev.patrickgold.florisboard.dictate.rewordingReasoningWire
+import dev.patrickgold.florisboard.dictate.spokenPart
 import dev.patrickgold.florisboard.dictate.transcriptionReasoningWire
 import dev.patrickgold.florisboard.dictate.transcriptionStyleBasePrompt
 import dev.patrickgold.florisboard.dictate.transcriptionStylePrompt
@@ -95,7 +96,7 @@ object PhoneTranscriber {
             client.transcribe(request).text.trim()
         }.let { text ->
             // Silence can come back as the sample sentence, as on the keyboard (#77): nothing was said.
-            if (DictatePromptDefaults.looksLikeStylePromptEcho(text, transcriptionStyleBasePrompt(prefs))) "" else text
+            if (DictatePromptDefaults.looksLikeStylePromptEcho(text, transcriptionStyleBasePrompt(prefs))) "" else spokenPart(prefs, text)
         }
         // Auto-reword the tethered dictation here on the phone (#130), so the watch receives finished text
         // exactly like the phone produces — but only when the user kept auto-rewording on for the watch.

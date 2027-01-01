@@ -33,6 +33,7 @@ import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
 import dev.patrickgold.florisboard.dictate.provider.TranscriptionApi
 import dev.patrickgold.florisboard.dictate.provider.TranscriptionRequest
 import dev.patrickgold.florisboard.dictate.transcriptTighteningSymbols
+import dev.patrickgold.florisboard.dictate.spokenPart
 import dev.patrickgold.florisboard.dictate.transcriptionReasoningWire
 import dev.patrickgold.florisboard.dictate.transcriptionStyleBasePrompt
 import dev.patrickgold.florisboard.dictate.transcriptionStylePrompt
@@ -201,8 +202,10 @@ object ImportTranscriber {
             .fold(StringBuilder()) { acc, part -> TranscriptJoin.appendPiece(acc, part, tightening) }
             .toString()
             .trim()
-        if (joined.isEmpty()) throw NoSpeechException()
-        joined
+        // Of the whole text and not of each piece (#505): a cut can part an "ähm" from its comma.
+        val spoken = spokenPart(prefs, joined, language)
+        if (spoken.isEmpty()) throw NoSpeechException()
+        spoken
     }
 
     /**

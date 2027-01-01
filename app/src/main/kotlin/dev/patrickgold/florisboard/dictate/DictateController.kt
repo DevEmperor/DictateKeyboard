@@ -387,6 +387,9 @@ object DictateController {
      */
     private var realtimeHandedOver = ""
 
+    /** The selection the live preview has written over, for a dictation that turns out to hold no words (#505). */
+    private var previewReplaced = ""
+
     /** Whether the field has shown the live preview it holds now at least once since its first word (#525). */
     private var previewSeen = false
 
@@ -3072,6 +3075,31 @@ object DictateController {
     }
 
     /**
+     * A transcript of nothing but hesitations and sound labels (#505) ends as an empty one does: no text, no
+     * history entry, and a word about it, unless the user has taken part of the [preview] over. A selection the
+     * preview has written over comes back: there is nothing to put in its place.
+     */
+    private suspend fun endWithoutSpeech(
+        appContext: Context,
+        capture: HistoryCapture?,
+        preview: Boolean,
+    ) {
+        val kept = if (preview) withdrawPreview(appContext) else ""
+        if (preview) restoreReplaced(appContext)
+        realtimeTranscript.setLength(0)
+        capture?.pendingHistoryId?.let { DictateHistoryStore.deleteById(appContext, it) }
+        _state.value = if (kept.isEmpty()) {
+            UiState.Error(
+                message = appContext.getString(R.string.dictate__no_speech_detected),
+                action = ErrorAction.NONE,
+                neutral = true,
+            )
+        } else {
+            UiState.Idle
+        }
+    }
+
+    /**
      * Shared finalize step for a produced transcript, used by both the batch [transcribe] path and the
      * realtime path (issue #128): runs live-prompt rewording or the auto-formatting/auto-apply/pending
      * prompt chain (unless [alreadyFormatted]), applies the deterministic mappings, commits, and records
@@ -3095,6 +3123,7 @@ object DictateController {
         endNotice: UiState.Error? = null,
     ) {
         swallowedRewording = null // this dictation's own slate (issue #284)
+        val language = capture?.language ?: prefs.dictate.activeInputLanguage.get()
         // The spoken command word (#139): a transcript that opens with the user's trigger is an
         // instruction, not something to write down — the same thing the live-prompt chip does, said
         // instead of tapped. Checked here rather than per path so every route into this function is
@@ -3104,6 +3133,7 @@ object DictateController {
         // so it never opened with the trigger, whatever the rest of it happens to start with.
         val spokenCommand = commandTrigger().takeIf { it.isNotEmpty() }
             ?.let { CommandTrigger.instructionFor(rawText, it) }
+            ?.let { spokenPart(prefs, it, language) }
         // A live prompt that cannot be sent — its provider wants a key and has none — becomes a plain
         // dictation, and the notice below says why the text was not reworded. It used to fail after the
         // whole recording, with "Check your API key" right behind "Transcribing…": read by someone on the
@@ -3118,7 +3148,17 @@ object DictateController {
             RewordingBlocker.NO_KEY -> swallowedRewording = RewordingNotSetUpException()
             RewordingBlocker.NO_MODEL -> swallowedRewording = noRewordingModel(appContext)
         }
-        val text = TranscriptHandover.continuation(handedOver, rawText)
+        val heard = TranscriptHandover.continuation(handedOver, rawText)
+        // What the user took over, as it was heard.
+        val head = rawText.dropLast(heard.length)
+        // Without "ähm" and "[Musik]", if the user wants that (#505). Ahead of the prompts, which then have
+        // less to read, and of everything that counts words or looks at the last mark.
+        val text = spokenPart(prefs, rawText, language, from = head.length)
+        val noWords = text.isEmpty() && heard.isNotEmpty() && head.isEmpty()
+        if (noWords || spokenCommand?.isEmpty() == true) {
+            endWithoutSpeech(appContext, capture, preview = finalizeViaComposing)
+            return
+        }
         val finalText = if (isLive) {
             // The spoken transcript is an instruction; send it to GPT (optionally operating on the current
             // selection) and insert the answer instead of the transcript.
@@ -3167,7 +3207,7 @@ object DictateController {
         // mappings, so a replacement written with a dot at its end keeps it; not for a live prompt, whose
         // answer is not a dictation. What the user took over of the preview counts toward the sentence.
         val stopLeftOff = !isLive && prefs.dictate.dropFinalFullStop.get() &&
-            FinalFullStop.droppable(paragraphed, head = rawText.dropLast(text.length))
+            FinalFullStop.droppable(paragraphed, head = head)
         // Deterministic find-and-replace dictionary (issue #129), applied right before insert.
         val outputText = prefs.dictate.customMappings.get().apply(
             if (stopLeftOff) paragraphed.dropLast(1) else paragraphed,
@@ -3194,7 +3234,13 @@ object DictateController {
             // still to be written, as they were heard.
             val shownOwn = dictationSeam.own(realtimeShown.toString())
             val edited = handOverIfEdited(outSink)
-            val continued = if (edited) TranscriptHandover.continuation(shownOwn, text) else outputText
+            val continued = if (edited) {
+                // Found in what was heard, as that is what the preview showed.
+                val unseen = TranscriptHandover.continuation(shownOwn, heard)
+                spokenPart(prefs, rawText, language, from = rawText.length - unseen.length)
+            } else {
+                outputText
+            }
             // A preview already on screen carries the seam decided at its first word; asking the field now
             // would find our own preview in front of the cursor.
             val seam = when {
@@ -3280,11 +3326,11 @@ object DictateController {
             }
         }
         // The whole dictation, for what keeps a record of it — the history, the stats, the re-insert cache —
-        // while the field gets only the part that was not handed over (#421). [text] is the tail of [rawText].
-        val dictated = if (text.length == rawText.length) {
+        // while the field gets only the part that was not handed over (#421).
+        val dictated = if (head.isEmpty()) {
             casedOutput
         } else {
-            TranscriptJoin.join(rawText.dropLast(text.length).trimEnd(), outputText, appContext.transcriptTighteningSymbols())
+            TranscriptJoin.join(head.trimEnd(), outputText, appContext.transcriptTighteningSymbols())
         }
         // Re-insert safety net (issue #111) + lifetime stats (issue #142) + history log (issue #140).
         rememberLastDictation(appContext, dictated)
@@ -3452,6 +3498,7 @@ object DictateController {
         realtimeShown.setLength(0)
         realtimeShownTranscript = ""
         realtimeHandedOver = ""
+        previewReplaced = ""
         realtimeTranscript.setLength(0)
         // The floating button always holds the words back, whatever the preference says (#357).
         //
@@ -3805,6 +3852,7 @@ object DictateController {
         realtimeShown.setLength(0)
         realtimeShownTranscript = ""
         realtimeHandedOver = ""
+        previewReplaced = ""
         realtimeTranscript.setLength(0)
         // Segmented dictation has its own rule for holding the text back ([segmentsHeldBack]); the
         // hidden-preview mode belongs to realtime alone, and the two are mutually exclusive (see
@@ -4082,17 +4130,18 @@ object DictateController {
         val configured = HistoryEngine(account.providerId, account.displayName.ifBlank { preset.displayName }, model)
         val language = prefs.dictate.activeInputLanguage.get().takeIf { it != DictateLanguages.DETECT } ?: ""
         val source = if (outputTarget == OutputTarget.OVERLAY) DictateHistorySource.OVERLAY else DictateHistorySource.KEYBOARD
-        if (assembled.isEmpty()) {
-            runCatching { sink(appContext).clearDictationPreview(realtimeShown.toString()) }
-            realtimeShown.setLength(0)
+        // Nothing but sounds (#505) is no text either, and the recording of one with a gap is kept all the same.
+        if (assembled.isEmpty() || handedOver.isEmpty() && spokenPart(prefs, assembled, language).isEmpty()) {
+            val kept = withdrawPreview(appContext)
+            restoreReplaced(appContext)
             if (incomplete && mergedWav != null) {
                 keepUnansweredLongform(appContext, mergedWav, recordedSeconds, configured, language, source, abandoned, failureKind)
                 return
             }
             mergedWav?.delete()
             // Every segment came back empty, which is not a success either (#448).
-            if (handedOver.isEmpty()) noteProblem("transcription", PROBLEM_EMPTY_ANSWER)
-            _state.value = if (handedOver.isEmpty()) {
+            if (kept.isEmpty() && assembled.isEmpty()) noteProblem("transcription", PROBLEM_EMPTY_ANSWER)
+            _state.value = if (kept.isEmpty()) {
                 UiState.Error(
                     message = appContext.getString(R.string.dictate__no_speech_detected),
                     action = ErrorAction.NONE,
@@ -4389,6 +4438,10 @@ object DictateController {
         if (starts) dictationSeam = seamFor(appContext, own)
         val body = dictationSeam.body(own)
         val shown = if (own.isEmpty()) "" else dictationSeam.lead + body + dictationSeam.trail(body)
+        // Only the keyboard shows a preview in the field. Kept when the provider takes its first word back.
+        if (starts && shown.isNotEmpty() && outputTarget == OutputTarget.IME) {
+            outSink.selectedText().takeIf { it.isNotEmpty() }?.let { previewReplaced = it }
+        }
         runCatching { outSink.setDictationPreview(shown, realtimeShown.toString()) }
         realtimeShown.setLength(0)
         realtimeShown.append(shown)
@@ -4421,6 +4474,7 @@ object DictateController {
         }
         if (!previewSeen) previewUnseen = realtimeShown.toString()
         realtimeHandedOver = realtimeShownTranscript
+        previewReplaced = ""
         realtimeShown.setLength(0)
         return true
     }
@@ -4436,6 +4490,12 @@ object DictateController {
         runCatching { outSink.clearDictationPreview(realtimeShown.toString()) }
         realtimeShown.setLength(0)
         return realtimeHandedOver
+    }
+
+    /** Puts the selection back that the preview had written over, once the preview is out of the field again. */
+    private fun restoreReplaced(appContext: Context) {
+        if (previewReplaced.isNotEmpty()) sink(appContext).commitText(previewReplaced)
+        previewReplaced = ""
     }
 
     /**

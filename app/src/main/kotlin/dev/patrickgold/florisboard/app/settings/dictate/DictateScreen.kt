@@ -57,6 +57,7 @@ import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.ModelTraining
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Spellcheck
@@ -635,6 +636,13 @@ fun DictateOutputScreen() = FlorisScreen {
                 min = 0,
                 max = 100,
                 stepIncrement = 5,
+            )
+            SwitchPreference(
+                prefs.dictate.speechOnly,
+                icon = Icons.Default.RecordVoiceOver,
+                modifier = Modifier.settingsSearchAnchor("dictate__speech_only_title"),
+                title = stringRes(R.string.dictate__speech_only_title),
+                summary = stringRes(R.string.dictate__speech_only_summary),
             )
             SwitchPreference(
                 prefs.dictate.dropFinalFullStop,

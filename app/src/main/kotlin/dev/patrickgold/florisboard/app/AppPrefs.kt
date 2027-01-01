@@ -492,6 +492,12 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "dictate__drop_final_full_stop",
             default = false,
         )
+        // Leave out what nobody said as words (issue #505): "ähm" and "uh", and the labels a model writes for a
+        // sound, like "[Musik]". Off by default: some want what they said to the letter. See SpeechOnly.
+        val speechOnly = boolean(
+            key = "dictate__speech_only",
+            default = false,
+        )
         // Case a dictation's first letter for where it lands (issue #476): small in the middle of a sentence,
         // where the dictionaries write the word small; a capital after a sentence end. On by default — a
         // provider capitalises every utterance, and in the middle of a sentence that is nearly always wrong.
