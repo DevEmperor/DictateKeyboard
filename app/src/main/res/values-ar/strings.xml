@@ -1231,6 +1231,8 @@
     <string name="dictate__floating_button_design_aurora_summary">ضوء يتحرك داخل كرة؛ يتموّج أثناء التسجيل ويضطرب أثناء المعالجة</string>
     <string name="dictate__floating_button_design_lattice">شبكة</string>
     <string name="dictate__floating_button_design_lattice_summary">كرة من النقاط: تتشابك أثناء الانتظار، وتتموّج مع صوتك، وتلتف أثناء المعالجة</string>
+    <string name="dictate__floating_button_design_voice_ring">حلقة الصوت</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">خيوط من الضوء على قرص داكن يثنيها صوتك، ويدور الضوء حولها أثناء المعالجة</string>
     <string name="dictate__floating_button_design_pill">كبسولة</string>
     <string name="dictate__floating_button_design_pill_summary">تتوسّع عند النشاط لإظهار مؤقّت وموجة صوتية حية.</string>
     <string name="dictate__floating_button_design_ring">حلقة</string>
@@ -1499,6 +1501,8 @@
     <string name="dictate__recording_animation_level_description">يتفاعل مع مستوى الميكروفون ليظهر أنه يلتقط صوتك</string>
     <string name="dictate__recording_animation_wave_label">يتبع صوتك (موجة)</string>
     <string name="dictate__recording_animation_wave_description">يرسم الثواني الأخيرة كموجة صوتية حية، لترى متى توقفت عن الكلام</string>
+    <string name="dictate__recording_animation_glow_label">يتبع صوتك (توهج)</string>
+    <string name="dictate__recording_animation_glow_description">يرتفع ضوء من أسفل لوحة المفاتيح أثناء كلامك ويدور حولها إلى أن يظهر النص</string>
     <string name="dictate__skip_silent_title">تخطّي التسجيلات الصامتة</string>
     <string name="dictate__skip_silent_summary">تجنّب النصوص المُختلَقة واستدعاءات API المهدورة في الصوت الصامت</string>
     <string name="dictate__trim_silent_gaps_title">اقتصاص فترات التوقف الطويلة</string>

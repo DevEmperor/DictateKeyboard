@@ -1347,6 +1347,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Kürenin içinde ışık: kayıtta dalgalanır, işlenirken çalkalanır</string>
     <string name="dictate__floating_button_design_lattice">Kafes</string>
     <string name="dictate__floating_button_design_lattice_summary">Noktalardan bir küre: beklerken birbirine bağlanır, sesinle dalgalanır, işlenirken döner</string>
+    <string name="dictate__floating_button_design_voice_ring">Ses halkası</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Koyu bir disk üzerinde sesinizin büktüğü ışık telleri; işlenirken ışık çevrede döner</string>
     <string name="dictate__floating_button_design_pill">Hap</string>
     <string name="dictate__floating_button_design_pill_summary">Etkinken genişleyerek bir sayaç ve canlı dalga biçimi gösterir.</string>
     <string name="dictate__floating_button_design_ring">Halka</string>
@@ -1603,6 +1605,8 @@
     <string name="dictate__recording_animation_level_description">Mikrofon seviyesine tepki vererek sizi duyduğunu gösterir</string>
     <string name="dictate__recording_animation_wave_label">Sesinizi izler (dalga)</string>
     <string name="dictate__recording_animation_wave_description">Son saniyeleri canlı bir dalga olarak çizer, böylece ne zaman sustuğunuzu görürsünüz</string>
+    <string name="dictate__recording_animation_glow_label">Sesinizi izler (ışıma)</string>
+    <string name="dictate__recording_animation_glow_description">Siz konuşurken klavyenin altından bir ışık yükselir, ardından metin gelene kadar klavyenin çevresinde döner</string>
     <string name="dictate__skip_silent_title">Sessiz kayıtları atla</string>
     <string name="dictate__skip_silent_summary">Sessiz seste uydurma metni ve gereksiz API çağrılarını önler</string>
     <string name="dictate__trim_silent_gaps_title">Uzun duraklamaları kırp</string>

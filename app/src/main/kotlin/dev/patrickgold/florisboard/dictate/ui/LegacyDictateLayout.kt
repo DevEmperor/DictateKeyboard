@@ -715,14 +715,16 @@ private fun LegacyRecordRow(
                                 }
                             }
                         }
-                        Box(
-                            modifier = Modifier
-                                .size(12.dp)
-                                .alpha(if (recording.paused) 0.4f else 1f)
-                                .clip(CircleShape)
-                                .background(Color(0xFFD32F2F)),
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
+                        if (animation != DictateRecordingAnimation.GLOW) {
+                            Box(
+                                modifier = Modifier
+                                    .size(12.dp)
+                                    .alpha(if (recording.paused) 0.4f else 1f)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFD32F2F)),
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
+                        }
                         Text(text = formatElapsed(elapsedMs), color = onAccent, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                         // Long-form: how many cut segments are transcribing in the background right now (#170).
                         if (segmentsInFlight > 0) {

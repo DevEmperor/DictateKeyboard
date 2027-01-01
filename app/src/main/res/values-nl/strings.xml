@@ -1274,6 +1274,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Licht in een bol: het beweegt tijdens opnemen en kolkt tijdens verwerken</string>
     <string name="dictate__floating_button_design_lattice">Raster</string>
     <string name="dictate__floating_button_design_lattice_summary">Een bol van punten: verbindt zich in rust, golft met je stem en draait tijdens verwerken</string>
+    <string name="dictate__floating_button_design_voice_ring">Stemring</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Lichtdraden op een donkere schijf die je stem buigt; tijdens het verwerken loopt het licht rond</string>
     <string name="dictate__floating_button_design_pill">Pil</string>
     <string name="dictate__floating_button_design_pill_summary">Klapt uit wanneer actief om een timer en een live golfvorm te tonen.</string>
     <string name="dictate__floating_button_design_ring">Ring</string>
@@ -1530,6 +1532,8 @@
     <string name="dictate__recording_animation_level_description">Reageert op het microfoonniveau en laat zien dat de mic je hoort</string>
     <string name="dictate__recording_animation_wave_label">Volgt je stem (golf)</string>
     <string name="dictate__recording_animation_wave_description">Tekent de laatste seconden als een live golfvorm, zodat je ziet wanneer je stil bent geworden</string>
+    <string name="dictate__recording_animation_glow_label">Volgt je stem (gloed)</string>
+    <string name="dictate__recording_animation_glow_description">Terwijl je praat stijgt er licht op vanaf de onderkant van het toetsenbord, dat er daarna omheen loopt tot de tekst er is</string>
     <string name="dictate__skip_silent_title">Stille opnames overslaan</string>
     <string name="dictate__skip_silent_summary">Voorkomt gehallucineerde tekst en overbodige API-aanroepen bij stille audio</string>
     <string name="dictate__trim_silent_gaps_title">Lange pauzes inkorten</string>

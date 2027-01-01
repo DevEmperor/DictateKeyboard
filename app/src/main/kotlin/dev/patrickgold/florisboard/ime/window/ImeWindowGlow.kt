@@ -141,15 +141,15 @@ private fun depthBrush(ground: Color, isBlurred: Boolean, height: Float): Brush 
 }
 
 /**
- * This colour at another [lightness], keeping its hue and its alpha.
+ * This colour at another [lightness] and no stronger than [maxChroma], keeping its hue and its alpha.
  *
  * Not every hue is as strong at every brightness on a screen. One that is too strong is made paler until it can
  * be shown, because cutting off what does not fit turns it into another hue.
  */
-private fun Color.broughtTo(lightness: Float): Color {
+internal fun Color.broughtTo(lightness: Float, maxChroma: Float = MaxChroma): Color {
     val lab = convert(ColorSpaces.Oklab)
     val hue = atan2(lab.blue, lab.green)
-    var chroma = min(hypot(lab.green, lab.blue), MaxChroma)
+    var chroma = min(hypot(lab.green, lab.blue), maxChroma)
     fun strongest() = Color(lightness, chroma * cos(hue), chroma * sin(hue), alpha, ColorSpaces.Oklab)
         .convert(ColorSpaces.ExtendedSrgb)
     while (chroma > 0.001f && !strongest().isOnScreen()) chroma *= 0.96f

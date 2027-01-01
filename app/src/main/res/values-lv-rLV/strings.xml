@@ -1313,6 +1313,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Gaisma lodes iekšpusē: ierakstot viļņojas, apstrādājot virpuļo</string>
     <string name="dictate__floating_button_design_lattice">Režģis</string>
     <string name="dictate__floating_button_design_lattice_summary">Lode no punktiem: gaidot savienojas, viļņojas līdzi tavai balsij un apstrādājot griežas</string>
+    <string name="dictate__floating_button_design_voice_ring">Balss gredzens</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Gaismas pavedieni uz tumša diska, ko izliec jūsu balss; apstrādes laikā gaisma riņķo</string>
     <string name="dictate__floating_button_design_pill">Kapsula</string>
     <string name="dictate__floating_button_design_pill_summary">Aktīvā stāvoklī izvēršas, rādot taimeri un tiešraides viļņu formu.</string>
     <string name="dictate__floating_button_design_ring">Gredzens</string>
@@ -1572,6 +1574,8 @@
     <string name="dictate__recording_animation_level_description">Reaģē uz mikrofona līmeni, parādot, ka tas jūs uztver</string>
     <string name="dictate__recording_animation_wave_label">Seko jūsu balsij (vilnis)</string>
     <string name="dictate__recording_animation_wave_description">Attēlo pēdējās sekundes kā dzīvu viļņu līkni, lai redzētu, kad esat apklusis</string>
+    <string name="dictate__recording_animation_glow_label">Seko jūsu balsij (mirdzums)</string>
+    <string name="dictate__recording_animation_glow_description">Runājot no tastatūras apakšas ceļas gaisma un pēc tam riņķo ap to, līdz parādās teksts</string>
     <string name="dictate__skip_silent_title">Izlaist klusos ierakstus</string>
     <string name="dictate__skip_silent_summary">Novērš izdomātu tekstu un liekus API izsaukumus klusā ierakstā</string>
     <string name="dictate__trim_silent_gaps_title">Apgriezt garās pauzes</string>

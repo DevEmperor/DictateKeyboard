@@ -32,5 +32,8 @@ enum class DictateFloatingButtonDesign {
     AURORA,
 
     /** A sphere of dots that wires itself while idle, ripples with the voice, and twists while working (#253). */
-    LATTICE;
+    LATTICE,
+
+    /** Threads of light around an empty middle that the voice bends out of shape, on a dark disc. */
+    VOICE_RING;
 }

@@ -422,10 +422,12 @@ private fun RecordingContent(state: DictateController.UiState.Recording, live: B
                         }
                     }
                 }
-                // Always there, red for "recording". In WAVE mode it stands still: two mic-reactive things on
-                // one bar would only compete.
-                RecordingAudioDot(paused = state.paused, frozen = ptt.discarding)
-                Spacer(modifier = Modifier.width(8.dp))
+                // Red for "recording". In WAVE mode it stands still: two mic-reactive things on one bar would
+                // only compete. In GLOW the whole keyboard says it (see DictateVoiceLight).
+                if (animation != DictateRecordingAnimation.GLOW) {
+                    RecordingAudioDot(paused = state.paused, frozen = ptt.discarding)
+                    Spacer(modifier = Modifier.width(8.dp))
+                }
                 // Wide enough for any second of the first ten minutes, so nothing twitches with the digits, and
                 // no wider: the empty rest put what one sees of the clock beside the middle.
                 SnyggText(text = formatElapsed(elapsedMs), modifier = Modifier.widthIn(min = 28.dp))

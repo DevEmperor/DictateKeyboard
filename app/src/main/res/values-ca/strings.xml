@@ -1241,6 +1241,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Llum que es mou dins una esfera; s\'agita en gravar i bull en processar</string>
     <string name="dictate__floating_button_design_lattice">Retícula</string>
     <string name="dictate__floating_button_design_lattice_summary">Una esfera de punts: es connecta en repòs, ondula amb la teva veu i gira en processar</string>
+    <string name="dictate__floating_button_design_voice_ring">Anella de veu</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Fils de llum sobre un disc fosc que la teva veu corba; mentre es processa, la llum hi dona voltes</string>
     <string name="dictate__floating_button_design_pill">Píndola</string>
     <string name="dictate__floating_button_design_pill_summary">S’amplia quan està actiu per mostrar un temporitzador i una forma d’ona en directe.</string>
     <string name="dictate__floating_button_design_ring">Anella</string>
@@ -1497,6 +1499,8 @@
     <string name="dictate__recording_animation_level_description">Reacciona al nivell del micròfon i mostra que us capta</string>
     <string name="dictate__recording_animation_wave_label">Segueix la vostra veu (ona)</string>
     <string name="dictate__recording_animation_wave_description">Dibuixa els darrers segons com una ona en directe, així veieu quan heu callat</string>
+    <string name="dictate__recording_animation_glow_label">Segueix la vostra veu (resplendor)</string>
+    <string name="dictate__recording_animation_glow_description">Una llum puja des de la part inferior del teclat mentre parleu i hi dona la volta fins que apareix el text</string>
     <string name="dictate__skip_silent_title">Omet les gravacions silencioses</string>
     <string name="dictate__skip_silent_summary">Evita el text al·lucinat i les crides a l\'API inútils en àudio silenciós</string>
     <string name="dictate__trim_silent_gaps_title">Retalla les pauses llargues</string>

@@ -1436,6 +1436,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Licht in einer Kugel: bewegt sich beim Aufnehmen, wirbelt beim Verarbeiten</string>
     <string name="dictate__floating_button_design_lattice">Gitter</string>
     <string name="dictate__floating_button_design_lattice_summary">Eine Kugel aus Punkten: verknüpft sich im Leerlauf, wellt sich mit deiner Stimme, dreht sich beim Verarbeiten</string>
+    <string name="dictate__floating_button_design_voice_ring">Stimmring</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Lichtfäden auf dunklem Grund, die deine Stimme verbiegt; beim Verarbeiten läuft das Licht im Kreis</string>
     <string name="dictate__floating_button_size_title">Buttongröße</string>
     <string name="dictate__floating_button_size_small">Klein</string>
     <string name="dictate__floating_button_size_medium">Mittel</string>
@@ -1744,6 +1746,8 @@
     <string name="dictate__recording_animation_level_description">Reagiert auf den Mikrofonpegel und zeigt so, dass dich das Mikrofon hört</string>
     <string name="dictate__recording_animation_wave_label">Folgt deiner Stimme (Welle)</string>
     <string name="dictate__recording_animation_wave_description">Zeichnet die letzten Sekunden als Live-Wellenform, damit du siehst, wann du still geworden bist</string>
+    <string name="dictate__recording_animation_glow_label">Folgt deiner Stimme (Leuchten)</string>
+    <string name="dictate__recording_animation_glow_description">Beim Sprechen steigt von unten ein Licht in der Tastatur auf und läuft danach um sie herum, bis der Text da ist</string>
     <string name="dictate__skip_silent_title">Stille Aufnahmen überspringen</string>
     <string name="dictate__skip_silent_summary">Vermeidet Geistertext und unnötige API-Aufrufe bei stiller Aufnahme</string>
     <string name="dictate__trim_silent_gaps_title">Lange Pausen kürzen</string>

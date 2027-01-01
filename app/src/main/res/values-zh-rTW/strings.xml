@@ -1961,6 +1961,8 @@
     <string name="dictate__floating_button_design_aurora_summary">光在球體內流動；錄音時會翻湧，運作時會攪動</string>
     <string name="dictate__floating_button_design_lattice" comment="Floating-button style option: a sphere built from dots">Lattice</string>
     <string name="dictate__floating_button_design_lattice_summary" comment="Description of the lattice floating-button style">由光點構成的球體，閒置時會自行串連、隨你的聲音泛起漣漪，並在運作時扭轉</string>
+    <string name="dictate__floating_button_design_voice_ring" comment="Floating-button style option: threads of light in a ring that the voice bends">聲環</string>
+    <string name="dictate__floating_button_design_voice_ring_summary" comment="Description of the voice ring floating-button style">深色圓盤上的光線會隨你的聲音彎曲；處理時光會繞圈流動</string>
     <string name="dictate__floating_button_size_title" comment="Title of the floating-button size picker">按鈕大小</string>
     <string name="dictate__floating_button_size_small" comment="Floating-button size option">小</string>
     <string name="dictate__floating_button_size_medium" comment="Floating-button size option">中</string>
@@ -2451,6 +2453,8 @@
     <string name="dictate__recording_animation_level_description" comment="Option description">依麥克風音量變化縮放，讓你確認麥克風有收到聲音</string>
     <string name="dictate__recording_animation_wave_label" comment="Option: live waveform">跟隨聲音（波形）</string>
     <string name="dictate__recording_animation_wave_description" comment="Option description">將最近幾秒的聲音繪製成即時波形，方便看出何時停頓安靜</string>
+    <string name="dictate__recording_animation_glow_label" comment="Option: a light at the bottom of the keyboard that rises with the voice">跟隨聲音（光暈）</string>
+    <string name="dictate__recording_animation_glow_description" comment="Option description">說話時，光會從鍵盤底部升起，接著繞著鍵盤流動，直到文字出現</string>
     <string name="dictate__skip_silent_title" comment="Setting: skip transcribing recordings that contain no speech">略過無聲錄音</string>
     <string name="dictate__skip_silent_summary" comment="Summary for the skip-silent-recordings setting">避免無聲錄音產生幽靈文字並浪費 API 呼叫</string>
     <string name="dictate__trim_silent_gaps_title" comment="Setting: cut long pauses out of a recording before uploading it (issue #232)">修剪長停頓</string>

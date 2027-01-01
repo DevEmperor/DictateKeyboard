@@ -1321,6 +1321,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__floating_button_design_aurora_summary">Cahaya di dalam bola: bergerak saat merekam, berputar saat memproses</string>
     <string name="dictate__floating_button_design_lattice">Kisi</string>
     <string name="dictate__floating_button_design_lattice_summary">Bola dari titik-titik: saling terhubung saat diam, beriak mengikuti suaramu, berputar saat memproses</string>
+    <string name="dictate__floating_button_design_voice_ring">Cincin suara</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Benang cahaya di atas piringan gelap yang melengkung mengikuti suara Anda; saat memproses, cahayanya berputar</string>
     <string name="dictate__floating_button_design_pill">Pil</string>
     <string name="dictate__floating_button_design_pill_summary">Membesar saat aktif untuk menampilkan pengatur waktu dan gelombang langsung.</string>
     <string name="dictate__floating_button_design_ring">Cincin</string>
@@ -1574,6 +1576,8 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__recording_animation_level_description">Bereaksi terhadap level mikrofon, menandakan suara Anda tertangkap</string>
     <string name="dictate__recording_animation_wave_label">Mengikuti suara Anda (gelombang)</string>
     <string name="dictate__recording_animation_wave_description">Menggambar beberapa detik terakhir sebagai gelombang langsung, sehingga terlihat kapan Anda berhenti bicara</string>
+    <string name="dictate__recording_animation_glow_label">Mengikuti suara Anda (pendar)</string>
+    <string name="dictate__recording_animation_glow_description">Cahaya naik dari bawah keyboard saat Anda berbicara, lalu mengitarinya sampai teksnya muncul</string>
     <string name="dictate__skip_silent_title">Lewati rekaman senyap</string>
     <string name="dictate__skip_silent_summary">Hindari teks halusinasi dan panggilan API sia-sia pada audio senyap</string>
     <string name="dictate__trim_silent_gaps_title">Pangkas jeda panjang</string>

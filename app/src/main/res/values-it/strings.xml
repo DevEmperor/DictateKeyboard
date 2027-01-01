@@ -1161,6 +1161,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Luce dentro una sfera: si muove durante la registrazione, vortica durante l\'elaborazione</string>
     <string name="dictate__floating_button_design_lattice">Reticolo</string>
     <string name="dictate__floating_button_design_lattice_summary">Una sfera di punti: si collega da ferma, ondeggia con la tua voce e ruota durante l\'elaborazione</string>
+    <string name="dictate__floating_button_design_voice_ring">Anello vocale</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Fili di luce su un disco scuro che la tua voce piega; durante l’elaborazione la luce gira in tondo</string>
     <string name="dictate__floating_button_design_pill">Pillola</string>
     <string name="dictate__floating_button_design_pill_summary">Si espande quando attivo per mostrare un timer e una forma d’onda in tempo reale.</string>
     <string name="dictate__floating_button_design_ring">Anello</string>
@@ -1417,6 +1419,8 @@
     <string name="dictate__recording_animation_level_description">Reagisce al livello del microfono, mostrando che ti sta captando</string>
     <string name="dictate__recording_animation_wave_label">Segue la tua voce (onda)</string>
     <string name="dictate__recording_animation_wave_description">Disegna gli ultimi secondi come un\'onda dal vivo, così vedi quando hai smesso di parlare</string>
+    <string name="dictate__recording_animation_glow_label">Segue la tua voce (bagliore)</string>
+    <string name="dictate__recording_animation_glow_description">Una luce sale dal basso della tastiera mentre parli e poi le gira intorno finché non arriva il testo</string>
     <string name="dictate__skip_silent_title">Salta le registrazioni silenziose</string>
     <string name="dictate__skip_silent_summary">Evita testo allucinato e chiamate API inutili con audio silenzioso</string>
     <string name="dictate__trim_silent_gaps_title">Taglia le pause lunghe</string>

@@ -67,6 +67,7 @@ import dev.patrickgold.florisboard.dictate.sticker.StickerPanel
 import dev.patrickgold.florisboard.dictate.ui.DictateHistoryLayout
 import dev.patrickgold.florisboard.dictate.ui.DictateHoldOverlay
 import dev.patrickgold.florisboard.dictate.ui.DictateInputLayout
+import dev.patrickgold.florisboard.dictate.ui.DictateVoiceLight
 import dev.patrickgold.florisboard.dictate.ui.LegacyDictateLayout
 import dev.patrickgold.florisboard.dictate.ui.LegacyLayoutState
 import dev.patrickgold.florisboard.dictate.ui.legacySwipeToggle
@@ -204,6 +205,10 @@ fun BoxScope.ImeWindow() {
         ProvideKeyboardRowBaseHeight {
             ImeInnerWindow()
         }
+        DictateVoiceLight(
+            style = rememberSnyggThemeQuery(FlorisImeUi.Window.elementName, attributes),
+            isFloating = windowSpec is ImeWindowSpec.Floating,
+        )
         ImeWindowResizeHandlesFloating()
     }
 }

@@ -25,6 +25,8 @@ package dev.patrickgold.florisboard.dictate
  *    dot is too small to read "I have stopped speaking" off, which is the moment one wants to press
  *    stop; a run of flat dots trailing the last bar says it at a glance. Only the Smartbar has room for
  *    it — the classic layout's record button treats this as [LEVEL].
+ *  - [GLOW]: a light at the bottom edge of the whole keyboard that rises with the voice and, once the recording
+ *    is over, runs around the keyboard until the text is there. It takes the place of the dot, in both layouts.
  *
  * The rings around a mic that is being held follow the voice in every one of them but [STATIC]: there the
  * finger is the indicator, and what one wants to know is whether it is being heard.
@@ -33,7 +35,8 @@ enum class DictateRecordingAnimation {
     STATIC,
     PULSE,
     LEVEL,
-    WAVE;
+    WAVE,
+    GLOW;
 
     /**
      * Whether this mode is driven by the microphone at all. Surfaces with no room for a waveform — the

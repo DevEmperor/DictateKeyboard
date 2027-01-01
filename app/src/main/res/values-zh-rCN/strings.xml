@@ -1360,6 +1360,8 @@
     <string name="dictate__floating_button_design_aurora_summary">球体内流动的光：录音时轻晃，处理时翻涌</string>
     <string name="dictate__floating_button_design_lattice">点阵</string>
     <string name="dictate__floating_button_design_lattice_summary">由点构成的球体：闲置时相互连线，随声音起伏，处理时翻转</string>
+    <string name="dictate__floating_button_design_voice_ring">声环</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">深色圆盘上的光线随你的声音弯曲；处理时光会绕圈流动</string>
     <string name="dictate__floating_button_design_pill">胶囊</string>
     <string name="dictate__floating_button_design_pill_summary">激活时展开，显示计时器和实时波形。</string>
     <string name="dictate__floating_button_design_ring">圆环</string>
@@ -1613,6 +1615,8 @@
     <string name="dictate__recording_animation_level_description">根据麦克风音量变化，表明麦克风正在拾音</string>
     <string name="dictate__recording_animation_wave_label">跟随你的声音（波形）</string>
     <string name="dictate__recording_animation_wave_description">将最近几秒绘制成实时波形，便于看出你何时停止说话</string>
+    <string name="dictate__recording_animation_glow_label">跟随你的声音（光晕）</string>
+    <string name="dictate__recording_animation_glow_description">说话时，光从键盘底部升起，随后绕键盘流动，直到文字出现</string>
     <string name="dictate__skip_silent_title">跳过静音录音</string>
     <string name="dictate__skip_silent_summary">避免静音录音产生幻觉文本和浪费 API 调用</string>
     <string name="dictate__trim_silent_gaps_title">裁剪长停顿</string>

@@ -1381,6 +1381,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Světlo uvnitř koule: při nahrávání se vlní, při zpracování víří</string>
     <string name="dictate__floating_button_design_lattice">Mřížka</string>
     <string name="dictate__floating_button_design_lattice_summary">Koule z bodů: v klidu se propojuje, vlní se s tvým hlasem a při zpracování se otáčí</string>
+    <string name="dictate__floating_button_design_voice_ring">Hlasový prstenec</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Světelná vlákna na tmavém kotouči, která váš hlas ohýbá; při zpracování světlo obíhá dokola</string>
     <string name="dictate__floating_button_design_pill">Pilulka</string>
     <string name="dictate__floating_button_design_pill_summary">Při aktivitě se rozšíří a zobrazí časovač a živý průběh zvuku.</string>
     <string name="dictate__floating_button_design_ring">Prstenec</string>
@@ -1643,6 +1645,8 @@
     <string name="dictate__recording_animation_level_description">Reaguje na úroveň mikrofonu a ukazuje, že vás zachycuje</string>
     <string name="dictate__recording_animation_wave_label">Sleduje váš hlas (vlna)</string>
     <string name="dictate__recording_animation_wave_description">Vykresluje poslední sekundy jako živou křivku, takže poznáte, kdy jste zmlkli</string>
+    <string name="dictate__recording_animation_glow_label">Sleduje váš hlas (záře)</string>
+    <string name="dictate__recording_animation_glow_description">Když mluvíte, stoupá od spodního okraje klávesnice světlo a obíhá kolem ní, dokud se neobjeví text</string>
     <string name="dictate__skip_silent_title">Přeskočit tichá nahrávání</string>
     <string name="dictate__skip_silent_summary">Zabraňte vymyšlenému textu a zbytečným voláním API u tichého záznamu</string>
     <string name="dictate__trim_silent_gaps_title">Oříznout dlouhé pauzy</string>

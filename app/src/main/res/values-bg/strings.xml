@@ -1367,6 +1367,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Светлина в сфера: раздвижва се при запис и кипи при обработка</string>
     <string name="dictate__floating_button_design_lattice">Решетка</string>
     <string name="dictate__floating_button_design_lattice_summary">Сфера от точки: свързва се в покой, вълнува се с гласа ти и се завърта при обработка</string>
+    <string name="dictate__floating_button_design_voice_ring">Гласов пръстен</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Светлинни нишки върху тъмен диск, които гласът ви огъва; при обработка светлината обикаля</string>
     <string name="dictate__floating_button_design_pill">Капсула</string>
     <string name="dictate__floating_button_design_pill_summary">Когато е активна, се разширява, за да покаже таймер и форма на вълната на живо.</string>
     <string name="dictate__floating_button_design_ring">Пръстен</string>
@@ -1623,6 +1625,8 @@
     <string name="dictate__recording_animation_level_description">Реагира на нивото на микрофона и показва, че ви улавя</string>
     <string name="dictate__recording_animation_wave_label">Следва гласа ви (вълна)</string>
     <string name="dictate__recording_animation_wave_description">Рисува последните секунди като жива вълна, за да виждате кога сте замълчали</string>
+    <string name="dictate__recording_animation_glow_label">Следва гласа ви (сияние)</string>
+    <string name="dictate__recording_animation_glow_description">Светлина се издига от долния край на клавиатурата, докато говорите, и обикаля около нея, докато се появи текстът</string>
     <string name="dictate__skip_silent_title">Прескачане на тихите записи</string>
     <string name="dictate__skip_silent_summary">Избягвайте измислен текст и излишни API заявки при тих запис</string>
     <string name="dictate__trim_silent_gaps_title">Изрязване на дългите паузи</string>

@@ -1348,6 +1348,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Luz dentro de una esfera: se agita al grabar y se arremolina al procesar</string>
     <string name="dictate__floating_button_design_lattice">Retícula</string>
     <string name="dictate__floating_button_design_lattice_summary">Una esfera de puntos: se conecta en reposo, ondula con tu voz y gira al procesar</string>
+    <string name="dictate__floating_button_design_voice_ring">Anillo de voz</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Hilos de luz sobre un disco oscuro que tu voz curva; al procesar, la luz da vueltas</string>
     <string name="dictate__floating_button_design_pill">Píldora</string>
     <string name="dictate__floating_button_design_pill_summary">Se expande cuando está activo para mostrar un temporizador y una onda en vivo.</string>
     <string name="dictate__floating_button_design_ring">Anillo</string>
@@ -1604,6 +1606,8 @@
     <string name="dictate__recording_animation_level_description">Reacciona al nivel del micrófono y muestra que te está captando</string>
     <string name="dictate__recording_animation_wave_label">Sigue tu voz (onda)</string>
     <string name="dictate__recording_animation_wave_description">Dibuja los últimos segundos como una onda en vivo, para que veas cuándo te has quedado en silencio</string>
+    <string name="dictate__recording_animation_glow_label">Sigue tu voz (resplandor)</string>
+    <string name="dictate__recording_animation_glow_description">Una luz sube desde la parte inferior del teclado mientras hablas y lo rodea hasta que aparece el texto</string>
     <string name="dictate__skip_silent_title">Omitir grabaciones silenciosas</string>
     <string name="dictate__skip_silent_summary">Evita texto alucinado y llamadas a la API inútiles en audio silencioso</string>
     <string name="dictate__trim_silent_gaps_title">Recortar pausas largas</string>

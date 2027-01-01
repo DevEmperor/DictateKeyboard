@@ -489,34 +489,46 @@ fun DictateRecordingScreen() = FlorisScreen {
         }
 
         PreferenceGroup(title = stringRes(R.string.dictate__recording_group_during)) {
-            ListPreference(
+            TilePickerPreference(
                 prefs.dictate.recordingAnimation,
                 icon = Icons.Default.Animation,
                 modifier = Modifier.settingsSearchAnchor("dictate__recording_animation_title"),
                 title = stringRes(R.string.dictate__recording_animation_title),
-                entries = listPrefEntries {
-                    entry(
-                        key = DictateRecordingAnimation.STATIC,
-                        label = stringRes(R.string.dictate__recording_animation_static_label),
-                        description = stringRes(R.string.dictate__recording_animation_static_description),
-                    )
-                    entry(
-                        key = DictateRecordingAnimation.PULSE,
-                        label = stringRes(R.string.dictate__recording_animation_pulse_label),
-                        description = stringRes(R.string.dictate__recording_animation_pulse_description),
-                    )
-                    entry(
-                        key = DictateRecordingAnimation.LEVEL,
-                        label = stringRes(R.string.dictate__recording_animation_level_label),
-                        description = stringRes(R.string.dictate__recording_animation_level_description),
-                    )
-                    entry(
-                        key = DictateRecordingAnimation.WAVE,
-                        label = stringRes(R.string.dictate__recording_animation_wave_label),
-                        description = stringRes(R.string.dictate__recording_animation_wave_description),
-                    )
-                },
-            )
+                stageHeight = 84.dp,
+                rows = listOf(
+                    listOf(
+                        LookTile(
+                            DictateRecordingAnimation.PULSE,
+                            stringRes(R.string.dictate__recording_animation_pulse_label),
+                            stringRes(R.string.dictate__recording_animation_pulse_description),
+                        ),
+                        LookTile(
+                            DictateRecordingAnimation.STATIC,
+                            stringRes(R.string.dictate__recording_animation_static_label),
+                            stringRes(R.string.dictate__recording_animation_static_description),
+                        ),
+                    ),
+                    listOf(
+                        LookTile(
+                            DictateRecordingAnimation.LEVEL,
+                            stringRes(R.string.dictate__recording_animation_level_label),
+                            stringRes(R.string.dictate__recording_animation_level_description),
+                        ),
+                        LookTile(
+                            DictateRecordingAnimation.WAVE,
+                            stringRes(R.string.dictate__recording_animation_wave_label),
+                            stringRes(R.string.dictate__recording_animation_wave_description),
+                        ),
+                    ),
+                    listOf(
+                        LookTile(
+                            DictateRecordingAnimation.GLOW,
+                            stringRes(R.string.dictate__recording_animation_glow_label),
+                            stringRes(R.string.dictate__recording_animation_glow_description),
+                        ),
+                    ),
+                ),
+            ) { RecordingIndicatorPreview(it) }
             SwitchPreference(
                 prefs.dictate.audioFocus,
                 icon = Icons.Default.VolumeOff,

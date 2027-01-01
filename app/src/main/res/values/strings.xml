@@ -1969,6 +1969,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Light moving inside a sphere; it stirs while recording and churns while working</string>
     <string name="dictate__floating_button_design_lattice" comment="Floating-button style option: a sphere built from dots">Lattice</string>
     <string name="dictate__floating_button_design_lattice_summary" comment="Description of the lattice floating-button style">A sphere of dots that wires itself while idle, ripples with your voice and twists while working</string>
+    <string name="dictate__floating_button_design_voice_ring" comment="Floating-button style option: threads of light in a ring that the voice bends">Voice ring</string>
+    <string name="dictate__floating_button_design_voice_ring_summary" comment="Description of the voice ring floating-button style">Threads of light on a dark disc that your voice bends; while working, the light runs around</string>
     <string name="dictate__floating_button_size_title" comment="Title of the floating-button size picker">Button size</string>
     <string name="dictate__floating_button_size_small" comment="Floating-button size option">Small</string>
     <string name="dictate__floating_button_size_medium" comment="Floating-button size option">Medium</string>
@@ -2461,6 +2463,8 @@
     <string name="dictate__recording_animation_level_description" comment="Option description">Reacts to the microphone level, showing that the mic is picking you up</string>
     <string name="dictate__recording_animation_wave_label" comment="Option: live waveform">Follows your voice (Wave)</string>
     <string name="dictate__recording_animation_wave_description" comment="Option description">Draws the last seconds as a live waveform, so you can see when you have gone quiet</string>
+    <string name="dictate__recording_animation_glow_label" comment="Option: a light at the bottom of the keyboard that rises with the voice">Follows your voice (Glow)</string>
+    <string name="dictate__recording_animation_glow_description" comment="Option description">A light rises from the bottom of the keyboard as you speak and runs around it until the text is there</string>
     <string name="dictate__skip_silent_title" comment="Setting: skip transcribing recordings that contain no speech">Skip silent recordings</string>
     <string name="dictate__skip_silent_summary" comment="Summary for the skip-silent-recordings setting">Avoid ghost text and wasted API calls on silent audio</string>
     <string name="dictate__trim_silent_gaps_title" comment="Setting: cut long pauses out of a recording before uploading it (issue #232)">Trim long pauses</string>

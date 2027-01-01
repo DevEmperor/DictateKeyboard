@@ -1301,6 +1301,8 @@
     <string name="dictate__floating_button_design_aurora_summary">球体の中で動く光。録音中は揺らぎ、処理中は渦を巻きます</string>
     <string name="dictate__floating_button_design_lattice">ラティス</string>
     <string name="dictate__floating_button_design_lattice_summary">点でできた球体。待機中はつながり合い、声に合わせて波打ち、処理中はねじれます</string>
+    <string name="dictate__floating_button_design_voice_ring">ボイスリング</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">暗い円の上で光の糸が声に合わせてしなり、処理中は光が一周します</string>
     <string name="dictate__floating_button_design_pill">ピル</string>
     <string name="dictate__floating_button_design_pill_summary">アクティブ時に展開し、タイマーとライブ波形を表示します。</string>
     <string name="dictate__floating_button_design_ring">リング</string>
@@ -1554,6 +1556,8 @@
     <string name="dictate__recording_animation_level_description">マイクの音量に反応し、音を拾っていることを示します</string>
     <string name="dictate__recording_animation_wave_label">声に反応（波形）</string>
     <string name="dictate__recording_animation_wave_description">直近の数秒を波形で表示するので、話し終えたタイミングが一目で分かります</string>
+    <string name="dictate__recording_animation_glow_label">声に反応（グロー）</string>
+    <string name="dictate__recording_animation_glow_description">話すとキーボードの下から光が立ち上がり、テキストが届くまで周囲を巡ります</string>
     <string name="dictate__skip_silent_title">無音の録音をスキップ</string>
     <string name="dictate__skip_silent_summary">無音の録音での幻覚テキストや無駄なAPI呼び出しを回避します</string>
     <string name="dictate__trim_silent_gaps_title">長い無音を除去</string>

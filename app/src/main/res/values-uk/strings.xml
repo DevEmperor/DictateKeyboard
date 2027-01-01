@@ -1217,6 +1217,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Світло всередині сфери: коливається під час запису й вирує під час обробки</string>
     <string name="dictate__floating_button_design_lattice">Ґратка</string>
     <string name="dictate__floating_button_design_lattice_summary">Сфера з точок: сплітається в спокої, коливається в такт голосу й обертається під час обробки</string>
+    <string name="dictate__floating_button_design_voice_ring">Голосове кільце</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Нитки світла на темному диску, які вигинає ваш голос; під час обробки світло біжить по колу</string>
     <string name="dictate__floating_button_design_pill">Капсула</string>
     <string name="dictate__floating_button_design_pill_summary">Коли активна, розгортається, показуючи таймер і живу форму хвилі.</string>
     <string name="dictate__floating_button_design_ring">Кільце</string>
@@ -1479,6 +1481,8 @@
     <string name="dictate__recording_animation_level_description">Реагує на рівень мікрофона, показуючи, що вас чути</string>
     <string name="dictate__recording_animation_wave_label">Слідує за голосом (хвиля)</string>
     <string name="dictate__recording_animation_wave_description">Малює останні секунди живою хвилею, щоб було видно, коли ви замовкли</string>
+    <string name="dictate__recording_animation_glow_label">Слідує за голосом (сяйво)</string>
+    <string name="dictate__recording_animation_glow_description">Поки ви говорите, від нижнього краю клавіатури здіймається світло, а потім біжить навколо неї, доки не з’явиться текст</string>
     <string name="dictate__skip_silent_title">Пропускати тихі записи</string>
     <string name="dictate__skip_silent_summary">Уникайте вигаданого тексту й зайвих викликів API при тихому записі</string>
     <string name="dictate__trim_silent_gaps_title">Обрізати довгі паузи</string>

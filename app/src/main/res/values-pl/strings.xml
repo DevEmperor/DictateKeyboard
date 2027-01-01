@@ -1382,6 +1382,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Światło wewnątrz kuli: faluje przy nagrywaniu, wiruje przy przetwarzaniu</string>
     <string name="dictate__floating_button_design_lattice">Siatka</string>
     <string name="dictate__floating_button_design_lattice_summary">Kula z punktów: łączy się w spoczynku, faluje z twoim głosem i obraca się przy przetwarzaniu</string>
+    <string name="dictate__floating_button_design_voice_ring">Pierścień głosu</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Nitki światła na ciemnym krążku, które wygina Twój głos; podczas przetwarzania światło krąży</string>
     <string name="dictate__floating_button_design_pill">Pigułka</string>
     <string name="dictate__floating_button_design_pill_summary">Po uaktywnieniu rozszerza się, pokazując licznik czasu i wykres dźwięku na żywo.</string>
     <string name="dictate__floating_button_design_ring">Pierścień</string>
@@ -1644,6 +1646,8 @@
     <string name="dictate__recording_animation_level_description">Reaguje na poziom mikrofonu, pokazując, że cię słyszy</string>
     <string name="dictate__recording_animation_wave_label">Podąża za głosem (fala)</string>
     <string name="dictate__recording_animation_wave_description">Rysuje ostatnie sekundy jako przebieg na żywo, więc widzisz, kiedy zamilkłeś</string>
+    <string name="dictate__recording_animation_glow_label">Podąża za głosem (blask)</string>
+    <string name="dictate__recording_animation_glow_description">Gdy mówisz, od dołu klawiatury unosi się światło, a potem krąży wokół niej, aż pojawi się tekst</string>
     <string name="dictate__skip_silent_title">Pomijaj ciche nagrania</string>
     <string name="dictate__skip_silent_summary">Unikaj zmyślonego tekstu i zbędnych wywołań API przy cichym nagraniu</string>
     <string name="dictate__trim_silent_gaps_title">Przycinaj długie pauzy</string>

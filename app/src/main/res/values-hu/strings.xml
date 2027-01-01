@@ -1363,6 +1363,8 @@
     <string name="dictate__floating_button_design_aurora_summary">Fény egy gömbben: felvételkor kavarog, feldolgozáskor örvénylik</string>
     <string name="dictate__floating_button_design_lattice">Rács</string>
     <string name="dictate__floating_button_design_lattice_summary">Pontokból álló gömb: nyugalomban összekapcsolódik, a hangoddal hullámzik, feldolgozáskor forog</string>
+    <string name="dictate__floating_button_design_voice_ring">Hanggyűrű</string>
+    <string name="dictate__floating_button_design_voice_ring_summary">Fényszálak egy sötét korongon, amelyeket a hangja hajlít; feldolgozás közben a fény körbefut</string>
     <string name="dictate__floating_button_design_pill">Pirula</string>
     <string name="dictate__floating_button_design_pill_summary">Aktív állapotban kibővül, és időzítőt meg élő hullámformát mutat.</string>
     <string name="dictate__floating_button_design_ring">Gyűrű</string>
@@ -1619,6 +1621,8 @@
     <string name="dictate__recording_animation_level_description">Reagál a mikrofon szintjére, így látszik, hogy hallja Önt</string>
     <string name="dictate__recording_animation_wave_label">Követi a hangját (hullám)</string>
     <string name="dictate__recording_animation_wave_description">Az utolsó másodperceket élő hullámformaként rajzolja ki, így látja, mikor hallgatott el</string>
+    <string name="dictate__recording_animation_glow_label">Követi a hangját (fény)</string>
+    <string name="dictate__recording_animation_glow_description">Beszéd közben fény emelkedik a billentyűzet aljáról, majd körbefut rajta, amíg a szöveg meg nem jelenik</string>
     <string name="dictate__skip_silent_title">Néma felvételek kihagyása</string>
     <string name="dictate__skip_silent_summary">Kerüli a kitalált szöveget és a felesleges API-hívásokat néma hangnál</string>
     <string name="dictate__trim_silent_gaps_title">Hosszú szünetek levágása</string>
