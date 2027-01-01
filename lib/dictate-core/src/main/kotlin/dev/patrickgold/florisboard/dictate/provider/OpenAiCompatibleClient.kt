@@ -708,6 +708,9 @@ class OpenAiCompatibleClient(
      * ElevenLabs Scribe (issue #143): a multipart upload much like [transcribeMultipart], but with the
      * `xi-api-key` auth header (not Bearer), a `model_id` field and the `speech-to-text` path. No prompt:
      * the custom words go as `keyterms`, one field per term (#466), which ElevenLabs bills at 20 % more.
+     *
+     * Scribe writes down fillers, false starts and labels like "[Musik]" unless asked not to (#505), which
+     * `no_verbatim` does: the same choice as AssemblyAI's disfluencies=false and Cohere's transcript_mode=clean.
      */
     private suspend fun transcribeElevenLabs(
         request: TranscriptionRequest,
@@ -722,6 +725,7 @@ class OpenAiCompatibleClient(
                 val lang = request.language
                 if (!lang.isNullOrEmpty() && lang != "detect") addFormDataPart("language_code", lang)
                 VocabularyField.ELEVENLABS.fit(request.vocabulary).forEach { addFormDataPart("keyterms", it) }
+                addFormDataPart("no_verbatim", "true")
             }
             .build()
         val httpRequest = Request.Builder()

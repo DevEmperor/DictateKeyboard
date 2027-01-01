@@ -709,9 +709,9 @@ internal class AssemblyAiRealtimeSession(
  * params, `xi-api-key` header). 16 kHz mono PCM16 is sent base64 in `input_audio_chunk` messages;
  * `partial_transcript`/`committed_transcript` messages carry the text in `text`. `finish()` sends a final
  * chunk with `commit:true` so the server flushes the last committed transcript. The custom words go as
- * `keyterms`, repeated in the query (#466), at a surcharge.
+ * `keyterms`, repeated in the query (#466), at a surcharge. `no_verbatim` leaves fillers out (#505).
  */
-private class ElevenLabsRealtimeSession(
+internal class ElevenLabsRealtimeSession(
     private val client: OkHttpClient,
     private val apiKey: String,
     private val model: String,
@@ -726,12 +726,16 @@ private class ElevenLabsRealtimeSession(
     private val keyterms = VocabularyField.ELEVENLABS_STREAMING.fit(vocabulary)
     @Volatile private var done = false
 
-    fun connect() {
+    /** The socket URL with the session's configuration in its query. */
+    internal fun url(): String {
         val lang = if (!language.isNullOrBlank() && language != "detect") "&language_code=$language" else ""
         val terms = keyterms.joinToString("") { "&keyterms=" + URLEncoder.encode(it, "UTF-8") }
-        val url = "wss://api.elevenlabs.io/v1/speech-to-text/realtime" +
-            "?model_id=$model&audio_format=pcm_16000&commit_strategy=vad$lang$terms"
-        val request = Request.Builder().url(url).header("xi-api-key", apiKey).build()
+        return "wss://api.elevenlabs.io/v1/speech-to-text/realtime" +
+            "?model_id=$model&audio_format=pcm_16000&commit_strategy=vad&no_verbatim=true$lang$terms"
+    }
+
+    fun connect() {
+        val request = Request.Builder().url(url()).header("xi-api-key", apiKey).build()
         ws = client.newWebSocket(request, listener)
     }
 
