@@ -10,10 +10,7 @@
 
 package dev.patrickgold.florisboard.dictate.overlay
 
-import dev.patrickgold.florisboard.lib.devtools.flogError
-import dev.patrickgold.jetpref.datastore.model.PreferenceSerializer
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import kotlin.math.roundToInt
 
 /** Which side of the screen the bubble is parked at. */
@@ -100,19 +97,6 @@ data class BubbleAnchor(
     /** The vertical pixel position on a screen whose free travel is [maxY]. */
     fun toY(maxY: Int): Int {
         return (yFraction * maxY).roundToInt().coerceIn(0, maxY.coerceAtLeast(0))
-    }
-
-    object Serializer : PreferenceSerializer<BubbleAnchor> {
-        override fun serialize(value: BubbleAnchor): String = Json.encodeToString(value)
-
-        override fun deserialize(value: String): BubbleAnchor? {
-            return try {
-                Json.decodeFromString<BubbleAnchor>(value)
-            } catch (e: Throwable) {
-                flogError { "Failed to deserialize BubbleAnchor: ${e.message}" }
-                null
-            }
-        }
     }
 
     companion object {

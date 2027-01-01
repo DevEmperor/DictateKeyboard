@@ -266,12 +266,4 @@ class BubbleDockTest {
         // And a button wider than the keyboard has one place on it instead of a negative range.
         assertEquals(0, area(gboard.copy(left = 500, right = 600)).travelX)
     }
-
-    /** The place is kept across restarts; what cannot be read falls back to the default instead of failing. */
-    @Test
-    fun `a place on the edge survives the way through the preferences`() {
-        val place = BubbleAnchor.capture(x = 300, y = 60, maxX = 940, maxY = 160)
-        assertEquals(place, BubbleAnchor.Serializer.deserialize(BubbleAnchor.Serializer.serialize(place)))
-        assertNull(BubbleAnchor.Serializer.deserialize("not an anchor"))
-    }
 }
