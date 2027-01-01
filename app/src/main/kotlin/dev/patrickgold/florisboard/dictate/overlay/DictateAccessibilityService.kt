@@ -49,10 +49,12 @@ import dev.patrickgold.florisboard.ime.editor.FieldReading
 import dev.patrickgold.florisboard.ime.editor.ReadableField
 import dev.patrickgold.florisboard.ime.editor.readParagraphField
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 import org.florisboard.lib.android.systemService
 
 /**
@@ -141,7 +143,7 @@ class DictateAccessibilityService : AccessibilityService() {
      * overwrite this state. These event types are not emitted for every typed character, unlike selection
      * changes, so the immediate IPC is both safe and necessary for a responsive overlay.
      */
-    private fun updateEditableFocusImmediately() {
+    fun updateEditableFocusImmediately() {
         mainHandler.removeCallbacks(focusUpdateRunnable)
         updateEditableFocus()
     }
@@ -190,7 +192,8 @@ class DictateAccessibilityService : AccessibilityService() {
             // Note: TYPE_WINDOW_CONTENT_CHANGED is intentionally absent (and not subscribed in the
             // service config): it fires on every keystroke and made updateEditableFocus() re-fetch the
             // whole focused AccessibilityNodeInfo per character — a per-keystroke IPC flood that caused
-            // typing jank. Focus/editability only change on the events below, so we lose nothing.
+            // typing jank. Focus/editability only change on the events below, except that a field can be gone
+            // without any of them; [watchField] is for that.
             // A focus/click or window transition is exactly when the bubble should appear or disappear.
             // Do not route these through the typing-oriented debounce: it used to add 150 ms to every
             // transition on top of the accessibility framework's notification timeout (#222).
@@ -399,6 +402,20 @@ class DictateAccessibilityService : AccessibilityService() {
             _screenOn.value = on
             flogDebug { "screen interactive = $on" }
         }
+    }
+
+    /**
+     * Whether the field the button is up for is still there, for [watchField].
+     *
+     * Asked off the main thread: an app in the middle of a transition can take its time to answer, 145 ms have been
+     * seen, and the button must not stand still for that. An app that hangs answers nothing at all, which says nothing
+     * about its field. And with a keyboard on screen the app is not asked, should its opening have gone unnoticed in
+     * [windowsChangedMayMoveFocus].
+     */
+    suspend fun isFieldThere(): Boolean = withContext(Dispatchers.Default) {
+        val askedAt = SystemClock.uptimeMillis()
+        imeWindows().isNotEmpty() || focusedEditableNode() != null ||
+            SystemClock.uptimeMillis() - askedAt > NO_ANSWER_MS
     }
 
     private fun updateEditableFocus() {
@@ -1678,6 +1695,8 @@ class DictateAccessibilityService : AccessibilityService() {
         }
         // Debounce window for focus re-checks so a typing burst triggers at most one focused-node fetch.
         private const val FOCUS_UPDATE_DEBOUNCE_MS = 150L
+        // An answer that took longer is the system giving up on an app that hangs, which it does after 5 s.
+        private const val NO_ANSWER_MS = 1000L
         // How long after the bubble changed one of its own windows a windows-changed event still counts
         // as its own doing. The window manager's show animation runs 400 ms on the A55; this covers it.
         private const val OWN_WINDOW_CHANGE_MS = 500L

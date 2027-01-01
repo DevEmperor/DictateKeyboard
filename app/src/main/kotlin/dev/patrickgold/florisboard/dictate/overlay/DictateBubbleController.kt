@@ -96,6 +96,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
@@ -293,6 +294,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     /** The deferred adding of the cancel button; see [manageCancel]. */
     private var cancelShowJob: Job? = null
 
+    /** Whether a text field is all that keeps the bubble on screen ([BubbleVisibility.restsOnField]). */
+    private val restsOnField = MutableStateFlow(false)
+
     /** Polls the mic level while recording to drive the waveform. */
     private var tickerJob: Job? = null
 
@@ -392,6 +396,11 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
             }
         }
         scope.launch { DictateAccessibilityService.keyboard.collect { syncDock() } }
+        scope.launch {
+            restsOnField.collectLatest { rests ->
+                if (rests) watchField(service::isFieldThere, service::updateEditableFocusImmediately)
+            }
+        }
         scope.launch { DictateController.stopCountdown.collect { showStopCountdown(it) } }
         scope.launch { DictateController.micSwitched.collect { route -> onMicSwitched(route) } }
         // A handover to another route mid-recording (#411) changes the icon, or takes the button away.
@@ -476,6 +485,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 // the button may be leaving with this very state (see [reportTerminalState]).
                 val wasShown = added
                 if (show) ensureShown() else hide()
+                restsOnField.value = BubbleVisibility.restsOnField(show, focused, imeVisible, state)
                 // The rewording menu is a window of its own and does not come down with hide(). Tied to the
                 // screen alone on purpose: taking it away whenever the bubble hides would be a different
                 // change, about focus, not about the screen. The app filter is the exception, and for the
