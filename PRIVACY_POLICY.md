@@ -1,7 +1,7 @@
 # Privacy Policy for Dictate Keyboard
 
 **Effective date:** 31 August 2026
-**Last updated:** 6 October 2026
+**Last updated:** 1 January 2027
 
 This Privacy Policy explains how **Dictate Keyboard** (the "App", application ID
 `net.devemperor.dictate`) handles your information. The App is developed and
@@ -228,20 +228,28 @@ Purchases of Dictate Cloud credit are processed by **Google**, who is the seller
 and an independent controller for the payment. We never see your payment details.
 See https://policies.google.com/privacy.
 
-### 3.4 Downloads from GitHub
-Some files the App needs are too large to ship inside it. It downloads them from
-the releases of its own repository on **GitHub** (a Microsoft company):
+### 3.4 Downloads from GitHub and Hugging Face
+Some files the App needs are too large to ship inside it, or change more often
+than it does. It downloads them from its own repository on **GitHub** (a
+Microsoft company):
 
 - on-device recognition models and offline translation models, when you tap to
   download one;
+- the list of the on-device recognition models there are, when you open the page
+  that shows them, or the list of providers while you have such a model;
 - the word lists for swipe typing and suggestions, and the Chinese Pinyin pack,
   when you add a keyboard language or first type in it;
 - the community prompt library, each time you open it.
 
+Many of the on-device recognition models come from where their makers publish
+them instead, which is **Hugging Face** (Hugging Face, Inc.). The page of a model
+says where it is downloaded from.
+
 These are plain file downloads. Nothing about you, your dictations or your typing
-is sent with them. As with any download, GitHub sees your IP address and which
-file was requested. See
-https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement.
+is sent with them. As with any download, GitHub and Hugging Face see your IP
+address and which file was requested. See
+https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+and https://huggingface.co/privacy.
 
 ### 3.5 The Wear OS watch app
 If you use Dictate on a Wear OS watch, your phone sends the watch what it needs to

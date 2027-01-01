@@ -10,14 +10,15 @@ Monthly upkeep for {{MONTH}}, opened automatically on the 1st. Nothing here runs
 
 ### On-device models
 
-- [ ] Look for new speech models that could run on a phone (sherpa-onnx releases, Hugging Face, new Whisper, Parakeet, Canary or SenseVoice builds): size, languages, speed, licence
-- [ ] Anything worth testing is listed here with a link
+- [ ] `python3 tools/check_on_device_models.py --against origin/main`: every model in `models/on-device-models.json` can still be downloaded, and no source has a newer version of one
+- [ ] Look for new speech models that could run on a phone (TinyASR and sherpa-onnx releases, Hugging Face, new Whisper, Parakeet, Canary or SenseVoice builds): size, languages, speed, licence
+- [ ] Anything worth testing is listed here with a link. A new or updated model is a change to the catalog file alone and reaches every phone without a release, see `docs/on-device-models.md`
 
 ### What new users are offered first
 
 The setup wizard and the page "Set up rewording" name models, a provider, prices and steps. All of that goes out of date without anything breaking.
 
-- [ ] Offline models in the setup: is the one suggested for each language still the best we have, or did one of the models above beat it? Do the sizes shown still match the downloads? (`LocalModelCatalog.forSetup`)
+- [ ] Offline models in the setup: is the one suggested for each language still the best we have, or did one of the models above beat it? They follow from the error rates in the catalog, except where its `setup` names them
 - [ ] The recommended provider (Groq): still free up to a daily limit, still a good first choice, and does its default model still exist? (`RECOMMENDED_PROVIDER_ID` in `SetupPages.kt`)
 - [ ] Click through the way to a key once, as a new user would: the link, the sign-in, the name of the button and the way the key starts must match the steps on the page
 - [ ] What the cards promise: "about two minutes", what Dictate Cloud costs, which providers are named
