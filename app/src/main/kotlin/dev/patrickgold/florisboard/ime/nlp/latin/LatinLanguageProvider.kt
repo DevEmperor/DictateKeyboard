@@ -18,6 +18,7 @@ package dev.patrickgold.florisboard.ime.nlp.latin
 
 import android.content.Context
 import dev.patrickgold.florisboard.appContext
+import dev.patrickgold.florisboard.dictate.typing.CzechSuggestions
 import dev.patrickgold.florisboard.subtypeManager
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.dictionary.DictionaryManager
@@ -759,6 +760,8 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
          */
         val variants: Map<String, List<String>> = emptyMap(),
     ) {
+        val czech by lazy { CzechSuggestions(freq) }
+
         /** The key [word] is looked up under. */
         fun fold(word: String): String = DictFold.foldKey(lang, word)
 
@@ -2282,6 +2285,31 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             )
         }
 
+        // The Czech strip is a separate, opt-in-by-locale lookup. In particular,
+        // never add cs to DictFold.ACCENT_FOLDED: that also controls Space.
+        if (index.lang == "cs" && normalizeLang(subtype.primaryLocale.language) == "cs" &&
+            CzechSuggestions.accepts(word) && shortcutExpansions.isEmpty() && personal.isEmpty() && learned.isEmpty() &&
+            !isUsersOwnSpelling(word, subtype) && !isLowercaseWordInAnotherLanguage(word.lowercase(), subtype)
+        ) {
+            val previous = previousWordOf(content, index)
+            val pairs = if (previous == null) NgramIndex.EMPTY else bigramsFor(subtype)
+            val choices = index.czech.suggest(word, previous, maxCandidateCount, pairs::countOf)
+            if (choices.isNotEmpty()) {
+                val strip = LinkedHashMap<String, SuggestionCandidate>()
+                for (choice in choices) {
+                    val text = cased(index.canonical[choice] ?: choice)
+                    strip[text.lowercase()] = WordSuggestionCandidate(
+                        text = text, confidence = (index.freq[choice] ?: 0) / 255.0,
+                        isEligibleForAutoCommit = false, sourceProvider = this,
+                    )
+                }
+                // Do not let a competing stock typo fix silently replace a Czech match.
+                for ((key, candidate) in out) {
+                    if (!candidate.isEligibleForAutoCommit) strip.putIfAbsent(key, candidate)
+                }
+                return strip.values.take(maxCandidateCount)
+            }
+        }
         return out.values.take(maxCandidateCount)
     }
 
