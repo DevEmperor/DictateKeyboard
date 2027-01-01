@@ -64,6 +64,7 @@ object DictateWearPublisher {
             prefs.theme.accentColor.asFlow().map {},
             prefs.dictate.transcriptionProviderId.asFlow().map {},
             prefs.dictate.providerAccounts.asFlow().map {},
+            prefs.dictate.languageProviders.asFlow().map {},
             prefs.dictate.activeInputLanguage.asFlow().map {},
             prefs.dictate.stylePromptSelection.asFlow().map {},
             prefs.dictate.stylePromptCustom.asFlow().map {},

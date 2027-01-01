@@ -63,11 +63,14 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.text.buildSpannedString
+import androidx.core.text.scale
 import androidx.core.view.ViewCompat
 import androidx.core.widget.TextViewCompat
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisAppActivity
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.dictate.ActiveTranscription
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.dictate.DictateScreenAwake
@@ -1332,7 +1335,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         // The rows, and nothing else: the card they sit on is built further down and stays put while
         // these scroll inside it.
         val list = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-        fun menuItem(label: String, iconRes: Int, bold: Boolean, onClick: () -> Unit): TextView =
+        fun menuItem(label: CharSequence, iconRes: Int, bold: Boolean, onClick: () -> Unit): TextView =
             TextView(context).apply {
                 text = label
                 setTextColor(color(R.color.dictate_overlay_icon))
@@ -1377,11 +1380,22 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
                 // press, the active one ticked. A tap makes it active and closes the menu: the language is
                 // chosen for the dictation that follows, which starts with the next tap on the button.
                 val active = prefs.dictate.activeInputLanguage.get()
+                // And who transcribes it, in a smaller line below, once that depends on the language (#541).
+                val providerNames = ActiveTranscription.providers(context, prefs)
+                    .namesFor(languages.map { it.code }, prefs.dictate.providerAccounts.get())
                 languages.forEach { language ->
-                    val name = if (language.code == DictateLanguages.DETECT) {
-                        context.getString(R.string.dictate__language_detect)
-                    } else {
-                        language.displayName()
+                    val name = buildSpannedString {
+                        append(
+                            if (language.code == DictateLanguages.DETECT) {
+                                context.getString(R.string.dictate__language_detect)
+                            } else {
+                                language.displayName()
+                            },
+                        )
+                        providerNames[language.code]?.let { provider ->
+                            append("\n")
+                            scale(0.8f) { append(provider) }
+                        }
                     }
                     val isActive = language.code == active
                     val icon = if (isActive) R.drawable.ic_dictate_overlay_check else R.drawable.ic_dictate_language

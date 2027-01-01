@@ -34,8 +34,10 @@ import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
+import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.dictate.provider.LocalModelManager
 import dev.patrickgold.florisboard.dictate.provider.ProviderListing
+import dev.patrickgold.florisboard.dictate.rememberLanguageProviders
 import dev.patrickgold.florisboard.ime.input.LocalInputFeedbackController
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
@@ -58,6 +60,10 @@ import org.florisboard.lib.snygg.ui.SnyggText
  * a tap beside it is already the way to change one's mind. It offers what the settings picker offers
  * ([ProviderListing.transcriptionChoices]), so a provider that could only answer "no API key" is never on it,
  * and ends like that picker too, with the way to set up another.
+ *
+ * The mark is on the provider the next dictation goes to. While that is the active language's own (issue
+ * #541), the header names the language, since the pick then changes it for that language alone
+ * ([DictateController.setTranscriptionProvider]).
  */
 @Composable
 fun SelectTranscriptionProviderPanel(modifier: Modifier = Modifier) {
@@ -66,7 +72,10 @@ fun SelectTranscriptionProviderPanel(modifier: Modifier = Modifier) {
     val keyboardManager by context.keyboardManager()
     val inputFeedbackController = LocalInputFeedbackController.current
 
-    val selectedId by prefs.dictate.transcriptionProviderId.collectAsState()
+    val language by prefs.dictate.activeInputLanguage.collectAsState()
+    val ownId = rememberLanguageProviders().ownIdFor(language)
+    val mainId by prefs.dictate.transcriptionProviderId.collectAsState()
+    val selectedId = ownId ?: mainId
     val accounts by prefs.dictate.providerAccounts.collectAsState()
     val choices = remember(accounts, selectedId) {
         ProviderListing.transcriptionChoices(accounts, selectedId) { LocalModelManager.isInstalled(context, it) }
@@ -97,7 +106,9 @@ fun SelectTranscriptionProviderPanel(modifier: Modifier = Modifier) {
             }
             SnyggText(
                 modifier = Modifier.weight(1f),
-                text = stringRes(R.string.quick_action__dictate_switch_provider),
+                text = stringRes(R.string.quick_action__dictate_switch_provider).let { title ->
+                    if (ownId == null) title else "$title (${DictateLanguages.of(language).displayName()})"
+                },
             )
             Spacer(Modifier.size(48.dp))
         }
@@ -109,7 +120,7 @@ fun SelectTranscriptionProviderPanel(modifier: Modifier = Modifier) {
                         elementName = FlorisImeUi.SubtypePanelListItem.elementName,
                         onClick = {
                             inputFeedbackController.keyPress(TextKeyData.UNSPECIFIED)
-                            DictateController.setTranscriptionProvider(id)
+                            DictateController.setTranscriptionProvider(context, id)
                             close()
                         },
                         leadingImageVector = if (id == selectedId) {

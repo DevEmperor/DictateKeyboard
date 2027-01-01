@@ -34,8 +34,19 @@ object TranscriptionFallback {
      * main provider back brings it straight back.
      */
     fun effectiveId(stored: String, activeId: String, setUpIds: Collection<String>): String? = stored.takeIf {
-        it != OFF && it != activeId && activeId != ProviderRegistry.LOCAL.id && it in setUpIds
+        it != OFF && it in setUpIds && canStandIn(it, activeId)
     }
+
+    /**
+     * The same for several providers in use, one per language (issue #541): [stored] as soon as one of them
+     * could hand over to it. It may still stand down for another of them, which is asked per dictation.
+     */
+    fun effectiveId(stored: String, inUse: Collection<String>, setUpIds: Collection<String>): String? =
+        inUse.firstNotNullOfOrNull { effectiveId(stored, it, setUpIds) }
+
+    /** Whether [fallbackId] is somebody else than [activeId], and [activeId] one that can need a stand-in. */
+    fun canStandIn(fallbackId: String, activeId: String): Boolean =
+        fallbackId != activeId && activeId != ProviderRegistry.LOCAL.id
 
     /**
      * Whether [error] from the active provider hands the dictation to [fallbackId].

@@ -1645,6 +1645,9 @@
     <string name="dictate__languages_active_title">Aktīvā valoda</string>
     <string name="dictate__languages_follow_keyboard">Sekot tastatūras valodai</string>
     <string name="dictate__languages_follow_keyboard_summary">Maina arī diktēšanas valodu, ja tā ir atlasīta</string>
+    <string name="dictate__languages_providers">Pakalpojumu sniedzējs katrai valodai</string>
+    <string name="dictate__languages_provider_active">Aktīvais pakalpojumu sniedzējs ({provider})</string>
+    <string name="dictate__languages_provider_hint">Tikai kamēr šī valoda ir aktīva, ne ar iestatījumu “Noteikt automātiski”.</string>
     <string name="quick_action__dictate_switch_provider">Transkribēšanas pakalpojuma sniedzējs</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Mainīt transkribēšanas pakalpojuma sniedzēju</string>
     <string name="quick_action__dictate_classic_layout">Klasiskais izkārtojums</string>

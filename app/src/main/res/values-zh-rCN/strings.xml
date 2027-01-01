@@ -1686,6 +1686,9 @@
     <string name="dictate__languages_active_title">当前语言</string>
     <string name="dictate__languages_follow_keyboard">跟随键盘语言</string>
     <string name="dictate__languages_follow_keyboard_summary">若该语言已选中，听写语言也随之切换</string>
+    <string name="dictate__languages_providers">各语言的服务商</string>
+    <string name="dictate__languages_provider_active">当前服务商（{provider}）</string>
+    <string name="dictate__languages_provider_hint">仅在该语言为当前语言时使用，“自动检测”时不使用。</string>
     <string name="quick_action__dictate_switch_provider">转录服务商</string>
     <string name="quick_action__dictate_switch_provider__tooltip">切换转录服务商</string>
     <string name="quick_action__dictate_classic_layout">经典布局</string>

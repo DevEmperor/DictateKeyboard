@@ -1570,6 +1570,9 @@
     <string name="dictate__languages_active_title">Idioma actiu</string>
     <string name="dictate__languages_follow_keyboard">Segueix l\'idioma del teclat</string>
     <string name="dictate__languages_follow_keyboard_summary">També canvia el dictat, si l\'idioma està seleccionat</string>
+    <string name="dictate__languages_providers">Proveïdor per idioma</string>
+    <string name="dictate__languages_provider_active">Proveïdor actiu ({provider})</string>
+    <string name="dictate__languages_provider_hint">Només mentre aquest idioma està actiu, no amb «Detecta automàticament».</string>
     <string name="quick_action__dictate_switch_provider">Proveïdor de transcripció</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Canvia el proveïdor de transcripció</string>
     <string name="quick_action__dictate_classic_layout">Disposició clàssica</string>

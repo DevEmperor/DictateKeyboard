@@ -12,6 +12,7 @@ package dev.patrickgold.florisboard.dictate.wear
 
 import android.content.Context
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
+import dev.patrickgold.florisboard.dictate.ActiveTranscription
 import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.dictate.customWordList
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
@@ -51,8 +52,7 @@ object PhoneTranscriber {
         audio: File,
         onRewording: () -> Unit = {},
     ): String {
-        val id = prefs.dictate.transcriptionProviderId.get()
-        val account = prefs.dictate.providerAccounts.get().getOrEmpty(id)
+        val account = ActiveTranscription.account(context, prefs)
         val preset = presetFor(account)
         val model = if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
             LocalModelManager.inUse(context, account)
@@ -116,8 +116,7 @@ object PhoneTranscriber {
         val accounts = prefs.dictate.providerAccounts.get()
         val rewordingAccount = accounts.getOrEmpty(prefs.dictate.rewordingProviderId.get())
         val rewordingPreset = presetFor(rewordingAccount)
-        val transcriptionAccount = accounts.getOrEmpty(prefs.dictate.transcriptionProviderId.get())
-        val apiKey = rewordingKeyFor(rewordingAccount, transcriptionAccount)
+        val apiKey = rewordingKeyFor(rewordingAccount, ActiveTranscription.mainAccount(prefs))
         if (rewordingBlocker(rewordingAccount, rewordingPreset, apiKey) != null) return transcript
 
         val chatModel = chatModelFor(rewordingAccount, rewordingPreset)

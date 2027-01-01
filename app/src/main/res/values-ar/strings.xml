@@ -1572,6 +1572,9 @@
     <string name="dictate__languages_active_title">اللغة النشطة</string>
     <string name="dictate__languages_follow_keyboard">اتّباع لغة لوحة المفاتيح</string>
     <string name="dictate__languages_follow_keyboard_summary">يبدّل لغة الإملاء أيضًا إذا كانت اللغة محدّدة</string>
+    <string name="dictate__languages_providers">المزوّد لكل لغة</string>
+    <string name="dictate__languages_provider_active">المزوّد النشط ({provider})</string>
+    <string name="dictate__languages_provider_hint">فقط عندما تكون هذه اللغة نشطة، وليس مع «الكشف تلقائيًا».</string>
     <string name="quick_action__dictate_switch_provider">مزوّد التفريغ النصي</string>
     <string name="quick_action__dictate_switch_provider__tooltip">تبديل مزوّد التفريغ النصي</string>
     <string name="quick_action__dictate_classic_layout">التخطيط الكلاسيكي</string>

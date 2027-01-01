@@ -319,6 +319,14 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             default = "openai",
         )
 
+        // The languages with a transcription provider of their own (issue #541), as "de=groq,hi=custom:<uuid>";
+        // every other language, and "detect", goes to the one above. Empty on every install that never used it.
+        // Read through ActiveTranscription, never directly. See LanguageProviders.
+        val languageProviders = string(
+            key = "dictate__language_providers",
+            default = "",
+        )
+
         // The provider that takes over a dictation the active transcription provider cannot handle, as a
         // provider account id; empty is off. The on-device engine (issue #104, id "local") takes over when
         // the device is offline or the request times out; any other set-up provider (issue #455) only when

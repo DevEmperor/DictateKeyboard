@@ -106,6 +106,10 @@ object ProviderListing {
             .forEach { add(it.providerId to customLabel(it)) }
     }
 
+    /** The ids a dictation can go to right now: [transcriptionChoices] without a choice to keep on the list. */
+    fun setUpTranscriptionIds(accounts: ProviderAccounts, isModelInstalled: (String) -> Boolean): List<String> =
+        transcriptionChoices(accounts, selectedId = "", isModelInstalled).map { it.first }
+
     /**
      * The name a provider goes by wherever one is named: the preset's own, or for a custom endpoint the
      * name its user gave it. An id nothing answers to is shown as itself rather than as nothing.

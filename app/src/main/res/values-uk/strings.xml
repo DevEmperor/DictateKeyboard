@@ -1552,6 +1552,9 @@
     <string name="dictate__languages_active_title">Активна мова</string>
     <string name="dictate__languages_follow_keyboard">Слідувати мові клавіатури</string>
     <string name="dictate__languages_follow_keyboard_summary">Змінює й мову диктування, якщо її вибрано</string>
+    <string name="dictate__languages_providers">Постачальник для кожної мови</string>
+    <string name="dictate__languages_provider_active">Активний постачальник ({provider})</string>
+    <string name="dictate__languages_provider_hint">Лише коли ця мова активна, але не з «Визначати автоматично».</string>
     <string name="quick_action__dictate_switch_provider">Постачальник транскрибування</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Змінити постачальника транскрибування</string>
     <string name="quick_action__dictate_classic_layout">Класичний режим</string>

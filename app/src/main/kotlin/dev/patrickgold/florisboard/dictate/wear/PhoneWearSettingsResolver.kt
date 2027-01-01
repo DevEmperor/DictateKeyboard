@@ -13,6 +13,7 @@ package dev.patrickgold.florisboard.dictate.wear
 import android.content.Context
 import androidx.compose.ui.graphics.toArgb
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
+import dev.patrickgold.florisboard.dictate.ActiveTranscription
 import dev.patrickgold.florisboard.dictate.DictateLanguages
 import dev.patrickgold.florisboard.dictate.customWordList
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
@@ -33,8 +34,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * Translates the phone's live Dictate settings into the [DictateSyncedSettings] snapshot pushed to the
- * watch (#106). Mirrors the active-account resolution in `DictateController` (transcriptionProviderId ->
- * keyring account -> registry preset) but only exposes what the watch needs.
+ * watch (#106). Resolves the transcription account the way every path on the phone does
+ * ([ActiveTranscription]) but only exposes what the watch needs.
  *
  * The watch tethers through the phone whenever it is reachable; the API key is also shipped (unless the
  * user turned the [wearStandaloneEnabled] master toggle off) so the watch can still transcribe on its
@@ -43,8 +44,9 @@ import kotlinx.coroutines.withContext
 object PhoneWearSettingsResolver {
 
     suspend fun resolve(context: Context, prefs: FlorisPreferenceModel): DictateSyncedSettings {
-        val id = prefs.dictate.transcriptionProviderId.get()
-        val account = prefs.dictate.providerAccounts.get().getOrEmpty(id)
+        // The watch is sent one provider, the one for the language dictation is set to right now (#541), and
+        // the publisher sends the settings again when either changes.
+        val account = ActiveTranscription.account(context, prefs)
         val preset = presetFor(account)
 
         val model = account.transcriptionModel.ifBlank { preset.defaultTranscriptionModel ?: "" }
@@ -62,7 +64,7 @@ object PhoneWearSettingsResolver {
         val rewordingPreset = presetFor(rewordingAccount)
         val chatModel = chatModelFor(rewordingAccount, rewordingPreset)
         val rewordingBaseUrl = if ((rewordingAccount.isCustom || rewordingPreset.allowsCustomBaseUrl) && rewordingAccount.customBaseUrl.isNotBlank()) rewordingAccount.customBaseUrl else rewordingPreset.baseUrl
-        val rewordingKey = rewordingKeyFor(rewordingAccount, account)
+        val rewordingKey = rewordingKeyFor(rewordingAccount, ActiveTranscription.mainAccount(prefs))
         val autoApply = withContext(Dispatchers.IO) {
             PromptsDatabaseHelper.getInstance(context).getAll()
                 .filter { it.autoApply }
@@ -77,7 +79,7 @@ object PhoneWearSettingsResolver {
         }
 
         return DictateSyncedSettings(
-            transcriptionProviderId = id,
+            transcriptionProviderId = account.providerId,
             providerLabel = preset.displayName,
             transcriptionApi = preset.transcriptionApi,
             baseUrl = baseUrl,

@@ -47,6 +47,7 @@ class WearPublisherCoverageTest {
     // The resolver and the functions it hands `prefs` to.
     private val resolverSources = listOf(
         "wear/PhoneWearSettingsResolver.kt",
+        "ActiveTranscription.kt",
         "DictateReasoningEffort.kt",
         "TranscriptionPrompt.kt",
     )

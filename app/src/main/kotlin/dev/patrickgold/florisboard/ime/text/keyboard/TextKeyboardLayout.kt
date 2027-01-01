@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.toSize
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.provider.ProviderListing
+import dev.patrickgold.florisboard.dictate.rememberLanguageProviders
 import dev.patrickgold.florisboard.dictate.ui.LegacyLayoutState
 import dev.patrickgold.florisboard.editorInstance
 import dev.patrickgold.florisboard.glideTypingManager
@@ -394,11 +395,14 @@ private fun TextKeyButton(
                     SpaceBarMode.CURRENT_LANGUAGE -> {}
                     SpaceBarMode.SPACE_BAR_KEY -> customLabel = "␣"
                     // Collected here rather than in the evaluator, so switching the provider — from the
-                    // keyboard's own picker as much as from the settings — relabels the key at once.
+                    // keyboard's own picker as much as from the settings — relabels the key at once. So does
+                    // switching the language, when that changes who transcribes (issue #541).
                     SpaceBarMode.TRANSCRIPTION_PROVIDER -> {
-                        val providerId by prefs.dictate.transcriptionProviderId.collectAsState()
+                        val language by prefs.dictate.activeInputLanguage.collectAsState()
                         val accounts by prefs.dictate.providerAccounts.collectAsState()
-                        customLabel = ProviderListing.displayNameOf(providerId, accounts)
+                        customLabel = ProviderListing.displayNameOf(
+                            rememberLanguageProviders().idFor(language), accounts,
+                        )
                     }
                 }
             }

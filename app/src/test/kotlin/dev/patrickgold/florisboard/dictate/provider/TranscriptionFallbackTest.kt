@@ -53,6 +53,16 @@ class TranscriptionFallbackTest {
     }
 
     @Test
+    fun itAppliesAsSoonAsOneOfTheProvidersInUseCouldNeedIt() {
+        // #541: the phone transcribes, and one language goes to OpenAI. The phone can stand in for that one.
+        assertEquals(local, TranscriptionFallback.effectiveId(local, listOf(local, "openai"), setUp))
+        assertEquals("openai", TranscriptionFallback.effectiveId("openai", listOf("openai", home), setUp))
+        assertNull(TranscriptionFallback.effectiveId("openai", listOf("openai"), setUp))
+        assertNull(TranscriptionFallback.effectiveId("openai", listOf(local), setUp))
+        assertNull(TranscriptionFallback.effectiveId("groq", listOf(local, "openai"), setUp))
+    }
+
+    @Test
     fun anotherProviderTakesOverFromAServerThatWasNeverReached() {
         assertTrue(TranscriptionFallback.takesOver("openai", refused))
     }

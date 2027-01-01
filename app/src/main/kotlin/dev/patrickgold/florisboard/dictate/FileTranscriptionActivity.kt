@@ -62,7 +62,7 @@ class FileTranscriptionActivity : ComponentActivity() {
 
         // Provider-aware size guard. OpenAI/Groq cap uploads at 25 MB; custom servers are left to
         // enforce their own limit (the transcription error surfaces it if exceeded).
-        val sizeLimit = maxUploadBytesFor(prefs.dictate.transcriptionProviderId.get())
+        val sizeLimit = maxUploadBytesFor(ActiveTranscription.account(this, prefs).providerId)
         if (sizeLimit > 0L && fileSize > sizeLimit) {
             Toast.makeText(this, R.string.dictate__file_too_large, Toast.LENGTH_LONG).show()
             return

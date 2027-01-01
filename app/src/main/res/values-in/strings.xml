@@ -1647,6 +1647,9 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="dictate__languages_active_title">Bahasa aktif</string>
     <string name="dictate__languages_follow_keyboard">Ikuti bahasa keyboard</string>
     <string name="dictate__languages_follow_keyboard_summary">Juga mengganti bahasa dikte, jika bahasanya dipilih</string>
+    <string name="dictate__languages_providers">Penyedia per bahasa</string>
+    <string name="dictate__languages_provider_active">Penyedia aktif ({provider})</string>
+    <string name="dictate__languages_provider_hint">Hanya saat bahasa ini aktif, tidak dengan “Deteksi otomatis”.</string>
     <string name="quick_action__dictate_switch_provider">Penyedia transkripsi</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Ganti penyedia transkripsi</string>
     <string name="quick_action__dictate_classic_layout">Tata letak klasik</string>

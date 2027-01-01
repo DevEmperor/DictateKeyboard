@@ -105,10 +105,12 @@ import dev.patrickgold.florisboard.dictate.provider.LocalModelCatalog
 import dev.patrickgold.florisboard.dictate.provider.LocalModelDownloads
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.provider.ProviderAccounts
+import dev.patrickgold.florisboard.dictate.provider.ProviderListing
 import dev.patrickgold.florisboard.dictate.provider.ProviderRegistry
 import dev.patrickgold.florisboard.dictate.provider.RewordingBlocker
 import dev.patrickgold.florisboard.dictate.provider.rewordingBlocker
 import dev.patrickgold.florisboard.dictate.provider.rewordingKeyFor
+import dev.patrickgold.florisboard.dictate.rememberLanguageProviders
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import org.florisboard.lib.compose.florisDialogScroll
 import org.florisboard.lib.compose.stringRes
@@ -174,9 +176,13 @@ fun DictateScreen() = FlorisScreen {
 
             val selectionRaw by prefs.dictate.inputLanguages.collectAsState()
             val detectLabel = stringRes(R.string.dictate__language_detect)
-            val languagesSummary = remember(selectionRaw, detectLabel) {
-                DictateLanguages.parseSelection(selectionRaw).joinToString(", ") {
-                    if (it.code == DictateLanguages.DETECT) detectLabel else it.displayName()
+            val languageProviders = rememberLanguageProviders()
+            val languagesSummary = remember(selectionRaw, detectLabel, languageProviders, accounts) {
+                DictateLanguages.parseSelection(selectionRaw).joinToString(", ") { language ->
+                    val name = if (language.code == DictateLanguages.DETECT) detectLabel else language.displayName()
+                    // The row above names the active provider. A language that goes elsewhere says so here (#541).
+                    val own = languageProviders.ownIdFor(language.code)
+                    if (own == null) name else "$name (${ProviderListing.displayNameOf(own, accounts)})"
                 }
             }
             Preference(

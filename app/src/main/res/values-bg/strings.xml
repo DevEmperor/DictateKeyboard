@@ -1696,6 +1696,9 @@
     <string name="dictate__languages_active_title">Активен език</string>
     <string name="dictate__languages_follow_keyboard">Следване на езика на клавиатурата</string>
     <string name="dictate__languages_follow_keyboard_summary">Сменя и диктовката, ако езикът е избран</string>
+    <string name="dictate__languages_providers">Доставчик за всеки език</string>
+    <string name="dictate__languages_provider_active">Активен доставчик ({provider})</string>
+    <string name="dictate__languages_provider_hint">Само докато този език е активен, не и при „Откривай автоматично“.</string>
     <string name="quick_action__dictate_switch_provider">Доставчик на транскрибиране</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Смяна на доставчика на транскрибиране</string>
     <string name="quick_action__dictate_classic_layout">Класическа подредба</string>

@@ -71,7 +71,6 @@ import androidx.compose.material.icons.filled.SpaceBar
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -565,16 +564,9 @@ private fun LegacyLanguageKey(modifier: Modifier) {
             onDismissRequest = { menuOpen = false },
             properties = PopupProperties(focusable = false),
         ) {
-            selection.forEach { lang ->
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            if (lang.code == DictateLanguages.DETECT) stringRes(R.string.dictate__language_detect)
-                            else lang.displayName(),
-                        )
-                    },
-                    onClick = { DictateController.setLanguage(lang.code); menuOpen = false },
-                )
+            LanguageMenuItems(selection) { language ->
+                DictateController.setLanguage(language.code)
+                menuOpen = false
             }
         }
     }

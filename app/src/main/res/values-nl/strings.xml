@@ -1603,6 +1603,9 @@
     <string name="dictate__languages_active_title">Actieve taal</string>
     <string name="dictate__languages_follow_keyboard">Toetsenbordtaal volgen</string>
     <string name="dictate__languages_follow_keyboard_summary">Wisselt ook het dicteren, als de taal is geselecteerd</string>
+    <string name="dictate__languages_providers">Aanbieder per taal</string>
+    <string name="dictate__languages_provider_active">Actieve aanbieder ({provider})</string>
+    <string name="dictate__languages_provider_hint">Alleen als deze taal actief is, niet bij ‘Automatisch detecteren’.</string>
     <string name="quick_action__dictate_switch_provider">Transcriptieaanbieder</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Wissel van transcriptieaanbieder</string>
     <string name="quick_action__dictate_classic_layout">Klassieke indeling</string>

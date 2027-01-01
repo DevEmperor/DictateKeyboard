@@ -1717,6 +1717,9 @@
     <string name="dictate__languages_active_title">Aktywny język</string>
     <string name="dictate__languages_follow_keyboard">Podążaj za językiem klawiatury</string>
     <string name="dictate__languages_follow_keyboard_summary">Zmienia też język dyktowania, jeśli jest wybrany</string>
+    <string name="dictate__languages_providers">Dostawca dla każdego języka</string>
+    <string name="dictate__languages_provider_active">Aktywny dostawca ({provider})</string>
+    <string name="dictate__languages_provider_hint">Tylko gdy ten język jest aktywny, nie przy opcji „Wykryj automatycznie”.</string>
     <string name="quick_action__dictate_switch_provider">Dostawca transkrypcji</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Zmień dostawcę transkrypcji</string>
     <string name="quick_action__dictate_classic_layout">Klasyczny układ</string>

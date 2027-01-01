@@ -1692,6 +1692,9 @@
     <string name="dictate__languages_active_title">Aktív nyelv</string>
     <string name="dictate__languages_follow_keyboard">A billentyűzet nyelvének követése</string>
     <string name="dictate__languages_follow_keyboard_summary">A diktálás is vált, ha a nyelv ki van választva</string>
+    <string name="dictate__languages_providers">Szolgáltató nyelvenként</string>
+    <string name="dictate__languages_provider_active">Aktív szolgáltató ({provider})</string>
+    <string name="dictate__languages_provider_hint">Csak amíg ez a nyelv aktív, „Automatikus felismerés” mellett nem.</string>
     <string name="quick_action__dictate_switch_provider">Átírási szolgáltató</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Átírási szolgáltató váltása</string>
     <string name="quick_action__dictate_classic_layout">Klasszikus elrendezés</string>

@@ -1578,6 +1578,9 @@
     <string name="dictate__languages_active_title">Langue active</string>
     <string name="dictate__languages_follow_keyboard">Suivre la langue du clavier</string>
     <string name="dictate__languages_follow_keyboard_summary">Change aussi la dictée si la langue est sélectionnée</string>
+    <string name="dictate__languages_providers">Fournisseur par langue</string>
+    <string name="dictate__languages_provider_active">Fournisseur actif ({provider})</string>
+    <string name="dictate__languages_provider_hint">Seulement quand cette langue est active, pas avec « Détecter automatiquement ».</string>
     <string name="quick_action__dictate_switch_provider">Fournisseur de transcription</string>
     <string name="quick_action__dictate_switch_provider__tooltip">Changer de fournisseur de transcription</string>
     <string name="quick_action__dictate_classic_layout">Disposition classique</string>
