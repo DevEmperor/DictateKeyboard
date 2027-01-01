@@ -1665,6 +1665,68 @@ class OpenAiCompatibleClientNetworkTest : FunSpec({
         DictateApiException.fromHttp(400, "Invalid JSON payload").kind shouldBe DictateApiException.Kind.UNKNOWN
     }
 
+    // What Apache answers by itself when the application behind it fails, word for word (2.4, http_protocol.c).
+    val apachePage = """
+        <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+        <html><head>
+        <title>500 Internal Server Error</title>
+        </head><body>
+        <h1>Internal Server Error</h1>
+        <p>The server encountered an internal error or
+        misconfiguration and was unable to complete
+        your request.</p>
+        <p>Please contact the server administrator at${' '}
+         webmaster@localhost to inform them of the time this error occurred,
+         and the actions you performed just before this error.</p>
+        <p>More information about this error may be available
+        in the server error log.</p>
+        </body></html>
+    """.trimIndent()
+
+    test("an error page that offers more information is the server's trouble, and the request is sent again") {
+        val audio = createTempFile(suffix = ".wav").toFile().apply {
+            writeBytes("RIFF-test-audio".encodeToByteArray())
+        }
+        try {
+            MockWebServer().use { server ->
+                server.enqueue(MockResponse().setResponseCode(500).setBody(apachePage))
+                server.enqueue(MockResponse().setResponseCode(200).setBody("""{"text":"Hallo Welt"}"""))
+                val client = OpenAiCompatibleClient(
+                    ProviderConfig(baseUrl = server.url("/v1/").toString(), apiKey = "test"),
+                )
+
+                val result = client.transcribe(TranscriptionRequest(audioFile = audio, model = "whisper-1"))
+
+                result.text shouldBe "Hallo Welt"
+                server.requestCount shouldBe 2
+            }
+        } finally {
+            audio.delete()
+        }
+    }
+
+    test("more information is no format, also where the page is cut inside the word") {
+        DictateApiException.fromHttp(500, apachePage).kind shouldBe DictateApiException.Kind.SERVER_ERROR
+        for (end in listOf("informat", "informati", "informatio", "information")) {
+            DictateApiException.fromHttp(500, apachePage.substringBefore("information") + end).kind shouldBe
+                DictateApiException.Kind.SERVER_ERROR
+        }
+    }
+
+    test("a refused audio format still reads as one, with or without more information") {
+        // Made up, to cover the spellings; a provider's own sentence is in the test about Scaleway.
+        fun kind(status: Int, message: String, code: String? = null) =
+            DictateApiException.fromHttp(status, message, code).kind
+        kind(400, "Supported formats: flac, mp3, wav") shouldBe DictateApiException.Kind.FORMAT_NOT_SUPPORTED
+        kind(400, "Bad input", code = "invalid_audio_format") shouldBe DictateApiException.Kind.FORMAT_NOT_SUPPORTED
+        kind(400, "Bad input", code = "InvalidAudioFormat") shouldBe DictateApiException.Kind.FORMAT_NOT_SUPPORTED
+        // A job that failed is classified as a 502 with the provider's sentence, and its words still count.
+        kind(502, "For more information see the docs: the audio format could not be read") shouldBe
+            DictateApiException.Kind.FORMAT_NOT_SUPPORTED
+        // Without a word about the format, a refusal is one the app has no name for.
+        kind(400, "Some information is missing") shouldBe DictateApiException.Kind.UNKNOWN
+    }
+
     test("a model the provider switched off reads as retired, one the key may not use does not (#503)") {
         // The providers' own words, asked of the endpoints on 2026-12-02.
         val gemini = DictateApiException.fromHttp(
