@@ -1,0 +1,28 @@
+# The Rust half of libdictate_tinyasr.so (issue #549): TinyASR plus the thin layer in src/lib.rs.
+# Built by build-android.sh, which puts the pinned TinyASR sources into build/src. No other dependency,
+# so nothing is ever fetched from crates.io.
+[package]
+name = "dictate-tinyasr"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "dictate_tinyasr"
+crate-type = ["staticlib", "rlib"]
+
+[[bin]]
+name = "tinyasr-check"
+path = "src/check.rs"
+
+[dependencies]
+tinyasr = { path = "build/src" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+# TinyASR itself builds with "abort". Here a failed check in it must come back as an error: an abort would
+# take the keyboard down with it.
+panic = "unwind"
