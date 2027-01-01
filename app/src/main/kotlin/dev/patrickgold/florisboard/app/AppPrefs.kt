@@ -603,6 +603,12 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "dictate__floating_button_snap_to_edge",
             default = true,
         )
+        // Whether the button sits on the top edge of the open keyboard and moves with it, instead of keeping
+        // its place on the screen (issue #541). Without a keyboard it is back at that place.
+        val floatingButtonDockToKeyboard = boolean(
+            key = "dictate__floating_button_dock_to_keyboard",
+            default = false,
+        )
         // Accent color of the floating button (idle/transcribing visuals). Defaults to the Dictate light blue.
         val floatingButtonColor = custom(
             key = "dictate__floating_button_color",

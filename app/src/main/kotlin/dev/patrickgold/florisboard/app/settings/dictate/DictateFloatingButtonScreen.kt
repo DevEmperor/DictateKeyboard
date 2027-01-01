@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.PinDrop
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.PhotoSizeSelectSmall
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.VerticalAlignBottom
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -296,6 +297,15 @@ fun DictateFloatingButtonScreen() = FlorisScreen {
                 title = stringRes(R.string.dictate__floating_button_snap_title),
                 summaryOn = stringRes(R.string.dictate__floating_button_snap_summary_on),
                 summaryOff = stringRes(R.string.dictate__floating_button_snap_summary_off),
+            )
+
+            SwitchPreference(
+                prefs.dictate.floatingButtonDockToKeyboard,
+                icon = Icons.Default.VerticalAlignBottom,
+                modifier = Modifier.settingsSearchAnchor("dictate__floating_button_dock_title"),
+                title = stringRes(R.string.dictate__floating_button_dock_title),
+                summaryOn = stringRes(R.string.dictate__floating_button_dock_summary_on),
+                summaryOff = stringRes(R.string.dictate__floating_button_dock_summary_off),
             )
 
             ColorPickerPreference(

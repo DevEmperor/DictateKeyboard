@@ -23,6 +23,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.content.res.Configuration
+import android.graphics.Rect
+import android.graphics.Region
+import android.graphics.RegionIterator
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
@@ -125,6 +128,21 @@ class DictateAccessibilityService : AccessibilityService() {
     }
 
     /**
+     * Whether an event that means nothing to the focus may still mean something to a button docked to the keyboard
+     * (#541): the keyboard has moved or changed its height, or any window has come or gone.
+     *
+     * Our own windows moving is most of what arrives here and is left out by its window id, without asking for the
+     * list of windows.
+     */
+    private fun mayConcernDocking(event: AccessibilityEvent): Boolean {
+        if (!prefs.dictate.floatingButtonDockToKeyboard.get()) return false
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return true
+        val changes = event.windowChanges
+        val comesOrGoes = AccessibilityEvent.WINDOWS_CHANGE_ADDED or AccessibilityEvent.WINDOWS_CHANGE_REMOVED
+        return event.windowId == keyboardWindowId || changes == 0 || (changes and comesOrGoes) != 0
+    }
+
+    /**
      * The package named by the last window-state change, kept only as [currentAppPackage]'s fallback.
      *
      * A field rather than a parameter because the read can also come from the debounced runnable, which
@@ -195,7 +213,16 @@ class DictateAccessibilityService : AccessibilityService() {
             // Only when the change could have moved the focus — see [windowsChangedMayMoveFocus] for the
             // burst that made the distinction necessary.
             AccessibilityEvent.TYPE_WINDOWS_CHANGED -> {
-                if (windowsChangedMayMoveFocus(event)) updateEditableFocusImmediately()
+                if (windowsChangedMayMoveFocus(event)) {
+                    updateEditableFocusImmediately()
+                } else if (mayConcernDocking(event)) {
+                    val keyboard = keyboardWindow()
+                    if ((keyboard != null) != _imeVisible.value) {
+                        updateEditableFocusImmediately() // it came or went while our own windows were changing
+                    } else {
+                        updateKeyboardOutline(keyboard)
+                    }
+                }
             }
             // Same handling, but this is the one event that names the app it came from even when that
             // app's nodes are out of reach — which is what [currentAppPackage] falls back on (#392).
@@ -284,14 +311,48 @@ class DictateAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Whether a soft keyboard (any IME) is currently shown on screen. This is the most reliable proxy for
-     * "a keyboard would normally be extended here", independent of whether the focused field reports itself
-     * as editable, so the bubble appears in the same situations a keyboard does. Requires
+     * The window of the soft keyboard (any IME) on screen, or null when none is shown. This is the most reliable
+     * proxy for "a keyboard would normally be extended here", independent of whether the focused field reports
+     * itself as editable, so the bubble appears in the same situations a keyboard does. Requires
      * `flagRetrieveInteractiveWindows`, which the service config sets.
+     *
+     * The largest one, should the keyboard have opened a second window.
      */
-    private fun isImeWindowShown(): Boolean = runCatching {
-        windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
-    }.getOrDefault(false)
+    private fun keyboardWindow(): AccessibilityWindowInfo? = runCatching {
+        windows.filter { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+            .maxByOrNull { it.outline().area }
+    }.getOrNull()
+
+    /** What the window takes touches in: part by part where Android tells, or else all of it in one rectangle. */
+    private fun AccessibilityWindowInfo.outline(): KeyboardOutline {
+        val rect = Rect()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val rects = RegionIterator(Region().also { getRegionInScreen(it) })
+            val parts = generateSequence { if (rects.next(rect)) rect.toOutline() else null }.toList()
+            KeyboardOutline.of(parts)?.let { return it }
+        }
+        getBoundsInScreen(rect)
+        return rect.toOutline()
+    }
+
+    private fun Rect.toOutline() = KeyboardOutline(left, top, right, bottom)
+
+    /** The window [keyboardOutline] was read from, so that its next move can be told from any other window's. */
+    private var keyboardWindowId = -1
+
+    /** Looks at the keyboard again, for when the user has just switched the docking on or off. */
+    fun updateKeyboardOutline() = updateKeyboardOutline(keyboardWindow())
+
+    /** Only measured for a button that is to be docked; for any other there is no outline. */
+    private fun updateKeyboardOutline(shown: AccessibilityWindowInfo?) {
+        val window = shown?.takeIf { prefs.dictate.floatingButtonDockToKeyboard.get() }
+        keyboardWindowId = window?.id ?: -1
+        val outline = window?.outline()
+        if (_keyboardOutline.value != outline) {
+            _keyboardOutline.value = outline
+            flogDebug { "keyboard outline = $outline" }
+        }
+    }
 
     /**
      * Starts listening for the display turning off and on. Both actions are sent to runtime-registered
@@ -373,7 +434,10 @@ class DictateAccessibilityService : AccessibilityService() {
         // the user wants the button only with a keyboard up (#439), a field alone cannot bring it, so the
         // app's tree is not fetched to find one — the bubble controller applies the same rule over its flows,
         // which is what reacts to the setting itself; this one only spares the node fetch.
-        val imeShown = isImeWindowShown()
+        val keyboard = keyboardWindow()
+        // Before the flows that bring the button up, so that it comes up in the right place (#541).
+        updateKeyboardOutline(keyboard)
+        val imeShown = keyboard != null
         val keyboardRequired = prefs.dictate.floatingButtonShowWhen.get().keyboardRequired
         val focused = !blocked && (imeShown || (!keyboardRequired && focusedEditableNode() != null))
         if (_editableFocused.value != focused) {
@@ -1398,6 +1462,7 @@ class DictateAccessibilityService : AccessibilityService() {
             _editableFocused.value = false
             _dictateKeyboardActive.value = false
             _imeVisible.value = false
+            _keyboardOutline.value = null
             bubble?.destroy()
             bubble = null
             mainHandler.removeCallbacksAndMessages(null)
@@ -1662,6 +1727,11 @@ class DictateAccessibilityService : AccessibilityService() {
 
         /** Whether a soft-keyboard (IME) window is currently shown on screen. */
         val imeVisible: StateFlow<Boolean> = _imeVisible.asStateFlow()
+
+        private val _keyboardOutline = MutableStateFlow<KeyboardOutline?>(null)
+
+        /** Where that keyboard is on the display, for the button docked to it (#541); null without either. */
+        val keyboardOutline: StateFlow<KeyboardOutline?> = _keyboardOutline.asStateFlow()
 
         private val _foregroundPackage = MutableStateFlow<String?>(null)
 

@@ -71,12 +71,17 @@ fun bubbleXFromWall(x: Int, width: Int, screenWidth: Int, onRight: Boolean): Int
  * @property xFraction Position along the horizontal travel, 0 at the left edge and 1 at the right. Only
  *  consulted when snap-to-edge is off and the bubble may be dropped anywhere.
  * @property yFraction Position along the vertical travel, 0 at the top and 1 at the bottom.
+ * @property aboveKeyboardDp How far above the keyboard's top edge the bubble's centre is while it is docked to one
+ *  (issue #541), and negative below it. Kept beside [yFraction] and not in its place: without a keyboard the bubble
+ *  is back at the height it had before. A length after all, and in dp, because it is measured from the keyboard and
+ *  not from the screen.
  */
 @Serializable
 data class BubbleAnchor(
     val edge: BubbleEdge,
     val xFraction: Float,
     val yFraction: Float,
+    val aboveKeyboardDp: Float = 0f,
 ) {
     /**
      * The horizontal pixel position on a screen whose free travel is [maxX], keeping [margin] to the edge
@@ -97,6 +102,36 @@ data class BubbleAnchor(
     /** The vertical pixel position on a screen whose free travel is [maxY]. */
     fun toY(maxY: Int): Int {
         return (yFraction * maxY).roundToInt().coerceIn(0, maxY.coerceAtLeast(0))
+    }
+
+    /** The vertical pixel position while docked to [dock]. */
+    fun toDockedY(dock: BubbleDock): Int {
+        return (dock.level - (aboveKeyboardDp * dock.density).roundToInt()).coerceIn(0, dock.floor)
+    }
+
+    /** This anchor after the bubble was put at [x], [y] by hand; see [capture]. */
+    fun moved(x: Int, y: Int, maxX: Int, maxY: Int): BubbleAnchor {
+        return capture(x, y, maxX, maxY).copy(aboveKeyboardDp = aboveKeyboardDp)
+    }
+
+    /**
+     * This anchor after the docked bubble was put at [x], [y] by hand.
+     *
+     * A height this anchor itself leads to is no news and leaves the distance alone. It may have been cut off at the
+     * top of the screen, and reading that back would shorten the distance on every other screen too. Nor does a
+     * keyboard no wider than the bubble say anything about the side: there is only one place on it.
+     */
+    fun captureDocked(x: Int, y: Int, dock: BubbleDock): BubbleAnchor {
+        val sideways = if (dock.travel > 0) capture(x - dock.left, 0, dock.travel, 0) else this
+        return copy(
+            edge = sideways.edge,
+            xFraction = sideways.xFraction,
+            aboveKeyboardDp = if (y == toDockedY(dock)) {
+                aboveKeyboardDp
+            } else {
+                (dock.level - y) / dock.density
+            },
+        )
     }
 
     companion object {

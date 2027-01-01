@@ -1398,6 +1398,9 @@
     <string name="dictate__floating_button_snap_summary_off">Кнопка остаётся там, где вы её отпустите.</string>
     <string name="dictate__floating_button_snap_summary_on">После перетаскивания кнопка прилипает к ближайшему краю.</string>
     <string name="dictate__floating_button_snap_title">Прилипать к краю</string>
+    <string name="dictate__floating_button_dock_title">Закрепить у клавиатуры</string>
+    <string name="dictate__floating_button_dock_summary_on">Кнопка сидит на краю клавиатуры. Её можно сдвинуть выше или ниже.</string>
+    <string name="dictate__floating_button_dock_summary_off">Когда открывается клавиатура, кнопка остаётся на своём месте.</string>
     <string name="dictate__interrupted_recording">Прервано ({time})</string>
     <string name="dictate__transcription_stopped">Остановлено, запись сохранена</string>
     <string name="dictate__transcription_stopped_in_history">Остановлено, запись в Истории</string>
