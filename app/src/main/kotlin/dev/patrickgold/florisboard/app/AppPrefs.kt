@@ -761,6 +761,12 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "dictate__smart_turn_enabled",
             default = false,
         )
+        // End a recording by itself after this many seconds without speech (issue #541), 0 = never. Keyboard and
+        // floating button, also in real-time; not in long-form, where a pause ends a part and not the dictation.
+        val stopAfterPauseSeconds = int(
+            key = "dictate__stop_after_pause_seconds",
+            default = 0,
+        )
         // Speed of the typewriter animation when instantOutput is off (1 = slow … 10 = fast).
         val outputSpeed = int(
             key = "dictate__output_speed",

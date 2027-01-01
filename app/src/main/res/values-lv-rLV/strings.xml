@@ -1606,6 +1606,8 @@
     <string name="dictate__longform_mode_off_summary">Transkribēt vienu reizi beigās (noklusējums).</string>
     <string name="dictate__longform_mode_manual">Nākamais segments</string>
     <string name="dictate__longform_mode_manual_summary">Sūti katru daļu ar pogu „Nākamais segments“ ierakstīšanas laikā.</string>
+    <string name="dictate__stop_after_pause_title">Apturēt pēc pauzes</string>
+    <string name="dictate__stop_after_pause_not_longform">{seconds} s, bet ne garajā diktēšanā</string>
     <string name="dictate__providers_field_realtime_model">Reāllaika modelis</string>
     <string name="dictate__providers_custom_realtime">Straumēšana reāllaikā</string>
     <string name="dictate__providers_custom_realtime_summary">Šis serveris izmanto OpenAI realtime protokolu vietnē /v1/realtime</string>

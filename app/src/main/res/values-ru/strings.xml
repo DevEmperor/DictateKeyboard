@@ -1667,6 +1667,8 @@
     <string name="dictate__longform_mode_off_summary">Транскрибировать один раз в конце (по умолчанию).</string>
     <string name="dictate__longform_mode_manual">Следующий сегмент</string>
     <string name="dictate__longform_mode_manual_summary">Отправляйте каждую часть кнопкой «Следующий сегмент» во время записи.</string>
+    <string name="dictate__stop_after_pause_title">Стоп после паузы</string>
+    <string name="dictate__stop_after_pause_not_longform">{seconds} с, но не в длинной диктовке</string>
     <string name="dictate__providers_field_realtime_model">Модель реального времени</string>
     <string name="dictate__providers_custom_realtime">Передача в реальном времени</string>
     <string name="dictate__providers_custom_realtime_summary">Этот сервер поддерживает протокол OpenAI realtime по адресу /v1/realtime</string>

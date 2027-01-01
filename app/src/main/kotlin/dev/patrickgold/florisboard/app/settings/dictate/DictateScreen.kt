@@ -60,6 +60,7 @@ import androidx.compose.material.icons.filled.ModelTraining
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Spellcheck
+import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material.icons.filled.ViewAgenda
@@ -423,6 +424,24 @@ fun DictateRecordingScreen() = FlorisScreen {
                     onDismiss = { showLongformDialog = false },
                 )
             }
+            DialogSliderPreference(
+                prefs.dictate.stopAfterPauseSeconds,
+                icon = Icons.Default.StopCircle,
+                modifier = Modifier.settingsSearchAnchor("dictate__stop_after_pause_title"),
+                title = stringRes(R.string.dictate__stop_after_pause_title),
+                valueLabel = { stopAfterPauseLabel(it) },
+                // In long-form a pause ends a part, if anything, and never the dictation.
+                summary = {
+                    if (it > 0 && longformMode.isEnabled) {
+                        stringRes(R.string.dictate__stop_after_pause_not_longform, "seconds" to it)
+                    } else {
+                        stopAfterPauseLabel(it)
+                    }
+                },
+                min = 0,
+                max = 5,
+                stepIncrement = 1,
+            )
         }
 
         PreferenceGroup(title = stringRes(R.string.dictate__recording_group_mic)) {
@@ -743,6 +762,11 @@ private fun longformModeSummary(mode: DictateLongformMode, seconds: Int): String
     DictateLongformMode.AUTO -> stringRes(R.string.dictate__longform_autosplit_title) + " · " +
         stringRes(R.string.dictate__longform_autosplit_value, "seconds" to "$seconds")
 }
+
+@Composable
+private fun stopAfterPauseLabel(seconds: Int): String =
+    if (seconds <= 0) stringRes(R.string.dictate__longform_mode_off)
+    else stringRes(R.string.dictate__longform_autosplit_value, "seconds" to seconds)
 
 /** The single dialog holding all long-form settings: the mode, plus the pause length when auto (#170). */
 @Composable

@@ -18,6 +18,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.graphics.Canvas
+import android.graphics.ColorFilter
 import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.Point
@@ -25,6 +26,7 @@ import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -81,6 +83,8 @@ import dev.patrickgold.florisboard.dictate.data.prompts.snippetBody
 import dev.patrickgold.florisboard.dictate.ui.AudioReactiveCloudOrbView
 import dev.patrickgold.florisboard.dictate.ui.DictateAuroraOrbView
 import dev.patrickgold.florisboard.dictate.ui.DictateLatticeSphereView
+import dev.patrickgold.florisboard.dictate.ui.STOP_RING_STEP_MS
+import dev.patrickgold.florisboard.dictate.ui.StopRing
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -347,6 +351,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         scope.launch {
             DictateAccessibilityService.foregroundPackage.collect { pkg -> onForegroundPackageChanged(pkg) }
         }
+        scope.launch { DictateController.stopCountdown.collect { showStopCountdown(it) } }
         scope.launch { DictateController.micSwitched.collect { route -> onMicSwitched(route) } }
         // A handover to another route mid-recording (#411) changes the icon, or takes the button away.
         scope.launch { DictateController.micRoute.collect { refreshMicSwitch() } }
@@ -1570,6 +1575,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         // is measured, or its first frame is the unmirrored one. Pushed straight at the skin rather than
         // through [setSide], which would find the side unchanged and tell a skin that no longer exists.
         newSkin.onAnchorSideChanged(sideIsRight)
+        newSkin.root.foreground = StopRingDrawable(newSkin)
         // The window the finger meets: a transparent view sized to the shape the user sees. The visuals
         // live in a window of their own — see [positionVisual] for why.
         val root = View(context)
@@ -2238,6 +2244,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
     }
 
     private fun pressMic() {
+        if (DictateController.hasJustStoppedItself()) return
         val current = DictateController.state.value
         // Recovery (#160): if the previous floating-button dictation failed but its recording was kept
         // (e.g. a flaky signal dropped the upload), a tap re-sends that audio instead of starting a new
@@ -2529,6 +2536,9 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
          */
         val visualInset: Int get() = 0
 
+        /** The same margin up to the filled part of that shape, which is the ground the [StopRing] is drawn on. */
+        val fillInset: Int get() = visualInset
+
         /**
          * Fill for the round cancel/undo buttons beside the bubble, and the colour of the glyph on it.
          *
@@ -2552,6 +2562,51 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
         fun showFlash(kind: FlashKind)
         fun onRecordingTick(level: Float, elapsedMs: Long)
         fun destroy()
+    }
+
+    // --- Stop after a pause ----------------------------------------------------------------------
+
+    /** The [StopRing] over whichever design is on (#541), inside the edge of the shape the canvas holds. */
+    private inner class StopRingDrawable(private val skin: BubbleSkin) : Drawable() {
+        private val ring = StopRing()
+        private val shape = RectF()
+        private val ringColor = skin.sideButtonForeground ?: color(R.color.dictate_overlay_icon)
+
+        var progress = 0f
+            set(value) {
+                field = value
+                invalidateSelf()
+            }
+
+        override fun draw(canvas: Canvas) {
+            // The shape lies at the wall's end of the room it can grow into, see [positionVisual].
+            val left = if (sideIsRight) bounds.right - skin.canvasOverhang - skin.shapeWidth else skin.canvasOverhang
+            shape.set(left.toFloat(), 0f, (left + skin.shapeWidth).toFloat(), skin.shapeHeight.toFloat())
+            shape.inset(skin.fillInset.toFloat(), skin.fillInset.toFloat())
+            ring.draw(canvas, shape, shape.height() / 2f, sdpf(1.5f), sdpf(2.5f), ringColor, progress)
+        }
+
+        override fun setAlpha(alpha: Int) {}
+        override fun setColorFilter(colorFilter: ColorFilter?) {}
+        @Deprecated("Deprecated in Java")
+        override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+    }
+
+    private var stopRingAnim: ValueAnimator? = null
+
+    private fun showStopCountdown(progress: Float) {
+        stopRingAnim?.cancel()
+        val ring = skin?.root?.foreground as? StopRingDrawable ?: return
+        if (progress <= ring.progress) {
+            ring.progress = progress
+            return
+        }
+        stopRingAnim = ValueAnimator.ofFloat(ring.progress, progress).apply {
+            duration = STOP_RING_STEP_MS.toLong()
+            interpolator = LinearInterpolator()
+            addUpdateListener { ring.progress = it.animatedValue as Float }
+            start()
+        }
     }
 
     // --- Waveform --------------------------------------------------------------------------------
@@ -2605,6 +2660,7 @@ class DictateBubbleController(private val service: DictateAccessibilityService) 
 
         /** The ring spans 50dp of the 64dp window; the rest is room for its glow. */
         override val visualInset: Int = (viewSize - sdp(50)) / 2
+        override val fillInset: Int = (viewSize - coreSize) / 2
 
         private val ring = RingView(context)
         private val core = View(context).apply {

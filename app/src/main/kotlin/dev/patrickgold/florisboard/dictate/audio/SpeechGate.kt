@@ -285,7 +285,10 @@ object SpeechGate {
     /** Below this much removed silence, trimming isn't worth the re-encode (issue #232). */
     private const val MIN_TRIM_MS = 500
 
-    private fun createVad(model: File): Vad? = runCatching {
+    /** A detector of its own for a running recording, which the caller releases; null if there is none to be had. */
+    internal fun createVad(context: Context, threads: Int): Vad? = ensureVadModel(context)?.let { createVad(it, threads) }
+
+    private fun createVad(model: File, threads: Int = 2): Vad? = runCatching {
         Vad(
             config = VadModelConfig().apply {
                 sileroVadModelConfig = SileroVadModelConfig(
@@ -297,7 +300,7 @@ object SpeechGate {
                     maxSpeechDuration = 20f,
                 )
                 sampleRate = AudioDecode.TARGET_SAMPLE_RATE
-                numThreads = 2
+                numThreads = threads
             },
         )
     }.getOrNull()

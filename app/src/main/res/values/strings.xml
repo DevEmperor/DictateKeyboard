@@ -2502,6 +2502,8 @@
     <string name="dictate__longform_mode_off_summary" comment="Summary for the off long-form mode">Transcribe once at the end (default).</string>
     <string name="dictate__longform_mode_manual" comment="Long-form mode: manual Next button only">Next button</string>
     <string name="dictate__longform_mode_manual_summary" comment="Summary for the manual long-form mode">Send each part with the Next button while recording.</string>
+    <string name="dictate__stop_after_pause_title" comment="Setting: end a recording by itself once the speaker has been silent for a while. Its value is Off or a number of seconds">Stop after a pause</string>
+    <string name="dictate__stop_after_pause_not_longform" comment="Value of the setting Stop after a pause while long-form dictation is switched on, where it does not apply. {seconds} is 1 to 5">{seconds} s, but not in long-form dictation</string>
     <string name="dictate__instant_recording_title" comment="Setting: start recording when the keyboard opens">Instant recording</string>
     <string name="dictate__instant_recording_summary" comment="Summary for the instant recording setting">Start recording automatically when the keyboard opens</string>
     <string name="dictate__instant_recording_mode_off" comment="Instant recording: the feature is switched off">Off</string>

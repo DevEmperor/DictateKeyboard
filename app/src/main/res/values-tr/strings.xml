@@ -1637,6 +1637,8 @@
     <string name="dictate__longform_mode_off_summary">Sonunda bir kez yazıya dök (varsayılan).</string>
     <string name="dictate__longform_mode_manual">Sonraki bölüm</string>
     <string name="dictate__longform_mode_manual_summary">Kayıt sırasında her bölümü “Sonraki bölüm” düğmesiyle gönderin.</string>
+    <string name="dictate__stop_after_pause_title">Duraklamada durdur</string>
+    <string name="dictate__stop_after_pause_not_longform">{seconds} sn, ancak uzun diktede değil</string>
     <string name="dictate__providers_field_realtime_model">Gerçek zamanlı model</string>
     <string name="dictate__providers_custom_realtime">Gerçek zamanlı akış</string>
     <string name="dictate__providers_custom_realtime_summary">Bu sunucu /v1/realtime adresinde OpenAI realtime protokolünü kullanır</string>

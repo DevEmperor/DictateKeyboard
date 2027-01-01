@@ -1778,6 +1778,8 @@
     <string name="dictate__longform_mode_off_summary">Am Ende einmal transkribieren (Standard).</string>
     <string name="dictate__longform_mode_manual">Nächster Abschnitt</string>
     <string name="dictate__longform_mode_manual_summary">Sende jeden Teil während der Aufnahme mit „Nächster Abschnitt“.</string>
+    <string name="dictate__stop_after_pause_title">Stopp bei Stille</string>
+    <string name="dictate__stop_after_pause_not_longform">{seconds} s, aber nicht im Langform-Diktat</string>
     <string name="dictate__providers_field_realtime_model">Echtzeit-Modell</string>
     <string name="dictate__providers_custom_realtime">Echtzeit-Streaming</string>
     <string name="dictate__providers_custom_realtime_summary">Dieser Server spricht das OpenAI-Realtime-Protokoll unter /v1/realtime</string>

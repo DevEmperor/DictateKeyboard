@@ -1564,6 +1564,8 @@
     <string name="dictate__longform_mode_off_summary">Eén keer transcriberen aan het einde (standaard).</string>
     <string name="dictate__longform_mode_manual">Volgend segment</string>
     <string name="dictate__longform_mode_manual_summary">Verstuur elk deel met “Volgend segment” tijdens het opnemen.</string>
+    <string name="dictate__stop_after_pause_title">Stoppen na pauze</string>
+    <string name="dictate__stop_after_pause_not_longform">{seconds} s, maar niet bij lange dictaten</string>
     <string name="dictate__providers_field_realtime_model">Realtimemodel</string>
     <string name="dictate__providers_custom_realtime">Realtime streamen</string>
     <string name="dictate__providers_custom_realtime_summary">Deze server spreekt het OpenAI-realtimeprotocol op /v1/realtime</string>

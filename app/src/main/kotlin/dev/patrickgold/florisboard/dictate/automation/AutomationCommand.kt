@@ -66,7 +66,8 @@ object AutomationRoute {
      * [voiceInput] is another app's voice input in progress, which ends itself and belongs to that app. [buttonReady]
      * is the floating button switched on with its service running, [allowedInApp] its app visibility for the app in
      * front, and [awake] the screen being on and unlocked. The last one is about starting alone: a recording that
-     * exists must always be possible to end.
+     * exists must always be possible to end. [justStopped] is a recording that a pause has ended this very moment
+     * (#541), which the toggle was still meant for.
      */
     fun of(
         command: AutomationCommand,
@@ -76,8 +77,10 @@ object AutomationRoute {
         buttonReady: Boolean,
         allowedInApp: Boolean,
         awake: Boolean,
+        justStopped: Boolean,
     ): Step {
         if (voiceInput) return Step.NOTHING
+        if (justStopped && command == AutomationCommand.TOGGLE) return Step.NOTHING
         return when (dictation) {
             Dictation.NONE -> when {
                 command != AutomationCommand.TOGGLE && command != AutomationCommand.START -> Step.NOTHING

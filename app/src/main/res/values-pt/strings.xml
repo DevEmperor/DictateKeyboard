@@ -1636,6 +1636,8 @@
     <string name="dictate__longform_mode_off_summary">Transcrever uma vez no fim (predefinição).</string>
     <string name="dictate__longform_mode_manual">Segmento seguinte</string>
     <string name="dictate__longform_mode_manual_summary">Envie cada parte com “Segmento seguinte” durante a gravação.</string>
+    <string name="dictate__stop_after_pause_title">Parar após pausa</string>
+    <string name="dictate__stop_after_pause_not_longform">{seconds} s, mas não no ditado longo</string>
     <string name="dictate__providers_field_realtime_model">Modelo em tempo real</string>
     <string name="dictate__providers_custom_realtime">Transmissão em tempo real</string>
     <string name="dictate__providers_custom_realtime_summary">Este servidor usa o protocolo realtime da OpenAI em /v1/realtime</string>

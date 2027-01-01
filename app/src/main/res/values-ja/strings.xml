@@ -1588,6 +1588,8 @@
     <string name="dictate__longform_mode_off_summary">最後に一度だけ文字起こしします（デフォルト）。</string>
     <string name="dictate__longform_mode_manual">次のセグメント</string>
     <string name="dictate__longform_mode_manual_summary">録音中に「次のセグメント」で各部分を送信します。</string>
+    <string name="dictate__stop_after_pause_title">話が途切れたら停止</string>
+    <string name="dictate__stop_after_pause_not_longform">{seconds} 秒（長文ディクテーションを除く）</string>
     <string name="dictate__providers_field_realtime_model">リアルタイムモデル</string>
     <string name="dictate__providers_custom_realtime">リアルタイム ストリーミング</string>
     <string name="dictate__providers_custom_realtime_summary">このサーバーは /v1/realtime で OpenAI のリアルタイム プロトコルに対応しています</string>

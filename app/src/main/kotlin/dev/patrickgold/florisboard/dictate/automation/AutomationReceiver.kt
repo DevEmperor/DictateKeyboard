@@ -92,6 +92,7 @@ class AutomationReceiver : BroadcastReceiver() {
             ),
             awake = context.systemService(PowerManager::class).isInteractive &&
                 !context.systemService(KeyguardManager::class).isKeyguardLocked,
+            justStopped = DictateController.hasJustStoppedItself(),
         )
         flogDebug { "automation command $command while $dictation: $step" }
         when (step) {

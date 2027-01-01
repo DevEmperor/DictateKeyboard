@@ -2492,6 +2492,8 @@
     <string name="dictate__longform_mode_off_summary" comment="Summary for the off long-form mode">結束後一次完成轉錄（預設）。</string>
     <string name="dictate__longform_mode_manual" comment="Long-form mode: manual Next button only">「下一段」按鈕</string>
     <string name="dictate__longform_mode_manual_summary" comment="Summary for the manual long-form mode">錄音期間透過「下一段」按鈕手動分段送出。</string>
+    <string name="dictate__stop_after_pause_title" comment="Setting: end a recording by itself once the speaker has been silent for a while. Its value is Off or a number of seconds">停頓後自動停止</string>
+    <string name="dictate__stop_after_pause_not_longform" comment="Value of the setting Stop after a pause while long-form dictation is switched on, where it does not apply. {seconds} is 1 to 5">{seconds} 秒，長篇語音輸入除外</string>
     <string name="dictate__instant_recording_title" comment="Setting: start recording when the keyboard opens">開啟即錄音</string>
     <string name="dictate__instant_recording_summary" comment="Summary for the instant recording setting">鍵盤開啟時自動開始錄音</string>
     <string name="dictate__instant_recording_mode_off" comment="Instant recording: the feature is switched off">關閉</string>

@@ -45,6 +45,7 @@ import dev.patrickgold.florisboard.dictate.audio.AudioEncode
 import dev.patrickgold.florisboard.dictate.audio.AudioSpeedUp
 import dev.patrickgold.florisboard.dictate.audio.BluetoothMicRouter
 import dev.patrickgold.florisboard.dictate.audio.LiveSpeechSplitter
+import dev.patrickgold.florisboard.dictate.audio.PauseListener
 import dev.patrickgold.florisboard.dictate.audio.MicRoute
 import dev.patrickgold.florisboard.dictate.audio.MicSwap
 import dev.patrickgold.florisboard.dictate.audio.SmartTurnModel
@@ -519,6 +520,19 @@ object DictateController {
     /** Whether that pending release sends the recording, or drops it as too short to be a dictation (#422). */
     @Volatile private var pttStopSends = true
 
+    /** Ends the running recording after a pause (issue #541), or null when nothing but the user does. */
+    private var pauseListener: PauseListener? = null
+
+    private val _stopCountdown = MutableStateFlow(0f)
+    /** How far a stop after a pause has come, 0..1: the microphone shows it, and talking on takes it back. */
+    val stopCountdown: StateFlow<Float> = _stopCountdown.asStateFlow()
+
+    /** True while a menu of the recording is open: whoever is choosing something is not done yet. */
+    @Volatile var recordingMenuOpen = false
+
+    /** When a pause last ended a recording, as [SystemClock.elapsedRealtime]. */
+    private var endedByPauseAtMs = 0L
+
     private val _audioLevel = MutableStateFlow(0f)
     /**
      * Shared, noise-gated microphone level for lightweight recording visuals. Sampling once here keeps
@@ -887,6 +901,9 @@ object DictateController {
      */
     private const val HELD_STOP_MATCH_CHARS = 64
 
+    /** How long after a stop by itself a tap still counts as meant for the recording; see [hasJustStoppedItself]. */
+    private const val STOPPED_ITSELF_GRACE_MS = 800L
+
     /** How long the key shows a lock after latching, before dissolving into its ordinary icon. */
     private const val PUSH_TO_TALK_LOCK_FLASH_MS = 750L
 
@@ -917,7 +934,7 @@ object DictateController {
         endDiscard()
         // Idempotent: the gesture layer can be torn down and restarted mid-press (a recomposition with a
         // new pointerInput key), and re-entering here would otherwise start a second recording.
-        if (_pushToTalkPhase.value.fingerDown || !canStartRecording()) return false
+        if (_pushToTalkPhase.value.fingerDown || !canStartRecording() || hasJustStoppedItself()) return false
         pttStopPending = false
         clearSlide()
         setPushToTalk(phase = PushToTalkPhase.PRESSED, lockFlash = false)
@@ -1097,6 +1114,7 @@ object DictateController {
      */
     fun onMicClick(context: Context, target: OutputTarget = OutputTarget.IME) {
         endDiscard()
+        if (hasJustStoppedItself()) return
         when (_state.value) {
             is UiState.Recording -> stopAndTranscribe(context)
             // Tapping the mic while transcribing or rewording aborts it (the button shows a stop icon,
@@ -1154,6 +1172,7 @@ object DictateController {
     fun togglePendingPrompt(prompt: PromptModel) {
         if (_state.value !is UiState.Recording && _state.value !is UiState.Transcribing) return
         if (!prompt.isPersisted()) return
+        restartPause()
         val current = _pendingPrompts.value
         _pendingPrompts.value = if (current.any { it.id == prompt.id }) {
             current.filterNot { it.id == prompt.id }
@@ -1166,6 +1185,7 @@ object DictateController {
     fun togglePause() {
         val current = _state.value as? UiState.Recording ?: return
         val rec = recorder ?: return
+        restartPause()
         if (current.paused) {
             rec.resume()
             _state.value = current.copy(startedAtMs = SystemClock.elapsedRealtime(), paused = false)
@@ -1186,6 +1206,7 @@ object DictateController {
         val currentCode = prefs.dictate.activeInputLanguage.get()
         val idx = selection.indexOfFirst { it.code == currentCode }
         val next = selection[(idx + 1) % selection.size] // idx == -1 (unknown) → starts at index 0
+        restartPause()
         scope.launch { prefs.dictate.activeInputLanguage.set(next.code) }
     }
 
@@ -1410,6 +1431,7 @@ object DictateController {
                 DictateLongformMode.MANUAL -> "split by hand"
                 DictateLongformMode.AUTO -> "split after ${prefs.dictate.longformAutoSplitSeconds.get()} s of silence"
             },
+            "Stops after a pause: " + prefs.dictate.stopAfterPauseSeconds.get().let { if (it > 0) "of $it s" else "no" },
             "Automatic formatting: " + if (prefs.dictate.autoFormattingEnabled.get()) "on" else "off",
             "Prompts applied by themselves: ${promptsDb(context.applicationContext).getAll().count { it.autoApply }}",
         )
@@ -2113,13 +2135,18 @@ object DictateController {
                         .also { it.start() }
                 } else null
                 // The mic PCM tap: the realtime session (batch mode), the VAD splitter (auto-split), or none.
-                val pcmSink: ((ByteArray, Int) -> Unit)? = when {
+                val sink: ((ByteArray, Int) -> Unit)? = when {
                     // Off the main thread: opening the stream builds an HTTP client and a WebSocket, and
                     // doing that inline stalled the UI thread long enough for Android to cancel the
                     // in-flight touch — which killed push-to-talk ~90 ms into a hold (#235).
                     !segmented -> withContext(Dispatchers.IO) { openRealtimeSession(appContext) }
                     segmentVad != null -> { val v = segmentVad!!; { pcm, len -> v.feed(pcm, len) } }
                     else -> null
+                }
+                val pause = listenForPause(appContext, segmented)
+                val pcmSink: ((ByteArray, Int) -> Unit)? = if (pause == null) sink else { pcm, len ->
+                    pause.feed(pcm, len)
+                    sink?.invoke(pcm, len)
                 }
                 routeSwaps = 0
                 // Nothing should be left here by now. If anything ever is, it is a microphone that nobody
@@ -2171,6 +2198,7 @@ object DictateController {
                 realtimeClosed = null
                 segmentVad?.release()
                 segmentVad = null
+                releasePauseListener()
                 _livePromptActive.value = false
                 cleanupAudioRouting()
                 // Cancelled by [cancelRecording] rather than failed: the user ended the start, and that is
@@ -2203,6 +2231,8 @@ object DictateController {
     private fun startAudioLevelSampling() {
         audioLevelJob?.cancel()
         val smoother = AudioLevelSmoother()
+        // This recording's own: the next one may already have begun when the loop below finds out that it is over.
+        val listener = pauseListener
         audioLevelJob = scope.launch {
             while (_state.value is UiState.Recording) {
                 val recording = _state.value as UiState.Recording
@@ -2216,7 +2246,69 @@ object DictateController {
             }
             _audioLevel.value = smoother.reset()
             _audioPeak.tryEmit(smoother.peak)
+            if (pauseListener === listener) releasePauseListener()
         }
+    }
+
+    /**
+     * Starts listening for the pause that ends this recording (issue #541), or returns null when nothing but the user
+     * is to end it. Not in long-form, where a pause ends a part and not the dictation, and not for another app's voice
+     * input, which has a rule of its own ([dev.patrickgold.florisboard.dictate.recognition.RecognitionSession]).
+     */
+    private fun listenForPause(appContext: Context, segmented: Boolean): PauseListener? {
+        releasePauseListener()
+        val seconds = prefs.dictate.stopAfterPauseSeconds.get()
+        if (seconds <= 0 || segmented || outputTarget == OutputTarget.RECOGNITION_SERVICE) return null
+        lateinit var listener: PauseListener
+        listener = PauseListener(
+            context = appContext,
+            pauseMs = seconds * 1000,
+            isHeld = ::isPauseHeld,
+            onCountdown = { progress ->
+                scope.launch {
+                    if (pauseListener === listener) _stopCountdown.value = if (isPauseHeld()) 0f else progress
+                }
+            },
+            onPause = { scope.launch { if (pauseListener === listener) stopAfterPause(appContext) } },
+        )
+        pauseListener = listener
+        return listener
+    }
+
+    /** Silence that means something else: a finger on the microphone, a paused recording, a menu being read. */
+    private fun isPauseHeld(): Boolean =
+        _pushToTalkPhase.value.fingerDown || recordingMenuOpen || (_state.value as? UiState.Recording)?.paused == true
+
+    private fun stopAfterPause(appContext: Context) {
+        if (_state.value !is UiState.Recording || discardingBar) return
+        // Held at the very last moment, after the listener had decided: the recording goes on, and is ended by hand.
+        if (isPauseHeld()) {
+            _stopCountdown.value = 0f
+            return
+        }
+        Log.i(LATENCY_LOG_TAG, "phase=pauseStop afterSeconds=${prefs.dictate.stopAfterPauseSeconds.get()}")
+        endedByPauseAtMs = SystemClock.elapsedRealtime()
+        stopAndTranscribe(appContext)
+    }
+
+    /**
+     * Whether a pause has ended a recording this very moment. A tap that arrives now was meant to do the same. Taken
+     * at its word it would be a tap on the stop button of the transcription, and throw away what was just said.
+     */
+    fun hasJustStoppedItself(): Boolean =
+        endedByPauseAtMs != 0L && SystemClock.elapsedRealtime() - endedByPauseAtMs < STOPPED_ITSELF_GRACE_MS
+
+    private fun releasePauseListener() {
+        pauseListener?.release()
+        pauseListener = null
+        recordingMenuOpen = false
+        _stopCountdown.value = 0f
+    }
+
+    /** The user did something with the running recording, so the pause begins anew. */
+    private fun restartPause() {
+        pauseListener?.restart()
+        _stopCountdown.value = 0f
     }
 
     /**

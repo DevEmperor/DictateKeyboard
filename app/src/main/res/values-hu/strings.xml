@@ -1653,6 +1653,8 @@
     <string name="dictate__longform_mode_off_summary">Átírás egyszer a végén (alapértelmezett).</string>
     <string name="dictate__longform_mode_manual">Következő szegmens</string>
     <string name="dictate__longform_mode_manual_summary">Felvétel közben küldj el minden részt a „Következő szegmens” gombbal.</string>
+    <string name="dictate__stop_after_pause_title">Leállítás szünetnél</string>
+    <string name="dictate__stop_after_pause_not_longform">{seconds} mp, de hosszú diktálásnál nem</string>
     <string name="dictate__providers_field_realtime_model">Valós idejű modell</string>
     <string name="dictate__providers_custom_realtime">Valós idejű streamelés</string>
     <string name="dictate__providers_custom_realtime_summary">Ez a kiszolgáló az OpenAI realtime protokollt használja a /v1/realtime végponton</string>

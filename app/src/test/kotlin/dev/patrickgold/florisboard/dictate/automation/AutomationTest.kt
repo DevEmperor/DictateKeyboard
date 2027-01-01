@@ -38,7 +38,10 @@ class AutomationTest {
         buttonReady: Boolean = true,
         allowedInApp: Boolean = true,
         awake: Boolean = true,
-    ) = AutomationRoute.of(command, dictation, voiceInput, keyboardShown, buttonReady, allowedInApp, awake)
+        justStopped: Boolean = false,
+    ) = AutomationRoute.of(
+        command, dictation, voiceInput, keyboardShown, buttonReady, allowedInApp, awake, justStopped,
+    )
 
     // --- Keys ------------------------------------------------------------------------------------
 
@@ -158,6 +161,13 @@ class AutomationTest {
     fun `while a dictation is being sent the toggle is the stop button it is on the screen`() {
         assertEquals(Step.CANCEL, step(TOGGLE, Dictation.SENDING))
         assertEquals(Step.CANCEL, step(CANCEL, Dictation.SENDING))
+    }
+
+    @Test
+    fun `a toggle that comes a moment after a pause has ended the recording was meant for the recording`() {
+        for (dictation in Dictation.entries) assertEquals(Step.NOTHING, step(TOGGLE, dictation, justStopped = true))
+        assertEquals(Step.CANCEL, step(CANCEL, Dictation.SENDING, justStopped = true))
+        assertEquals(Step.BUTTON, step(START, justStopped = true))
     }
 
     @Test

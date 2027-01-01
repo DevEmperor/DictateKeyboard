@@ -676,6 +676,7 @@ private fun LanguageChip() {
     val selection = remember(selectionRaw) { DictateLanguages.parseSelection(selectionRaw) }
     val active = remember(activeCode) { DictateLanguages.of(activeCode) }
     var menuOpen by remember { mutableStateOf(false) }
+    HoldPauseWhile(menuOpen)
 
     // Use the same SnyggIconButton as the cancel/pause buttons so the press ripple and footprint
     // are identical; the dropdown is anchored to the wrapping box.

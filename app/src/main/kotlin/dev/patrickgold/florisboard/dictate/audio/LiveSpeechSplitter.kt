@@ -65,15 +65,7 @@ class LiveSpeechSplitter(
 
     /** Called on the capture thread: copies the frame and hands it to the worker. Must stay non-blocking. */
     fun feed(pcm16: ByteArray, len: Int) {
-        if (!running) return
-        val shorts = ShortArray(len / 2)
-        var i = 0
-        var j = 0
-        while (i + 1 < len) {
-            shorts[j++] = ((pcm16[i].toInt() and 0xff) or (pcm16[i + 1].toInt() shl 8)).toShort()
-            i += 2
-        }
-        queue.offer(Event.Audio(shorts))
+        if (running) queue.offer(Event.Audio(pcm16ToShorts(pcm16, len)))
     }
 
     /** After a cut (manual or auto), require fresh speech before the next auto-cut can fire. */
@@ -229,4 +221,9 @@ class LiveSpeechSplitter(
             (processed - silentWindows.toLong() * SpeechGate.VAD_WINDOW - VAD_MIN_SILENCE_SAMPLES / 2)
                 .coerceAtLeast(0L)
     }
+}
+
+/** A copy of the first [len] bytes of little-endian PCM16 as samples; the recorder reuses its buffer. */
+internal fun pcm16ToShorts(pcm16: ByteArray, len: Int): ShortArray = ShortArray(len / 2) {
+    ((pcm16[2 * it].toInt() and 0xff) or (pcm16[2 * it + 1].toInt() shl 8)).toShort()
 }

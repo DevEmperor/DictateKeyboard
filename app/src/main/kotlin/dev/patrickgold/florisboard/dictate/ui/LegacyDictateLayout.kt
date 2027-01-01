@@ -545,6 +545,7 @@ private fun LegacyLanguageKey(modifier: Modifier) {
     val selection = remember(selectionRaw) { DictateLanguages.parseSelection(selectionRaw) }
     val active = remember(activeCode) { DictateLanguages.of(activeCode) }
     var menuOpen by remember { mutableStateOf(false) }
+    HoldPauseWhile(menuOpen)
     Box(modifier = modifier) {
         ThemedKey(
             code = KeyCode.NOOP,
@@ -774,6 +775,7 @@ private fun LegacyRecordRow(
                     }
                 }
             }
+            StopCountdownRing(LegacyKeyShape, onAccent, Modifier.matchParentSize(), inset = 2.dp, stroke = 3.dp)
         }
 
         // Right slot: backspace when idle; while recording, the "Next segment" cut button in long-form
