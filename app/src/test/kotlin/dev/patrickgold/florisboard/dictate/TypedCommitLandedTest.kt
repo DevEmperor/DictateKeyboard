@@ -11,6 +11,7 @@
 package dev.patrickgold.florisboard.dictate
 
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -54,5 +55,15 @@ class TypedCommitLandedTest {
     @Test
     fun `nothing to write cannot fail`() {
         assertTrue(DictateController.typedCommitLanded(emptyList()))
+    }
+
+    @Test
+    fun `the white space in front of a text does not decide`() {
+        // A one-line field drops the line breaks an answer starts with beside the selected text (#229), and
+        // takes every letter after them.
+        assertEquals(2, DictateController.decidingCharacter("\n\nFriday suits me."))
+        assertEquals(1, DictateController.decidingCharacter(" and a dictation goes on"))
+        assertEquals(0, DictateController.decidingCharacter("Friday"))
+        assertEquals(0, DictateController.decidingCharacter("\n"))
     }
 }

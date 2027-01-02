@@ -56,10 +56,15 @@ import dev.patrickgold.florisboard.dictate.audio.SpeechGate
 import dev.patrickgold.florisboard.dictate.automation.AutomationRoute
 import dev.patrickgold.florisboard.dictate.cloud.DictateCloud
 import dev.patrickgold.florisboard.dictate.cloud.DictateCloudApi
+import dev.patrickgold.florisboard.dictate.data.prompts.AnswerGaps
+import dev.patrickgold.florisboard.dictate.data.prompts.AnswerPlace
 import dev.patrickgold.florisboard.dictate.data.prompts.CommandTrigger
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptModel
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptsDatabaseHelper
+import dev.patrickgold.florisboard.dictate.data.prompts.SelectionLeft
+import dev.patrickgold.florisboard.dictate.data.prompts.answerGaps
+import dev.patrickgold.florisboard.dictate.data.prompts.promptAnswerPlace
 import dev.patrickgold.florisboard.dictate.data.prompts.snippetBody
 import dev.patrickgold.florisboard.dictate.data.history.DictateHistoryEntry
 import dev.patrickgold.florisboard.dictate.data.history.DictateHistorySource
@@ -3215,7 +3220,12 @@ object DictateController {
         // What the field now ends in, separator included, when it is this dictation as written (#468).
         var inField = ""
         // A live preview has written over the selection long ago, and what it was is not known any more.
-        val replaced = if (realtimeShown.isEmpty()) selectionToReplace(sink(appContext)) else ""
+        val spot = if (realtimeShown.isEmpty()) {
+            val place = if (isLive) prefs.dictate.livePromptAnswerPlace.get() else AnswerPlace.REPLACE
+            answerSpot(sink(appContext), place, outputText)
+        } else {
+            AnswerSpot("")
+        }
         if (finalizeViaComposing) {
             // Realtime (#128): replace the live-streamed preview with the finished (reworded) result via the
             // minimal diff, then honor auto-enter — instead of committing on top of the preview.
@@ -3233,9 +3243,9 @@ object DictateController {
                 realtimeShown.isNotEmpty() -> dictationSeam
                 else -> seamFor(appContext, continued)
             }
-            lead = seam.lead
+            lead = spot.beside?.lead ?: seam.lead
             val written = if (isLive) continued else seam.body(continued)
-            if (!isLive) trail = seam.trail(written)
+            trail = spot.beside?.trail ?: if (isLive) "" else seam.trail(written)
             continues = seam.continues
             if (!edited) casedOutput = written
             // The always-copy safety net (#214) before the commit, for the reason the batch branch gives:
@@ -3248,12 +3258,12 @@ object DictateController {
             }
             // Off the main thread for the overlay, like every other accessibility write: this one ends
             // in the same resolve-focus-write-verify round trip (see [writeToSink]).
-            val landed = if (outputTarget == OutputTarget.OVERLAY) {
-                withContext(Dispatchers.IO) {
+            val landed = when {
+                spot.refused -> false
+                outputTarget == OutputTarget.OVERLAY -> withContext(Dispatchers.IO) {
                     outSink.commitDictationFinal(lead + written + trail, realtimeShown.toString())
                 }
-            } else {
-                outSink.commitDictationFinal(lead + written + trail, realtimeShown.toString())
+                else -> outSink.commitDictationFinal(lead + written + trail, realtimeShown.toString())
             }
             realtimeShown.setLength(0)
             realtimeTranscript.setLength(0)
@@ -3281,19 +3291,20 @@ object DictateController {
                 copyToSystemClipboard(appContext, outputText)
             }
             val seam = seamFor(appContext, outputText)
-            lead = seam.lead
+            lead = spot.beside?.lead ?: seam.lead
             if (!isLive) {
                 casedOutput = seam.body(outputText)
                 trail = seam.trail(casedOutput)
             }
+            spot.beside?.let { trail = it.trail }
             continues = seam.continues
-            val committed = commitOutput(appContext, lead + casedOutput + trail)
+            val committed = !spot.refused && commitOutput(appContext, lead + casedOutput + trail)
             if (committed) latencyTrace?.let { logLatency(it, "outputCommitted") }
             if (committed) inField = lead + casedOutput + trail
             // Floating button (#156): the accessibility insert can be silently swallowed by some app fields
             // (Gemini's Compose box, WebViews). Don't flash a false green check — surface an error, and
             // put the text somewhere the user can actually reach.
-            if (!committed && outputTarget == OutputTarget.OVERLAY && outputText.isNotEmpty()) {
+            if (!committed && outputText.isNotEmpty()) {
                 rememberLastDictation(appContext, outputText)
                 if (capture?.isReplay != true) {
                     DictateStats.recordDictation(prefs, outputText, recordedSeconds)
@@ -3321,8 +3332,12 @@ object DictateController {
         rememberLastDictation(appContext, dictated)
         // Without the space behind it, and then without the one in front (#443), for a field the user has
         // edited since.
+        // Beside the selected text only as it was written (#229): that text may well hold the same words.
+        val asWritten = lead + dictated + trail
         rememberInsertion(
-            appContext, listOf(lead + dictated + trail, lead + dictated, dictated), replaced,
+            appContext,
+            if (spot.beside != null) listOf(asWritten) else listOf(asWritten, lead + dictated, dictated),
+            spot.replaced,
             wanted = prefs.dictate.rememberLastDictation.get(),
         )
         previewUnseen = null
@@ -3365,17 +3380,19 @@ object DictateController {
      * flashing a green check over nothing (issue #277).
      *
      * Returns whether it handled a failure, so callers can `if (reportOverlayInsertFailure(...)) return`.
-     * Only ever true for [OutputTarget.OVERLAY] — the keyboard writes through its own InputConnection
-     * and cannot silently no-op, and the recognition service has no field of its own.
+     * With the keyboard that is only an answer that was to go beside the selected text, in a field that keeps
+     * that text selected (#229): everything else the keyboard writes goes through its own InputConnection and
+     * cannot silently no-op. The recognition service has no field of its own and never fails here.
      *
      * Without a field there was nothing to refuse the text (#540): a dictation can be started by a key while no
      * field is selected, and the clipboard is then where it is expected. Said as a notice, not as a failure.
      */
     private suspend fun reportOverlayInsertFailure(context: Context, committed: Boolean, text: String): Boolean {
-        if (committed || outputTarget != OutputTarget.OVERLAY || text.isEmpty()) return false
+        if (committed || text.isEmpty()) return false
         copyToSystemClipboard(context, text)
         // Off the main thread like every other accessibility round trip (see [writeToSink]).
-        val hasField = withContext(Dispatchers.IO) { DictateAccessibilityService.hasField() }
+        val hasField = outputTarget != OutputTarget.OVERLAY ||
+            withContext(Dispatchers.IO) { DictateAccessibilityService.hasField() }
         noteProblem("writing the text", if (hasField) "not accepted by the app" else "no text field", outcome = "copied instead")
         _state.value = UiState.Error(
             message = context.getString(
@@ -4389,13 +4406,14 @@ object DictateController {
         } else {
             val perChar = perCharDelayMs(prefs.dictate.outputSpeed.get())
             val results = ArrayList<Boolean>(text.length)
-            // Verify the first character only: it is the one [typedCommitLanded] judges, and a read-back
+            // Verify one character only: it is the one [typedCommitLanded] judges, and a read-back
             // per character would be hundreds of extra round trips into the host app (issue #277).
+            val deciding = decidingCharacter(text)
             text.forEachIndexed { i, ch ->
-                results.add(writeToSink(sink, ch.toString(), verify = i == 0))
+                results.add(writeToSink(sink, ch.toString(), verify = i == deciding))
                 delay(perChar)
             }
-            committed = typedCommitLanded(results)
+            committed = typedCommitLanded(results.drop(deciding))
         }
         // No auto-enter on an empty result (e.g. silence): don't fire a stray newline into the field (#124),
         // and none when nothing landed either (#278) — an Enter on a swallowed insert sends an empty message.
@@ -4417,6 +4435,7 @@ object DictateController {
     private suspend fun writePreview(appContext: Context, outSink: DictationSink, transcript: String) {
         handOverIfEdited(outSink)
         if (previewUnseen != null || (realtimeShown.isEmpty() && !outSink.canShowPreview())) return
+        if (realtimeShown.isEmpty() && selectionMayBeContext(outSink)) return
         val own = TranscriptHandover.continuation(realtimeHandedOver, transcript)
         // The seam — separator, first letter, end — is settled before the first word goes in (#443, #476) and
         // then travels with the preview, so the finalize replaces like with like, and a provider revising its
@@ -4603,6 +4622,13 @@ object DictateController {
      * An empty result cannot fail, hence true.
      */
     internal fun typedCommitLanded(writeResults: List<Boolean>): Boolean = writeResults.firstOrNull() ?: true
+
+    /**
+     * The character of a typed [text] whose write decides, see [typedCommitLanded]: the first one that is not
+     * white space. An answer beside the selected text starts with line breaks (#229), and a one-line field drops
+     * those and takes the rest.
+     */
+    internal fun decidingCharacter(text: String): Int = text.indexOfFirst { !it.isWhitespace() }.coerceAtLeast(0)
 
     /** Per-character delay for the typewriter output: speed 1 → 100 ms … 5 → 20 ms … 10 → 10 ms (legacy mapping). */
     private fun perCharDelayMs(speed: Int): Long = (100L / speed.coerceIn(1, 10)).coerceAtLeast(1L)
@@ -5036,6 +5062,38 @@ object DictateController {
         } else {
             sink.selectedText()
         }
+
+    /**
+     * Where an answer is about to be written (issue #229). [replaced] is the text it takes the place of, for
+     * the undo; [beside] the line breaks that set it off when it goes beside the selected text instead, null
+     * when it does not. [refused] when the field would not let go of that text: nothing may be written then.
+     */
+    private class AnswerSpot(val replaced: String, val beside: AnswerGaps? = null, val refused: Boolean = false)
+
+    /**
+     * Gets the field ready for [answer] to go to [place]. Beside the selected text means that the cursor moves to
+     * its near end and the text is not part of the write, so a mail thread keeps the formatting that a plain copy
+     * of it would lose. (On Android 12 and older the floating button has only ACTION_SET_TEXT, which sends the
+     * whole field as plain text, whatever is inserted.) With nothing selected the answer goes in at the cursor.
+     */
+    private suspend fun answerSpot(sink: DictationSink, place: AnswerPlace, answer: String): AnswerSpot {
+        if (place == AnswerPlace.REPLACE) return AnswerSpot(selectionToReplace(sink))
+        return when (val left = sink.leaveSelection(inFront = place == AnswerPlace.ABOVE)) {
+            SelectionLeft.NoSelection -> AnswerSpot("")
+            SelectionLeft.Refused -> AnswerSpot("", refused = true)
+            is SelectionLeft.Beside ->
+                AnswerSpot("", beside = answerGaps(place, answer, left.before, left.selected, left.after))
+        }
+    }
+
+    /**
+     * Whether what is being said may turn out to be an instruction about the selected text, its answer to go
+     * beside that text (#229): the command word can come late, with a provider that corrects its first words or
+     * with a segment. A live preview would have written over the text by then, so the words wait for the stop.
+     */
+    private fun selectionMayBeContext(sink: DictationSink): Boolean =
+        prefs.dictate.livePromptAnswerPlace.get() != AnswerPlace.REPLACE && commandTrigger().isNotEmpty() &&
+            sink.selectedText().isNotEmpty()
 
     /**
      * Keeps [forms] and [replaced] for the floating button's undo, see [LastInsertion]. Nothing is kept of a
@@ -5656,13 +5714,16 @@ object DictateController {
                     input
                 }
                 val text = requestReword(raw, source, prompt.reasoning)
-                // commitText replaces the active selection if any, else inserts at the cursor.
-                val replaced = selectionToReplace(sink)
-                val committed = writeToSink(sink, text)
+                // commitText replaces the active selection if any, else inserts at the cursor. An answer that
+                // goes beside the selected text has had the cursor put there first (issue #229).
+                val place = promptAnswerPlace(raw, prompt.answerPlace, prompt.requiresSelection, prompt.autoApply)
+                val spot = answerSpot(sink, place, text)
+                val written = spot.beside?.let { it.lead + text + it.trail } ?: text
+                val committed = !spot.refused && writeToSink(sink, written)
                 // Don't declare success over a write the field refused (issue #277) — the reworded text
                 // is the expensive part, and it goes to the clipboard rather than nowhere.
                 if (!reportOverlayInsertFailure(appContext, committed, text)) {
-                    rememberInsertion(appContext, listOf(text), replaced)
+                    rememberInsertion(appContext, listOf(written), spot.replaced)
                     _state.value = UiState.Idle
                 }
             } catch (e: CancellationException) {

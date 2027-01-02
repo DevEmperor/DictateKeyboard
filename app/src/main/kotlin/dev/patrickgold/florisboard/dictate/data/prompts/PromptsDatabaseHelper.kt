@@ -58,7 +58,7 @@ class PromptsDatabaseHelper private constructor(
         db.execSQL(
             "CREATE TABLE PROMPTS (ID INTEGER PRIMARY KEY, POS INTEGER, NAME TEXT, PROMPT TEXT, " +
                 "REQUIRES_SELECTION BOOLEAN, AUTO_APPLY BOOLEAN DEFAULT 0, REASONING_EFFORT TEXT, " +
-                "REASONING_EFFORT_CUSTOM TEXT, TRIGGER_WORD TEXT, LIBRARY_ID TEXT)"
+                "REASONING_EFFORT_CUSTOM TEXT, TRIGGER_WORD TEXT, LIBRARY_ID TEXT, ANSWER_PLACE TEXT)"
         )
         // Seed the example prompts for fresh installs only (existing users skip onCreate). These are
         // the same defaults the legacy Dictate app shipped, resolved from string resources so they are
@@ -98,6 +98,11 @@ class PromptsDatabaseHelper private constructor(
             // so that deleting the prompt deletes the mark with it — the SharedPreferences set it
             // replaces had no remove(), which left library entries marked "Added" forever.
             db.execSQL("ALTER TABLE PROMPTS ADD COLUMN LIBRARY_ID TEXT")
+        }
+        if (oldVersion < 7) {
+            // Where the answer goes when the prompt ran on selected text (issue #229). Nullable TEXT holding
+            // the enum name; NULL = in the place of that text, as it always was.
+            db.execSQL("ALTER TABLE PROMPTS ADD COLUMN ANSWER_PLACE TEXT")
         }
     }
 
@@ -206,6 +211,7 @@ class PromptsDatabaseHelper private constructor(
         put("REASONING_EFFORT_CUSTOM", reasoningEffortCustom?.takeIf { it.isNotBlank() })
         put("TRIGGER_WORD", trigger?.takeIf { it.isNotBlank() })
         put("LIBRARY_ID", libraryId?.takeIf { it.isNotBlank() })
+        put("ANSWER_PLACE", answerPlace.takeIf { it != AnswerPlace.REPLACE }?.name)
     }
 
     private fun android.database.Cursor.toPromptModel(): PromptModel {
@@ -223,6 +229,9 @@ class PromptsDatabaseHelper private constructor(
         // library", which is the safe answer — the content fallback still catches old imports.
         val libraryIdx = getColumnIndex("LIBRARY_ID")
         val libraryId = if (libraryIdx >= 0 && !isNull(libraryIdx)) getString(libraryIdx) else null
+        // ANSWER_PLACE (v7) likewise: a database that predates it reads as "in the place of the text".
+        val placeIdx = getColumnIndex("ANSWER_PLACE")
+        val answerPlace = if (placeIdx >= 0 && !isNull(placeIdx)) getString(placeIdx) else null
         val prompt = getString(getColumnIndexOrThrow("PROMPT"))
         val autoApply = getInt(getColumnIndexOrThrow("AUTO_APPLY")) == 1
         return PromptModel(
@@ -242,6 +251,7 @@ class PromptsDatabaseHelper private constructor(
             reasoningEffortCustom = reasoningCustom,
             trigger = trigger,
             libraryId = libraryId,
+            answerPlace = AnswerPlace.fromStored(answerPlace),
         )
     }
 
@@ -251,7 +261,7 @@ class PromptsDatabaseHelper private constructor(
         const val DATABASE_NAME = "prompts.db"
         // Bump this with EVERY new column, or onUpgrade never runs and the very next write dies with
         // "no such column" on an existing user's database (that is exactly what v5 shipped broken as).
-        const val DATABASE_VERSION = 6
+        const val DATABASE_VERSION = 7
 
         @Volatile
         private var instance: PromptsDatabaseHelper? = null

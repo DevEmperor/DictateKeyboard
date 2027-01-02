@@ -13,6 +13,7 @@ package dev.patrickgold.florisboard.app.settings.dictate
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.HorizontalSplit
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.ListAlt
 import androidx.compose.material.icons.filled.ModelTraining
@@ -31,6 +32,7 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.dictate.DictatePromptsLayout
+import dev.patrickgold.florisboard.dictate.data.prompts.AnswerPlace
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptsDatabaseHelper
 import dev.patrickgold.florisboard.lib.compose.FlorisScreen
@@ -122,6 +124,33 @@ fun DictateRewordingScreen() = FlorisScreen {
             enabledIf = { prefs.dictate.rewordingEnabled isEqualTo true },
             infoTitle = stringRes(R.string.dictate__command_word_info_title),
             infoText = stringRes(R.string.dictate__command_word_info_description),
+        )
+
+        // A saved prompt says itself where its answer goes; a live prompt is a different instruction every
+        // time, so this one place holds for all of them (#229).
+        ListPreference(
+            prefs.dictate.livePromptAnswerPlace,
+            icon = Icons.Default.HorizontalSplit,
+            modifier = Modifier.settingsSearchAnchor("dictate__live_prompt_answer_place_title"),
+            title = stringRes(R.string.dictate__live_prompt_answer_place_title),
+            entries = listPrefEntries {
+                entry(
+                    key = AnswerPlace.REPLACE,
+                    label = answerPlaceLabel(AnswerPlace.REPLACE),
+                    description = stringRes(R.string.dictate__answer_place_replace_description),
+                )
+                entry(
+                    key = AnswerPlace.ABOVE,
+                    label = answerPlaceLabel(AnswerPlace.ABOVE),
+                    description = stringRes(R.string.dictate__answer_place_above_description),
+                )
+                entry(
+                    key = AnswerPlace.BELOW,
+                    label = answerPlaceLabel(AnswerPlace.BELOW),
+                    description = stringRes(R.string.dictate__answer_place_below_description),
+                )
+            },
+            enabledIf = { prefs.dictate.rewordingEnabled isEqualTo true },
         )
 
         SwitchPreference(

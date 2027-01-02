@@ -1770,6 +1770,13 @@
     <string name="dictate__command_word_placeholder">Джарвис</string>
     <string name="dictate__command_word_info_title">О командном слове</string>
     <string name="dictate__command_word_info_description">Обычно Dictate записывает то, что вы говорите. Если задано командное слово, диктовка, начинающаяся с него, становится инструкцией: слово убирается, а остальное отправляется ИИ вместе с выделенным текстом, если он есть.\n\n«Джарвис, сделай это официальнее» перепишет выделение. «Джарвис, какая столица Японии» впишет ответ в поле. Это та же кнопка голосовой инструкции, только вызванная словом, а не нажатием.\n\nСлово считается только в самом начале диктовки и только как целое слово — выберите то, с чего вы редко начинаете фразу.</string>
+    <string name="dictate__live_prompt_answer_place_title">Ответ на команду</string>
+    <string name="dictate__answer_place_replace">Вместо текста</string>
+    <string name="dictate__answer_place_replace_description">Ответ заменяет выделенное.</string>
+    <string name="dictate__answer_place_above">Над текстом</string>
+    <string name="dictate__answer_place_above_description">Выделенный текст остаётся, ответ встаёт перед ним. Например, для ответа на письмо.</string>
+    <string name="dictate__answer_place_below">Под текстом</string>
+    <string name="dictate__answer_place_below_description">Выделенный текст остаётся, ответ встаёт после него.</string>
     <string name="dictate__auto_formatting_title">Автоформатирование</string>
     <string name="dictate__auto_formatting_summary">Превращает произнесённые указания в Markdown (заголовки, списки, …)</string>
     <string name="dictate__system_prompt_title">Инструкция переформулирования</string>
@@ -1790,7 +1797,8 @@
     <string name="dictate__prompt_trigger_error_invalid">Сокращение — одно слово без пробелов, не длиннее 32 символов.</string>
     <string name="dictate__prompt_trigger_error_duplicate">Уже используется в «{name}».</string>
     <string name="dictate__prompt_requires_selection_title">Требует выделения</string>
-    <string name="dictate__prompt_requires_selection_summary">Действует на выделенный текст и заменяет его</string>
+    <string name="dictate__prompt_requires_selection_summary">Действует на выделенный текст</string>
+    <string name="dictate__prompt_answer_place_title">Ответ</string>
     <string name="dictate__prompt_auto_apply_title">Применять автоматически</string>
     <string name="dictate__prompt_auto_apply_summary">Запускать этот промпт автоматически при каждой транскрипции</string>
     <string name="dictate__prompt_reasoning_title">Рассуждение</string>

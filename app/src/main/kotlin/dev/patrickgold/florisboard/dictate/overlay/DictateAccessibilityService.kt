@@ -43,6 +43,7 @@ import dev.patrickgold.florisboard.BuildConfig
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.dictate.DictateController
+import dev.patrickgold.florisboard.dictate.data.prompts.SelectionLeft
 import dev.patrickgold.florisboard.dictate.field.LastInsertion
 import dev.patrickgold.florisboard.ime.editor.EditorRange
 import dev.patrickgold.florisboard.ime.editor.FieldReading
@@ -1349,6 +1350,45 @@ class DictateAccessibilityService : AccessibilityService() {
         return null
     }
 
+    /**
+     * Puts the cursor in front of the selected text or behind it (issue #229), and waits until the field shows
+     * it there. When it does not, the text is selected again as it was.
+     */
+    private fun leaveSelectionOfFocused(inFront: Boolean): SelectionLeft {
+        val node = dictationTarget()
+        node?.refresh()
+        val content = resolveFieldContent(node, readWholeFieldFromConnection())
+            ?: return if (holdsUnreadSelection()) SelectionLeft.Refused else SelectionLeft.NoSelection
+        if (content.start == content.end) return SelectionLeft.NoSelection
+        val position = if (inFront) content.start else content.end
+        val moved = if (content.source == SOURCE_CONNECTION) {
+            selectViaInputConnection(position, position) && awaitField { it.start == position && it.end == position }
+        } else {
+            node != null && setSelection(node, position, position) && awaitSelection(node, position, position)
+        }
+        if (!moved) {
+            if (!selectViaInputConnection(content.start, content.end)) {
+                node?.let { setSelection(it, content.start, content.end) }
+            }
+            return SelectionLeft.Refused
+        }
+        // The keyboard in use has to see the cursor too, see [replaceViaInputConnection].
+        SystemClock.sleep(SELECTION_SETTLE_MS)
+        return SelectionLeft.Beside(
+            before = content.text.substring(0, content.start),
+            selected = content.text.substring(content.start, content.end),
+            after = content.text.substring(content.end),
+        )
+    }
+
+    /** Whether a field whose content could not be read still says that some of it is selected. */
+    private fun holdsUnreadSelection(): Boolean {
+        if (!inputConnectionUsable()) return false
+        val connection = inputMethod?.currentInputConnection ?: return false
+        return runCatching { connection.getSurroundingText(1, 1, 0)?.let { it.selectionStart != it.selectionEnd } }
+            .getOrNull() ?: false
+    }
+
     /** Waits up to [VERIFY_WAIT_MS] for [node] itself to report the selection; for a field only it can read. */
     private fun awaitSelection(node: AccessibilityNodeInfo, start: Int, end: Int): Boolean {
         val deadline = SystemClock.uptimeMillis() + VERIFY_WAIT_MS
@@ -1779,6 +1819,10 @@ class DictateAccessibilityService : AccessibilityService() {
 
         /** Selects the whole focused field and returns its text; null when that fails or there is no service. */
         suspend fun selectWholeField(): String? = instance?.selectWholeFieldInFocused()
+
+        /** Puts the cursor beside the selected text (#229). Without a service nothing is written anyway. */
+        fun leaveSelection(inFront: Boolean): SelectionLeft =
+            instance?.leaveSelectionOfFocused(inFront) ?: SelectionLeft.NoSelection
 
         /** Text in front of the focused field's cursor; null when it cannot be read or there is no service. */
         fun textBeforeCursor(length: Int): String? = instance?.textBeforeCursorOfFocused(length)

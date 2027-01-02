@@ -31,6 +31,7 @@ import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.appContext
 import dev.patrickgold.florisboard.clipboardManager
+import dev.patrickgold.florisboard.dictate.data.prompts.SelectionLeft
 import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardFileStorage
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
@@ -51,6 +52,7 @@ import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.florisboard.subtypeManager
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.mapNotNull
@@ -271,6 +273,10 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
     companion object {
         private const val SPACE = " "
 
+        /** How long [selectInApp] gives an app to move its cursor, and how often it looks. */
+        private const val SelectionReportTimeoutMs = 500L
+        private const val SelectionReportPollMs = 25L
+
         /**
          * How long [selectAllAndRead] waits for the app to report its select-all. An app answers within
          * milliseconds; this only runs out where none comes, and there the prompt is refused.
@@ -420,6 +426,59 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
         phantomSpace.setInactive()
         val selection = EditorRange.normalized(start, end)
         return super.setSelection(selection)
+    }
+
+    /**
+     * Puts the cursor in front of the selected text or behind it, and says what is around that text (#229).
+     *
+     * The app is asked, before and after. [activeContent] cannot stand in for that: it is empty once the keyboard
+     * is closed, while the app still has its text selected, and it holds every selection that was sent as if the
+     * app had gone along with it. So a refusal also puts the selection back, for the content kept here to agree
+     * with the app again.
+     */
+    suspend fun leaveSelection(inFront: Boolean): SelectionLeft {
+        val ic = currentInputConnection() ?: return SelectionLeft.NoSelection
+        val field = readSelection()
+            ?: return if (ic.getSelectedText(0).isNullOrEmpty()) SelectionLeft.NoSelection else SelectionLeft.Refused
+        val selected = field.selection
+        if (selected.isCursorMode) return SelectionLeft.NoSelection
+        if (!selectInApp(EditorRange.cursor(if (inFront) selected.start else selected.end))) {
+            selectInApp(selected)
+            return SelectionLeft.Refused
+        }
+        return SelectionLeft.Beside(
+            before = field.text.substring(0, selected.start - field.offset),
+            selected = field.text.substring(selected.start - field.offset, selected.end - field.offset),
+            after = field.text.substring(selected.end - field.offset),
+        )
+    }
+
+    private class SelectionReading(val text: String, val offset: Int, val selection: EditorRange)
+
+    /** What the app has selected, and the text around it that begins [SelectionReading.offset] into the field. */
+    private fun readSelection(): SelectionReading? {
+        val request = ExtractedTextRequest().apply { hintMaxChars = Int.MAX_VALUE }
+        val extracted = currentInputConnection()?.getExtractedText(request, 0) ?: return null
+        val text = extracted.text?.toString() ?: return null
+        val offset = extracted.startOffset.coerceAtLeast(0)
+        val range = EditorRange.normalized(extracted.selectionStart, extracted.selectionEnd)
+        return if (range.isValid && range.end <= text.length) {
+            SelectionReading(text, offset, range.translatedBy(offset))
+        } else {
+            null
+        }
+    }
+
+    /** Selects [range] and waits for the app to have it so; false when it does not. */
+    private suspend fun selectInApp(range: EditorRange): Boolean {
+        // For the content kept here, which the next write starts from. It sends nothing with the keyboard closed,
+        // nor for a selection it believes is there already, hence the connection itself as well.
+        setSelection(range.start, range.end)
+        currentInputConnection()?.setSelection(range.start, range.end)
+        return withTimeoutOrNull(SelectionReportTimeoutMs) {
+            while (readSelection()?.selection != range) delay(SelectionReportPollMs)
+            true
+        } ?: false
     }
 
     private fun shouldInsertAutoSpaceBefore(text: String): Boolean {
