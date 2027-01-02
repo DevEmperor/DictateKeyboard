@@ -37,6 +37,7 @@ import dev.patrickgold.florisboard.dictate.DictatePromptsLayout
 import dev.patrickgold.florisboard.dictate.DictateRecordingAnimation
 import dev.patrickgold.florisboard.dictate.DictateReasoningEffort
 import dev.patrickgold.florisboard.dictate.data.mappings.DictateMappings
+import dev.patrickgold.florisboard.dictate.data.prompts.AnswerPlace
 import dev.patrickgold.florisboard.dictate.gif.GifContentFilter
 import dev.patrickgold.florisboard.dictate.gif.GifHistory
 import dev.patrickgold.florisboard.dictate.overlay.BubbleAnchor
@@ -1047,6 +1048,12 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         val commandTriggerWord = string(
             key = "dictate__command_trigger_word",
             default = "",
+        )
+        // Where a live prompt's answer goes when text was selected (#229). A saved prompt has its own
+        // (PromptModel.answerPlace); a spoken one is a different instruction every time.
+        val livePromptAnswerPlace = enum(
+            key = "dictate__live_prompt_answer_place",
+            default = AnswerPlace.REPLACE,
         )
         // The old global reasoning effort (#141). Since 2026-11-04 each account holds its own
         // (ProviderAccount.chatReasoning); this is only read once, by migrateReasoningToAccountsIfNeeded,

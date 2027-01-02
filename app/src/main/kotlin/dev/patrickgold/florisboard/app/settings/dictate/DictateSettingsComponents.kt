@@ -49,6 +49,7 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceModel
 import dev.patrickgold.jetpref.datastore.model.PreferenceData
 import dev.patrickgold.jetpref.datastore.model.PreferenceDataEvaluator
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import dev.patrickgold.florisboard.dictate.data.prompts.AnswerPlace
 import dev.patrickgold.florisboard.dictate.data.prompts.DictatePromptDefaults
 import dev.patrickgold.florisboard.dictate.provider.PromptReasoning
 import dev.patrickgold.jetpref.datastore.ui.ListPreferenceEntry
@@ -321,12 +322,13 @@ internal fun PreferenceUiScope<FlorisPreferenceModel>.TextInputPreference(
 }
 
 /**
- * A radio-button dialog titled "Reasoning effort" that picks one of [options], each shown by [label]. Shared by
- * an account's reasoning settings (the model's own words) and a prompt's level. The transcription field's
+ * A radio-button dialog that picks one of [options], each shown by [label]. Shared by an account's reasoning
+ * settings (the model's own words), a prompt's level and where its answer goes (#229). The transcription field's
  * longer label is not its title: a dialog title is one line, and it ran out of room in English (#477).
  */
 @Composable
 internal fun <T> ReasoningChoiceDialog(
+    title: String = stringRes(R.string.dictate__reasoning_effort_title),
     options: List<T>,
     initial: T,
     label: @Composable (T) -> String,
@@ -336,7 +338,7 @@ internal fun <T> ReasoningChoiceDialog(
     var selected by remember { mutableStateOf(initial) }
     JetPrefAlertDialog(
         scrollModifier = florisDialogScroll(),
-        title = stringRes(R.string.dictate__reasoning_effort_title),
+        title = title,
         confirmLabel = stringRes(R.string.action__apply),
         dismissLabel = stringRes(R.string.action__cancel),
         onConfirm = { onConfirm(selected) },
@@ -376,6 +378,16 @@ internal fun reasoningWordLabel(word: String, appDefault: String? = null): Strin
     "max" -> stringRes(R.string.dictate__reasoning_effort_max)
     else -> word.trim()
 }
+
+/** Where an answer goes, as the prompt editor and the live prompt's setting show it (issue #229). */
+@Composable
+internal fun answerPlaceLabel(place: AnswerPlace): String = stringRes(
+    when (place) {
+        AnswerPlace.REPLACE -> R.string.dictate__answer_place_replace
+        AnswerPlace.ABOVE -> R.string.dictate__answer_place_above
+        AnswerPlace.BELOW -> R.string.dictate__answer_place_below
+    },
+)
 
 /** A prompt's reasoning level as the prompt editor shows it. */
 @Composable

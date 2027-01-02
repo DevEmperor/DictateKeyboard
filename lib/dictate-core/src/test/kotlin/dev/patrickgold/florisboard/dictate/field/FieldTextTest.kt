@@ -56,4 +56,16 @@ class FieldTextTest : FunSpec({
         // The cursor moved away.
         correction.undo(FieldText("Ich komme ", 3)) shouldBe null
     }
+
+    test("the cursor goes to either side of the marked text, which stays (#229)") {
+        val marked = FieldText("one two three", cursor = 7, selection = 4..7)
+        marked.besideSelection(inFront = true) shouldBe FieldText("one two three", cursor = 4)
+        marked.besideSelection(inFront = false) shouldBe FieldText("one two three", cursor = 7)
+    }
+
+    test("with nothing marked the cursor stays where it is (#229)") {
+        val field = FieldText("one two", cursor = 3)
+        field.besideSelection(inFront = true) shouldBe field
+        field.besideSelection(inFront = false) shouldBe field
+    }
 })

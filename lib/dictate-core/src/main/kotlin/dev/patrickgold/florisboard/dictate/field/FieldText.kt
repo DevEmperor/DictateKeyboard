@@ -43,6 +43,10 @@ data class FieldText(
     /** The whole text marked, so the next [insert] replaces it (what "select all" means in an editor). */
     fun selectAll(): FieldText = copy(selection = 0..text.length)
 
+    /** Nothing marked any more, the cursor in front of what was or behind it: the next [insert] goes beside it. */
+    fun besideSelection(inFront: Boolean): FieldText =
+        selection?.let { FieldText(text, if (inFront) it.first else it.last) } ?: this
+
     /**
      * The word the cursor stands in or right after, as `start..end` with `end` exclusive — empty
      * (`start == end == cursor`) between words. A word is letters, digits and combining marks (a

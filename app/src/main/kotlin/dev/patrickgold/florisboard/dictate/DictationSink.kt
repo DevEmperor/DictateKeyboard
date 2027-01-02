@@ -11,6 +11,7 @@
 package dev.patrickgold.florisboard.dictate
 
 import android.content.Context
+import dev.patrickgold.florisboard.dictate.data.prompts.SelectionLeft
 import dev.patrickgold.florisboard.editorInstance
 import dev.patrickgold.florisboard.ime.keyboard.KeyboardManager
 import dev.patrickgold.florisboard.ime.text.key.KeyCode
@@ -51,6 +52,13 @@ interface DictationSink {
      * of the field taken for the whole of it would have the rest deleted by the commit (issue #473).
      */
     suspend fun selectWholeField(): String?
+
+    /**
+     * Puts the cursor in front of the selected text, or behind it, so that what is written next goes beside
+     * that text and not over it (issue #229). The field is asked, before and after. After
+     * [SelectionLeft.Refused] nothing may be written: it would take the place of the text.
+     */
+    suspend fun leaveSelection(inFront: Boolean): SelectionLeft
 
     /**
      * Up to [length] characters in front of the cursor (in front of the selection, when there is one),
@@ -156,6 +164,18 @@ class ImeDictationSink(context: Context) : DictationSink {
         val current = keyboardManager.fieldText(field)?.takeIf { it.text.isNotBlank() } ?: return null
         keyboardManager.setFieldText(field, current.selectAll())
         return current.text
+    }
+
+    override suspend fun leaveSelection(inFront: Boolean): SelectionLeft {
+        val field = field() ?: return editorInstance.leaveSelection(inFront)
+        val marked = keyboardManager.fieldText(field)?.takeIf { it.selectedText.isNotEmpty() }
+            ?: return SelectionLeft.NoSelection
+        keyboardManager.setFieldText(field, marked.besideSelection(inFront))
+        return SelectionLeft.Beside(
+            before = marked.besideSelection(inFront = true).let { it.text.take(it.cursor) },
+            selected = marked.selectedText,
+            after = marked.besideSelection(inFront = false).let { it.text.drop(it.cursor) },
+        )
     }
 
     override fun textBeforeCursor(length: Int): String? {

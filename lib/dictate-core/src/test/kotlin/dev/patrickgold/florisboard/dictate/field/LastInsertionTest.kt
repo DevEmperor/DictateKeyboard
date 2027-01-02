@@ -74,4 +74,9 @@ class LastInsertionTest : FunSpec({
         rewrite.findIn("Buy MILK", cursor = 99) shouldBe (4 until 8)
         rewrite.findIn("Buy MILK", cursor = -1) shouldBe (4 until 8)
     }
+
+    test("an answer beside a text goes with its blank line, and not the same words in that text (#229)") {
+        val text = "Thanks.\n\nHello Ann. Thanks."
+        LastInsertion(listOf("Thanks.\n\n"), "").findIn(text, text.length) shouldBe 0..8
+    }
 })

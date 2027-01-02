@@ -11,6 +11,7 @@
 package dev.patrickgold.florisboard.dictate.overlay
 
 import dev.patrickgold.florisboard.dictate.DictationSink
+import dev.patrickgold.florisboard.dictate.data.prompts.SelectionLeft
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -30,6 +31,9 @@ class AccessibilitySink : DictationSink {
 
     override suspend fun selectWholeField(): String? =
         withContext(Dispatchers.IO) { DictateAccessibilityService.selectWholeField() }
+
+    override suspend fun leaveSelection(inFront: Boolean): SelectionLeft =
+        withContext(Dispatchers.IO) { DictateAccessibilityService.leaveSelection(inFront) }
 
     override fun textBeforeCursor(length: Int): String? = DictateAccessibilityService.textBeforeCursor(length)
 

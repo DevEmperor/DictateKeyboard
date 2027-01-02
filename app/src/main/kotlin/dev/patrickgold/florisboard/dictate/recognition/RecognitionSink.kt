@@ -11,6 +11,7 @@
 package dev.patrickgold.florisboard.dictate.recognition
 
 import dev.patrickgold.florisboard.dictate.DictationSink
+import dev.patrickgold.florisboard.dictate.data.prompts.SelectionLeft
 
 /**
  * [DictationSink] for the system voice-input path (issue #67). There is no text field to write into —
@@ -33,6 +34,8 @@ class RecognitionSink : DictationSink {
     override fun fullText(): String = ""
 
     override suspend fun selectWholeField(): String? = null
+
+    override suspend fun leaveSelection(inFront: Boolean): SelectionLeft = SelectionLeft.NoSelection
 
     // The calling app owns its field and joins our result into it itself.
     override fun textBeforeCursor(length: Int): String? = null

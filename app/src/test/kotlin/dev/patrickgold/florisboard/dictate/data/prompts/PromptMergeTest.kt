@@ -40,6 +40,12 @@ class PromptMergeTest {
     }
 
     @Test
+    fun `a prompt whose answer goes somewhere else is another prompt`() {
+        val backup = listOf(mine.first().copy(answerPlace = AnswerPlace.ABOVE))
+        assertEquals(backup, promptsMissingFrom(mine, backup))
+    }
+
+    @Test
     fun `a backup that holds one prompt twice adds it once`() {
         val twice = listOf(prompt(5, 0, "Shorten", "Make it shorter."), prompt(6, 1, "Shorten", "Make it shorter."))
         assertEquals(listOf(twice.first()), promptsMissingFrom(mine, twice))

@@ -88,9 +88,11 @@ import dev.patrickgold.florisboard.app.Routes
 import dev.patrickgold.florisboard.dictate.DictateController
 import dev.patrickgold.florisboard.dictate.DictateReasoningEffort
 import dev.patrickgold.florisboard.dictate.provider.PromptReasoning
+import dev.patrickgold.florisboard.dictate.data.prompts.AnswerPlace
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptLibraryContribution
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptModel
 import dev.patrickgold.florisboard.dictate.data.prompts.PromptsDatabaseHelper
+import dev.patrickgold.florisboard.dictate.data.prompts.promptAnswerPlace
 import dev.patrickgold.florisboard.dictate.data.prompts.promptRequiresSelection
 import dev.patrickgold.florisboard.dictate.data.prompts.snippetBodyOf
 import dev.patrickgold.florisboard.dictate.snippet.SnippetTriggers
@@ -359,13 +361,18 @@ fun DictatePromptsScreen(
                     // trigger either: a shared prompt must not claim a shortcut in someone else's typing.
                     pendingShare = PromptModel(0, 0, name, text, requiresSelection, autoApply)
                 },
-                onSave = { name, text, requiresSelection, autoApply, reasoning, trigger ->
+                onSave = { name, text, requiresSelection, autoApply, reasoning, trigger, answerPlace ->
                     // Stored as the old words every version reads (DictateReasoningEffort.storedFor).
                     val stored = DictateReasoningEffort.storedFor(reasoning)
                     scope.launch {
                         withContext(Dispatchers.IO) {
                             if (target.id < 0) {
-                                db.add(PromptModel(0, db.count(), name, text, requiresSelection, autoApply, stored, null, trigger))
+                                db.add(
+                                    PromptModel(
+                                        0, db.count(), name, text, requiresSelection, autoApply, stored, null, trigger,
+                                        answerPlace = answerPlace,
+                                    ),
+                                )
                             } else {
                                 db.update(
                                     target.copy(
@@ -376,6 +383,7 @@ fun DictatePromptsScreen(
                                         reasoningEffort = stored,
                                         reasoningEffortCustom = null,
                                         trigger = trigger,
+                                        answerPlace = answerPlace,
                                     ),
                                 )
                             }
@@ -515,7 +523,8 @@ private fun exportPrompts(context: android.content.Context, uri: Uri, prompts: L
                     // shared community prompt, this file is their own backup. Same for the library
                     // origin (issue #303), so a re-import keeps the browser's "Added" marks honest.
                     .apply { p.trigger?.takeIf { it.isNotBlank() }?.let { put("trigger", it) } }
-                    .apply { p.libraryId?.takeIf { it.isNotBlank() }?.let { put("libraryId", it) } },
+                    .apply { p.libraryId?.takeIf { it.isNotBlank() }?.let { put("libraryId", it) } }
+                    .apply { if (p.answerPlace != AnswerPlace.REPLACE) put("answerPlace", p.answerPlace.name) },
             )
         }
         val root = JSONObject().put("version", 1).put("prompts", array)
@@ -560,6 +569,7 @@ private fun importPrompts(context: android.content.Context, uri: Uri): List<Prom
                         .takeIf { SnippetTriggers.isValidTrigger(it) },
                     // Where the prompt came from, if the file says so (issue #303); missing → null.
                     libraryId = obj.optString("libraryId", "").trim().takeIf { it.isNotEmpty() },
+                    answerPlace = AnswerPlace.fromStored(obj.optString("answerPlace", "")),
                 ),
             )
         }
@@ -599,7 +609,15 @@ private fun PromptEditorDialog(
     // The typed trigger stays out of sharing for the same reason, plus a stronger one: a prompt from a
     // stranger must never quietly claim a shortcut in someone else's typing.
     onShare: (name: String, prompt: String, requiresSelection: Boolean, autoApply: Boolean) -> Unit,
-    onSave: (name: String, prompt: String, requiresSelection: Boolean, autoApply: Boolean, reasoning: PromptReasoning, trigger: String?) -> Unit,
+    onSave: (
+        name: String,
+        prompt: String,
+        requiresSelection: Boolean,
+        autoApply: Boolean,
+        reasoning: PromptReasoning,
+        trigger: String?,
+        answerPlace: AnswerPlace,
+    ) -> Unit,
     onDelete: (() -> Unit)?,
 ) {
     var name by remember { mutableStateOf(initial.name.orEmpty()) }
@@ -608,6 +626,7 @@ private fun PromptEditorDialog(
     var autoApply by remember { mutableStateOf(initial.autoApply) }
     var reasoning by remember { mutableStateOf(initial.reasoning) }
     var trigger by remember { mutableStateOf(initial.trigger.orEmpty()) }
+    var answerPlace by remember { mutableStateOf(initial.answerPlace) }
     var showError by remember { mutableStateOf(false) }
     // Set on save when the trigger itself is the problem, so the field can say which of the two it is.
     var triggerError by remember { mutableStateOf<Int?>(null) }
@@ -652,6 +671,7 @@ private fun PromptEditorDialog(
                     autoApply,
                     reasoning,
                     cleanTrigger.ifBlank { null },
+                    promptAnswerPlace(text.trim(), answerPlace, requiresSelection, autoApply),
                 )
             }
         },
@@ -734,6 +754,16 @@ private fun PromptEditorDialog(
                 // set and locked, because off it would only ever see its own instruction.
                 enabled = !isSnippet && !autoApply,
             )
+            // Only a prompt that works on selected text has a choice (issue #229).
+            if (requiresSelection && !isSnippet && !autoApply) {
+                PromptChoiceRow(
+                    title = stringRes(R.string.dictate__prompt_answer_place_title),
+                    options = AnswerPlace.entries,
+                    selected = answerPlace,
+                    label = { answerPlaceLabel(it) },
+                    onSelected = { answerPlace = it },
+                )
+            }
             TooltipSwitchRow(
                 title = stringRes(R.string.dictate__prompt_auto_apply_title),
                 tooltip = stringRes(R.string.dictate__prompt_auto_apply_summary),
@@ -741,8 +771,12 @@ private fun PromptEditorDialog(
                 onCheckedChange = { autoApply = it },
             )
             // The prompt's own reasoning level (#155), resolved against the rewording model's words.
-            ReasoningRow(
+            PromptChoiceRow(
+                title = stringRes(R.string.dictate__prompt_reasoning_title),
+                dialogTitle = stringRes(R.string.dictate__reasoning_effort_title),
+                options = PromptReasoning.entries,
                 selected = reasoning,
+                label = { promptReasoningLabel(it) },
                 onSelected = { reasoning = it },
             )
             Spacer(Modifier.height(12.dp))
@@ -880,13 +914,18 @@ private fun TooltipSwitchRow(
 }
 
 /**
- * A prompt's reasoning level (#155): a label that opens the shared radio dialog. The levels are in no
- * provider's words, since a prompt outlives the provider it was written for ([PromptReasoning]).
+ * One of a prompt's choices: a label that opens the shared radio dialog. Used for its reasoning level (#155),
+ * whose levels are in no provider's words, since a prompt outlives the provider it was written for
+ * ([PromptReasoning]), and for where its answer goes (#229).
  */
 @Composable
-private fun ReasoningRow(
-    selected: PromptReasoning,
-    onSelected: (PromptReasoning) -> Unit,
+private fun <T> PromptChoiceRow(
+    title: String,
+    options: List<T>,
+    selected: T,
+    label: @Composable (T) -> String,
+    onSelected: (T) -> Unit,
+    dialogTitle: String = title,
 ) {
     var dialogOpen by remember { mutableStateOf(false) }
     Row(
@@ -898,13 +937,13 @@ private fun ReasoningRow(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
-            text = stringRes(R.string.dictate__prompt_reasoning_title),
+            text = title,
             modifier = Modifier.weight(1f).padding(end = 12.dp),
             maxLines = 1,
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = promptReasoningLabel(selected),
+                text = label(selected),
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,
             )
@@ -917,9 +956,10 @@ private fun ReasoningRow(
     }
     if (dialogOpen) {
         ReasoningChoiceDialog(
-            options = PromptReasoning.entries,
+            title = dialogTitle,
+            options = options,
             initial = selected,
-            label = { promptReasoningLabel(it) },
+            label = label,
             onConfirm = { onSelected(it); dialogOpen = false },
             onDismiss = { dialogOpen = false },
         )
